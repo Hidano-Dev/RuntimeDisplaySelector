@@ -16,3 +16,5 @@
 >>> Running: 9.1 README.md スケルトンを作成しインストール手順とライセンス節を配置する at 18:54:46
     Result: OK
 >>> Running: 9.2 CHANGELOG.md スケルトンを Keep a Changelog 形式で作成する at 18:57:34
+    Result: OK
+>>> Running: 9.3 LICENSE ファイルとして MIT ライセンス全文を配置する at 18:59:06
