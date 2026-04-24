@@ -1,0 +1,92 @@
+# Runtime Display Selector
+
+Unity URP 向け、実行時に Camera / RenderTexture を論理ディスプレイへアサインし、Spout センダーで送出するパッケージ。
+
+## Overview
+
+Runtime Display Selector は、Unity 実行時に任意の Camera または RenderTexture を OS が認識する論理ディスプレイ番号へアサインし、その映像を Spout センダー経由で OBS Studio / TouchDesigner などの受信アプリに送出するための Unity パッケージです。本パッケージは Ports and Adapters アーキテクチャを採用し、コアロジックはピュア C# で実装されています。映像伝送・永続化・ディスプレイ列挙はすべて抽象インターフェース (`IDisplayInfoProvider` / `ISpoutSenderStore` / `IDisplayAssigner` / `IAssignmentStore`) の背後に隠蔽され、差し替え可能な構造となっています。
+
+本 `package-foundation` spec の時点では、パッケージ骨格とコア抽象層のみが提供され、具象実装・MonoBehaviour Facade・Inspector UI・サンプルシーンは後続 spec で追加されます。
+
+## Requirements
+
+- **Unity**: 6.3 (`6000.3`) 以上
+- **Render Pipeline**: Universal Render Pipeline (URP)
+- **対応プラットフォーム**: Windows Standalone
+- **映像伝送方式**: Spout (Windows 専用)
+
+## Installation
+
+本パッケージは `jp.keijiro.klak.spout` に依存しており、Keijiro scoped registry を利用して取得する必要があります。以下の手順でインストールしてください。
+
+### 1. Keijiro Scoped Registry の追加
+
+Unity プロジェクトの `Packages/manifest.json` の `scopedRegistries` セクションに以下のエントリを追加します。
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "Keijiro",
+      "url": "https://registry.npmjs.com",
+      "scopes": [
+        "jp.keijiro"
+      ]
+    }
+  ]
+}
+```
+
+または、Unity Editor のメニューから `Edit > Project Settings > Package Manager > Scoped Registries` を開き、同等の設定を追加しても構いません。
+
+### 2. パッケージのインストール
+
+#### A. Git URL 経由で取得する場合
+
+`Packages/manifest.json` の `dependencies` セクションに以下を追加します。
+
+```json
+{
+  "dependencies": {
+    "com.hidano.runtime-display-selector": "https://github.com/Hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector"
+  }
+}
+```
+
+> **注意**: 本リポジトリはリポジトリ直下ではなく `RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/` にパッケージ本体を配置しているため、Git URL 配布の際は `?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector` を末尾に付与する必要があります。
+
+#### B. ローカルパス参照 (embedded package) の場合
+
+Unity プロジェクトの `Packages/` ディレクトリ配下にパッケージルート (`com.hidano.runtime-display-selector/`) を配置することで、Unity Package Manager が自動的に embedded package として認識します。
+
+## Usage (Coming Soon)
+
+本 spec (`package-foundation`) では、コア抽象層の型シグネチャのみが提供されます。具体的な利用方法 (MonoBehaviour Facade・Inspector UI・サンプルシーン) は後続 spec にて追加される予定です。
+
+## Receiver Setup (Placeholder)
+
+Spout 経由で送出された映像を他アプリケーションで受信する場合の設定概要を記載します。詳細な手順は後続 `samples-and-docs` spec で提供されます。
+
+### OBS Studio
+
+Spout2 プラグインを導入することで、OBS Studio から Spout センダーを映像ソースとして取り込むことができます。具体的なセットアップ手順は `samples-and-docs` spec に委譲します。
+
+### TouchDesigner
+
+TouchDesigner は標準機能として Spout In TOP をサポートしており、追加プラグイン不要で Spout センダー映像を取り込むことができます。具体的なセットアップ手順は `samples-and-docs` spec に委譲します。
+
+## Dependencies and Licenses
+
+本パッケージは以下の外部依存を持ちます。
+
+| Dependency | Version | License | Notes |
+|---|---|---|---|
+| `com.unity.render-pipelines.universal` (URP) | Unity 6.3 同梱版 (17.3.0 以上) | Unity Companion License | Unity 公式パッケージ |
+| `jp.keijiro.klak.spout` (KlakSpout) | 2.0.6 以上 | [Unlicense](https://unlicense.org/) | Keijiro scoped registry 経由で取得 |
+| `com.unity.nuget.newtonsoft-json` (Newtonsoft.Json for Unity) | 3.2.1 以上 | MIT | Unity 公式配布の Newtonsoft.Json |
+
+各依存ライブラリのライセンス全文および著作権表記は、それぞれの配布元を参照してください。
+
+## License
+
+本パッケージは MIT License の下で配布されます。詳細は同梱の [LICENSE](./LICENSE) ファイルを参照してください。
