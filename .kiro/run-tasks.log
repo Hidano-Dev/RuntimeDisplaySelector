@@ -18,3 +18,5 @@
 >>> Running: 9.2 CHANGELOG.md スケルトンを Keep a Changelog 形式で作成する at 18:57:34
     Result: OK
 >>> Running: 9.3 LICENSE ファイルとして MIT ライセンス全文を配置する at 18:59:06
+    Result: OK
+>>> Running: 10.1 パッケージ骨格の構造整合性とレビュー不合格条件を通しで検証する at 19:02:23
