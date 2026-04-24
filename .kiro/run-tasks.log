@@ -8,3 +8,5 @@
 >>> Running: 8.1 (P) IDisplayInfoProvider Port を定義し契約を XML doc で固定する at 18:41:16
     Result: OK
 >>> Running: 8.2 (P) ISpoutSenderStore Port を定義し KlakSpout 型漏れ禁止契約を固定する at 18:43:19
+    Result: OK
+>>> Running: 8.3 (P) IDisplayAssigner Port を定義し ViewportRect 契約を固定する at 18:47:02
