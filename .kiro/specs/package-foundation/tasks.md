@@ -15,7 +15,7 @@
   - _Requirements: 11.1, 11.2, 11.4, 11.5_
 
 - [ ] 2. 基盤: UPM パッケージメタデータ (`package.json`) 整備
-- [ ] 2.1 `package.json` の必須フィールドと依存宣言を最終形で書き下ろす
+- [x] 2.1 `package.json` の必須フィールドと依存宣言を最終形で書き下ろす
   - (Red) パッケージ識別・依存解決の期待値をレビューチェックリスト化する: `name = com.hidano.runtime-display-selector`, `version = 0.1.0`, `unity = "6000.3"`, `displayName` / `description` / `author` / `license = "MIT"` / `keywords` の存在、および `dependencies` に `com.unity.render-pipelines.universal`, `jp.keijiro.klak.spout` (>=2.0.6), `com.unity.nuget.newtonsoft-json` (>=3.2.1) が揃っていること。
   - (Green) design.md "State Schema" のスニペットをそのまま `package.json` に反映し、Unity Package Manager がエラーなく解決できる状態を作る。
   - (Refactor) `keywords` の並びと `author.url` などの任意フィールドを整える。

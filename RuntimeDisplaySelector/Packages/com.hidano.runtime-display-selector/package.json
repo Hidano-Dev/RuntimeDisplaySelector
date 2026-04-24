@@ -1,0 +1,25 @@
+{
+  "name": "com.hidano.runtime-display-selector",
+  "version": "0.1.0",
+  "displayName": "Runtime Display Selector",
+  "description": "Unity URP 向け、実行時に Camera / RenderTexture を論理ディスプレイへアサインして Spout センダーで送出するパッケージ。",
+  "unity": "6000.3",
+  "author": {
+    "name": "Hidano",
+    "url": "https://github.com/Hidano"
+  },
+  "license": "MIT",
+  "keywords": [
+    "spout",
+    "display",
+    "urp",
+    "windows",
+    "runtime",
+    "multi-display"
+  ],
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "jp.keijiro.klak.spout": "2.0.6",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}
