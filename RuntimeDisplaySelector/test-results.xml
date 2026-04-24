@@ -1,114 +1,183 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="49" result="Passed" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.1406953">
-  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.140695" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="60" result="Passed" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-24 18:50:28Z" end-time="2026-04-24 18:50:29Z" duration="0.1455869">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-04-24 18:50:28Z" end-time="2026-04-24 18:50:29Z" duration="0.145587" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1057" name="Hidano.RuntimeDisplaySelector.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Tests.dll" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.132528" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1069" name="Hidano.RuntimeDisplaySelector.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Tests.dll" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.137518" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="61668" />
+        <property name="_PID" value="41664" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1058" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.132139" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1070" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.137141" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1059" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.131914" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1071" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.136924" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestSuite" id="1060" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="49" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.131693" total="49" passed="49" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestSuite" id="1072" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.136704" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-suite type="TestSuite" id="1062" name="Abstractions" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.029268" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestSuite" id="1074" name="Abstractions" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.034503" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-suite type="TestFixture" id="1040" name="IDisplayInfoProviderTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.019727" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1040" name="IDisplayAssignerTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.025280" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1042" name="GetDisplays_ListIndexMatchesDisplayInfoIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_ListIndexMatchesDisplayInfoIndex" methodname="GetDisplays_ListIndexMatchesDisplayInfoIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="566579870" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.008293" asserts="0">
+                <test-case id="1049" name="AssignCamera_ViewportRectParameter_IsOptionalAndTypedAsNullableRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.AssignCamera_ViewportRectParameter_IsOptionalAndTypedAsNullableRect" methodname="AssignCamera_ViewportRectParameter_IsOptionalAndTypedAsNullableRect" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="711808932" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.009166" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1043" name="GetDisplays_NeverReturnsNull_EvenWhenEmpty" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_NeverReturnsNull_EvenWhenEmpty" methodname="GetDisplays_NeverReturnsNull_EvenWhenEmpty" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="945356374" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.001060" asserts="0">
+                <test-case id="1041" name="AssignCamera_WithNullViewportRect_AddsRecordWithoutViewportRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.AssignCamera_WithNullViewportRect_AddsRecordWithoutViewportRect" methodname="AssignCamera_WithNullViewportRect_AddsRecordWithoutViewportRect" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1414315897" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.002005" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1044" name="GetDisplays_ReturnsLatestSnapshot_OnEachInvocation" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_ReturnsLatestSnapshot_OnEachInvocation" methodname="GetDisplays_ReturnsLatestSnapshot_OnEachInvocation" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1215391448" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000256" asserts="0">
+                <test-case id="1042" name="AssignCamera_WithViewportRect_AddsRecordCarryingViewportRectValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.AssignCamera_WithViewportRect_AddsRecordCarryingViewportRectValues" methodname="AssignCamera_WithViewportRect_AddsRecordCarryingViewportRectValues" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1465081949" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000808" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1041" name="GetDisplays_ReturnsReadOnlyListOfDisplayInfo" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_ReturnsReadOnlyListOfDisplayInfo" methodname="GetDisplays_ReturnsReadOnlyListOfDisplayInfo" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1333814464" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.001238" asserts="0">
+                <test-case id="1043" name="AssignRenderTexture_AddsSeparateRecordUnderItsDisplayIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.AssignRenderTexture_AddsSeparateRecordUnderItsDisplayIndex" methodname="AssignRenderTexture_AddsSeparateRecordUnderItsDisplayIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="515565056" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.001393" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1045" name="Interface_DefinedInExpectedNamespace_AndExposesOnlyGetDisplays" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.Interface_DefinedInExpectedNamespace_AndExposesOnlyGetDisplays" methodname="Interface_DefinedInExpectedNamespace_AndExposesOnlyGetDisplays" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="853373261" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000349" asserts="0">
+                <test-case id="1047" name="GetCurrentAssignments_NeverReturnsNull_EvenWhenEmpty" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.GetCurrentAssignments_NeverReturnsNull_EvenWhenEmpty" methodname="GetCurrentAssignments_NeverReturnsNull_EvenWhenEmpty" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1801552464" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000222" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1046" name="Interface_DoesNotInheritFromUnityLifecycleTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.Interface_DoesNotInheritFromUnityLifecycleTypes" methodname="Interface_DoesNotInheritFromUnityLifecycleTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1191450517" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000256" asserts="0">
+                <test-case id="1050" name="GetCurrentAssignments_ReturnsReadOnlyListOfAssignmentRecord" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.GetCurrentAssignments_ReturnsReadOnlyListOfAssignmentRecord" methodname="GetCurrentAssignments_ReturnsReadOnlyListOfAssignmentRecord" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1448042154" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000168" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1046" name="GetCurrentAssignments_ReturnsRecordsInDisplayIndexAscendingOrder" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.GetCurrentAssignments_ReturnsRecordsInDisplayIndexAscendingOrder" methodname="GetCurrentAssignments_ReturnsRecordsInDisplayIndexAscendingOrder" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="890377098" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000278" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" methodname="Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="2017663932" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000835" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" methodname="Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1981254740" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000219" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1045" name="Unassign_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.Unassign_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" methodname="Unassign_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1924256657" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000978" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1044" name="Unassign_RemovesRecordForMatchingDisplayIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests.Unassign_RemovesRecordForMatchingDisplayIndex" methodname="Unassign_RemovesRecordForMatchingDisplayIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayAssignerTests" runstate="Runnable" seed="1083206618" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000290" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1047" name="ISpoutSenderStoreTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.008579" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1052" name="IDisplayInfoProviderTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.003688" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1048" name="AssignCamera_ThenContains_ReturnsTrue" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.AssignCamera_ThenContains_ReturnsTrue" methodname="AssignCamera_ThenContains_ReturnsTrue" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="112870320" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.001685" asserts="0">
+                <test-case id="1054" name="GetDisplays_ListIndexMatchesDisplayInfoIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_ListIndexMatchesDisplayInfoIndex" methodname="GetDisplays_ListIndexMatchesDisplayInfoIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="89925164" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000442" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1049" name="AssignRenderTexture_ThenContains_ReturnsTrue" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.AssignRenderTexture_ThenContains_ReturnsTrue" methodname="AssignRenderTexture_ThenContains_ReturnsTrue" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1983167950" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.001265" asserts="0">
+                <test-case id="1055" name="GetDisplays_NeverReturnsNull_EvenWhenEmpty" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_NeverReturnsNull_EvenWhenEmpty" methodname="GetDisplays_NeverReturnsNull_EvenWhenEmpty" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1083868897" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000216" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1054" name="Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" methodname="Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="675250658" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.001034" asserts="0">
+                <test-case id="1056" name="GetDisplays_ReturnsLatestSnapshot_OnEachInvocation" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_ReturnsLatestSnapshot_OnEachInvocation" methodname="GetDisplays_ReturnsLatestSnapshot_OnEachInvocation" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1176519700" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000246" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1056" name="Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" methodname="Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="375867016" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000190" asserts="0">
+                <test-case id="1053" name="GetDisplays_ReturnsReadOnlyListOfDisplayInfo" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.GetDisplays_ReturnsReadOnlyListOfDisplayInfo" methodname="GetDisplays_ReturnsReadOnlyListOfDisplayInfo" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1654475756" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.001091" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1055" name="Interface_PublicSurface_DoesNotLeakKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Interface_PublicSurface_DoesNotLeakKlakSpoutTypes" methodname="Interface_PublicSurface_DoesNotLeakKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="121310425" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000417" asserts="0">
+                <test-case id="1057" name="Interface_DefinedInExpectedNamespace_AndExposesOnlyGetDisplays" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.Interface_DefinedInExpectedNamespace_AndExposesOnlyGetDisplays" methodname="Interface_DefinedInExpectedNamespace_AndExposesOnlyGetDisplays" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="1213467326" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000182" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1053" name="ReassignCamera_ReplacesExistingEntry_AndKeepsContainsTrue" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.ReassignCamera_ReplacesExistingEntry_AndKeepsContainsTrue" methodname="ReassignCamera_ReplacesExistingEntry_AndKeepsContainsTrue" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1491724563" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000209" asserts="0">
+                <test-case id="1058" name="Interface_DoesNotInheritFromUnityLifecycleTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests.Interface_DoesNotInheritFromUnityLifecycleTypes" methodname="Interface_DoesNotInheritFromUnityLifecycleTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.IDisplayInfoProviderTests" runstate="Runnable" seed="2049131442" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000136" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1050" name="Release_AfterAssign_ContainsReturnsFalse" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Release_AfterAssign_ContainsReturnsFalse" methodname="Release_AfterAssign_ContainsReturnsFalse" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1302297460" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000448" asserts="0">
+              </test-suite>
+              <test-suite type="TestFixture" id="1059" name="ISpoutSenderStoreTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.004261" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1060" name="AssignCamera_ThenContains_ReturnsTrue" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.AssignCamera_ThenContains_ReturnsTrue" methodname="AssignCamera_ThenContains_ReturnsTrue" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1568300310" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000514" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1051" name="Release_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Release_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" methodname="Release_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1952380405" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000580" asserts="0">
+                <test-case id="1061" name="AssignRenderTexture_ThenContains_ReturnsTrue" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.AssignRenderTexture_ThenContains_ReturnsTrue" methodname="AssignRenderTexture_ThenContains_ReturnsTrue" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1054856364" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000221" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1052" name="ReleaseAll_ReleasesEveryAssignment" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.ReleaseAll_ReleasesEveryAssignment" methodname="ReleaseAll_ReleasesEveryAssignment" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1999088015" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000259" asserts="0">
+                <test-case id="1066" name="Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" methodname="Interface_DefinedInExpectedNamespace_AndExposesExpectedMembers" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1680784826" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000290" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1068" name="Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" methodname="Interface_LivesInRuntimeAssembly_AndIsNotAUnityLifecycleType" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="146890134" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000146" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1067" name="Interface_PublicSurface_DoesNotLeakKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Interface_PublicSurface_DoesNotLeakKlakSpoutTypes" methodname="Interface_PublicSurface_DoesNotLeakKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1154444237" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000310" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1065" name="ReassignCamera_ReplacesExistingEntry_AndKeepsContainsTrue" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.ReassignCamera_ReplacesExistingEntry_AndKeepsContainsTrue" methodname="ReassignCamera_ReplacesExistingEntry_AndKeepsContainsTrue" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="462144785" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000193" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1062" name="Release_AfterAssign_ContainsReturnsFalse" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Release_AfterAssign_ContainsReturnsFalse" methodname="Release_AfterAssign_ContainsReturnsFalse" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1841438140" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000439" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1063" name="Release_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.Release_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" methodname="Release_ForUnknownDisplayIndex_IsNoOp_AndDoesNotThrow" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="171361024" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000188" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1064" name="ReleaseAll_ReleasesEveryAssignment" fullname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests.ReleaseAll_ReleasesEveryAssignment" methodname="ReleaseAll_ReleasesEveryAssignment" classname="Hidano.RuntimeDisplaySelector.Tests.Abstractions.ISpoutSenderStoreTests" runstate="Runnable" seed="1168513935" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000253" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
@@ -116,9 +185,9 @@
                 </test-case>
               </test-suite>
             </test-suite>
-            <test-suite type="TestFixture" id="1001" name="MarkerTests" fullname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests" classname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.002884" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestFixture" id="1001" name="MarkerTests" fullname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests" classname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.002588" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-case id="1002" name="TestAssembly_IsDiscoveredByTestRunner" fullname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests.TestAssembly_IsDiscoveredByTestRunner" methodname="TestAssembly_IsDiscoveredByTestRunner" classname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests" runstate="Runnable" seed="1595032658" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.002122" asserts="0">
+              <test-case id="1002" name="TestAssembly_IsDiscoveredByTestRunner" fullname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests.TestAssembly_IsDiscoveredByTestRunner" methodname="TestAssembly_IsDiscoveredByTestRunner" classname="Hidano.RuntimeDisplaySelector.Tests.MarkerTests" runstate="Runnable" seed="1397660197" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.001999" asserts="0">
                 <properties>
                   <property name="retryIteration" value="0" />
                   <property name="repeatIteration" value="0" />
@@ -128,212 +197,212 @@
                 </reason>
               </test-case>
             </test-suite>
-            <test-suite type="TestSuite" id="1061" name="Models" fullname="Hidano.RuntimeDisplaySelector.Tests.Models" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.099083" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <test-suite type="TestSuite" id="1073" name="Models" fullname="Hidano.RuntimeDisplaySelector.Tests.Models" runstate="Runnable" testcasecount="33" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.099159" total="33" passed="33" failed="0" inconclusive="0" skipped="0" asserts="0">
               <properties />
-              <test-suite type="TestFixture" id="1003" name="AssignmentRecordTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.078631" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1003" name="AssignmentRecordTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.057333" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1006" name="Constructor_AllowsNullViewportRect_AndNullSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.Constructor_AllowsNullViewportRect_AndNullSenderName" methodname="Constructor_AllowsNullViewportRect_AndNullSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="947552084" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000461" asserts="0">
+                <test-case id="1006" name="Constructor_AllowsNullViewportRect_AndNullSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.Constructor_AllowsNullViewportRect_AndNullSenderName" methodname="Constructor_AllowsNullViewportRect_AndNullSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1595743624" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000196" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1004" name="Constructor_AssignsAllProperties_WithGivenValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.Constructor_AssignsAllProperties_WithGivenValues" methodname="Constructor_AssignsAllProperties_WithGivenValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1236938807" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000650" asserts="0">
+                <test-case id="1004" name="Constructor_AssignsAllProperties_WithGivenValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.Constructor_AssignsAllProperties_WithGivenValues" methodname="Constructor_AssignsAllProperties_WithGivenValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1042954183" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000232" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1005" name="Constructor_NullCameraPath_IsNormalizedToEmptyString" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.Constructor_NullCameraPath_IsNormalizedToEmptyString" methodname="Constructor_NullCameraPath_IsNormalizedToEmptyString" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1103523212" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:09Z" duration="0.000139" asserts="0">
+                <test-case id="1005" name="Constructor_NullCameraPath_IsNormalizedToEmptyString" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.Constructor_NullCameraPath_IsNormalizedToEmptyString" methodname="Constructor_NullCameraPath_IsNormalizedToEmptyString" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1348936612" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000125" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1012" name="NewtonsoftJson_RoundTrip_PreservesAllFields_WithNullViewportAndSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.NewtonsoftJson_RoundTrip_PreservesAllFields_WithNullViewportAndSenderName" methodname="NewtonsoftJson_RoundTrip_PreservesAllFields_WithNullViewportAndSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="54785513" result="Passed" start-time="2026-04-24 18:46:09Z" end-time="2026-04-24 18:46:10Z" duration="0.048250" asserts="0">
+                <test-case id="1012" name="NewtonsoftJson_RoundTrip_PreservesAllFields_WithNullViewportAndSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.NewtonsoftJson_RoundTrip_PreservesAllFields_WithNullViewportAndSenderName" methodname="NewtonsoftJson_RoundTrip_PreservesAllFields_WithNullViewportAndSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="419707135" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.047767" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1011" name="NewtonsoftJson_RoundTrip_PreservesAllFields_WithViewportRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.NewtonsoftJson_RoundTrip_PreservesAllFields_WithViewportRect" methodname="NewtonsoftJson_RoundTrip_PreservesAllFields_WithViewportRect" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="771138890" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.021908" asserts="0">
+                <test-case id="1011" name="NewtonsoftJson_RoundTrip_PreservesAllFields_WithViewportRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.NewtonsoftJson_RoundTrip_PreservesAllFields_WithViewportRect" methodname="NewtonsoftJson_RoundTrip_PreservesAllFields_WithViewportRect" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="664192927" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.004487" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1010" name="WithSenderName_AllowsNullOverride" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithSenderName_AllowsNullOverride" methodname="WithSenderName_AllowsNullOverride" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="290305328" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.001416" asserts="0">
+                <test-case id="1010" name="WithSenderName_AllowsNullOverride" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithSenderName_AllowsNullOverride" methodname="WithSenderName_AllowsNullOverride" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1988224026" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000339" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1009" name="WithSenderName_ReturnsNewInstance_WithoutMutatingOriginal" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithSenderName_ReturnsNewInstance_WithoutMutatingOriginal" methodname="WithSenderName_ReturnsNewInstance_WithoutMutatingOriginal" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1967877004" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000925" asserts="0">
+                <test-case id="1009" name="WithSenderName_ReturnsNewInstance_WithoutMutatingOriginal" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithSenderName_ReturnsNewInstance_WithoutMutatingOriginal" methodname="WithSenderName_ReturnsNewInstance_WithoutMutatingOriginal" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="632106709" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000529" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1008" name="WithViewportRect_AllowsNullOverride" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithViewportRect_AllowsNullOverride" methodname="WithViewportRect_AllowsNullOverride" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="139526464" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000377" asserts="0">
+                <test-case id="1008" name="WithViewportRect_AllowsNullOverride" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithViewportRect_AllowsNullOverride" methodname="WithViewportRect_AllowsNullOverride" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="835583794" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000314" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1007" name="WithViewportRect_ReturnsNewInstance_WithoutMutatingOriginal" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithViewportRect_ReturnsNewInstance_WithoutMutatingOriginal" methodname="WithViewportRect_ReturnsNewInstance_WithoutMutatingOriginal" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="1163953394" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000424" asserts="0">
+                <test-case id="1007" name="WithViewportRect_ReturnsNewInstance_WithoutMutatingOriginal" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests.WithViewportRect_ReturnsNewInstance_WithoutMutatingOriginal" methodname="WithViewportRect_ReturnsNewInstance_WithoutMutatingOriginal" classname="Hidano.RuntimeDisplaySelector.Tests.Models.AssignmentRecordTests" runstate="Runnable" seed="270078811" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000437" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1013" name="DisplayInfoTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.010134" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1013" name="DisplayInfoTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.006518" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1014" name="Constructor_AssignsAllProperties_WithGivenValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_AssignsAllProperties_WithGivenValues" methodname="Constructor_AssignsAllProperties_WithGivenValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="1786573113" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000480" asserts="0">
+                <test-case id="1014" name="Constructor_AssignsAllProperties_WithGivenValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_AssignsAllProperties_WithGivenValues" methodname="Constructor_AssignsAllProperties_WithGivenValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="736686780" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000260" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1016" name="Constructor_KeepsEmptyName_AsEmptyString" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_KeepsEmptyName_AsEmptyString" methodname="Constructor_KeepsEmptyName_AsEmptyString" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="674094690" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000192" asserts="0">
+                <test-case id="1016" name="Constructor_KeepsEmptyName_AsEmptyString" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_KeepsEmptyName_AsEmptyString" methodname="Constructor_KeepsEmptyName_AsEmptyString" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="14610594" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000148" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1015" name="Constructor_NormalizesNullName_ToEmptyString" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_NormalizesNullName_ToEmptyString" methodname="Constructor_NormalizesNullName_ToEmptyString" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="1764823226" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000126" asserts="0">
+                <test-case id="1015" name="Constructor_NormalizesNullName_ToEmptyString" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_NormalizesNullName_ToEmptyString" methodname="Constructor_NormalizesNullName_ToEmptyString" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="974158836" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000233" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1017" name="Constructor_PreservesNonZeroIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_PreservesNonZeroIndex" methodname="Constructor_PreservesNonZeroIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="61617206" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000132" asserts="0">
+                <test-case id="1017" name="Constructor_PreservesNonZeroIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Constructor_PreservesNonZeroIndex" methodname="Constructor_PreservesNonZeroIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="1511940111" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000193" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1018" name="Struct_IsReadOnly_EnsuringImmutability" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Struct_IsReadOnly_EnsuringImmutability" methodname="Struct_IsReadOnly_EnsuringImmutability" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="262361808" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000145" asserts="0">
+                <test-case id="1018" name="Struct_IsReadOnly_EnsuringImmutability" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests.Struct_IsReadOnly_EnsuringImmutability" methodname="Struct_IsReadOnly_EnsuringImmutability" classname="Hidano.RuntimeDisplaySelector.Tests.Models.DisplayInfoTests" runstate="Runnable" seed="30817484" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.001169" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1019" name="SenderNamingPolicyTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.007088" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1019" name="SenderNamingPolicyTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.031317" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1026" name="Constructor_EmptyPrefix_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_EmptyPrefix_ThrowsArgumentException" methodname="Constructor_EmptyPrefix_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1332897740" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000744" asserts="0">
+                <test-case id="1026" name="Constructor_EmptyPrefix_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_EmptyPrefix_ThrowsArgumentException" methodname="Constructor_EmptyPrefix_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="396118592" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.002065" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1028" name="Constructor_EmptyTemplate_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_EmptyTemplate_ThrowsArgumentException" methodname="Constructor_EmptyTemplate_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="827447195" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000178" asserts="0">
+                <test-case id="1028" name="Constructor_EmptyTemplate_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_EmptyTemplate_ThrowsArgumentException" methodname="Constructor_EmptyTemplate_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="2070601690" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000345" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1025" name="Constructor_NullPrefix_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_NullPrefix_ThrowsArgumentException" methodname="Constructor_NullPrefix_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1137468930" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000162" asserts="0">
+                <test-case id="1025" name="Constructor_NullPrefix_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_NullPrefix_ThrowsArgumentException" methodname="Constructor_NullPrefix_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="49555643" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000198" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1027" name="Constructor_NullTemplate_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_NullTemplate_ThrowsArgumentException" methodname="Constructor_NullTemplate_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1491507433" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000143" asserts="0">
+                <test-case id="1027" name="Constructor_NullTemplate_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Constructor_NullTemplate_ThrowsArgumentException" methodname="Constructor_NullTemplate_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="399676719" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000159" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1022" name="Default_ExposesDefaultPrefixAndTemplate" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Default_ExposesDefaultPrefixAndTemplate" methodname="Default_ExposesDefaultPrefixAndTemplate" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="2011721430" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000182" asserts="0">
+                <test-case id="1022" name="Default_ExposesDefaultPrefixAndTemplate" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Default_ExposesDefaultPrefixAndTemplate" methodname="Default_ExposesDefaultPrefixAndTemplate" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1733852201" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000154" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1020" name="Default_Resolve_Index0_ReturnsExpectedSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Default_Resolve_Index0_ReturnsExpectedSenderName" methodname="Default_Resolve_Index0_ReturnsExpectedSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="357242385" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000161" asserts="0">
+                <test-case id="1020" name="Default_Resolve_Index0_ReturnsExpectedSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Default_Resolve_Index0_ReturnsExpectedSenderName" methodname="Default_Resolve_Index0_ReturnsExpectedSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1518977975" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000165" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1021" name="Default_Resolve_Index5_ReturnsExpectedSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Default_Resolve_Index5_ReturnsExpectedSenderName" methodname="Default_Resolve_Index5_ReturnsExpectedSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1565308058" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000156" asserts="0">
+                <test-case id="1021" name="Default_Resolve_Index5_ReturnsExpectedSenderName" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Default_Resolve_Index5_ReturnsExpectedSenderName" methodname="Default_Resolve_Index5_ReturnsExpectedSenderName" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1350614694" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000135" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1033" name="Resolve_IsDeterministic_ForSameInputs" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Resolve_IsDeterministic_ForSameInputs" methodname="Resolve_IsDeterministic_ForSameInputs" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1894248158" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000103" asserts="0">
+                <test-case id="1033" name="Resolve_IsDeterministic_ForSameInputs" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Resolve_IsDeterministic_ForSameInputs" methodname="Resolve_IsDeterministic_ForSameInputs" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1106187801" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000141" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1031" name="Resolve_UsesInvariantCulture_IndependentOfThreadCulture" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Resolve_UsesInvariantCulture_IndependentOfThreadCulture" methodname="Resolve_UsesInvariantCulture_IndependentOfThreadCulture" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1515907782" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.002092" asserts="0">
+                <test-case id="1031" name="Resolve_UsesInvariantCulture_IndependentOfThreadCulture" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Resolve_UsesInvariantCulture_IndependentOfThreadCulture" methodname="Resolve_UsesInvariantCulture_IndependentOfThreadCulture" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="643251589" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.002309" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1032" name="Resolve_WithCustomTemplate_SubstitutesPrefixAndIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Resolve_WithCustomTemplate_SubstitutesPrefixAndIndex" methodname="Resolve_WithCustomTemplate_SubstitutesPrefixAndIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1788822024" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000125" asserts="0">
+                <test-case id="1032" name="Resolve_WithCustomTemplate_SubstitutesPrefixAndIndex" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.Resolve_WithCustomTemplate_SubstitutesPrefixAndIndex" methodname="Resolve_WithCustomTemplate_SubstitutesPrefixAndIndex" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1725450077" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000134" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1029" name="WithPrefix_NullOrEmpty_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithPrefix_NullOrEmpty_ThrowsArgumentException" methodname="WithPrefix_NullOrEmpty_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="191822409" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000243" asserts="0">
+                <test-case id="1029" name="WithPrefix_NullOrEmpty_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithPrefix_NullOrEmpty_ThrowsArgumentException" methodname="WithPrefix_NullOrEmpty_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1114256072" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000252" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1023" name="WithPrefix_ReturnsNewInstance_WithOverriddenPrefix" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithPrefix_ReturnsNewInstance_WithOverriddenPrefix" methodname="WithPrefix_ReturnsNewInstance_WithOverriddenPrefix" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1129568366" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000148" asserts="0">
+                <test-case id="1023" name="WithPrefix_ReturnsNewInstance_WithOverriddenPrefix" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithPrefix_ReturnsNewInstance_WithOverriddenPrefix" methodname="WithPrefix_ReturnsNewInstance_WithOverriddenPrefix" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1120742977" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000271" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1030" name="WithTemplate_NullOrEmpty_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithTemplate_NullOrEmpty_ThrowsArgumentException" methodname="WithTemplate_NullOrEmpty_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="931699822" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000219" asserts="0">
+                <test-case id="1030" name="WithTemplate_NullOrEmpty_ThrowsArgumentException" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithTemplate_NullOrEmpty_ThrowsArgumentException" methodname="WithTemplate_NullOrEmpty_ThrowsArgumentException" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="90670066" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000258" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1024" name="WithTemplate_ReturnsNewInstance_WithOverriddenTemplate" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithTemplate_ReturnsNewInstance_WithOverriddenTemplate" methodname="WithTemplate_ReturnsNewInstance_WithOverriddenTemplate" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1497436811" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000140" asserts="0">
+                <test-case id="1024" name="WithTemplate_ReturnsNewInstance_WithOverriddenTemplate" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests.WithTemplate_ReturnsNewInstance_WithOverriddenTemplate" methodname="WithTemplate_ReturnsNewInstance_WithOverriddenTemplate" classname="Hidano.RuntimeDisplaySelector.Tests.Models.SenderNamingPolicyTests" runstate="Runnable" seed="1016340082" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000164" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
               </test-suite>
-              <test-suite type="TestFixture" id="1034" name="ViewportRectValueTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.001801" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <test-suite type="TestFixture" id="1034" name="ViewportRectValueTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.002082" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
                 <properties />
-                <test-case id="1037" name="Constructor_AllowsZeroSizedRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Constructor_AllowsZeroSizedRect" methodname="Constructor_AllowsZeroSizedRect" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="285238904" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000151" asserts="0">
+                <test-case id="1037" name="Constructor_AllowsZeroSizedRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Constructor_AllowsZeroSizedRect" methodname="Constructor_AllowsZeroSizedRect" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="1101723148" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000172" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1035" name="Constructor_AssignsAllProperties_WithGivenValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Constructor_AssignsAllProperties_WithGivenValues" methodname="Constructor_AssignsAllProperties_WithGivenValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="576349019" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000129" asserts="0">
+                <test-case id="1035" name="Constructor_AssignsAllProperties_WithGivenValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Constructor_AssignsAllProperties_WithGivenValues" methodname="Constructor_AssignsAllProperties_WithGivenValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="1253698434" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000143" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1036" name="Constructor_PreservesArbitraryFloatValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Constructor_PreservesArbitraryFloatValues" methodname="Constructor_PreservesArbitraryFloatValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="40154650" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000124" asserts="0">
+                <test-case id="1036" name="Constructor_PreservesArbitraryFloatValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Constructor_PreservesArbitraryFloatValues" methodname="Constructor_PreservesArbitraryFloatValues" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="2121255689" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000134" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1039" name="PublicSurface_DoesNotDependOn_UnityEngineRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.PublicSurface_DoesNotDependOn_UnityEngineRect" methodname="PublicSurface_DoesNotDependOn_UnityEngineRect" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="1162514620" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000204" asserts="0">
+                <test-case id="1039" name="PublicSurface_DoesNotDependOn_UnityEngineRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.PublicSurface_DoesNotDependOn_UnityEngineRect" methodname="PublicSurface_DoesNotDependOn_UnityEngineRect" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="1495903065" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000256" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
                   </properties>
                 </test-case>
-                <test-case id="1038" name="Struct_IsReadOnly_EnsuringImmutability" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Struct_IsReadOnly_EnsuringImmutability" methodname="Struct_IsReadOnly_EnsuringImmutability" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="1167707418" result="Passed" start-time="2026-04-24 18:46:10Z" end-time="2026-04-24 18:46:10Z" duration="0.000121" asserts="0">
+                <test-case id="1038" name="Struct_IsReadOnly_EnsuringImmutability" fullname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests.Struct_IsReadOnly_EnsuringImmutability" methodname="Struct_IsReadOnly_EnsuringImmutability" classname="Hidano.RuntimeDisplaySelector.Tests.Models.ViewportRectValueTests" runstate="Runnable" seed="1084591363" result="Passed" start-time="2026-04-24 18:50:29Z" end-time="2026-04-24 18:50:29Z" duration="0.000138" asserts="0">
                   <properties>
                     <property name="retryIteration" value="0" />
                     <property name="repeatIteration" value="0" />
