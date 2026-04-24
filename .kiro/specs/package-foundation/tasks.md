@@ -161,7 +161,7 @@
   - _Depends: 8.1, 8.2, 8.3, 8.4_
   - _Requirements: 13.1, 13.2, 13.3, 13.4_
 
-- [ ] 10.3 コア抽象の EditMode テスト可能性 (ピュア C# / モック注入可能性) を通しで検証する
+- [x] 10.3 コア抽象の EditMode テスト可能性 (ピュア C# / モック注入可能性) を通しで検証する
   - 4 Port 全てについて、テストアセンブリ側のモック実装が Unity ライフサイクル (`MonoBehaviour.Awake/Start/Update` 等) に依存せず EditMode で実行可能であることを確認する (Req 10.5 / 12.2)。
   - 値オブジェクト 4 種 (`DisplayInfo` / `ViewportRectValue` / `AssignmentRecord` / `SenderNamingPolicy`) について immutability が readonly / With-style で担保されていることを再確認する。
   - `Tests/Runtime/` アセンブリが Runtime への片方向参照のみで循環参照を形成していないことを確認する (Req 12.5)。
