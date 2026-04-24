@@ -195,6 +195,31 @@ RuntimeDisplaySelector/                                      # Unity プロジ�
 - 本 spec がカバー (抽象層): FR-01 (IDisplayInfoProvider/DisplayInfo), FR-02 / FR-03 / FR-05 / FR-06 (IDisplayAssigner), FR-04 (SenderNamingPolicy), FR-07 / FR-08 / FR-09 (IAssignmentStore/AssignmentRecord), FR-10 (API ファースト = 名前空間規約), FR-14 / FR-15 (ISpoutSenderStore).
 - 後続 spec に委譲: FR-11 (Inspector) / FR-12 (サンプル) / FR-13 (多重配置検知) / FR-16 (Editor/Standalone 同一挙動) / FR-17 / FR-18 (受信アプリ対応)。
 
+**FR-ID × 本 spec 成果物 マッピング表** (Req 13.1 / task 10.2 最終レビューによる閉じ込み):
+
+| FR-ID | 要旨 | 本 spec での対応 | 委譲先 spec | 状態 |
+|---|---|---|---|---|
+| FR-01 | ディスプレイ一覧取得 (番号 / 名称 / 解像度) | `IDisplayInfoProvider.GetDisplays()` + `DisplayInfo` (Index/Name/Width/Height) の抽象定義 (Req 4) | `display-info-provider` (Win32 `EnumDisplayDevices` 具象) | 抽象 完了 |
+| FR-02 | Camera のアサイン | `IDisplayAssigner.AssignCamera(camera, displayIndex, viewportRect?)` + `ISpoutSenderStore.AssignCamera(int, string, Camera)` (Req 5, 6) | `display-assignment`, `spout-sender-integration` | 抽象 完了 |
+| FR-03 | RenderTexture のアサイン | `IDisplayAssigner.AssignRenderTexture(texture, displayIndex)` + `ISpoutSenderStore.AssignRenderTexture(int, string, RenderTexture)` (Req 5, 6) | `display-assignment`, `spout-sender-integration` | 抽象 完了 |
+| FR-04 | Spout センダー名の命名規約 | `SenderNamingPolicy` (`DefaultPrefix = "RuntimeDisplaySelector_Display_"`, `DefaultTemplate = "{Prefix}{Index}"`, `Resolve(int)`, `WithPrefix`/`WithTemplate`) (Req 8) | `spout-sender-integration` (適用側), `entry-point-facade` (Inspector 上書き) | 抽象 完了 |
+| FR-05 | アサイン解除 / 再アサイン | `IDisplayAssigner.Unassign(int)` + `ISpoutSenderStore.Release(int)` / `ReleaseAll()` + `AssignCamera/AssignRenderTexture` 再呼び出しの暗黙 Release 契約 (Req 5.4, 6.4) | `display-assignment`, `spout-sender-integration` | 抽象 完了 |
+| FR-06 | ViewportRect 上書きによる分割表示 | `IDisplayAssigner.AssignCamera` の `viewportRect: Rect?` 引数 + `AssignmentRecord.ViewportRect: ViewportRectValue?` + XML doc 契約 (`null` は既存 `Camera.rect` 保持) (Req 6.3, 6.7) | `display-assignment` (具象での `Camera.rect` 反映) | 抽象 完了 |
+| FR-07 | アサイン情報の保存 | `IAssignmentStore.Save(IReadOnlyList<AssignmentRecord>, string?)` + `AssignmentRecord` (CameraPath/DisplayIndex/ViewportRect/SenderName) (Req 7.1-7.4, 7.7) | `assignment-persistence` (JSON シリアライザ具象) | 抽象 完了 |
+| FR-08 | アサイン情報の復元 | `IAssignmentStore.Load(string?)` + 失敗時無例外契約 (ログ出力のみ / 空リスト返却) を XML doc に明記 (Req 7.5) | `assignment-persistence` (Newtonsoft.Json 具象), `entry-point-facade` (自動復元フラグ) | 抽象 完了 |
+| FR-09 | StreamingAssets 外保存 | `IAssignmentStore.Save/Load` の `path` オプション引数 + `Save` 書込失敗時の明示的エラーログ契約 (Req 7.2, 7.6) | `assignment-persistence` | 抽象 完了 |
+| FR-10 | API ファーストの提供形態 | 全公開 API を `Hidano.RuntimeDisplaySelector` 名前空間 (Req 3) のピュア C# 抽象として定義。MonoBehaviour / ScriptableObject 非継承 (Req 10.1) | `entry-point-facade` (Facade MonoBehaviour + `static` アクセサ) | 抽象 完了 |
+| FR-11 | Inspector 操作との等価性 | 本 spec では Editor asmdef の境界のみ用意 (コード本体は未配置) | `entry-point-facade` (Inspector UI) | 委譲 |
+| FR-12 | 最小サンプルシーン | 本 spec では README `Receiver Setup` プレースホルダ節のみ提供 (Req 9.3) | `samples-and-docs` (`Samples~` / UPM Samples 機能) | 委譲 |
+| FR-13 | エントリポイント多重配置検知 | 本 spec では抽象層のみ定義 (コアロジックは複数インスタンス化可能な設計: Req 10) | `entry-point-facade` (MonoBehaviour の `Awake`/`OnEnable` 検知) | 委譲 |
+| FR-14 | Spout 送信の実装方針 | `package.json` に `jp.keijiro.klak.spout >= 2.0.6` を dependencies として宣言 (Req 1.5) + `ISpoutSenderStore` を薄いラッパー層の抽象として用意 (Req 5) | `spout-sender-integration` (KlakSpout ラッパー具象) | 抽象 完了 |
+| FR-15 | Spout 送信モード (Camera / Texture) | `ISpoutSenderStore` に `AssignCamera` / `AssignRenderTexture` の 2 メソッドを別個に公開 (設計決定 R-A 解決, Req 5.3) | `spout-sender-integration` (KlakSpout `SpoutSender` ラップ具象) | 抽象 完了 |
+| FR-16 | Editor / Standalone 同一挙動 | Runtime asmdef に `includePlatforms/excludePlatforms` を未指定として全プラットフォーム許容 (Req 2.3)。コア抽象はピュア C# で Editor / Standalone に同一シグネチャで解決可能 (Req 10.5) | `spout-sender-integration`, `display-info-provider` (Play Mode / Standalone 両対応具象) | 委譲 (前提条件のみ担保) |
+| FR-17 | 対応受信アプリ (OBS / TouchDesigner) | README に `Receiver Setup (Placeholder)` 節を配置 (Req 9.3) | `samples-and-docs` (詳細手順) | 委譲 (placeholder のみ) |
+| FR-18 | 受信側セットアップドキュメント | README に placeholder 節 + KlakSpout / Newtonsoft.Json のライセンス記載 (Req 9.3, 9.8) | `samples-and-docs` (詳細手順 / プラグインバージョン / 色空間注意事項) | 委譲 (placeholder のみ) |
+
+上記により、親要求定義書 FR-01 ～ FR-18 の 18 項目すべてが「本 spec の抽象層成果物」もしくは「後続 spec への委譲」として明示的に位置づけられ、トレーサビリティ表が閉じる (task 10.2 観測可能な完了条件)。Req 13.4 の「親要求定義書に存在しない機能要件の新規導入」については、task 10.2 における XML doc 横断レビューで該当なしを確認済み (詳細は `traceability-review.md` 参照)。
+
 ## Components and Interfaces
 
 ### コンポーネント一覧
