@@ -134,7 +134,7 @@
   - _Depends: 2.1_
   - _Requirements: 9.4, 9.5, 11.3, 11.6_
 
-- [ ] 9.3 `LICENSE` ファイルとして MIT ライセンス全文を配置する
+- [x] 9.3 `LICENSE` ファイルとして MIT ライセンス全文を配置する
   - (Red) レビューチェックリストで「MIT License 標準本文であること」「著作権表記が `Copyright (c) 2026 Hidano` であること」「`package.json.license == "MIT"` と整合すること」を期待値とする。
   - (Green) MIT License 標準本文 (OSI 公開文面) を package root の `LICENSE` ファイルに書き出す。
   - (Refactor) `README.md` の License 節からの相対リンク (`./LICENSE`) が有効であることを確認する。
