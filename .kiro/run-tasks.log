@@ -34,3 +34,5 @@
 >>> Running: 2.1 (P) RateLimitedLogger のレート制限挙動を TDD で実装する at 19:24:16
     Result: UNKNOWN
 !!! Task failed. Stopping batch.
+=== Start: display-info-provider at 2026-04-24T19:30:00Z ===
+>>> Running: 2.2 (P) PlatformGate の Windows 判定と 1 回警告を TDD で実装する at 19:30:00
