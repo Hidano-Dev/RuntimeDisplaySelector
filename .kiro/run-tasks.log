@@ -2,3 +2,5 @@
 >>> Running: 6.1 (P) ViewportRectValue のピュア値型を TDD で定義する at 18:29:43
     Result: OK
 >>> Running: 6.2 AssignmentRecord の不変性・With-style オーバーライド・Newtonsoft.Json 互換性を TDD で固める at 18:33:22
+    Result: OK
+>>> Running: 7.1 (P) SenderNamingPolicy の生成・上書き・例外契約を TDD で固める at 18:37:41
