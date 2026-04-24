@@ -24,7 +24,7 @@
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 11.1, 11.3, 11.6, 13.1_
 
 - [ ] 3. 基盤: Runtime / Editor アセンブリ境界の確立
-- [ ] 3.1 Runtime アセンブリ定義を配置し Standalone ビルド対象として確定する
+- [x] 3.1 Runtime アセンブリ定義を配置し Standalone ビルド対象として確定する
   - (Red) レビューチェックリストとして「Runtime asmdef 配下の `UnityEditor` 参照はコンパイルエラーとなる」ことを期待値として記述する。
   - (Green) design.md の Runtime asmdef 用 JSON (`name: Hidano.RuntimeDisplaySelector`, `rootNamespace`, `references` に URP / KlakSpout / Newtonsoft.Json、`includePlatforms = []`, `excludePlatforms = []`, `autoReferenced = true`) をそのまま `Runtime/Hidano.RuntimeDisplaySelector.asmdef` に書き出す。
   - (Refactor) `.asmdef.meta` の GUID が Unity 生成値として保持されていることを確認 (Req 2.8)。
