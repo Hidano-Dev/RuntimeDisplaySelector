@@ -32,3 +32,5 @@
 >>> Running: 1.2 Runtime 側のサブ名前空間ディレクトリを用意する at 19:20:59
     Result: OK
 >>> Running: 2.1 (P) RateLimitedLogger のレート制限挙動を TDD で実装する at 19:24:16
+    Result: UNKNOWN
+!!! Task failed. Stopping batch.
