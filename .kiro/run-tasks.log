@@ -28,3 +28,5 @@
 === End: package-foundation at 2026-04-24T19:16:59Z ===
 === Start: display-info-provider at 2026-04-24T19:17:35Z ===
 >>> Running: 1.1 Tests アセンブリ定義と EditMode テスト受け皿を整備する at 19:17:35
+    Result: OK
+>>> Running: 1.2 Runtime 側のサブ名前空間ディレクトリを用意する at 19:20:59
