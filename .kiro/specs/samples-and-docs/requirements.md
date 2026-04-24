@@ -31,6 +31,10 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 
 本 spec は「既存 6 spec の実装アーティファクトを利用者へ届ける最終層」であり、自身は新しい Runtime API や抽象を導入しない。各具象実装の内部ロジック、Prefab や MonoBehaviour Facade の実装、受信側アプリ本体の配布・ライセンスは明確に out of scope とする。
 
+### System Subject
+
+本ドキュメントにおける EARS 構文の主語は "Samples and Docs" に統一する。これは本 spec が整備する成果物集合 — すなわち (a) UPM `Samples~/` 配下のサンプル (シーン、スクリプト、サンプル専用 README)、(b) パッケージルート `README.md` および `CHANGELOG.md`、(c) `package.json` の `samples` 配列 — 全体を指す。EARS 構文要素 (`When` / `If` / `While` / `Where` / `The Samples and Docs shall`) は英語を維持し、可変部分 (イベント・条件・応答) のみ日本語化する (see `.kiro/settings/rules/ears-format.md`)。既存の要件文で「The Minimal サンプルシーン」「The SplitView サンプル」「The RuntimeSwitching サンプル」「The `README.md`」「The `CHANGELOG.md`」「The `samples` 配列」等の下位主語が現れる場合も、責務主体は一貫して "Samples and Docs" であり、下位主語は成果物の対象アーティファクトを限定する目的語として扱う。
+
 ## Boundary Context
 
 - **In scope**:
@@ -102,7 +106,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 ## Requirements
 
 ### Requirement 1: UPM Samples 機構によるサンプル配布基盤
-**Objective:** As 本パッケージを UPM 経由で導入する開発者, I want Unity Package Manager UI から個別に import 可能なサンプル一式が同梱されていること, so that プロジェクトに不要なサンプルを展開することなく、必要な動作確認用アセットだけを取り込める (FR-12)。
+**Objective:** As a 本パッケージを UPM 経由で導入する Unity 開発者, I want Unity Package Manager UI から個別に import 可能なサンプル一式が同梱されていること, so that プロジェクトに不要なサンプルを展開することなく、必要な動作確認用アセットだけを取り込める (FR-12)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall place all sample assets under a `Samples~/` directory (末尾チルダ付き) at the package root of `com.hidano.runtime-display-selector` so that Unity は当該ディレクトリを自動 import 対象から除外する (see D-1).
@@ -114,7 +118,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 7. If Unity Package Manager が `Samples~/` ディレクトリ内のアセットを自動 import してしまう挙動が発生した場合, then the Samples and Docs shall be considered non-conforming and shall be rejected in review (`Samples~/` の隠蔽仕様が機能していないことを意味するため).
 
 ### Requirement 2: サンプル 1 — Minimal シーン (FR-12)
-**Objective:** As 初めて本パッケージを試す開発者, I want Camera を 1 つだけ論理ディスプレイ 0 にアサインする最小サンプルシーン, so that エントリポイント Prefab 配置 + Inspector 初期アサイン値の設定だけで Spout 送出が成立する最小動作を即座に確認できる (FR-12)。
+**Objective:** As a 初めて本パッケージを試す Unity 開発者, I want Camera を 1 つだけ論理ディスプレイ 0 にアサインする最小サンプルシーン, so that エントリポイント Prefab 配置 + Inspector 初期アサイン値の設定だけで Spout 送出が成立する最小動作を即座に確認できる (FR-12)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall provide a sample directory named `Samples~/Minimal/` (正式名は設計フェーズで確定、以降の要件では `Minimal` として参照する) that contains a Unity シーンファイル (`.unity`, YAML 形式) demonstrating 最小動作構成 (see D-2, D-16, D-17).
@@ -126,7 +130,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 7. The Minimal サンプル shall not include any code that introduces a new Runtime public API を (既存 `Hidano.RuntimeDisplaySelector` 名前空間の公開 API のみを利用する、see Out of scope).
 
 ### Requirement 3: サンプル 2 — 分割表示シーン (FR-06 / FR-12)
-**Objective:** As FR-06 の ViewportRect 分割表示を試したい開発者, I want 複数 Camera を同一論理ディスプレイに ViewportRect 分割でアサインするサンプルシーン, so that 1 つの Spout センダー出力内に 2 画面合成される動作をシーン単体で確認できる (FR-06, FR-12)。
+**Objective:** As a FR-06 の ViewportRect 分割表示を試したい Unity 開発者, I want 複数 Camera を同一論理ディスプレイに ViewportRect 分割でアサインするサンプルシーン, so that 1 つの Spout センダー出力内に 2 画面合成される動作をシーン単体で確認できる (FR-06, FR-12)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall provide a sample directory named `Samples~/SplitView/` (仮称、正式名は設計フェーズで確定) that contains a Unity シーンファイル demonstrating ViewportRect 分割表示構成 (see D-2, D-17).
@@ -138,7 +142,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 7. The SplitView サンプル shall document (シーン / サンプル README 上で) that Camera モードで同一 Camera を複数論理番号にミラー送出しつつ分割を併用する構成は成立しない旨 (`display-assignment` Req 4.7 / Req 7.7 の注意) を一言言及する.
 
 ### Requirement 4: サンプル 3 — ランタイム切替スクリプト (FR-02 / FR-03 / FR-05 / FR-12)
-**Objective:** As API 呼び出しによる動的アサイン変更のパターンを学びたい開発者, I want キー入力トリガーで `AssignCamera` / `UnassignDisplay` / `SaveAssignments` / `RestoreAssignments` を呼び出すサンプルスクリプト, so that `RuntimeDisplaySelector.Current` 経由での API 呼び出し方法と Save / Restore の実行タイミングを具体例から理解できる (FR-02 / FR-03 / FR-05)。
+**Objective:** As a API 呼び出しによる動的アサイン変更のパターンを学びたい Unity 開発者, I want キー入力トリガーで `AssignCamera` / `UnassignDisplay` / `SaveAssignments` / `RestoreAssignments` を呼び出すサンプルスクリプト, so that `RuntimeDisplaySelector.Current` 経由での API 呼び出し方法と Save / Restore の実行タイミングを具体例から理解できる (FR-02 / FR-03 / FR-05)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall provide a sample directory named `Samples~/RuntimeSwitching/` (仮称、正式名は設計フェーズで確定) that contains a Unity シーンファイル および 動作スクリプト (C# MonoBehaviour) demonstrating API 呼び出しによるアサイン変更 (see D-2, D-5, D-17).
@@ -150,7 +154,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 7. The RuntimeSwitching サンプル shall be declared in `package.json` の `samples` 配列に 1 エントリとして、`displayName` に可読名 (例: `"Runtime Switching (API)"`) と `path` に `Samples~/RuntimeSwitching` を含める (see D-3).
 
 ### Requirement 5: `package.json` の `samples` 配列宣言
-**Objective:** As Package Manager UI からサンプルを選択的に import したい開発者, I want `package.json` に各サンプルが明示的に宣言されていること, so that Unity Package Manager の「Samples」タブに 3 サンプルが可読名で表示され、個別に import 可能になる (UPM 仕様準拠)。
+**Objective:** As a Package Manager UI からサンプルを選択的に import したい Unity 開発者, I want `package.json` に各サンプルが明示的に宣言されていること, so that Unity Package Manager の「Samples」タブに 3 サンプルが可読名で表示され、個別に import 可能になる (UPM 仕様準拠)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall add a top-level `samples` array to the existing `package.json` (package-foundation Req 1 が提供済み) at the package root of `com.hidano.runtime-display-selector` (see D-3).
@@ -161,7 +165,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 6. The `samples` 配列のエントリ順 shall match the 実行難度順 (Minimal → SplitView → RuntimeSwitching) so that Package Manager UI に表示される順序が初学者向けから高度利用者向けへ自然に並ぶ.
 
 ### Requirement 6: パッケージルート README — パッケージ概要とインストール (FR-18 / 6.5)
-**Objective:** As 本パッケージを初めて見る開発者, I want README の冒頭でパッケージ目的・対応環境・インストール手順を把握できること, so that Keijiro scoped registry と Git URL の両経路で迷わず導入し、Unity 6.3 / Windows 環境の前提を理解できる (FR-18, 6.5)。
+**Objective:** As a 本パッケージを初めて見る Unity 開発者, I want README の冒頭でパッケージ目的・対応環境・インストール手順を把握できること, so that Keijiro scoped registry と Git URL の両経路で迷わず導入し、Unity 6.3 / Windows 環境の前提を理解できる (FR-18, 6.5)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall expand the existing `README.md` (package-foundation Req 9.1 が提供済みのスケルトン) at the package root to include a 概要節 that states (a) パッケージ名 (`com.hidano.runtime-display-selector`), (b) 目的 (ランタイムでの Camera / RenderTexture → 論理ディスプレイ番号アサインおよび Spout 送出), (c) 対応 Unity バージョン (6.3 / URP), (d) 対応プラットフォーム (Windows x86 / x64 Standalone + Unity Editor Play Mode) (6.1 準拠).
@@ -175,7 +179,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 9. Where the English 話者向けに最低限の状況案内を含める場合, the Samples and Docs shall include a 1 文の英語ステートメント `"This package is currently documented in Japanese only."` at the top of the README so that 非日本語圏の利用者にドキュメント言語状況が伝わる (see D-15).
 
 ### Requirement 7: パッケージルート README — 受信側セットアップ章 (FR-17 / FR-18)
-**Objective:** As OBS Studio または TouchDesigner で Spout センダーを受信したい運用者, I want 各受信アプリのセットアップ手順が README に整備されていること, so that 親要求定義書 FR-18 の 5 項目 (プラグイン情報・センダー名指定・全画面出力・複数ディスプレイ構成例・色空間/アルファ注意) を本 README だけで完結して参照できる。
+**Objective:** As an OBS Studio または TouchDesigner で Spout センダーを受信したい運用者, I want 各受信アプリのセットアップ手順が README に整備されていること, so that 親要求定義書 FR-18 の 5 項目 (プラグイン情報・センダー名指定・全画面出力・複数ディスプレイ構成例・色空間/アルファ注意) を本 README だけで完結して参照できる。
 
 #### Acceptance Criteria
 1. The `README.md` shall include a dedicated「受信側アプリケーションのセットアップ」章 that covers 2 official receivers: (a) OBS Studio + `Off-World-Live/obs-spout2-plugin`, (b) TouchDesigner (親要求定義書 FR-17 と整合).
@@ -188,7 +192,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 8. The Samples and Docs shall not ship OBS シーンコレクション (`.json`) or TouchDesigner `.toe` ファイルを v0.1.0 の範囲で (親要求定義書 9 節「今後の検討事項」の対象、see Out of scope).
 
 ### Requirement 8: パッケージルート README — FAQ / Troubleshooting (上流 R-* の補償)
-**Objective:** As 現場運用で書き込み失敗 / DPI 非 aware / 兄弟 Camera インデックス揺れ / センダー名衝突に遭遇した運用者, I want README 末尾の FAQ / Troubleshooting 章でそれぞれの対処手順を参照できること, so that 上流 spec で "flagged for design phase" / "R-*" として残されたリスクがドキュメント側で補償され、運用者が迷わず解決できる。
+**Objective:** As a 現場運用で書き込み失敗 / DPI 非 aware / 兄弟 Camera インデックス揺れ / センダー名衝突に遭遇した運用者, I want README 末尾の FAQ / Troubleshooting 章でそれぞれの対処手順を参照できること, so that 上流 spec で "flagged for design phase" / "R-*" として残されたリスクがドキュメント側で補償され、運用者が迷わず解決できる。
 
 #### Acceptance Criteria
 1. The `README.md` shall include a dedicated「FAQ / Troubleshooting」章 at the end of the document that covers 最低 4 項目 (see D-13) そして以下の Acceptance Criteria で指定される内容を含む.
@@ -200,7 +204,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 7. The FAQ / Troubleshooting 章 shall not include 未確定の情報 (例: 将来バージョンで対応予定の項目、検証未了の回避策) without clearly marking them as such (例: 「将来要件」「未検証の参考情報」と明記する).
 
 ### Requirement 9: 各サンプル専用 README
-**Objective:** As Package Manager UI から個別サンプルを import した開発者, I want 各サンプルディレクトリに自己完結した README が同梱されていること, so that パッケージルート README に戻らずに当該サンプルの目的・実行手順・確認ポイントを把握できる。
+**Objective:** As a Package Manager UI から個別サンプルを import した Unity 開発者, I want 各サンプルディレクトリに自己完結した README が同梱されていること, so that パッケージルート README に戻らずに当該サンプルの目的・実行手順・確認ポイントを把握できる。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall place a `README.md` file in each of the 3 sample directories (`Samples~/Minimal/`, `Samples~/SplitView/`, `Samples~/RuntimeSwitching/`) so that each sample ships 自己完結したドキュメントを持つ (see D-6).
@@ -211,7 +215,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 6. Each sample README shall not duplicate 受信側アプリ (OBS / TouchDesigner) の詳細セットアップ手順 (詳細はパッケージルート README の該当章を参照する形で短いポインタのみ持つ、see Requirement 7).
 
 ### Requirement 10: CHANGELOG.md の 0.1.0 初版エントリ (package-foundation Req 9 のスケルトン完成)
-**Objective:** As 0.1.0 リリース時に何が提供されるかを 1 ファイルで把握したい利用者, I want `CHANGELOG.md` に 0.1.0 の `Added` エントリが整備されていること, so that package-foundation Req 9.4 / Req 9.5 で骨格が整ったスケルトンが本 spec で完全な内容になり、リリース後に利用者が導入範囲を確認できる。
+**Objective:** As a 0.1.0 リリース時に何が提供されるかを 1 ファイルで把握したい利用者, I want `CHANGELOG.md` に 0.1.0 の `Added` エントリが整備されていること, so that package-foundation Req 9.4 / Req 9.5 で骨格が整ったスケルトンが本 spec で完全な内容になり、リリース後に利用者が導入範囲を確認できる。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall expand the existing `CHANGELOG.md` (package-foundation Req 9.4 / Req 9.5 が提供済み) at the package root to include a complete 0.1.0 エントリ whose structure follows `Keep a Changelog` 形式 (see D-11).
@@ -225,7 +229,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 9. If the `CHANGELOG.md` が 0.1.0 エントリを欠いたまま、または仮の日付プレースホルダを残したままリリースされた場合, then the Samples and Docs shall be considered non-conforming and shall be rejected in release review.
 
 ### Requirement 11: ドキュメントの言語とフォーマット方針
-**Objective:** As 本パッケージのドキュメントを読む利用者およびレビュアー, I want README / CHANGELOG / サンプル README が一貫した言語・フォーマット方針で整備されていること, so that 日本語を一次言語とする方針 (`spec.json.language = "ja"`) と Markdown / Keep a Changelog / UTF-8 等の標準フォーマットが揃い、将来の翻訳展開や外部ツール連携が容易になる。
+**Objective:** As a 本パッケージのドキュメントを読む利用者およびレビュアー, I want README / CHANGELOG / サンプル README が一貫した言語・フォーマット方針で整備されていること, so that 日本語を一次言語とする方針 (`spec.json.language = "ja"`) と Markdown / Keep a Changelog / UTF-8 等の標準フォーマットが揃い、将来の翻訳展開や外部ツール連携が容易になる。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall write all Markdown document contents (README.md / CHANGELOG.md / 各サンプル README) in Japanese (`spec.json.language = "ja"` 準拠、see D-8).
@@ -236,7 +240,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 6. Where 将来的な英語版ドキュメント追加が必要となる場合, the Samples and Docs shall treat it as a separate future requirement (本 spec のスコープ外、see D-15).
 
 ### Requirement 12: スコープ境界の遵守
-**Objective:** As 他 spec (`package-foundation`, `display-info-provider`, `spout-sender-integration`, `display-assignment`, `assignment-persistence`, `entry-point-facade`) と責務が重複しないことを期待するレビュアー, I want 本 spec が具象実装 / Prefab / 抽象 / 受信側アプリ本体 に踏み込まないこと, so that 各 spec の責務境界が明確に保たれ、サンプルとドキュメントが「既存成果物の紹介と運用支援」に収束することで保守性が確保される。
+**Objective:** As a 他 spec (`package-foundation`, `display-info-provider`, `spout-sender-integration`, `display-assignment`, `assignment-persistence`, `entry-point-facade`) と責務が重複しないことを期待するレビュアー, I want 本 spec が具象実装 / Prefab / 抽象 / 受信側アプリ本体 に踏み込まないこと, so that 各 spec の責務境界が明確に保たれ、サンプルとドキュメントが「既存成果物の紹介と運用支援」に収束することで保守性が確保される。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall not implement Win32 API 呼び出し / ディスプレイ列挙の具象ロジック (`display-info-provider` spec の責務).
@@ -251,7 +255,7 @@ RuntimeDisplaySelector パッケージの「サンプルシーンと受信側セ
 10. Where 本 spec の実装が 他 spec の責務範囲に踏み込む必要が判明した場合, the Samples and Docs shall 該当 spec との境界を再整理し、本 spec の範囲を狭めるか、関連 spec の範囲を明示的に拡張する提案を行う.
 
 ### Requirement 13: リリース前差し替え項目のマーキング
-**Objective:** As リリース前レビューを担当するメンテナ, I want 本 spec の成果物に含まれるプレースホルダ (Git URL のリポジトリ所有者 / CHANGELOG 日付) が機械的に発見可能な形でマークされていること, so that リリースコミット時に差し替え漏れを防止できる (see D-14 / D-12)。
+**Objective:** As a リリース前レビューを担当するメンテナ, I want 本 spec の成果物に含まれるプレースホルダ (Git URL のリポジトリ所有者 / CHANGELOG 日付) が機械的に発見可能な形でマークされていること, so that リリースコミット時に差し替え漏れを防止できる (see D-14 / D-12)。
 
 #### Acceptance Criteria
 1. The Samples and Docs shall use specific release-replacement markers that are grep-friendly: (a) Git URL のリポジトリ所有者 / 名は 仮置き実名 `hidano/RuntimeDisplaySelector` で記述 (Requirement 6.5 と整合、see D-14), (b) CHANGELOG 0.1.0 の日付は ISO 8601 形式のプレースホルダ `YYYY-MM-DD` でマーク (Requirement 10.2 と整合、see D-12).

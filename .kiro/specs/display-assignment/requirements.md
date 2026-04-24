@@ -29,6 +29,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ## Introduction
 本 spec は RuntimeDisplaySelector パッケージにおける「アサイン API 本体」の具象実装を整備することを目的とする。`package-foundation` spec (Req 6) が定義した抽象 `IDisplayAssigner` インターフェースに対する最初の具象実装を提供し、`display-info-provider` spec の `IDisplayInfoProvider` 具象で論理ディスプレイ番号の有効性を検証し、`spout-sender-integration` spec の `ISpoutSenderStore` 具象に Camera / RenderTexture の送出を委譲する。親要求定義書 `Docs/runtime-display-selector-requirements.md` の FR-02 (Camera のアサイン)、FR-03 (RenderTexture のアサイン)、FR-05 (アサイン解除 / 再アサイン)、FR-06 (ViewportRect 上書きによる分割表示) を一次要件とし、4.4 レイヤ構成図の「コアロジック層」(ピュア C#、MonoBehaviour 非依存) に位置付ける。本 spec ではさらに `package-foundation` D-7 で後続に委譲された `CameraPath` のエッジケース規則 (DontDestroyOnLoad / 加算シーン / 重複パス) をここで具体化する。永続化 (`assignment-persistence`)、Facade / Prefab (`entry-point-facade`) は明確に out of scope とする。
 
+本ドキュメントにおけるシステム主語は "Display Assigner" と表記する。これは本 spec が整備する `IDisplayAssigner` 具象実装 (仮称 `DisplayAssigner`、正式名は設計フェーズで確定) および関連する固有例外型・XML ドキュメントコメントを含む成果物全体を指す。EARS の構文要素 (`When` / `If` / `While` / `Where` / `The [system] shall`) は英語を維持し、可変部分 (イベント・条件・応答) のみ日本語化する (`.kiro/settings/rules/ears-format.md` 準拠)。
+
 ## Boundary Context
 - **In scope**:
   - `IDisplayAssigner` の具象実装 (本 spec では仮称 `DisplayAssigner`、正式名は設計フェーズで確定) の提供
@@ -81,6 +83,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 1: `IDisplayAssigner` 具象実装の提供
 **Objective:** As `IDisplayAssigner` 抽象経由で Camera / RenderTexture を論理ディスプレイに紐付けたい開発者, I want `package-foundation` Req 6 で定義された抽象に対する具象実装, so that アサイン API を Facade や永続化層から統一シグネチャで呼び出せる (FR-02 / FR-03)。
 
+**Traceability:** 親要求定義書 FR-02 / FR-03 / 4.4 (コアロジック層) / package-foundation Req 2 / Req 3 / Req 6 / Req 10 / display-info-provider Req 10 / spout-sender-integration Req 2 / Req 12。
+
 #### Acceptance Criteria
 1. The Display Assigner shall provide a 具象クラス (仮称 `DisplayAssigner`、正式名は設計フェーズで確定) that implements the `IDisplayAssigner` interface defined in the `package-foundation` spec.
 2. The Display Assigner shall place the 具象クラスのソースコードを Runtime アセンブリ (`Runtime/` 配下) に配置する so that Editor 専用依存を持たない (package-foundation Req 2 / Req 10 準拠).
@@ -92,6 +96,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 
 ### Requirement 2: Camera のアサイン (FR-02)
 **Objective:** As 論理ディスプレイ番号に `Camera` の描画結果を送出したい開発者, I want Camera と論理番号 (および任意の ViewportRect) を受け取るアサイン API, so that 親要求定義書 FR-02 に従って Camera を Spout 送出パイプラインへ接続できる。
+
+**Traceability:** 親要求定義書 FR-02 / FR-15 / package-foundation Req 6.1 / Req 6.3 / spout-sender-integration Req 3 / display-info-provider Req 1 / Req 10。
 
 #### Acceptance Criteria
 1. When Camera アサイン API が `Camera` 参照と論理ディスプレイ番号を伴って呼び出される, the Display Assigner shall validate 論理ディスプレイ番号の有効性を `IDisplayInfoProvider` の列挙結果に照らして検査する (Requirement 5 参照).
@@ -105,6 +111,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 3: RenderTexture のアサイン (FR-03)
 **Objective:** As 論理ディスプレイ番号に `RenderTexture` の内容を送出したい開発者, I want RenderTexture と論理番号を受け取るアサイン API, so that 親要求定義書 FR-03 に従って任意のオフスクリーン描画結果を Spout 送出パイプラインへ接続できる。
 
+**Traceability:** 親要求定義書 FR-03 / FR-15 / package-foundation Req 6.2 / spout-sender-integration Req 4 / Req 5 / display-info-provider Req 1。
+
 #### Acceptance Criteria
 1. When RenderTexture アサイン API が `RenderTexture` 参照と論理ディスプレイ番号を伴って呼び出される, the Display Assigner shall validate 論理ディスプレイ番号の有効性を `IDisplayInfoProvider` の列挙結果に照らして検査する (Requirement 5 参照).
 2. When RenderTexture アサイン API が有効な入力を伴って呼び出される, the Display Assigner shall invoke `ISpoutSenderStore` の RenderTexture 入力操作 (spout-sender-integration Req 4) を通じて該当論理番号へ RenderTexture を接続する.
@@ -116,6 +124,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 
 ### Requirement 4: ViewportRect の上書きと再設定 (FR-06)
 **Objective:** As 1 つの Spout センダー出力内に複数 Camera を分割表示したい映像演出者, I want Camera アサイン時および後から ViewportRect を上書きできる API, so that 親要求定義書 FR-06 の分割表示 (例: `Rect(0,0,0.5,1)` + `Rect(0.5,0,0.5,1)`) を API から構成できる。
+
+**Traceability:** 親要求定義書 FR-06 / FR-02 / package-foundation Req 6.3 / Req 7.3 / D-8 (未指定時の既存 rect 維持) / D-9 (RT モードでは受け付けない) / D-11 (ミラー併用時の制約)。
 
 #### Acceptance Criteria
 1. When Camera アサイン API が `Rect` 値を伴って呼び出される, the Display Assigner shall apply the 指定 `Rect` を対象 Camera の `Camera.rect` プロパティへ設定する.
@@ -129,6 +139,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 5: 論理ディスプレイ番号の有効性検証 (`IDisplayInfoProvider` 経由)
 **Objective:** As 存在しない / 範囲外のディスプレイ番号に対する誤ったアサインを早期検出したい開発者, I want 実行時点の OS 認識ディスプレイ構成に照らした有効性検証, so that 親要求定義書 FR-02 の「無効な番号は例外または明示的エラー通知」を現場の構成変化 (ホットプラグ / 切断) に追従しつつ満たせる。
 
+**Traceability:** 親要求定義書 FR-01 / FR-02 / package-foundation Req 4 / Req 6.6 / display-info-provider Req 1 / Req 2 / Req 5 / Req 7 / D-1 (毎回問い合わせ) / D-2 (固有例外型)。
+
 #### Acceptance Criteria
 1. When いずれかのアサイン API (Camera / RenderTexture / ViewportRect 再設定) が呼び出される, the Display Assigner shall query `IDisplayInfoProvider` の列挙 API を呼び出して 現時点の有効な論理ディスプレイ番号の範囲を取得する (see D-1).
 2. The Display Assigner shall treat 論理ディスプレイ番号 `n` を有効とみなす iff `IDisplayInfoProvider` が返す `IReadOnlyList<DisplayInfo>` 内に `LogicalIndex == n` を持つ `DisplayInfo` が存在する.
@@ -140,6 +152,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 
 ### Requirement 6: アサイン解除 / 再アサイン (FR-05)
 **Objective:** As 構成変更やシーン切替に伴ってアサインを変更したい運用者, I want 論理ディスプレイ番号に対する解除操作と差し替え操作, so that 親要求定義書 FR-05 に従って従前のセンダーを解放し、新しい対応付けを即時反映できる。
+
+**Traceability:** 親要求定義書 FR-05 / package-foundation Req 6.4 / spout-sender-integration Req 5 / D-5 (同一 Camera 重複アサイン時の差し替え抑止) / D-12 (Move API 非提供)。
 
 #### Acceptance Criteria
 1. When アサイン解除 API が 論理ディスプレイ番号を伴って呼び出される, the Display Assigner shall invoke `ISpoutSenderStore` の解放操作 (spout-sender-integration Req 5) を通じて対応するセンダーを閉じる.
@@ -153,6 +167,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 7: ミラー送出 (spout-sender-integration D-3 との整合)
 **Objective:** As 同一のメイン映像を複数画面へ同時出力したいライブ映像演出者, I want 同一 Camera / RenderTexture を複数論理ディスプレイ番号へ並行アサインできる API, so that `spout-sender-integration` D-3 で許可されたミラー送出をアサイン API 経由で利用できる。
 
+**Traceability:** 親要求定義書 5.5 (ミラー送出想定) / FR-15 / spout-sender-integration Req 3.7 / Req 4.8 / D-3 / display-info-provider Req 4 (解像度参照) / D-6 (ミラー送出許可) / D-11 (中間 RT 方式)。
+
 #### Acceptance Criteria
 1. When 同一の `Camera` インスタンスが 2 以上の異なる論理ディスプレイ番号へアサインされる (ミラー送出検知), the Display Assigner shall allocate an 内部管理の中間 `RenderTexture` を 1 つ確保し、Camera の描画結果をその RT に 1 回レンダした上で、各論理番号の送出を `ISpoutSenderStore` の RenderTexture (Texture) モード (spout-sender-integration Req 4) で構成する (see D-11).
 2. The 中間 `RenderTexture` のフォーマットおよび解像度の決定方針 は設計フェーズで pin する (暫定方針: Camera の `targetDisplay` が参照する `DisplayInfo.Width/Height`、または最初にアサインされた論理番号の解像度を初期値として採用。R8G8B8A8 UNorm、KlakSpout 制約と整合).
@@ -165,6 +181,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 8: アサイン状態の読み取り専用クエリ API
 **Objective:** As 現在のアサイン状態を Inspector 表示や永続化層から参照したい後続 spec 実装者, I want アサイン状態を読み取り専用コレクションとして取得できる API, so that `assignment-persistence` および `entry-point-facade` が本 spec の内部状態を破壊せずに参照できる (`package-foundation` Req 6.5 準拠)。
 
+**Traceability:** 親要求定義書 FR-07 / FR-08 (永続化側の前提としての読み取り) / package-foundation Req 6.5 / Req 7.3 (`AssignmentRecord`) / D-10 (`AssignmentRecord` をクエリ戻り値型として再利用)。
+
 #### Acceptance Criteria
 1. The Display Assigner shall expose a クエリ API that returns 現在のアサイン状態 as a read-only collection (例: `IReadOnlyList<AssignmentRecord>` or equivalent; see package-foundation Req 6.5) so that 呼び出し側が内部コレクションを書き換えられない.
 2. The クエリ API shall populate each record with (a) 論理ディスプレイ番号、(b) 入力種別 (Camera / RenderTexture) を識別可能な情報、(c) Camera の場合は `CameraPath` (Requirement 9 に従って生成)、(d) ViewportRect (明示設定された場合) を含める.
@@ -175,6 +193,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 
 ### Requirement 9: CameraPath エッジケース規則の具体化 (`package-foundation` D-7 の委譲元)
 **Objective:** As 永続化 / 復元でも安定した Camera 識別を行いたい利用者, I want `package-foundation` D-7 で後続に委譲された CameraPath のエッジケース規則を本 spec で明文化し、具象アサイン実装がそれを適用すること, so that DontDestroyOnLoad / 加算シーン / 重複パスなど Unity 固有の識別難所でも `AssignmentRecord.CameraPath` が一意かつ再現可能になる (`package-foundation` Req 7.3, D-3, D-6, D-7)。
+
+**Traceability:** 親要求定義書 FR-07 (永続化の前提となる安定識別) / package-foundation Req 7.3 / D-3 / D-6 / D-7 (委譲元) / 本 spec D-7 (エッジケース 3 規則)。
 
 #### Acceptance Criteria
 1. The Display Assigner shall generate `CameraPath` を 対象 Camera の `Transform` を シーンルートまで遡り、各レベルの `GameObject.name` を `/` 区切りで連結した文字列として構成する (package-foundation D-3 / D-6 の基本規則).
@@ -189,6 +209,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 10: エラーハンドリング (null / 無効番号 / Destroyed / 例外伝播)
 **Objective:** As 誤使用や予期しない構成変化でもアプリケーションの状態一貫性を保ちたい開発者, I want `null` / 無効な論理番号 / Destroyed なオブジェクト / 下位層例外の各ケースに対して明確かつ一貫したエラー通知, so that 呼び出し側が narrow catch でのハンドリングを書けて、失敗時にもアサイン状態が破綻しない。
 
+**Traceability:** 親要求定義書 FR-02 (無効番号の例外) / 6.3 (保守性) / package-foundation Req 6.6 / spout-sender-integration Req 12 (`SpoutSenderCreationException`) / D-2 / D-3 / D-4 (本 spec 固有例外型)。
+
 #### Acceptance Criteria
 1. If いずれかの参照型引数 (`Camera`, `RenderTexture`, `IDisplayInfoProvider`, `ISpoutSenderStore` など) が `null` で公開 API へ渡される, then the Display Assigner shall throw `ArgumentNullException` (see D-3) without mutating 内部アサイン状態.
 2. If 論理ディスプレイ番号が `IDisplayInfoProvider` の有効集合に含まれない, then the Display Assigner shall throw `InvalidDisplayIndexException` (ArgumentException 派生、see D-2) without mutating 内部アサイン状態 (Requirement 5.3 と整合).
@@ -202,6 +224,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 ### Requirement 11: ピュア C# 原則の維持 (`package-foundation` Req 10)
 **Objective:** As 本 spec の具象実装を EditMode テストで単独検証したい開発者, I want `DisplayAssigner` (仮称) が MonoBehaviour / ScriptableObject / Unity ライフサイクル非依存のピュア C# クラスとして提供されること, so that `package-foundation` Req 10 の設計原則が本 spec の具象でも遵守される。
 
+**Traceability:** 親要求定義書 4.2 / 4.4 (コアロジック層) / 6.3 (保守性・拡張性) / package-foundation Req 2 / Req 10 / Req 12 (テストアセンブリ分離方針) / display-info-provider Req 8 / spout-sender-integration Req 7。
+
 #### Acceptance Criteria
 1. The Display Assigner shall define the 具象クラスを pure C# class として実装する (`UnityEngine.MonoBehaviour` / `UnityEngine.ScriptableObject` を継承しない).
 2. The Display Assigner shall not require Unity ライフサイクルイベント (`Awake` / `Start` / `Update` / `OnDestroy` 等) の発火を 具象の動作条件にしない.
@@ -213,6 +237,8 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 
 ### Requirement 12: スコープ境界の遵守
 **Objective:** As 他 spec (`spout-sender-integration`, `display-info-provider`, `assignment-persistence`, `entry-point-facade`) と責務が重複しないことを期待するレビュアー, I want 本 spec が永続化 / Facade / Prefab / Win32 列挙 / Spout ラッパー内部に踏み込まないこと, so that 各 spec の責務境界が明確に保たれ、二重実装や二重仕様化を防げる。
+
+**Traceability:** package-foundation Req 10 / Req 11 / display-info-provider Req 1 / Req 6 (責務境界) / spout-sender-integration Req 2 / Req 11 (境界宣言) / 親要求定義書 4.4 (レイヤ分担)。
 
 #### Acceptance Criteria
 1. The Display Assigner shall not implement JSON 永続化 / ファイル I/O / `IAssignmentStore` 具象 (永続化は `assignment-persistence` spec の責務).
@@ -272,3 +298,20 @@ RuntimeDisplaySelector パッケージの「アサイン API 本体」を実装�
 - **R-B**: `CameraPath` の兄弟インデックス (Requirement 9.4) は動的生成環境で揺れる。設計フェーズで「プレハブ参照 GUID など Unity 固有の別識別子を併用するか」検討する余地がある (本 spec の範囲では pin しない)。
 - **R-C**: 中間 RT のフォーマット・解像度選定ポリシー (Requirement 7.2) は設計フェーズで pin。暫定方針は「最初にアサインされた論理番号の DisplayInfo.Width/Height を初期値」とするが、後続アサインで解像度が異なる場合のリサイズ可否など詳細を決める必要がある。
 - **R-D**: `Dispose` 終端時の `ISpoutSenderStore` との連携 (Requirement 11.5) は、`ISpoutSenderStore` 自身の `Dispose` (spout-sender-integration Req 5.5) と責務が重なるため、設計フェーズで「本 spec の `DisplayAssigner.Dispose` は下位層の `Dispose` を呼び出すか、それとも個別解除を呼び出すに留めるか」を pin する必要がある。中間 RT の解放も連動する。
+
+### Traceability Matrix (本 spec Requirement ↔ 親要求定義書 / 関連 spec)
+
+| 本 spec Req | 主な親要求 FR-ID / 節 | Upstream 依存 | Downstream 利用者 |
+| --- | --- | --- | --- |
+| Req 1 | FR-02 / FR-03 / 4.4 | package-foundation Req 2 / Req 3 / Req 6 / Req 10 | entry-point-facade / assignment-persistence |
+| Req 2 | FR-02 / FR-15 | package-foundation Req 6.1 / spout-sender-integration Req 3 / display-info-provider Req 1 | entry-point-facade (Facade 経由呼び出し) |
+| Req 3 | FR-03 / FR-15 | package-foundation Req 6.2 / spout-sender-integration Req 4 / Req 5 | entry-point-facade (Facade 経由呼び出し) |
+| Req 4 | FR-06 / FR-02 | package-foundation Req 6.3 / Req 7.3 | entry-point-facade / assignment-persistence (Rect の保存経路) |
+| Req 5 | FR-01 / FR-02 | display-info-provider Req 1 / Req 2 / Req 5 / package-foundation Req 4 | assignment-persistence (復元時の番号検証) |
+| Req 6 | FR-05 | package-foundation Req 6.4 / spout-sender-integration Req 5 | entry-point-facade / assignment-persistence (上書き復元) |
+| Req 7 | FR-15 / 5.5 (ミラー送出) | spout-sender-integration Req 3.7 / Req 4.8 / D-3 / display-info-provider Req 4 | samples-and-docs (ミラー利用例) |
+| Req 8 | FR-07 / FR-08 (読み取り前提) | package-foundation Req 6.5 / Req 7.3 | assignment-persistence / entry-point-facade |
+| Req 9 | FR-07 (永続化基盤) | package-foundation Req 7.3 / D-3 / D-6 / D-7 | assignment-persistence (JSON 値との一致) |
+| Req 10 | FR-02 / 6.3 | package-foundation Req 6.6 / spout-sender-integration Req 12 (SpoutSenderCreationException) | すべての上位呼び出し元 (narrow catch 可能化) |
+| Req 11 | 4.2 / 4.4 / 6.3 | package-foundation Req 10 / Req 12 | テストコード (EditMode 独立検証) |
+| Req 12 | 4.4 (レイヤ分担) | package-foundation Req 10 / Req 11 / display-info-provider Req 1 / spout-sender-integration Req 2 | すべての関連 spec のレビュー観点 |

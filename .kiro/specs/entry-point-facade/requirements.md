@@ -101,6 +101,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 1: Facade MonoBehaviour クラスの提供 (FR-10 Facade 部分 / 4.2 アーキテクチャ方針)
 **Objective:** As 本パッケージ利用者, I want シーンに 1 つ配置するだけで全機能が有効になる Facade MonoBehaviour, so that 親要求定義書 4.2 の「Facade + Composition + エントリポイント多重配置の明示的禁止」方針に従って API ファーストの単一エントリポイントが提供される。
 
+**Traceability:** 親要求定義書 FR-10 / 4.2 (Facade + Composition) / 4.4 (Prefab + MonoBehaviour レイヤ) / package-foundation Req 2 / Req 3 / Req 10 / D-1。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall provide a 具象 MonoBehaviour クラス (仮称 `RuntimeDisplaySelector`、正式名は設計フェーズで確定、see D-1) that inherits from `UnityEngine.MonoBehaviour`.
 2. The Runtime Display Selector Facade shall place the Facade クラスを `Hidano.RuntimeDisplaySelector` 名前空間 (またはそのサブ名前空間) 配下に配置する (`package-foundation` Req 3 準拠).
@@ -112,6 +114,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 2: Prefab アセットの UPM パッケージ内配布 (FR-10 Prefab 配布)
 **Objective:** As Unity Editor 上でシーンに 1 クリック配置したい利用者, I want 本 Facade を搭載した Prefab アセットがパッケージ内に同梱されていること, so that UPM 経由で本パッケージを導入した直後に Project ウィンドウから Prefab をドラッグ配置できる。
 
+**Traceability:** 親要求定義書 FR-10 / 6.4 (配布形態) / package-foundation Req 11 (配布レイアウト) / D-2。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall ship a Prefab アセット (仮称 `RuntimeDisplaySelector.prefab`、正式名は設計フェーズで確定) that has the Facade MonoBehaviour (Requirement 1) attached to its root `GameObject`.
 2. The Runtime Display Selector Facade shall place the Prefab アセットを UPM パッケージ内の `Runtime/Prefabs/` ディレクトリ (または設計フェーズで合意した同等のパッケージ内パス) に配置する (see D-2).
@@ -122,6 +126,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 
 ### Requirement 3: `Awake()` における具象インスタンスの自動構築 (spout-sender-integration D-8 の拡張適用)
 **Objective:** As 利用者が DI セットアップを意識せずに Prefab 配置だけで動作させたい開発者, I want Facade が `Awake()` で必要な 4 つの具象 (`IDisplayInfoProvider` / `ISpoutSenderStore` / `IDisplayAssigner` / `IAssignmentStore`) を自動構築して内部に保持すること, so that `spout-sender-integration` D-8 で pin された「Facade が `Awake()` で自動 `new` する」契約がパッケージ全体の統一原則として確立される。
+
+**Traceability:** 親要求定義書 FR-10 / 4.2 (Composition) / display-info-provider Req 1 / Req 10 / spout-sender-integration Req 12 / D-8 / display-assignment Req 1.4 / assignment-persistence Req 1.4 / D-17 / package-foundation Req 10 / D-3 / D-4。
 
 #### Acceptance Criteria
 1. When the Runtime Display Selector Facade の `Awake()` が発火する, the Runtime Display Selector Facade shall construct an `IDisplayInfoProvider` 具象 (`display-info-provider` spec が提供する `Win32DisplayInfoProvider` 仮称) by invoking a `protected virtual CreateDisplayInfoProvider()` factory method whose 既定実装は 当該具象を `new` する (see D-3, D-4).
@@ -136,6 +142,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 4: Static アクセサ `RuntimeDisplaySelector.Current` (FR-13 グローバルアクセス)
 **Objective:** As グローバルアクセスで Facade を参照したい利用者, I want `RuntimeDisplaySelector.Current` という static プロパティ, so that 親要求定義書 FR-13 の「`static` アクセサにより、有効化されている唯一のエントリポイント MonoBehaviour を返す。未配置時は `null` を返す」契約が満たされる。
 
+**Traceability:** 親要求定義書 FR-13 / 4.2 (エントリポイント多重配置の禁止) / D-5 / D-18。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall provide a `public static` プロパティ (仮称 `Current`、正式名は設計フェーズで確定) whose 戻り値型は Facade クラス自身の型 (`RuntimeDisplaySelector` 仮称) である (see D-1, D-5).
 2. When no Facade インスタンスがシーン上で有効化されていない, the Runtime Display Selector Facade shall return `null` from `Current` (FR-13 準拠).
@@ -146,6 +154,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 
 ### Requirement 5: 多重配置検知 (FR-13)
 **Objective:** As 同種 Facade の意図しない多重配置による下位層の重複初期化を防ぎたい開発者, I want Awake での多重配置検知と設定可能なフォールバック挙動, so that 親要求定義書 FR-13 の「多重配置を検知し、自動破棄または例外のいずれかを設定で選択」契約が確実に機能する。
+
+**Traceability:** 親要求定義書 FR-13 / 4.2 (多重配置の明示的禁止) / D-6 / D-7 / D-8。
 
 #### Acceptance Criteria
 1. When the Runtime Display Selector Facade の `Awake()` が発火する, the Runtime Display Selector Facade shall check whether `Current != null && Current != this` であるかを判定する (see D-7).
@@ -159,6 +169,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 6: 自動復元タイミング制御 (assignment-persistence D-13 / FR-08)
 **Objective:** As Inspector フラグ 1 つで自動復元を制御したいパッケージ利用者, I want `Awake` 直後 / `Start` / 手動 の 3 択でタイミングを選択できる設定, so that `assignment-persistence` D-13 で Facade 側の責務とされた「自動復元の起動タイミング制御」が本 spec で実装される (FR-08)。
 
+**Traceability:** 親要求定義書 FR-08 / assignment-persistence Req 6 / D-13 / D-12 (`RestoreResult`) / Req 3 (既定パス) / 本 spec D-9。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall expose an Inspector / API 設定項目 `AutoRestoreTiming` (仮称) whose 値は列挙型 (仮称) の `None` / `AfterAwake` / `AfterStart` のいずれかであり、既定値は `AfterStart` とする (see D-9).
 2. When `AutoRestoreTiming == AfterAwake`, the Runtime Display Selector Facade shall invoke `IAssignmentStore.Restore(...)` (assignment-persistence Requirement 6.1) from `Awake()` immediately after Requirement 3 の具象構築が完了したタイミングで呼び出す.
@@ -170,6 +182,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 
 ### Requirement 7: Inspector 設定項目と API の等価性 (FR-11)
 **Objective:** As スクリプトからの自動設定と Inspector 手編集の双方で等価な効果を得たい利用者, I want Inspector に現れる全設定項目が API 経由でも同値設定可能であり、逆も成立すること, so that 親要求定義書 FR-11 の「Inspector 上で行える操作は、すべて API からも等価に行えるものとする」が確実に満たされる。
+
+**Traceability:** 親要求定義書 FR-10 / FR-11 / spout-sender-integration Req 6.3 / assignment-persistence Req 3.2 / display-assignment Req 2 / Req 3 / Req 6 / package-foundation Req 8 / 本 spec D-12。
 
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall expose the 以下の設定項目を いずれも (a) `[SerializeField]` private フィールドとして Inspector に表示し、(b) public プロパティ (getter + setter) として API 経由で読み書き可能とする (see D-12):
@@ -189,6 +203,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 8: Inspector 上のディスプレイ一覧表示 (FR-11)
 **Objective:** As Inspector を見ながらアサイン先ディスプレイを選びたい利用者, I want `IDisplayInfoProvider` で取得されるディスプレイ一覧が Inspector 上に読み取り専用で表示されること, so that 親要求定義書 FR-11 の「現在のディスプレイ一覧表示 (読み取り専用の情報提示)」が実装される。
 
+**Traceability:** 親要求定義書 FR-01 / FR-11 / package-foundation Req 2 (Editor アセンブリ分離) / display-info-provider Req 1 / Req 5 / 本 spec D-13。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall provide a `CustomEditor` (仮称 `RuntimeDisplaySelectorEditor`) for the Facade クラス in the Editor アセンブリ (`Editor/` 配下) so that Inspector カスタマイズが Editor 専用依存として分離される (see D-13, `package-foundation` Req 2 準拠).
 2. When Inspector が Edit Mode (Play Mode でない) で表示されている, the CustomEditor shall invoke 一時的な `IDisplayInfoProvider` 具象 (Facade の `CreateDisplayInfoProvider()` 相当、または `display-info-provider` spec が提供する具象の直接 `new`) を通じてディスプレイ一覧を取得し、論理ディスプレイ番号 / ディスプレイ名 / 解像度を読み取り専用表示する (see D-13).
@@ -199,6 +215,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 
 ### Requirement 9: Inspector 初期アサインリスト設定 (FR-11)
 **Objective:** As シーン保存時に初期アサイン関係を残しておきたい利用者, I want Inspector 上で Camera 参照 + 論理ディスプレイ番号 + (optional) ViewportRect を 1 対 1 対応で設定できるリスト, so that FR-11 の「初期アサインリストの編集 (Camera 参照 + 論理ディスプレイ番号 + ViewportRect)」が実装される。
+
+**Traceability:** 親要求定義書 FR-02 / FR-06 / FR-11 / display-assignment Req 2 / D-8 / assignment-persistence D-11 / 本 spec D-11 / D-16。
 
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall expose an Inspector フィールド `InitialAssignments` whose 型は シリアライズ可能な `List<T>` (T は Requirement 9.2 で定義する serializable struct) である (see D-11).
@@ -216,6 +234,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 10: Inspector 設定項目の既定値
 **Objective:** As Prefab 配置直後に追加設定なしで動作させたい利用者, I want Inspector 各設定項目に妥当な既定値が設定されていること, so that Prefab を配置するだけで最小動作 (設定未指定時も例外なく起動) が可能となる。
 
+**Traceability:** 親要求定義書 FR-10 / FR-11 / package-foundation Req 8.2 (`SenderNamingPolicy` 既定) / assignment-persistence Req 3.2 (既定パス) / 本 spec D-6 / D-9 / D-10。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall initialize the `InitialAssignments` フィールドを空のリスト (要素 0) として Prefab アセット上に保持する (Requirement 2.5).
 2. The Runtime Display Selector Facade shall initialize the Spout センダー名ポリシー設定を `package-foundation` Req 8.2 の既定値 (プリフィックス `RuntimeDisplaySelector_Display_` 相当、詳細文字列は `package-foundation` の設計フェーズで最終確定) として Prefab アセット上に保持する.
@@ -227,6 +247,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 11: 自動復元と InitialAssignments の適用順序 (assignment-persistence D-13 / FR-08 の具体化)
 **Objective:** As 永続化されたアサイン値を Inspector 初期値より優先したい現場運用者, I want JSON 復元が成功した場合は InitialAssignments を適用せず、JSON がない場合のみ InitialAssignments を適用する制御, so that 既存の現場設定 (JSON ファイル) が意図せず Inspector 初期値で上書きされず、なおかつ初回起動時には Inspector 値が適用される。
 
+**Traceability:** 親要求定義書 FR-08 / 5.4 (永続化方針) / assignment-persistence Req 6.5 / D-12 / D-13 / display-assignment Req 2 / 本 spec D-16。
+
 #### Acceptance Criteria
 1. When 自動復元タイミング (Requirement 6) に到達し、かつ `AutoRestoreTiming != None`, the Runtime Display Selector Facade shall perform the 以下の手順を順次実行する: (a) `IAssignmentStore.Restore(...)` を呼び出して `RestoreResult` (assignment-persistence Req 6.5 / D-12) を取得 → (b) 復元結果を判定 → (c) 条件を満たす場合に InitialAssignments を適用する (see D-16).
 2. If `RestoreResult.LoadedFromDefaultState == true` (JSON ファイル不存在等で既定状態となった、assignment-persistence D-12 と整合) OR `RestoreResult.AppliedCount == 0 && RestoreResult.SkippedCount == 0` (復元対象が 1 件もなかった), then the Runtime Display Selector Facade shall apply the `InitialAssignments` リスト (Requirement 9.3 の手順) after `IAssignmentStore.Restore(...)` 完了.
@@ -237,6 +259,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 
 ### Requirement 12: OnDestroy での Dispose チェーン
 **Objective:** As Facade の寿命終了時にリソースリークを発生させたくない開発者, I want Facade の `OnDestroy()` が下位層の `IDisposable` を適切な順序で解放すること, so that `display-assignment` Req 11.5 および `spout-sender-integration` Req 5.5 / Req 5.6 の解放契約が Facade レベルで統一的に起動される。
+
+**Traceability:** 親要求定義書 FR-05 / 6.3 (保守性) / display-assignment Req 11.5 / spout-sender-integration Req 5.5 / Req 5.6 / display-info-provider Req 8.4 / 本 spec D-14 / D-15 / D-18。
 
 #### Acceptance Criteria
 1. When the Runtime Display Selector Facade の `OnDestroy()` が発火する, the Runtime Display Selector Facade shall invoke Dispose 処理を 下位層に対して 以下の順序で実行する (see D-14): (1) `IAssignmentStore` が `IDisposable` を実装する場合に Dispose → (2) `IDisplayAssigner` が `IDisposable` を実装する場合に Dispose → (3) `ISpoutSenderStore` が `IDisposable` を実装する場合に Dispose → (4) `IDisplayInfoProvider` が `IDisposable` を実装する場合に Dispose.
@@ -250,6 +274,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 13: ピュア C# 原則の境界 (package-foundation Req 10 との整合)
 **Objective:** As コアロジックを EditMode テストで単独検証したい開発者, I want Facade が MonoBehaviour であっても、下位層のコアロジックはピュア C# として保持されること, so that `package-foundation` Req 10 の「コア抽象はピュア C#」原則が Facade レイヤの導入で破壊されない (親要求定義書 4.2 / 4.4)。
 
+**Traceability:** 親要求定義書 4.2 / 4.4 / 6.3 / package-foundation Req 2 / Req 10 / Req 12 / display-assignment Req 11 / assignment-persistence Req 10 / spout-sender-integration Req 7 / Req 12.3 / display-info-provider Req 8 / 本 spec D-4。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall inherit from `UnityEngine.MonoBehaviour` (Facade はレイヤ構成上 MonoBehaviour レイヤに位置する、親要求定義書 4.4).
 2. The Runtime Display Selector Facade shall not introduce MonoBehaviour 依存を 下位層の具象実装 (`IDisplayInfoProvider` / `ISpoutSenderStore` / `IDisplayAssigner` / `IAssignmentStore` の具象) 内部に持ち込まない (各具象は元 spec の契約どおりピュア C# のまま維持する; 本 Facade は `new` するのみで具象の定義には手を加えない).
@@ -261,6 +287,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 14: シーンライフサイクルと `DontDestroyOnLoad`
 **Objective:** As シーン切替時の Facade 挙動を制御したい利用者, I want Facade を `DontDestroyOnLoad` 下に置くか否かを Inspector フラグで選択できる機構, so that 「シーン切替で Facade を新シーンのものに差し替える運用」と「シーン切替を跨いで Facade を維持する運用」の両方が成立する。
 
+**Traceability:** 親要求定義書 FR-13 / 4.2 / spout-sender-integration D-6 (DDoL 下 SpoutSender GO) / display-assignment D-4 (Destroyed Camera) / 本 spec D-10。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall expose an Inspector / API 設定項目 `PersistAcrossScenes` (仮称) whose 型は `bool` であり、既定値は `false` である (see D-10).
 2. When `PersistAcrossScenes == true`, the Runtime Display Selector Facade shall invoke `UnityEngine.Object.DontDestroyOnLoad(gameObject)` from `Awake()` after 多重配置検知 (Requirement 5) が通過したタイミングで呼び出す.
@@ -271,6 +299,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 
 ### Requirement 15: 下位層アクセサ API (FR-10 API ファースト)
 **Objective:** As Facade 経由で下位層の全機能にアクセスしたい高度利用者, I want 下位層抽象への read-only プロパティ, so that 親要求定義書 FR-10 の API ファースト原則が Facade レイヤでも維持され、利用者が本パッケージの抽象境界を越えない形で全機能にアクセスできる。
+
+**Traceability:** 親要求定義書 FR-10 / 6.3 / package-foundation Req 4 / Req 5 / Req 6 / Req 7 / Req 10 / spout-sender-integration Req 2 (KlakSpout 型漏出禁止) / 本 spec D-17。
 
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall expose a public read-only プロパティ `DisplayInfoProvider` whose 戻り値型は `IDisplayInfoProvider` であり、Facade が `Awake()` で構築した具象インスタンスを返す (see D-17).
@@ -284,6 +314,8 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 ### Requirement 16: スコープ境界の遵守
 **Objective:** As 5 spec の統合点として責務が肥大化しないことを期待するレビュアー, I want Facade が下位層の具象アルゴリズムに踏み込まないこと, so that 各 spec の責務境界が明確に保たれ、Facade が「繋ぐ責務」だけに収束することで保守性が確保される。
 
+**Traceability:** 親要求定義書 4.4 (レイヤ分担) / 2.2 (スコープ外: GUI) / display-info-provider Req 1 / spout-sender-integration Req 2 / Req 11 / display-assignment Req 12 / assignment-persistence Req 11。
+
 #### Acceptance Criteria
 1. The Runtime Display Selector Facade shall not implement Win32 API 呼び出し / ディスプレイ列挙の具象ロジック (`display-info-provider` spec の責務).
 2. The Runtime Display Selector Facade shall not implement KlakSpout への直接依存 / `Klak.Spout` 名前空間型への参照 / Spout センダーのライフサイクル内部実装 (`spout-sender-integration` spec の責務、Req 2 の抽象境界を Facade 側からも支持).
@@ -294,6 +326,18 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 7. The Runtime Display Selector Facade shall not implement 複数 Facade 同時稼働による ディスプレイグループ独立制御 (親要求定義書 4.2 および FR-13 により多重配置は禁止、将来要件).
 8. The Runtime Display Selector Facade shall not provide 非同期 API (`async`/`await`) (v0.1.0 スコープ外、`assignment-persistence` spec の同期 API 方針と整合).
 9. Where 本 spec の実装が 他 spec の責務範囲に踏み込む必要が判明した場合, the Runtime Display Selector Facade shall 該当 spec との境界を再整理し、本 spec の範囲を狭めるか、関連 spec の範囲を明示的に拡張する提案を行う.
+
+### Requirement 17: 親要求定義書および関連 spec へのトレーサビリティ
+**Objective:** As 本 spec と親要求定義書 / 関連 spec 群 (5 spec) との整合性を監査したいレビュアー, I want 各 Requirement が親要求定義書の FR-ID および関連 spec のどの要件と対応するかを明示すること, so that スコープ漏れ・過剰実装・spec 間矛盾を検出できる (本 spec は統合点であるため特にトレーサビリティが重要)。
+
+**Traceability:** 親要求定義書全体 / package-foundation Req 13 / display-info-provider Req 11 / spout-sender-integration Req 13 / display-assignment Req 1 / assignment-persistence Req 11。
+
+#### Acceptance Criteria
+1. The Runtime Display Selector Facade shall document 本 spec がカバーする親要求定義書の FR-ID (FR-08 / FR-10 / FR-11 / FR-13 および 4.2 / 4.4 / 6.3) を各 Requirement の **Traceability** 節または Dig Summary の Traceability Matrix で明示する.
+2. The Runtime Display Selector Facade shall not claim ownership of FR-ID that 他 spec の責務範囲に属する (例: FR-01 の Win32 列挙は `display-info-provider`, FR-02 / FR-03 / FR-05 / FR-06 のアサインは `display-assignment`, FR-04 / FR-14 / FR-15 / FR-16 の Spout 送信は `spout-sender-integration`, FR-07 / FR-09 の JSON 永続化は `assignment-persistence`, FR-17 / FR-18 の受信側手順は `samples-and-docs`).
+3. Where 本 spec の振る舞いが `package-foundation` / `display-info-provider` / `spout-sender-integration` / `display-assignment` / `assignment-persistence` のいずれかの契約 (XML doc / EARS 記述) と矛盾する場合, the Runtime Display Selector Facade shall prioritize 上流 spec 側の契約を正とし、本 spec の実装 / 仕様記述をそれに合わせる.
+4. If 本 spec の Requirement が親要求定義書に存在しない機能要件を新規に導入している場合, then the Runtime Display Selector Facade shall document その導入根拠を Dig Summary の Decisions table に追記し、レビューで承認を得る (例: `AutoRestoreTiming` 列挙、`PersistAcrossScenes` フラグ、`DuplicateInstanceBehavior` 列挙、`InitialAssignments` と JSON 復元の優先度規則 D-16 など、上流 spec から派生した拡張は個別に明示する).
+5. The Runtime Display Selector Facade shall maintain 本 spec の Requirement 番号と親要求定義書 FR-ID および 5 spec の Requirement 番号のマッピング表を Dig Summary セクションの **Traceability Matrix** として提供する (下記参照).
 
 ## Dependencies and References
 
@@ -355,3 +399,27 @@ RuntimeDisplaySelector パッケージの「エントリポイント Prefab + Mo
 - **R-D**: D-13 の Inspector ディスプレイ一覧 CustomEditor は Edit Mode で `IDisplayInfoProvider` を一時 `new` するが、`display-info-provider` の `Win32DisplayInfoProvider` (仮称) が Edit Mode (Play 未開始) で Win32 API 呼び出しを行う際の副作用 (DPI awareness 影響等) を設計フェーズで検証する必要がある。
 - **R-E**: D-16 の判定ロジック (`LoadedFromDefaultState` OR `AppliedCount == 0 && SkippedCount == 0`) は `assignment-persistence` D-12 の `RestoreResult` 型に依存する。`RestoreResult` の最終シグネチャ (R-D of assignment-persistence) が変動した場合、本 Requirement 11.2 の判定条件も更新が必要。
 - **R-F**: Requirement 9.2 の `InitialAssignmentEntry` serializable struct は Unity Inspector が Prefab インスタンス / シーン内オブジェクトの参照を正しく保持できるかを設計フェーズで検証する (特に Prefab アセット内の Camera 参照は Scene 内参照と異なる扱いになるため、運用ガイドが必要)。
+
+### Traceability Matrix (本 spec Requirement ↔ 親要求定義書 / 関連 spec)
+
+| 本 spec Req | 主な親要求 FR-ID / 節 | Upstream 依存 (5 spec) | Downstream 利用者 |
+| --- | --- | --- | --- |
+| Req 1 | FR-10 / 4.2 / 4.4 | package-foundation Req 2 / Req 3 / Req 10 | samples-and-docs (Prefab 配置デモ) |
+| Req 2 | FR-10 / 6.4 | package-foundation Req 11 (配布レイアウト) | samples-and-docs (Prefab 利用) |
+| Req 3 | FR-10 / 4.2 | display-info-provider Req 1 / spout-sender-integration Req 12 / D-8 / display-assignment Req 1.4 / assignment-persistence Req 1.4 | (Facade 自身で完結) |
+| Req 4 | FR-13 | (本 spec 自立) | samples-and-docs (`Current` 利用例) |
+| Req 5 | FR-13 / 4.2 | (本 spec 自立) | samples-and-docs (多重配置防止ガイド) |
+| Req 6 | FR-08 | assignment-persistence Req 6 / D-13 | samples-and-docs (起動タイミング手順) |
+| Req 7 | FR-10 / FR-11 | spout-sender-integration Req 6.3 / assignment-persistence Req 3.2 / display-assignment Req 2 / Req 3 / Req 6 / package-foundation Req 8 | samples-and-docs (API 利用例) |
+| Req 8 | FR-01 / FR-11 | package-foundation Req 2 / display-info-provider Req 1 / Req 5 | samples-and-docs (Inspector 画像) |
+| Req 9 | FR-02 / FR-06 / FR-11 | display-assignment Req 2 / D-8 | samples-and-docs (初期アサイン例) |
+| Req 10 | FR-10 / FR-11 | package-foundation Req 8.2 / assignment-persistence Req 3.2 | samples-and-docs (Prefab 既定動作) |
+| Req 11 | FR-08 / 5.4 | assignment-persistence Req 6.5 / D-12 / D-13 / display-assignment Req 2 | samples-and-docs (JSON 優先ガイド) |
+| Req 12 | FR-05 / 6.3 | display-assignment Req 11.5 / spout-sender-integration Req 5.5 / Req 5.6 / display-info-provider Req 8.4 | (Facade 自身で完結) |
+| Req 13 | 4.2 / 4.4 / 6.3 | package-foundation Req 10 / Req 12 / 5 spec のピュア C# 原則 | テスト (EditMode 独立検証) |
+| Req 14 | FR-13 | spout-sender-integration D-6 / display-assignment D-4 | samples-and-docs (シーン切替ガイド) |
+| Req 15 | FR-10 / 6.3 | package-foundation Req 4 / Req 5 / Req 6 / Req 7 / spout-sender-integration Req 2 | samples-and-docs (高度利用例) |
+| Req 16 | 4.4 / 2.2 | 全 5 spec の責務境界 | すべての関連 spec のレビュー観点 |
+| Req 17 | (本 spec 由来、トレーサビリティ) | 親要求定義書全体 / 全 5 spec | レビュー / 監査 |
+
+**FR-ID カバレッジサマリ**: 本 spec は親要求定義書の FR-08 (起動タイミング制御部分) / FR-10 (Facade + Prefab + API ファースト) / FR-11 (Inspector 等価) / FR-13 (`Current` static アクセサ + 多重配置検知) および 4.2 / 4.4 / 6.3 / 6.4 を直接カバーする。本 spec が一次責務としない FR-01 / FR-02 / FR-03 / FR-04 / FR-05 / FR-06 / FR-07 / FR-09 / FR-14 / FR-15 / FR-16 / FR-17 / FR-18 は上流 5 spec および `samples-and-docs` (将来 spec) に委譲される。

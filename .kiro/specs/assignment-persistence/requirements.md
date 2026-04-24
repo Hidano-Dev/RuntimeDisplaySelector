@@ -25,10 +25,10 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 関連する親要求定義書: `Docs/runtime-display-selector-requirements.md` の FR-07 (アサイン情報の保存), FR-08 (アサイン情報の復元), FR-09 (StreamingAssets の読み書きに関する注意点), 6.3 保守性・拡張性。
 依存する spec: `package-foundation` (`IAssignmentStore` / `AssignmentRecord` 抽象), `display-assignment` (復元時のアサイン API 呼び出し), `display-info-provider` (復元時の論理番号有効性検証)。
 
-## Requirements
-
 ## Introduction
 本 spec は RuntimeDisplaySelector パッケージにおける「アサイン情報の永続化機能」の具象実装を整備することを目的とする。`package-foundation` spec (Req 7) が定義した抽象 `IAssignmentStore` インターフェースおよび共通データ型 `AssignmentRecord` に対する最初の具象実装を提供し、Newtonsoft.Json (`com.unity.nuget.newtonsoft-json`, package-foundation D-2 / D-5) を用いて JSON ファイルへの保存と復元を行う。親要求定義書 `Docs/runtime-display-selector-requirements.md` の FR-07 (アサイン情報の保存)、FR-08 (アサイン情報の復元)、FR-09 (StreamingAssets の読み書きに関する注意点) を一次要件とし、4.4 レイヤ構成図の「コアロジック層」(ピュア C#、MonoBehaviour 非依存) に位置付ける。復元時は `display-assignment` spec の Req 9 で pin された CameraPath 規則を用いて Scene 内の `Camera` を逆引きし、`IDisplayAssigner` 抽象経由でアサインを再適用する。Prefab / MonoBehaviour Facade (`entry-point-facade`) およびアサイン API 本体 (`display-assignment`) は明確に out of scope とする。v0.1.0 では Camera を対象とし、RenderTexture の永続化は扱わない (親要求定義書 FR-07 ノート、8 節)。
+
+本ドキュメントにおけるシステム主語は "Assignment Persistence Store" と表記する。これは本 spec が整備する `IAssignmentStore` 具象実装 (仮称 `JsonAssignmentStore`、正式名は設計フェーズで確定) および関連する値型・XML ドキュメントコメントを含む成果物全体を指す。EARS の構文要素 (`When` / `If` / `While` / `Where` / `The [system] shall`) は英語を維持し、可変部分 (イベント・条件・応答) のみ日本語化する (`.kiro/settings/rules/ears-format.md` 準拠)。
 
 ## Boundary Context
 
@@ -97,6 +97,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 ### Requirement 1: `IAssignmentStore` 具象実装の提供
 **Objective:** As `IAssignmentStore` 抽象経由でアサイン情報を保存・復元したい開発者, I want `package-foundation` Req 7 で定義された抽象に対する具象実装, so that JSON バックエンドでの永続化を Facade や運用スクリプトから統一シグネチャで呼び出せる (FR-07 / FR-08)。
 
+**Traceability:** 親要求定義書 FR-07 / FR-08 / 4.4 (コアロジック層) / package-foundation Req 2 / Req 3 / Req 7 / Req 10 / display-assignment Req 1 / Req 11 / display-info-provider Req 10。
+
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall provide a 具象クラス (仮称 `JsonAssignmentStore`、正式名は設計フェーズで確定) that implements the `IAssignmentStore` interface defined in the `package-foundation` spec (see D-1).
 2. The Assignment Persistence Store shall place the 具象クラスのソースコードを Runtime アセンブリ (`Runtime/` 配下) に配置する so that Editor 専用依存を持たない (`package-foundation` Req 2 / Req 10 準拠).
@@ -108,6 +110,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 
 ### Requirement 2: JSON シリアライズ / デシリアライズ (Newtonsoft.Json)
 **Objective:** As 保存ファイルを手編集したり受信側ツールと連携したい運用者, I want 可読性の高い JSON フォーマットで `AssignmentRecord` を保存・復元できること, so that 現場での手動調整・デバッグ・構成管理が容易になる (`package-foundation` D-2 / D-5)。
+
+**Traceability:** 親要求定義書 FR-07 / FR-08 / 6.5 (依存関係の明示) / package-foundation Req 1.6 / Req 7.4 / D-2 / D-5 / D-6 / 本 spec D-2 / D-8 / D-16。
 
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall use Newtonsoft.Json (`com.unity.nuget.newtonsoft-json`, version `>= 3.2.1`) as the serialization backend for `AssignmentRecord` コレクションの JSON 変換 (see D-2, `package-foundation` D-2 / D-5).
@@ -121,6 +125,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 ### Requirement 3: 保存先パスの規約とオプション上書き (FR-07 / FR-09)
 **Objective:** As StreamingAssets のパーミッション制約を回避して任意のパスに保存したい運用者, I want 既定保存先パスと任意パス上書きの両方をサポートする API, so that 親要求定義書 FR-09 の「persistentDataPath 等への切替」を実行環境に応じて選択できる。
 
+**Traceability:** 親要求定義書 FR-07 / FR-09 / 7 節 (StreamingAssets 書き込み可否の運用上の注意) / package-foundation Req 7.2 / 本 spec D-3 / D-4。
+
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall use `Application.streamingAssetsPath` 配下の `runtime-display-selector.json` を既定の保存・読み込み対象ファイルパスとする (see D-3, FR-07).
 2. The Assignment Persistence Store shall expose Save API および Load API が optional なファイルパス引数 (`string`、絶対パスを期待) を受け取り、`null` または未指定の場合は Req 3.1 の既定パスを使用する (see D-4, FR-09).
@@ -131,6 +137,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 
 ### Requirement 4: Save 失敗時のエラーハンドリング (FR-09)
 **Objective:** As 書き込み失敗で起きた異常を運用ログから特定したい現場運用者, I want Save 失敗時に呼び出し元をクラッシュさせない非例外フォールバックと明示的なエラーログ, so that 親要求定義書 FR-09 の「書き込み失敗時に明示的なエラーログを出力」がライブ現場で確実に機能する。
+
+**Traceability:** 親要求定義書 FR-07 / FR-09 / 6.3 (保守性) / package-foundation Req 7.6 / 本 spec D-5 / D-6 / D-15。
 
 #### Acceptance Criteria
 1. When Save API がアサイン状態の書き込みを要求される, the Assignment Persistence Store shall attempt to シリアライズおよびファイル書き込みを行う.
@@ -144,6 +152,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 ### Requirement 5: Load 失敗時の非例外フォールバック (FR-08)
 **Objective:** As アサイン JSON が存在しない初回起動や壊れた JSON での誤停止を避けたい現場運用者, I want Load 失敗時に既定状態 (アサインなし) で起動を継続する非例外フォールバック, so that 親要求定義書 FR-08 の「ファイル不存在 / JSON パース失敗は例外を投げずにログ出力のみ、既定状態で継続」が確実に機能する。
 
+**Traceability:** 親要求定義書 FR-08 / 6.3 (保守性) / package-foundation Req 7.5 / 本 spec D-7。
+
 #### Acceptance Criteria
 1. When Load API が対象ファイルを読み込もうとして 当該ファイルが存在しない, the Assignment Persistence Store shall emit `UnityEngine.Debug.LogWarning` 1 件 (想定されうる初回起動ケースとして警告レベル) indicating ファイル不存在と対象パス, and shall return an 空の `IReadOnlyList<AssignmentRecord>` (= 既定状態: アサインなし) (see D-7, FR-08).
 2. If Load 中に JSON パースが失敗する (不正 JSON 構造 / `JsonException` / 型不整合), then the Assignment Persistence Store shall emit `UnityEngine.Debug.LogError` 1 件 including (a) 失敗の種別, (b) 例外メッセージ, (c) 対象ファイルパス, and shall return an 空の `IReadOnlyList<AssignmentRecord>` (see D-7, FR-08).
@@ -156,6 +166,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 ### Requirement 6: 自動復元 / 手動復元のモード切替に対応する API 面 (FR-08)
 **Objective:** As 自動復元フラグを Inspector から切り替えたいパッケージ利用者, I want Store 側に自動/手動の両モードに対応できる API, so that 起動タイミング制御は `entry-point-facade` が担いつつ、Store は復元の実行責務のみを持つという責務分離が成立する (FR-08, `entry-point-facade` spec)。
 
+**Traceability:** 親要求定義書 FR-08 / FR-10 (エントリポイント Prefab) / 4.4 (レイヤ分担) / package-foundation Req 7.1 / display-assignment Req 2 / Req 3 / Req 6 / 本 spec D-11 / D-12 / D-13。
+
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall expose a `Restore` API (または 同等の復元 API) that (a) Load 結果を取得し、(b) 有効なレコードを `IDisplayAssigner` 経由で現行 Scene に再適用する処理を 1 回の呼び出しで完結する.
 2. The Assignment Persistence Store shall not own or query 自動復元フラグの状態 (フラグの所有と評価は `entry-point-facade` spec の責務、see D-13).
@@ -167,6 +179,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 
 ### Requirement 7: 復元時の Camera 逆引き (`display-assignment` spec Req 9 規則の適用)
 **Objective:** As 保存時と復元時の Scene 構成が部分的に異なる環境でも安定してアサインを再現したい利用者, I want `CameraPath` 文字列から現行 Scene の Camera を逆引きする機構, so that `display-assignment` spec Req 9 で pin された CameraPath 規則 (DontDestroyOnLoad プレフィックス / 加算シーン名プレフィックス / 兄弟インデックス) を保存値と実行時状態の双方向で整合させられる (`display-assignment` spec D-7 / Req 9)。
+
+**Traceability:** 親要求定義書 FR-07 (安定識別) / FR-08 / package-foundation Req 7.3 / D-3 / D-6 / D-7 (委譲元) / display-assignment Req 9 / D-7 (CameraPath 規則定義) / 本 spec D-9。
 
 #### Acceptance Criteria
 1. When Restore API が Load 結果の各 `AssignmentRecord` を処理する, the Assignment Persistence Store shall resolve 対応する `UnityEngine.Camera` 参照を 当該レコードの `CameraPath` 文字列に基づいて現在ロードされている全 Scene (加算シーン含む) および DontDestroyOnLoad シーンから探索する (see D-9).
@@ -181,6 +195,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 ### Requirement 8: 復元時の論理ディスプレイ番号有効性検証
 **Objective:** As 保存時と復元時のディスプレイ構成が異なる (ホットプラグ / 切断) 環境でも破綻せずに可能な限り復元したい運用者, I want 復元対象レコードの論理番号を現時点の `IDisplayInfoProvider` 列挙結果に照らして検証する機構, so that 無効な番号のレコードは安全にスキップされ、有効なレコードのみがアサインされる (`display-info-provider` spec Req 5, `display-assignment` spec Req 5)。
 
+**Traceability:** 親要求定義書 FR-01 / FR-02 / FR-08 / package-foundation Req 4 / Req 7 / display-info-provider Req 1 / Req 2 / Req 5 / display-assignment Req 5 / D-1 / 本 spec D-10 / D-11。
+
 #### Acceptance Criteria
 1. When Restore API が 各 `AssignmentRecord` の復元を判定する, the Assignment Persistence Store shall query `IDisplayInfoProvider` の列挙 API を呼び出して 現時点の有効論理ディスプレイ番号集合を取得する (see D-10, `display-info-provider` Req 5).
 2. The Assignment Persistence Store shall treat 論理番号 `n` を有効とみなす iff `IDisplayInfoProvider` が返す `IReadOnlyList<DisplayInfo>` 内に `LogicalIndex == n` を持つ `DisplayInfo` が存在する (`display-assignment` spec Req 5 の検証ルールを復元時にも適用、see D-10).
@@ -193,6 +209,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 ### Requirement 9: Camera 対象のみサポート (v0.1.0 スコープ)
 **Objective:** As v0.1.0 の提供範囲 (親要求定義書 8 節、FR-07 ノート) を逸脱しない最小実装で合意したい Reviewer, I want RenderTexture アサインの保存・復元を本 spec で扱わないことを明示, so that 将来の拡張余地を残しつつ v0.1.0 の責務境界が明確になる。
 
+**Traceability:** 親要求定義書 FR-07 ノート / 8 節 (初版 0.1.0 提供範囲) / display-assignment Req 3 / Req 8 / package-foundation Req 7.3 / 本 spec D-14。
+
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall support 保存・復元の対象を `Camera` アサインのみとし、RenderTexture アサインは v0.1.0 では保存・復元の対象に含めない (親要求定義書 FR-07 ノート、8 節).
 2. When Save API が `IDisplayAssigner` から取得したクエリ結果 (`package-foundation` Req 7 / `display-assignment` Req 8) を シリアライズする, the Assignment Persistence Store shall exclude レコードのうち `CameraPath` が 空文字列 または `null` であるもの (= RenderTexture アサイン相当) を from the JSON output; さらに除外したレコードが 1 件以上ある場合は `Debug.LogWarning` 1 回で 「RenderTexture アサインは v0.1.0 では永続化されない」旨を通知する (see D-14).
@@ -202,6 +220,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 
 ### Requirement 10: ピュア C# 原則の維持 (`package-foundation` Req 10)
 **Objective:** As 本 spec の具象実装を EditMode テストで単独検証したい開発者, I want `JsonAssignmentStore` (仮称) が MonoBehaviour / ScriptableObject / Unity ライフサイクル非依存のピュア C# クラスとして提供されること, so that `package-foundation` Req 10 の設計原則が本 spec の具象でも遵守される。
+
+**Traceability:** 親要求定義書 4.2 / 4.4 (コアロジック層) / 6.3 (保守性・拡張性) / package-foundation Req 2 / Req 10 / Req 12 (テストアセンブリ分離方針) / display-info-provider Req 8 / display-assignment Req 11。
 
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall define the 具象クラスを pure C# class として実装する (`UnityEngine.MonoBehaviour` / `UnityEngine.ScriptableObject` を継承しない).
@@ -214,6 +234,8 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
 
 ### Requirement 11: スコープ境界の遵守
 **Objective:** As 他 spec (`display-assignment`, `entry-point-facade`, `display-info-provider`, `package-foundation`) と責務が重複しないことを期待するレビュアー, I want 本 spec がアサイン操作本体 / Facade / Win32 列挙 / 抽象定義 の領域に踏み込まないこと, so that 各 spec の責務境界が明確に保たれ、二重実装や二重仕様化を防げる。
+
+**Traceability:** 親要求定義書 4.4 (レイヤ分担) / package-foundation Req 7 / Req 10 / display-assignment Req 1 / Req 12 (境界宣言) / display-info-provider Req 1 / Req 10 / entry-point-facade (将来 spec)。
 
 #### Acceptance Criteria
 1. The Assignment Persistence Store shall not implement `IDisplayAssigner` 具象 / Camera アサイン本体ロジック (アサイン API は `display-assignment` spec の責務、本 spec は抽象経由でのみ呼び出す).
@@ -240,6 +262,23 @@ RuntimeDisplaySelector パッケージのアサイン情報永続化機能を実
   - `display-info-provider`: Req 2 (論理番号付与ルール), Req 5 (ホットプラグ追従 / 呼び出し毎の再列挙) を復元時の有効性検証 (Requirement 8) で利用する
 - **Downstream specs** (本 spec の完了を前提とする後続 spec):
   - `entry-point-facade`: 本 spec の Save / Load / Restore API を Facade MonoBehaviour 内部で呼び出し、Inspector 設定の自動復元フラグと JSON 保存先パス指定に束ねる
+  - `samples-and-docs`: 本 spec の Save / Load / Restore 利用ハンドラおよび README 上の FAQ (StreamingAssets 書き込み不可時の `persistentDataPath` 切替手順、手編集 JSON の CameraPath 書式) を提供する
+
+### Traceability Matrix (本 spec Requirement ↔ 親要求定義書 / 関連 spec)
+
+| 本 spec Req | 主な親要求 FR-ID / 節 | Upstream 依存 | Downstream 利用者 |
+| --- | --- | --- | --- |
+| Req 1 | FR-07 / FR-08 / 4.4 | package-foundation Req 2 / Req 3 / Req 7 / Req 10 | entry-point-facade (Facade 経由呼び出し) |
+| Req 2 | FR-07 / FR-08 / 6.5 (依存関係) | package-foundation Req 1.6 / Req 7.4 / D-2 / D-5 | samples-and-docs (手編集 JSON の仕様参照) |
+| Req 3 | FR-07 / FR-09 / 7 節 | package-foundation Req 7.2 | entry-point-facade (Inspector パス指定) / samples-and-docs (FAQ) |
+| Req 4 | FR-07 / FR-09 | package-foundation Req 7.6 | entry-point-facade (Save 成否の UI 通知) |
+| Req 5 | FR-08 | package-foundation Req 7.5 | entry-point-facade (Load 結果の UI 通知) |
+| Req 6 | FR-08 / FR-10 | display-assignment Req 2 / Req 3 / Req 6 | entry-point-facade (自動復元フラグと起動連携) |
+| Req 7 | FR-07 / FR-08 | display-assignment Req 9 / D-7 / package-foundation Req 7.3 | assignment の再現性 (samples-and-docs README 手編集ガイド) |
+| Req 8 | FR-01 / FR-02 / FR-08 | display-info-provider Req 1 / Req 2 / Req 5 / display-assignment Req 5 / D-1 | entry-point-facade (復元結果サマリ) |
+| Req 9 | FR-07 ノート / 8 節 | display-assignment Req 3 / Req 8 | 将来の RenderTexture 永続化要件 (v0.2.x+) |
+| Req 10 | 4.2 / 4.4 / 6.3 | package-foundation Req 10 / Req 12 | テストコード (EditMode 独立検証) |
+| Req 11 | 4.4 (レイヤ分担) | package-foundation Req 7 / display-assignment Req 1 / Req 12 / display-info-provider Req 10 | すべての関連 spec のレビュー観点 |
 
 ## Dig Summary
 
