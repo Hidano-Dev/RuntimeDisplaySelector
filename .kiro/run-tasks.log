@@ -12,3 +12,5 @@
 >>> Running: 8.3 (P) IDisplayAssigner Port を定義し ViewportRect 契約を固定する at 18:47:02
     Result: OK
 >>> Running: 8.4 (P) IAssignmentStore Port を定義し失敗時無例外契約を固定する at 18:51:02
+    Result: OK
+>>> Running: 9.1 README.md スケルトンを作成しインストール手順とライセンス節を配置する at 18:54:46
