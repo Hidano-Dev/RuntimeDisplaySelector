@@ -10,3 +10,5 @@
 >>> Running: 8.2 (P) ISpoutSenderStore Port を定義し KlakSpout 型漏れ禁止契約を固定する at 18:43:19
     Result: OK
 >>> Running: 8.3 (P) IDisplayAssigner Port を定義し ViewportRect 契約を固定する at 18:47:02
+    Result: OK
+>>> Running: 8.4 (P) IAssignmentStore Port を定義し失敗時無例外契約を固定する at 18:51:02
