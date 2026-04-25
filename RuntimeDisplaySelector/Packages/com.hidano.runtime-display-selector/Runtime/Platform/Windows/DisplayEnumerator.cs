@@ -18,6 +18,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
     {
         private const string EnumDisplayMonitorsFunctionName = "EnumDisplayMonitorsW";
         private const string GetMonitorInfoFunctionName = "GetMonitorInfoW";
+        private const string EnumDisplayDevicesFunctionName = "EnumDisplayDevicesW";
 
         private static readonly IUser32Bridge DefaultBridge = new Win32User32Bridge();
 
@@ -65,10 +66,32 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
                 return BuildFallbackDisplayInfo(logicalIndex);
             }
 
-            var name = string.IsNullOrEmpty(mi.szDevice)
-                ? FallbackName(logicalIndex)
-                : mi.szDevice;
+            var name = ResolveDisplayName(mi.szDevice, logicalIndex, logger, user32);
             return new DisplayInfo(logicalIndex, name, 0, 0);
+        }
+
+        // 4.4: Friendly Name (EnumDisplayDevicesW.DeviceString) → Device Name (szDevice)
+        // → 代替文字列 ("Display {index}") のフォールバック順で Name を解決する純関数。
+        // EnumDisplayDevicesW 失敗かつ szDevice も空の場合のみ "Display {index}" 経路を採用し、
+        // EnumDisplayDevicesW のエラーログを 1 回出力する (Req 3.5 / 3.6 / 7.3)。
+        private static string ResolveDisplayName(
+            string szDevice,
+            int logicalIndex,
+            RateLimitedLogger logger,
+            IUser32Bridge user32)
+        {
+            var dd = new DisplayDeviceW { cb = (uint)Marshal.SizeOf<DisplayDeviceW>() };
+            if (user32.EnumDisplayDevices(szDevice, 0, ref dd, 0)
+                && !string.IsNullOrEmpty(dd.DeviceString))
+            {
+                return dd.DeviceString;
+            }
+            if (!string.IsNullOrEmpty(szDevice))
+            {
+                return szDevice;
+            }
+            logger.LogErrorOnce(EnumDisplayDevicesFunctionName, user32.GetLastWin32Error());
+            return FallbackName(logicalIndex);
         }
 
         private static DisplayInfo BuildFallbackDisplayInfo(int logicalIndex)

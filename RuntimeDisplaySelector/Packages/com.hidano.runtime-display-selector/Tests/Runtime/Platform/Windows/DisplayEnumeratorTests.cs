@@ -144,6 +144,120 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
         }
 
         [Test]
+        public void Enumerate_WhenEnumDisplayDevicesSucceedsWithFriendlyName_UsesFriendlyName()
+        {
+            const string FriendlyName = "Generic PnP Monitor";
+            var bridge = new FriendlyNameBridge(
+                monitorCount: 1,
+                friendlyNameByDevice: new System.Collections.Generic.Dictionary<string, string>
+                {
+                    [@"\\.\DISPLAY1"] = FriendlyName,
+                });
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(
+                result[0].Name,
+                Is.EqualTo(FriendlyName),
+                "When EnumDisplayDevicesW succeeds and DeviceString is non-empty, that Friendly Name must be used.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WhenEnumDisplayDevicesFails_FallsBackToSzDevice()
+        {
+            var bridge = new FriendlyNameBridge(
+                monitorCount: 1,
+                friendlyNameByDevice: new System.Collections.Generic.Dictionary<string, string>(),
+                enumDisplayDevicesSucceeds: false);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(
+                result[0].Name,
+                Is.EqualTo(@"\\.\DISPLAY1"),
+                "When EnumDisplayDevicesW fails, Name must fall back to MONITORINFOEXW.szDevice.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WhenDeviceStringIsEmpty_FallsBackToSzDevice()
+        {
+            var bridge = new FriendlyNameBridge(
+                monitorCount: 1,
+                friendlyNameByDevice: new System.Collections.Generic.Dictionary<string, string>
+                {
+                    [@"\\.\DISPLAY1"] = string.Empty,
+                });
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(
+                result[0].Name,
+                Is.EqualTo(@"\\.\DISPLAY1"),
+                "When DeviceString is empty, Name must fall back to MONITORINFOEXW.szDevice.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WhenSzDeviceIsAlsoEmpty_UsesDisplayIndexFallbackAndLogsErrorOnce()
+        {
+            const int FakeLastError = 4321;
+            LogAssert.Expect(
+                LogType.Error,
+                new Regex(@"\[RuntimeDisplaySelector\] EnumDisplayDevicesW failed with GetLastError=" + FakeLastError));
+
+            var bridge = new EmptyDeviceBridge(monitorCount: 2, lastError: FakeLastError);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(2));
+
+            Assert.That(result[0].Name, Is.EqualTo("Display 0"));
+            Assert.That(result[0].Name, Is.Not.Empty);
+            Assert.That(result[0].Name, Is.Not.Null);
+
+            Assert.That(result[1].Name, Is.EqualTo("Display 1"));
+            Assert.That(result[1].Name, Is.Not.Empty);
+            Assert.That(result[1].Name, Is.Not.Null);
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WithNonAsciiFriendlyName_PreservesUtf16Characters()
+        {
+            const string JapaneseName = "デル U2720Q モニター";
+            var bridge = new FriendlyNameBridge(
+                monitorCount: 1,
+                friendlyNameByDevice: new System.Collections.Generic.Dictionary<string, string>
+                {
+                    [@"\\.\DISPLAY1"] = JapaneseName,
+                });
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(
+                result[0].Name,
+                Is.EqualTo(JapaneseName),
+                "Non-ASCII (Japanese) Friendly Name must be preserved without mojibake.");
+            Assert.That(
+                result[0].Name.Length,
+                Is.EqualTo(JapaneseName.Length),
+                "UTF-16 string length must match exactly to ensure no truncation or re-encoding occurred.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
         public void Enumerate_WhenGetMonitorInfoFails_BuildsFallbackDisplayInfoAndContinues()
         {
             const int FakeLastError = 5678;
@@ -193,6 +307,11 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 return true;
             }
 
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                return false;
+            }
+
             public int GetLastWin32Error()
             {
                 return _lastError;
@@ -225,6 +344,11 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             {
                 lpmi.szDevice = @"\\.\DISPLAY" + hMonitor.ToInt64().ToString();
                 return true;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                return false;
             }
 
             public int GetLastWin32Error()
@@ -266,9 +390,111 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 return true;
             }
 
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                return false;
+            }
+
             public int GetLastWin32Error()
             {
                 return 0;
+            }
+        }
+
+        private sealed class FriendlyNameBridge : IUser32Bridge
+        {
+            private readonly int _monitorCount;
+            private readonly System.Collections.Generic.Dictionary<string, string> _friendlyNameByDevice;
+            private readonly bool _enumDisplayDevicesSucceeds;
+
+            public FriendlyNameBridge(
+                int monitorCount,
+                System.Collections.Generic.Dictionary<string, string> friendlyNameByDevice,
+                bool enumDisplayDevicesSucceeds = true)
+            {
+                _monitorCount = monitorCount;
+                _friendlyNameByDevice = friendlyNameByDevice;
+                _enumDisplayDevicesSucceeds = enumDisplayDevicesSucceeds;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                var rect = default(RectStruct);
+                for (var i = 0; i < _monitorCount; i++)
+                {
+                    if (!lpfnEnum(new IntPtr(i + 1), IntPtr.Zero, ref rect, IntPtr.Zero))
+                    {
+                        return true;
+                    }
+                }
+                return true;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                lpmi.szDevice = @"\\.\DISPLAY" + hMonitor.ToInt64().ToString();
+                return true;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                if (!_enumDisplayDevicesSucceeds)
+                {
+                    return false;
+                }
+                if (_friendlyNameByDevice.TryGetValue(lpDevice ?? string.Empty, out var name))
+                {
+                    lpDisplayDevice.DeviceString = name;
+                    return true;
+                }
+                lpDisplayDevice.DeviceString = string.Empty;
+                return true;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return 0;
+            }
+        }
+
+        private sealed class EmptyDeviceBridge : IUser32Bridge
+        {
+            private readonly int _monitorCount;
+            private readonly int _lastError;
+
+            public EmptyDeviceBridge(int monitorCount, int lastError)
+            {
+                _monitorCount = monitorCount;
+                _lastError = lastError;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                var rect = default(RectStruct);
+                for (var i = 0; i < _monitorCount; i++)
+                {
+                    if (!lpfnEnum(new IntPtr(i + 1), IntPtr.Zero, ref rect, IntPtr.Zero))
+                    {
+                        return true;
+                    }
+                }
+                return true;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                lpmi.szDevice = string.Empty;
+                return true;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                return false;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return _lastError;
             }
         }
 
@@ -297,6 +523,11 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             }
 
             public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                return false;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
             {
                 return false;
             }

@@ -23,6 +23,13 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi);
 
         /// <summary>
+        /// <c>EnumDisplayDevicesW</c> を呼び出し、指定デバイスパスの <see cref="DisplayDeviceW"/> を取得する。
+        /// 呼び出し前に <c>cb</c> が <c>Marshal.SizeOf&lt;DisplayDeviceW&gt;()</c> で初期化された構造体を渡す前提で、
+        /// 戻り値は API の成否 (<c>BOOL</c>) を表す。
+        /// </summary>
+        bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags);
+
+        /// <summary>
         /// 直前の Win32 失敗に対する <c>Marshal.GetLastWin32Error()</c> を返す。
         /// </summary>
         int GetLastWin32Error();
