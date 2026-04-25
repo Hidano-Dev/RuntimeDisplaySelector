@@ -148,3 +148,5 @@
 >>> Running: 1.2 注入用モック IDisplayInfoProvider / ISpoutSenderStore をテストアセンブリに用意する at 08:24:27
     Result: OK
 >>> Running: 2.1 (P) InvalidDisplayIndexException を Runtime 公開型として導入する at 08:33:55
+    Result: OK
+>>> Running: 2.2 (P) DestroyedUnityObjectException を Runtime 公開型として導入する at 08:38:13
