@@ -14,10 +14,45 @@ namespace Hidano.RuntimeDisplaySelector
     /// Newtonsoft.Json をバックエンドとする <see cref="IAssignmentStore"/> 具象実装 (assignment-persistence Req 1.1)。
     /// Save / Load / Restore の 3 つの API を一箇所にカプセル化する。
     /// </summary>
+    /// <remarks>
+    /// <para>
+    /// 既定保存先 <see cref="Application.streamingAssetsPath"/> 配下の <see cref="DefaultFileName"/>
+    /// は親要求定義書 FR-09 / 7 節で警告されている通り、インストール先 (例: Windows の
+    /// <c>Program Files</c> 配下にインストールされたスタンドアロンビルド) によっては
+    /// 書き込み不可となる場合がある (assignment-persistence Req 3.6)。書き込み不可環境では
+    /// Save / Load / Restore の <c>filePath</c> 引数に <see cref="Application.persistentDataPath"/>
+    /// 配下の絶対パスを指定して切り替えることを推奨する。
+    /// </para>
+    /// <para>
+    /// v0.1.0 では Camera アサインのみを保存・復元の対象とし、RenderTexture アサインは
+    /// 親要求定義書 FR-07 ノートおよび 8 節 (初版 0.1.0 提供範囲) に従い out of scope である
+    /// (assignment-persistence Req 9.1 / 9.4)。RenderTexture の永続化は将来のマイナーバージョン
+    /// (v0.2.x 以降) で対応予定であり、本クラスの API シグネチャは将来的に互換を維持したまま
+    /// 拡張される計画である。
+    /// </para>
+    /// <para>
+    /// 自動復元 / 手動復元のモード切替や起動タイミング制御は <c>entry-point-facade</c> spec の
+    /// 責務であり、本クラスは Restore / Load の同期 API を提供するのみの責務分離となっている
+    /// (assignment-persistence Req 6.2 / 6.7 / 11.3)。
+    /// </para>
+    /// </remarks>
     public sealed class JsonAssignmentStore : IAssignmentStore
     {
+        /// <summary>
+        /// 既定保存先ファイル名 (<see cref="Application.streamingAssetsPath"/> 配下に配置される)
+        /// (assignment-persistence Req 3.1)。Save / Load / Restore の <c>filePath</c> 引数に
+        /// <c>null</c> を渡した場合に <see cref="Application.streamingAssetsPath"/> と結合して
+        /// 既定ターゲットを構築する。
+        /// </summary>
         public const string DefaultFileName = "runtime-display-selector.json";
 
+        /// <summary>
+        /// 本実装が対応する JSON スキーマのバージョン番号 (現行は <c>1</c> 固定)。
+        /// Save 時はこの値を <c>Version</c> フィールドに書き出し、Load 時は <c>Version != 1</c>
+        /// のドキュメントをスキーマ非互換ガードとして拒否し空コレクションを返す
+        /// (assignment-persistence Req 2.6 / 11.7)。マイグレーション機構は本 spec の対象外であり、
+        /// 将来要件として別 spec で扱う。
+        /// </summary>
         public const int CurrentSchemaVersion = 1;
 
         private static readonly UTF8Encoding Utf8NoBom =
@@ -63,13 +98,19 @@ namespace Hidano.RuntimeDisplaySelector
         /// 保存先ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/> 配下の
         /// <see cref="DefaultFileName"/> を既定ターゲットとする (Req 3.1 / 3.2)。空文字は契約違反として
         /// <see cref="ArgumentException"/> を投げる。
+        /// 既定ターゲット (<see cref="Application.streamingAssetsPath"/> 配下) はインストール先によって
+        /// 書き込み不可となる場合があるため (親要求定義書 FR-09 / 7 節、Req 3.6)、書き込み不可環境では
+        /// 本引数に <see cref="Application.persistentDataPath"/> 配下の絶対パスを指定して切り替える運用を
+        /// 推奨する。本実装は path override に追加のディレクトリ制限を課さない (Req 3.4)。
         /// </param>
         /// <returns>
         /// 書き込み成功時 <c>true</c>。<see cref="IOException"/> / <see cref="UnauthorizedAccessException"/>
         /// / <see cref="SecurityException"/> / <see cref="PathTooLongException"/>
         /// / <see cref="DirectoryNotFoundException"/> 等の I/O 系例外が発生した場合は
         /// 例外を呼び出し元へ伝播させず、<see cref="Debug.LogError(object)"/> を 1 回出力した上で
-        /// <c>false</c> を返す (Req 4.2 / 4.3 / 4.7)。一時ファイル <c>{filePath}.tmp</c> は best-effort で
+        /// <c>false</c> を返す (Req 4.2 / 4.3 / 4.7)。失敗通知は戻り値 <c>false</c> + <c>LogError</c> の
+        /// 組み合わせのみで行い、契約違反 (<see cref="ArgumentNullException"/> / <see cref="ArgumentException"/>)
+        /// 以外の例外を呼び出し元へ伝播させない。一時ファイル <c>{filePath}.tmp</c> は best-effort で
         /// 削除し、既存ファイルがある状況で原子的リネームの直前に失敗しても既存ファイルは元の内容を保持する
         /// (Req 4.6)。
         /// </returns>
@@ -78,6 +119,8 @@ namespace Hidano.RuntimeDisplaySelector
         /// <c>null</c> のレコード (RenderTexture アサイン相当) は JSON 出力から除外され、
         /// 除外件数が 1 件以上のときは <see cref="Debug.LogWarning(object)"/> を 1 回だけ出力する
         /// (Req 9.1 / 9.2)。除外 0 件のときは警告を出さない。
+        /// RenderTexture アサインの永続化は v0.1.0 では out of scope であり、将来のマイナー
+        /// バージョン (v0.2.x 以降) で対応予定である (Req 9.4)。
         /// </remarks>
         public bool Save(IReadOnlyList<AssignmentRecord> records, string filePath = null)
         {
@@ -150,6 +193,10 @@ namespace Hidano.RuntimeDisplaySelector
         /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
         /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする (Req 3.1 / 3.2)。空文字は契約違反として
         /// <see cref="ArgumentException"/> を投げる (Req 5.5 と整合する fail-fast)。
+        /// 既定ターゲット (<see cref="Application.streamingAssetsPath"/> 配下) はインストール先によって
+        /// 読み取り不可となる場合があるため (親要求定義書 FR-09 / 7 節、Req 3.6)、Save と対になる形で
+        /// 本引数に <see cref="Application.persistentDataPath"/> 配下の絶対パスを指定して切り替える運用を
+        /// 推奨する。
         /// </param>
         /// <returns>
         /// 正常経路では JSON の <c>Records</c> 配列を <see cref="IReadOnlyList{T}"/> として返す (Req 5.6)。
@@ -160,7 +207,8 @@ namespace Hidano.RuntimeDisplaySelector
         /// <see cref="Debug.LogError(object)"/> + 空リスト (Req 5.3) を返し、いずれの非例外経路でも
         /// 例外は呼び出し元へ伝播させない (Req 5.4)。<c>Version</c> 欠落または <c>Version != 1</c> の場合は
         /// スキーマ非互換ガードとして <see cref="Debug.LogWarning(object)"/> + 空リストを返す (Req 2.6)。
-        /// 戻り値は常に非 <c>null</c> である (Req 5.7)。
+        /// 失敗時の戻り値は常に非 <c>null</c> の空コレクションであり (Req 5.7)、呼び出し側は
+        /// <c>null</c> ハンドリングを行う必要がない。
         /// </returns>
         public IReadOnlyList<AssignmentRecord> Load(string filePath = null)
         {
@@ -236,6 +284,10 @@ namespace Hidano.RuntimeDisplaySelector
         /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
         /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする。空文字は契約違反として
         /// <see cref="ArgumentException"/> を投げる (Req 5.5 と整合する fail-fast)。
+        /// 既定ターゲット (<see cref="Application.streamingAssetsPath"/> 配下) はインストール先によって
+        /// 読み取り不可となる場合があるため (親要求定義書 FR-09 / 7 節、Req 3.6)、Save と対になる形で
+        /// 本引数に <see cref="Application.persistentDataPath"/> 配下の絶対パスを指定して切り替える運用を
+        /// 推奨する。
         /// </param>
         /// <returns>
         /// 復元結果のサマリ <see cref="RestoreResult"/> (Req 6.5)。
@@ -279,6 +331,19 @@ namespace Hidano.RuntimeDisplaySelector
         /// <para>
         /// 例外的に <see cref="IDisplayInfoProvider.GetDisplays"/> が伝播させた例外は catch せず
         /// 呼び出し元へ再 throw される (Req 8.5 下位層例外隠蔽の禁止)。
+        /// </para>
+        /// <para>
+        /// 自動復元 / 手動復元 のモード切替および起動タイミング制御 (シーンロード後に発火する等の
+        /// Unity ライフサイクル統合) は本クラスの責務ではなく、<c>entry-point-facade</c> spec が設計する
+        /// 起動フラグおよび Facade MonoBehaviour 側で制御される (assignment-persistence Req 6.2 / 6.7 /
+        /// 11.2 / 11.3)。本クラスは Restore の同期 API を提供する責務のみを持ち、フラグの所有 / 評価や
+        /// 起動順序の決定は行わない。
+        /// </para>
+        /// <para>
+        /// v0.1.0 では Camera アサインのみが復元対象であり、<see cref="AssignmentRecord.CameraPath"/>
+        /// が空 / <c>null</c> のレコード (RenderTexture アサイン相当) はスキップされる
+        /// (Req 9.1 / 9.3)。RenderTexture アサインの復元は将来のマイナーバージョン (v0.2.x 以降)
+        /// で対応予定である (Req 9.4)。
         /// </para>
         /// </remarks>
         public RestoreResult Restore(string filePath = null)

@@ -164,7 +164,7 @@
 
 ## 5. Integration: XML ドキュメントと責務境界の明示
 
-- [ ] 5.1 `JsonAssignmentStore` の公開メンバに XML ドキュメントコメントを付け、契約と運用ガイダンスを記述する
+- [x] 5.1 `JsonAssignmentStore` の公開メンバに XML ドキュメントコメントを付け、契約と運用ガイダンスを記述する
   - `StreamingAssets` 書き込み不可時に `Application.persistentDataPath` へ切り替える運用を Save / Load / Restore の XML コメントに明記する (FR-09)
   - Load の失敗時戻り値は常に非 null の空コレクションである旨、Save は `false` + `LogError` で失敗通知する旨をメンバ XML コメントに記述する
   - 自動復元 / 手動復元モードの切替制御は `entry-point-facade` spec が担い、Store 側は復元の実行責務のみを持つことを Restore XML コメントに記述する
