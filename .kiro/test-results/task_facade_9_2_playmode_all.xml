@@ -1,0 +1,1296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="154" result="Passed" total="154" passed="154" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.7114511">
+  <test-suite type="TestSuite" id="1202" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="154" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.711451" total="154" passed="154" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1031" name="Hidano.RuntimeDisplaySelector.Facade.PlayModeTests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.PlayModeTests.dll" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.106481" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39880" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1032" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.105906" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1033" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.105619" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1034" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.105348" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1035" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.104934" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="RuntimeDisplaySelectorCurrentPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.037805" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="Current_AfterAwakeInPlayMode_PointsToFacade_ThenNullAfterDestroy" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests.Current_AfterAwakeInPlayMode_PointsToFacade_ThenNullAfterDestroy" methodname="Current_AfterAwakeInPlayMode_PointsToFacade_ThenNullAfterDestroy" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" seed="708716667" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.017060" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1003" name="Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests.Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake" methodname="Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" seed="980939688" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.007204" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1004" name="Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests.Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged" methodname="Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" seed="1352484183" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005021" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1005" name="RuntimeDisplaySelectorDuplicateInstancePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.020429" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1006" name="DestroyNewInstance_OnDifferentGameObject_DestroysSecondAndKeepsFirstCurrent" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.DestroyNewInstance_OnDifferentGameObject_DestroysSecondAndKeepsFirstCurrent" methodname="DestroyNewInstance_OnDifferentGameObject_DestroysSecondAndKeepsFirstCurrent" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="826172744" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004763" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1007" name="DestroyNewInstance_OnSameGameObject_DestroysGameObjectAndLogsWarning" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.DestroyNewInstance_OnSameGameObject_DestroysGameObjectAndLogsWarning" methodname="DestroyNewInstance_OnSameGameObject_DestroysGameObjectAndLogsWarning" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="1146471563" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004481" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'SameGo' を破棄します。既存 Current は GameObject 'SameGo' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1010" name="IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath" methodname="IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="1180832759" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005207" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'First' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:330)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath>d__7:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorDuplicateInstancePlayModeTests.cs:219)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1008" name="ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent" methodname="ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="1217092531" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002399" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'First' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:330)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent>d__5:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorDuplicateInstancePlayModeTests.cs:146)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1009" name="ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent" methodname="ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="764681189" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002208" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'SameGo' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:330)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent>d__6:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorDuplicateInstancePlayModeTests.cs:186)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1011" name="RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.010542" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1013" name="AccessorReturnTypes_AreAbstract_NotConcrete" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.AccessorReturnTypes_AreAbstract_NotConcrete" methodname="AccessorReturnTypes_AreAbstract_NotConcrete" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="1605795603" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003676" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="DefaultFactories_AfterAwake_PopulateAllFourAccessorsWithConcretes" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.DefaultFactories_AfterAwake_PopulateAllFourAccessorsWithConcretes" methodname="DefaultFactories_AfterAwake_PopulateAllFourAccessorsWithConcretes" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="925917175" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002680" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1015" name="DefaultSenderStore_UsesSenderNamingPolicyDefault_WhenInspectorPolicyIsNull" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.DefaultSenderStore_UsesSenderNamingPolicyDefault_WhenInspectorPolicyIsNull" methodname="DefaultSenderStore_UsesSenderNamingPolicyDefault_WhenInspectorPolicyIsNull" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="1490576226" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001678" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1014" name="FactoryReturnTypes_AreAbstract_NotConcrete" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.FactoryReturnTypes_AreAbstract_NotConcrete" methodname="FactoryReturnTypes_AreAbstract_NotConcrete" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="1512113757" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001308" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1016" name="RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005929" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1017" name="DuplicateDetection_DestroyNewInstance_LogsWarningViaInjectedLogger" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests.DuplicateDetection_DestroyNewInstance_LogsWarningViaInjectedLogger" methodname="DuplicateDetection_DestroyNewInstance_LogsWarningViaInjectedLogger" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" runstate="Runnable" seed="791269960" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005166" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1018" name="RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005471" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1019" name="Disable_ThenEnable_PreservesDownstreamReferences" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests.Disable_ThenEnable_PreservesDownstreamReferences" methodname="Disable_ThenEnable_PreservesDownstreamReferences" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests" runstate="Runnable" seed="680441270" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002429" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1020" name="GameObjectSetActiveFalseThenTrue_PreservesDownstreamReferences" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests.GameObjectSetActiveFalseThenTrue_PreservesDownstreamReferences" methodname="GameObjectSetActiveFalseThenTrue_PreservesDownstreamReferences" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorOnDisableNoDisposePlayModeTests" runstate="Runnable" seed="1425567955" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002203" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1021" name="RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.016025" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1022" name="PersistAcrossScenes_False_DoesNotMoveGameObjectToDontDestroyOnLoadScene" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_False_DoesNotMoveGameObjectToDontDestroyOnLoadScene" methodname="PersistAcrossScenes_False_DoesNotMoveGameObjectToDontDestroyOnLoadScene" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="1624077398" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002035" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1023" name="PersistAcrossScenes_True_MovesGameObjectToDontDestroyOnLoadScene" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_MovesGameObjectToDontDestroyOnLoadScene" methodname="PersistAcrossScenes_True_MovesGameObjectToDontDestroyOnLoadScene" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="977303949" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001534" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1025" name="PersistAcrossScenes_True_NewFacadeAfterPersisted_TriggersDuplicateDetection" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_NewFacadeAfterPersisted_TriggersDuplicateDetection" methodname="PersistAcrossScenes_True_NewFacadeAfterPersisted_TriggersDuplicateDetection" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="401289531" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004429" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'NewSceneFacade' を破棄します。既存 Current は GameObject 'PersistedFirst' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1026" name="PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting" methodname="PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="761810879" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002447" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'PersistedFirst' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:330)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting>d__8:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.cs:205)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1024" name="PersistAcrossScenes_True_OnDuplicateDestroyedSide_DoesNotCallDontDestroyOnLoad" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_OnDuplicateDestroyedSide_DoesNotCallDontDestroyOnLoad" methodname="PersistAcrossScenes_True_OnDuplicateDestroyedSide_DoesNotCallDontDestroyOnLoad" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="2061301114" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004292" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1027" name="RuntimeDisplaySelectorPrefabDefaultsPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.007079" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1030" name="InstantiatedPrefab_HoldsAllInspectorDefaults_PerRequirement10" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests.InstantiatedPrefab_HoldsAllInspectorDefaults_PerRequirement10" methodname="InstantiatedPrefab_HoldsAllInspectorDefaults_PerRequirement10" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests" runstate="Runnable" seed="1490706625" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003592" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+]]></output>
+                </test-case>
+                <test-case id="1029" name="PrefabAsset_HoldsSerializedDefaults_PerRequirement10_WithoutInstantiate" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests.PrefabAsset_HoldsSerializedDefaults_PerRequirement10_WithoutInstantiate" methodname="PrefabAsset_HoldsSerializedDefaults_PerRequirement10_WithoutInstantiate" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests" runstate="Runnable" seed="1568167189" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001343" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="PrefabAsset_IsLoadable_FromExpectedPackagePath" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests.PrefabAsset_IsLoadable_FromExpectedPackagePath" methodname="PrefabAsset_IsLoadable_FromExpectedPackagePath" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPrefabDefaultsPlayModeTests" runstate="Runnable" seed="1409875454" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001122" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1041" name="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.090178" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39880" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1042" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.089829" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1043" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.089540" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1044" name="Persistence" fullname="Hidano.RuntimeDisplaySelector.Persistence" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.089247" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1045" name="PlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.088944" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1036" name="JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.088576" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1037" name="ResolveCameraByPath_AdditiveScenes_ResolveOnlyTargetSceneCamera" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_AdditiveScenes_ResolveOnlyTargetSceneCamera" methodname="ResolveCameraByPath_AdditiveScenes_ResolveOnlyTargetSceneCamera" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="1802927838" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.010044" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1038" name="ResolveCameraByPath_DontDestroyOnLoadPath_ResolvesMovedCamera" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_DontDestroyOnLoadPath_ResolvesMovedCamera" methodname="ResolveCameraByPath_DontDestroyOnLoadPath_ResolvesMovedCamera" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="1525421289" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002454" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1040" name="ResolveCameraByPath_NonExistent_NullAndRestoreSkippedCountIncrements" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_NonExistent_NullAndRestoreSkippedCountIncrements" methodname="ResolveCameraByPath_NonExistent_NullAndRestoreSkippedCountIncrements" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="1746864884" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.071814" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Skipped restore for CameraPath 'RDS_Missing_6_2_Root/RDS_Missing_6_2_Cam'. No matching Camera was found in the currently loaded scenes (Req 7.6).
+[JsonAssignmentStore] Skipped restore for CameraPath 'RDS_Missing_6_2_Root/RDS_Missing_6_2_Cam'. No matching Camera was found in the currently loaded scenes (Req 7.6).
+]]></output>
+                </test-case>
+                <test-case id="1039" name="ResolveCameraByPath_SiblingIndex_DeterministicallySelectsCamera" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_SiblingIndex_DeterministicallySelectsCamera" methodname="ResolveCameraByPath_SiblingIndex_DeterministicallySelectsCamera" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="697177341" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002877" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1194" name="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.dll" runstate="Runnable" testcasecount="127" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.508776" total="127" passed="127" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="39880" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1195" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="127" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.508450" total="127" passed="127" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1196" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="127" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.508084" total="127" passed="127" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1197" name="SpoutSenderIntegration" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration" runstate="Runnable" testcasecount="127" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.507781" total="127" passed="127" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1198" name="Tests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests" runstate="Runnable" testcasecount="127" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.507246" total="127" passed="127" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1046" name="DependencyDistributionConsistencyTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004201" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1047" name="PackageJson_DeclaresKlakSpoutDependencyAtRequiredVersionOrHigher" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests.PackageJson_DeclaresKlakSpoutDependencyAtRequiredVersionOrHigher" methodname="PackageJson_DeclaresKlakSpoutDependencyAtRequiredVersionOrHigher" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests" runstate="Runnable" seed="1983649626" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002022" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="PackageJson_DoesNotDoubleDeclareKlakSpoutDependency" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests.PackageJson_DoesNotDoubleDeclareKlakSpoutDependency" methodname="PackageJson_DoesNotDoubleDeclareKlakSpoutDependency" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests" runstate="Runnable" seed="1978311970" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000378" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="PackageReadme_ReferencesKeijiroScopedRegistry" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests.PackageReadme_ReferencesKeijiroScopedRegistry" methodname="PackageReadme_ReferencesKeijiroScopedRegistry" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.DependencyDistributionConsistencyTests" runstate="Runnable" seed="851201588" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000459" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1050" name="EditorStandaloneEquivalenceTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.024574" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1052" name="IntegrationSources_DoNotBranchOnUnityEditorSymbol" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests.IntegrationSources_DoNotBranchOnUnityEditorSymbol" methodname="IntegrationSources_DoNotBranchOnUnityEditorSymbol" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests" runstate="Runnable" seed="1618597504" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1053" name="IntegrationSources_DoNotImportUnityEditorNamespace" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests.IntegrationSources_DoNotImportUnityEditorNamespace" methodname="IntegrationSources_DoNotImportUnityEditorNamespace" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests" runstate="Runnable" seed="1488918857" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.010943" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="PlayModeEndDisposalEquivalence_LeavesNoResidualNamedGameObjects" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests.PlayModeEndDisposalEquivalence_LeavesNoResidualNamedGameObjects" methodname="PlayModeEndDisposalEquivalence_LeavesNoResidualNamedGameObjects" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.EditorStandaloneEquivalenceTests" runstate="Runnable" seed="33443959" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.007271" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1054" name="KlakSpoutAbstractionBoundaryTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.006904" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1063" name="BoundaryTypes_BaseTypeChain_DoesNotIncludeKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_BaseTypeChain_DoesNotIncludeKlakSpoutTypes" methodname="BoundaryTypes_BaseTypeChain_DoesNotIncludeKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="939092906" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000349" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1062" name="BoundaryTypes_ImplementedInterfaces_DoNotIncludeKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_ImplementedInterfaces_DoNotIncludeKlakSpoutTypes" methodname="BoundaryTypes_ImplementedInterfaces_DoNotIncludeKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1914398599" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000184" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1056" name="BoundaryTypes_PublicConstructors_DoNotReferenceKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_PublicConstructors_DoNotReferenceKlakSpoutTypes" methodname="BoundaryTypes_PublicConstructors_DoNotReferenceKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1086504689" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000248" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1060" name="BoundaryTypes_PublicEvents_DoNotReferenceKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_PublicEvents_DoNotReferenceKlakSpoutTypes" methodname="BoundaryTypes_PublicEvents_DoNotReferenceKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1323046059" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000935" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="BoundaryTypes_PublicFields_DoNotReferenceKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_PublicFields_DoNotReferenceKlakSpoutTypes" methodname="BoundaryTypes_PublicFields_DoNotReferenceKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1903519983" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000173" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1057" name="BoundaryTypes_PublicMethods_DoNotReferenceKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_PublicMethods_DoNotReferenceKlakSpoutTypes" methodname="BoundaryTypes_PublicMethods_DoNotReferenceKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1229444303" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000342" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1061" name="BoundaryTypes_PublicNestedTypes_DoNotReferenceKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_PublicNestedTypes_DoNotReferenceKlakSpoutTypes" methodname="BoundaryTypes_PublicNestedTypes_DoNotReferenceKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="626994274" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000459" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1058" name="BoundaryTypes_PublicProperties_DoNotReferenceKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_PublicProperties_DoNotReferenceKlakSpoutTypes" methodname="BoundaryTypes_PublicProperties_DoNotReferenceKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1566416038" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000198" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1055" name="BoundaryTypes_TypeIdentities_AreNotInKlakSpoutNamespace" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.BoundaryTypes_TypeIdentities_AreNotInKlakSpoutNamespace" methodname="BoundaryTypes_TypeIdentities_AreNotInKlakSpoutNamespace" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1154219939" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000166" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1066" name="KlakSpoutSenderStore_DoesNotAdd_PublicInstanceMethods_BeyondISpoutSenderStoreAndIDisposable" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.KlakSpoutSenderStore_DoesNotAdd_PublicInstanceMethods_BeyondISpoutSenderStoreAndIDisposable" methodname="KlakSpoutSenderStore_DoesNotAdd_PublicInstanceMethods_BeyondISpoutSenderStoreAndIDisposable" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1228674820" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000500" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1064" name="RuntimeAssembly_DoesNotExposeAdditionalSpoutPublicTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.RuntimeAssembly_DoesNotExposeAdditionalSpoutPublicTypes" methodname="RuntimeAssembly_DoesNotExposeAdditionalSpoutPublicTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="14732310" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000971" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1065" name="RuntimeAssembly_DoesNotExposeKlakSpoutTypesAtAll" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests.RuntimeAssembly_DoesNotExposeKlakSpoutTypesAtAll" methodname="RuntimeAssembly_DoesNotExposeKlakSpoutTypesAtAll" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutAbstractionBoundaryTests" runstate="Runnable" seed="1996350482" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000230" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1067" name="KlakSpoutSenderHostPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.012848" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1069" name="CreateHost_AttachesExactlyOneKlakSpoutSenderComponent" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests.CreateHost_AttachesExactlyOneKlakSpoutSenderComponent" methodname="CreateHost_AttachesExactlyOneKlakSpoutSenderComponent" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" seed="548210522" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003449" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="CreateHost_NamesGameObjectByDisplayIndexConvention" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests.CreateHost_NamesGameObjectByDisplayIndexConvention" methodname="CreateHost_NamesGameObjectByDisplayIndexConvention" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" seed="1973431176" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001433" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1071" name="CreateHost_NamingConventionIsApplied_ForMultipleDisplayIndices" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests.CreateHost_NamingConventionIsApplied_ForMultipleDisplayIndices" methodname="CreateHost_NamingConventionIsApplied_ForMultipleDisplayIndices" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" seed="2147134688" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001551" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1068" name="CreateHost_PlacesGameObjectInDontDestroyOnLoadScene" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests.CreateHost_PlacesGameObjectInDontDestroyOnLoadScene" methodname="CreateHost_PlacesGameObjectInDontDestroyOnLoadScene" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" seed="1763541365" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001537" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1073" name="IsAlive_ReturnsFalse_AfterInternalGameObjectIsDestroyed" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests.IsAlive_ReturnsFalse_AfterInternalGameObjectIsDestroyed" methodname="IsAlive_ReturnsFalse_AfterInternalGameObjectIsDestroyed" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" seed="1660847171" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001862" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1072" name="IsAlive_ReturnsTrue_WhenInternalGameObjectIsAlive" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests.IsAlive_ReturnsTrue_WhenInternalGameObjectIsAlive" methodname="IsAlive_ReturnsTrue_WhenInternalGameObjectIsAlive" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderHostPlayModeTests" runstate="Runnable" seed="1132703813" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001398" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1074" name="KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.015803" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1079" name="AssignCamera_AfterFailure_NextSuccessfulAssignReplacesCleanly" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests.AssignCamera_AfterFailure_NextSuccessfulAssignReplacesCleanly" methodname="AssignCamera_AfterFailure_NextSuccessfulAssignReplacesCleanly" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" runstate="Runnable" seed="1385250947" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004245" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 4 (sender name: 'RuntimeDisplaySelector_Display_4'): InvalidOperationException: simulated first-call failure
+]]></output>
+                </test-case>
+                <test-case id="1076" name="AssignCamera_HostFactoryThrows_DoesNotRegisterSlot" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests.AssignCamera_HostFactoryThrows_DoesNotRegisterSlot" methodname="AssignCamera_HostFactoryThrows_DoesNotRegisterSlot" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" runstate="Runnable" seed="334423834" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002120" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 1 (sender name: 'RuntimeDisplaySelector_Display_1'): InvalidOperationException: simulated KlakSpout failure (no slot)
+]]></output>
+                </test-case>
+                <test-case id="1077" name="AssignCamera_HostFactoryThrows_LogsErrorExactlyOnce" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests.AssignCamera_HostFactoryThrows_LogsErrorExactlyOnce" methodname="AssignCamera_HostFactoryThrows_LogsErrorExactlyOnce" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" runstate="Runnable" seed="1652338643" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003466" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 2 (sender name: 'RuntimeDisplaySelector_Display_2'): InvalidOperationException: simulated KlakSpout failure (single log)
+]]></output>
+                </test-case>
+                <test-case id="1075" name="AssignCamera_HostFactoryThrows_ThrowsSpoutSenderCreationException_WithInnerException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests.AssignCamera_HostFactoryThrows_ThrowsSpoutSenderCreationException_WithInnerException" methodname="AssignCamera_HostFactoryThrows_ThrowsSpoutSenderCreationException_WithInnerException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" runstate="Runnable" seed="636520973" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002188" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 0 (sender name: 'RuntimeDisplaySelector_Display_0'): InvalidOperationException: simulated KlakSpout failure (factory throws)
+]]></output>
+                </test-case>
+                <test-case id="1078" name="AssignCamera_HostMissingSender_DestroysGameObject_AndPropagatesAsCreationException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests.AssignCamera_HostMissingSender_DestroysGameObject_AndPropagatesAsCreationException" methodname="AssignCamera_HostMissingSender_DestroysGameObject_AndPropagatesAsCreationException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraFailurePlayModeTests" runstate="Runnable" seed="1087846539" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002476" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 3 (sender name: 'RuntimeDisplaySelector_Display_3'): InvalidOperationException: KlakSpoutSenderHost.Sender is null; the internal management GameObject may have been destroyed.
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1080" name="KlakSpoutSenderStoreAssignCameraPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.009876" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1085" name="AssignCamera_MirrorSameCameraToTwoDisplayIndices_CreatesIndependentGameObjectsAndDistinctSpoutNames" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests.AssignCamera_MirrorSameCameraToTwoDisplayIndices_CreatesIndependentGameObjectsAndDistinctSpoutNames" methodname="AssignCamera_MirrorSameCameraToTwoDisplayIndices_CreatesIndependentGameObjectsAndDistinctSpoutNames" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" runstate="Runnable" seed="818040112" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002838" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1081" name="AssignCamera_NullCamera_ThrowsArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests.AssignCamera_NullCamera_ThrowsArgumentNullException" methodname="AssignCamera_NullCamera_ThrowsArgumentNullException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" runstate="Runnable" seed="427000243" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000543" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1082" name="AssignCamera_Success_PlacesSingleInternalGameObjectInDontDestroyOnLoad" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests.AssignCamera_Success_PlacesSingleInternalGameObjectInDontDestroyOnLoad" methodname="AssignCamera_Success_PlacesSingleInternalGameObjectInDontDestroyOnLoad" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" runstate="Runnable" seed="1858166161" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001981" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1083" name="AssignCamera_Success_SetsCaptureMethodCameraAndSourceCamera" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests.AssignCamera_Success_SetsCaptureMethodCameraAndSourceCamera" methodname="AssignCamera_Success_SetsCaptureMethodCameraAndSourceCamera" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" runstate="Runnable" seed="1493440750" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001739" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1084" name="AssignCamera_Success_SetsSpoutNameToPolicyResolveResult" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests.AssignCamera_Success_SetsSpoutNameToPolicyResolveResult" methodname="AssignCamera_Success_SetsSpoutNameToPolicyResolveResult" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignCameraPlayModeTests" runstate="Runnable" seed="408721441" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001431" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1086" name="KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.012532" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1091" name="AssignRenderTexture_AfterFailure_NextSuccessfulAssignReplacesCleanly" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests.AssignRenderTexture_AfterFailure_NextSuccessfulAssignReplacesCleanly" methodname="AssignRenderTexture_AfterFailure_NextSuccessfulAssignReplacesCleanly" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" runstate="Runnable" seed="1699896473" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002923" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 4 (sender name: 'RuntimeDisplaySelector_Display_4'): InvalidOperationException: simulated first-call failure
+]]></output>
+                </test-case>
+                <test-case id="1088" name="AssignRenderTexture_HostFactoryThrows_DoesNotRegisterSlot" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests.AssignRenderTexture_HostFactoryThrows_DoesNotRegisterSlot" methodname="AssignRenderTexture_HostFactoryThrows_DoesNotRegisterSlot" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" runstate="Runnable" seed="998617105" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001906" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 1 (sender name: 'RuntimeDisplaySelector_Display_1'): InvalidOperationException: simulated KlakSpout failure (no slot)
+]]></output>
+                </test-case>
+                <test-case id="1089" name="AssignRenderTexture_HostFactoryThrows_LogsErrorExactlyOnce" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests.AssignRenderTexture_HostFactoryThrows_LogsErrorExactlyOnce" methodname="AssignRenderTexture_HostFactoryThrows_LogsErrorExactlyOnce" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" runstate="Runnable" seed="190543642" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001947" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 2 (sender name: 'RuntimeDisplaySelector_Display_2'): InvalidOperationException: simulated KlakSpout failure (single log)
+]]></output>
+                </test-case>
+                <test-case id="1087" name="AssignRenderTexture_HostFactoryThrows_ThrowsSpoutSenderCreationException_WithInnerException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests.AssignRenderTexture_HostFactoryThrows_ThrowsSpoutSenderCreationException_WithInnerException" methodname="AssignRenderTexture_HostFactoryThrows_ThrowsSpoutSenderCreationException_WithInnerException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" runstate="Runnable" seed="967606503" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001794" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 0 (sender name: 'RuntimeDisplaySelector_Display_0'): InvalidOperationException: simulated KlakSpout failure (factory throws)
+]]></output>
+                </test-case>
+                <test-case id="1090" name="AssignRenderTexture_HostMissingSender_DestroysGameObject_AndPropagatesAsCreationException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests.AssignRenderTexture_HostMissingSender_DestroysGameObject_AndPropagatesAsCreationException" methodname="AssignRenderTexture_HostMissingSender_DestroysGameObject_AndPropagatesAsCreationException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTextureFailurePlayModeTests" runstate="Runnable" seed="1061606021" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002707" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Failed to create Spout sender for display index 3 (sender name: 'RuntimeDisplaySelector_Display_3'): InvalidOperationException: KlakSpoutSenderHost.Sender is null; the internal management GameObject may have been destroyed.
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1092" name="KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.010608" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1098" name="AssignRenderTexture_MirrorSameTextureToTwoDisplayIndices_CreatesIndependentGameObjectsAndDistinctSpoutNames" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests.AssignRenderTexture_MirrorSameTextureToTwoDisplayIndices_CreatesIndependentGameObjectsAndDistinctSpoutNames" methodname="AssignRenderTexture_MirrorSameTextureToTwoDisplayIndices_CreatesIndependentGameObjectsAndDistinctSpoutNames" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" seed="1606522175" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002679" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1093" name="AssignRenderTexture_NullTexture_ThrowsArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests.AssignRenderTexture_NullTexture_ThrowsArgumentNullException" methodname="AssignRenderTexture_NullTexture_ThrowsArgumentNullException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" seed="894441740" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000486" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1097" name="AssignRenderTexture_Success_DoesNotSelectCaptureMethodGameView" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests.AssignRenderTexture_Success_DoesNotSelectCaptureMethodGameView" methodname="AssignRenderTexture_Success_DoesNotSelectCaptureMethodGameView" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" seed="961389106" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001613" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1094" name="AssignRenderTexture_Success_PlacesSingleInternalGameObjectInDontDestroyOnLoad" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests.AssignRenderTexture_Success_PlacesSingleInternalGameObjectInDontDestroyOnLoad" methodname="AssignRenderTexture_Success_PlacesSingleInternalGameObjectInDontDestroyOnLoad" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" seed="819865117" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001528" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1095" name="AssignRenderTexture_Success_SetsCaptureMethodTextureAndSourceTexture" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests.AssignRenderTexture_Success_SetsCaptureMethodTextureAndSourceTexture" methodname="AssignRenderTexture_Success_SetsCaptureMethodTextureAndSourceTexture" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" seed="1826014766" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001503" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1096" name="AssignRenderTexture_Success_SetsSpoutNameToPolicyResolveResult" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests.AssignRenderTexture_Success_SetsSpoutNameToPolicyResolveResult" methodname="AssignRenderTexture_Success_SetsSpoutNameToPolicyResolveResult" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreAssignRenderTexturePlayModeTests" runstate="Runnable" seed="137505486" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001374" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1099" name="KlakSpoutSenderStoreConstructionTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.005853" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1107" name="AssignCamera_AfterDispose_ThrowsObjectDisposedException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.AssignCamera_AfterDispose_ThrowsObjectDisposedException" methodname="AssignCamera_AfterDispose_ThrowsObjectDisposedException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="381907115" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000764" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="AssignRenderTexture_AfterDispose_ThrowsObjectDisposedException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.AssignRenderTexture_AfterDispose_ThrowsObjectDisposedException" methodname="AssignRenderTexture_AfterDispose_ThrowsObjectDisposedException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="1359918094" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000351" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="Ctor_Parameterless_BuildsInstance_WithoutThrowing" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Ctor_Parameterless_BuildsInstance_WithoutThrowing" methodname="Ctor_Parameterless_BuildsInstance_WithoutThrowing" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="1048749931" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000779" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="Ctor_Parameterless_IsPublic" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Ctor_Parameterless_IsPublic" methodname="Ctor_Parameterless_IsPublic" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="1083109878" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000140" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="Ctor_WithExplicitSenderNamingPolicy_BuildsInstance_WithoutThrowing" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Ctor_WithExplicitSenderNamingPolicy_BuildsInstance_WithoutThrowing" methodname="Ctor_WithExplicitSenderNamingPolicy_BuildsInstance_WithoutThrowing" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="938431350" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000401" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1106" name="Ctor_WithNullSenderNamingPolicy_ThrowsArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Ctor_WithNullSenderNamingPolicy_ThrowsArgumentNullException" methodname="Ctor_WithNullSenderNamingPolicy_ThrowsArgumentNullException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="1142582158" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000421" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="Ctor_WithSenderNamingPolicy_IsPublic" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Ctor_WithSenderNamingPolicy_IsPublic" methodname="Ctor_WithSenderNamingPolicy_IsPublic" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="1882188101" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="Release_AfterDispose_ThrowsObjectDisposedException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Release_AfterDispose_ThrowsObjectDisposedException" methodname="Release_AfterDispose_ThrowsObjectDisposedException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="2052285325" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000406" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="Type_ImplementsIDisposable" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Type_ImplementsIDisposable" methodname="Type_ImplementsIDisposable" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="934174796" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000219" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1100" name="Type_ImplementsISpoutSenderStore" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests.Type_ImplementsISpoutSenderStore" methodname="Type_ImplementsISpoutSenderStore" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreConstructionTests" runstate="Runnable" seed="1966186758" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000116" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1110" name="KlakSpoutSenderStoreDisposePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.012607" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1112" name="Dispose_AfterAssignThenRelease_RemainingSlotsAreReleased" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests.Dispose_AfterAssignThenRelease_RemainingSlotsAreReleased" methodname="Dispose_AfterAssignThenRelease_RemainingSlotsAreReleased" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" seed="1643424909" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003018" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="Dispose_CalledTwice_IsIdempotent_DoesNotThrow" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests.Dispose_CalledTwice_IsIdempotent_DoesNotThrow" methodname="Dispose_CalledTwice_IsIdempotent_DoesNotThrow" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" seed="2053090248" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000457" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="Dispose_ThenContains_ThrowsObjectDisposedException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests.Dispose_ThenContains_ThrowsObjectDisposedException" methodname="Dispose_ThenContains_ThrowsObjectDisposedException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" seed="421636441" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001525" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="Dispose_ThenReleaseAll_ThrowsObjectDisposedException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests.Dispose_ThenReleaseAll_ThrowsObjectDisposedException" methodname="Dispose_ThenReleaseAll_ThrowsObjectDisposedException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" seed="1511825197" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001429" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1111" name="Dispose_WithMultipleSlots_DestroysAllInternalGameObjects" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests.Dispose_WithMultipleSlots_DestroysAllInternalGameObjects" methodname="Dispose_WithMultipleSlots_DestroysAllInternalGameObjects" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" seed="570308217" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002217" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1116" name="ReleaseAll_WithMultipleSlots_DestroysAllAndAllowsSubsequentAssign" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests.ReleaseAll_WithMultipleSlots_DestroysAllAndAllowsSubsequentAssign" methodname="ReleaseAll_WithMultipleSlots_DestroysAllAndAllowsSubsequentAssign" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreDisposePlayModeTests" runstate="Runnable" seed="1083127470" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002472" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1117" name="KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.014319" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1118" name="AssignCamera_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests.AssignCamera_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject" methodname="AssignCamera_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" runstate="Runnable" seed="1432864756" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004691" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector: Internal management GameObject for display index 0 was destroyed externally; recreating to recover consistency (Req 5.9 best-effort recovery).
+]]></output>
+                </test-case>
+                <test-case id="1119" name="AssignRenderTexture_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests.AssignRenderTexture_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject" methodname="AssignRenderTexture_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" runstate="Runnable" seed="382971911" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002954" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector: Internal management GameObject for display index 1 was destroyed externally; recreating to recover consistency (Req 5.9 best-effort recovery).
+]]></output>
+                </test-case>
+                <test-case id="1121" name="ManualDelete_WithoutSubsequentApiCall_DoesNotEmitAnyWarning" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests.ManualDelete_WithoutSubsequentApiCall_DoesNotEmitAnyWarning" methodname="ManualDelete_WithoutSubsequentApiCall_DoesNotEmitAnyWarning" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" runstate="Runnable" seed="1330457354" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002830" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector: Internal management GameObject for display index 3 was destroyed externally; recreating to recover consistency (Req 5.9 best-effort recovery).
+]]></output>
+                </test-case>
+                <test-case id="1120" name="Release_AfterManualDestroy_LogsSingleWarningAndRemovesEntry" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests.Release_AfterManualDestroy_LogsSingleWarningAndRemovesEntry" methodname="Release_AfterManualDestroy_LogsSingleWarningAndRemovesEntry" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreManualDeletionRecoveryPlayModeTests" runstate="Runnable" seed="1151221757" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002632" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector: Internal management GameObject for display index 2 was destroyed externally; recreating to recover consistency (Req 5.9 best-effort recovery).
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1122" name="KlakSpoutSenderStoreModeSwitchPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.011419" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1125" name="Reassign_CameraToDifferentCamera_ReleasesOldAndCreatesNewGameObject" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests.Reassign_CameraToDifferentCamera_ReleasesOldAndCreatesNewGameObject" methodname="Reassign_CameraToDifferentCamera_ReleasesOldAndCreatesNewGameObject" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests" runstate="Runnable" seed="1373761560" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003859" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1123" name="Reassign_CameraToTexture_DestroysOldGameObjectAndSwitchesCaptureMethodToTexture" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests.Reassign_CameraToTexture_DestroysOldGameObjectAndSwitchesCaptureMethodToTexture" methodname="Reassign_CameraToTexture_DestroysOldGameObjectAndSwitchesCaptureMethodToTexture" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests" runstate="Runnable" seed="993809507" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002298" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1126" name="Reassign_RenderTextureToDifferentRenderTexture_ReleasesOldAndCreatesNewGameObject" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests.Reassign_RenderTextureToDifferentRenderTexture_ReleasesOldAndCreatesNewGameObject" methodname="Reassign_RenderTextureToDifferentRenderTexture_ReleasesOldAndCreatesNewGameObject" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests" runstate="Runnable" seed="2008795445" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002044" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1124" name="Reassign_TextureToCamera_DestroysOldGameObjectAndSwitchesCaptureMethodToCamera" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests.Reassign_TextureToCamera_DestroysOldGameObjectAndSwitchesCaptureMethodToCamera" methodname="Reassign_TextureToCamera_DestroysOldGameObjectAndSwitchesCaptureMethodToCamera" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreModeSwitchPlayModeTests" runstate="Runnable" seed="47402037" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002015" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1127" name="KlakSpoutSenderStoreReleasePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.009428" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1131" name="Release_AssignedDisplayIndex_DestroysGameObjectAndRemovesEntryFromRegistry" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests.Release_AssignedDisplayIndex_DestroysGameObjectAndRemovesEntryFromRegistry" methodname="Release_AssignedDisplayIndex_DestroysGameObjectAndRemovesEntryFromRegistry" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" seed="703725400" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002770" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1133" name="Release_AssignedDisplayIndex_LeavesOtherSlotsIntact" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests.Release_AssignedDisplayIndex_LeavesOtherSlotsIntact" methodname="Release_AssignedDisplayIndex_LeavesOtherSlotsIntact" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" seed="464017070" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001878" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1132" name="Release_AssignedDisplayIndexThenReleaseAgain_IsNoOp" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests.Release_AssignedDisplayIndexThenReleaseAgain_IsNoOp" methodname="Release_AssignedDisplayIndexThenReleaseAgain_IsNoOp" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" seed="617470230" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001845" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1130" name="Release_SameUnassignedDisplayIndexTwice_NoOp" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests.Release_SameUnassignedDisplayIndexTwice_NoOp" methodname="Release_SameUnassignedDisplayIndexTwice_NoOp" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" seed="1667646075" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000522" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1128" name="Release_UnassignedDisplayIndex_DoesNotThrow" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests.Release_UnassignedDisplayIndex_DoesNotThrow" methodname="Release_UnassignedDisplayIndex_DoesNotThrow" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" seed="1471513681" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000487" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1129" name="Release_UnassignedDisplayIndex_OnFreshStore_NoOpForMultipleKeys" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests.Release_UnassignedDisplayIndex_OnFreshStore_NoOpForMultipleKeys" methodname="Release_UnassignedDisplayIndex_OnFreshStore_NoOpForMultipleKeys" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.KlakSpoutSenderStoreReleasePlayModeTests" runstate="Runnable" seed="1240292572" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000568" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1134" name="MultiSlotIntegrationPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.013441" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1135" name="FourSlotMixed_AfterAssign_AllGameObjectsArePresentAndIsolatedInDontDestroyOnLoad" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_AfterAssign_AllGameObjectsArePresentAndIsolatedInDontDestroyOnLoad" methodname="FourSlotMixed_AfterAssign_AllGameObjectsArePresentAndIsolatedInDontDestroyOnLoad" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1833383279" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002992" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1137" name="FourSlotMixed_DisposeOnce_DestroysAllGameObjectsAndLeavesNoResidual" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_DisposeOnce_DestroysAllGameObjectsAndLeavesNoResidual" methodname="FourSlotMixed_DisposeOnce_DestroysAllGameObjectsAndLeavesNoResidual" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1819056829" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002046" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1136" name="FourSlotMixed_IndividualRelease_LeavesNoResidualGameObjects" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_IndividualRelease_LeavesNoResidualGameObjects" methodname="FourSlotMixed_IndividualRelease_LeavesNoResidualGameObjects" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1427896598" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002898" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1138" name="FourSlotMixed_PlayModeEndDisposalSequence_LeavesNoResidualNamedGameObjects" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_PlayModeEndDisposalSequence_LeavesNoResidualNamedGameObjects" methodname="FourSlotMixed_PlayModeEndDisposalSequence_LeavesNoResidualNamedGameObjects" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1560613245" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002059" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1139" name="MirrorSameCameraToTwoSlots_HasIndependentGameObjectsInDontDestroyOnLoadAndDistinctSpoutNames" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.MirrorSameCameraToTwoSlots_HasIndependentGameObjectsInDontDestroyOnLoadAndDistinctSpoutNames" methodname="MirrorSameCameraToTwoSlots_HasIndependentGameObjectsInDontDestroyOnLoadAndDistinctSpoutNames" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="739837272" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002102" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1140" name="PerformanceObservationPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.238710" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1141" name="FourSlotsSteadyState_ProfilerMonoUsedSizeDoesNotIncreaseAcrossFrames" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests.FourSlotsSteadyState_ProfilerMonoUsedSizeDoesNotIncreaseAcrossFrames" methodname="FourSlotsSteadyState_ProfilerMonoUsedSizeDoesNotIncreaseAcrossFrames" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" runstate="Runnable" seed="354195008" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.207431" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Task10_2 / Req 9.3] 4-slot steady-state GC observation over 60 frames. Profiler.GetMonoUsedSizeLong delta = 0 B (baseline=484777984, after=484777984). Profiler.GetTotalAllocatedMemoryLong delta = 0 B (baseline=158323224, after=158323224).
+]]></output>
+                </test-case>
+                <test-case id="1142" name="OneTwoFourSlots_FrameTimeStaysWithinLooseLinearScalingEnvelope" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests.OneTwoFourSlots_FrameTimeStaysWithinLooseLinearScalingEnvelope" methodname="OneTwoFourSlots_FrameTimeStaysWithinLooseLinearScalingEnvelope" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" runstate="Runnable" seed="1831485524" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.030222" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Task10_2 / Req 9.4] Frame-time scaling observation. 1 slot avg = 0.1939 ms, 2 slot avg = 0.2192 ms, 4 slot avg = 0.2313 ms (over 30 frames each, after 10 warmup frames).
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1143" name="SpoutSenderCreationExceptionTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004389" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1148" name="Ctor_Parameterless_CreatesInstance_WithDefaultMessage_AndNullInner" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Ctor_Parameterless_CreatesInstance_WithDefaultMessage_AndNullInner" methodname="Ctor_Parameterless_CreatesInstance_WithDefaultMessage_AndNullInner" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="293750963" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000885" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1149" name="Ctor_WithMessage_PreservesMessage_AndLeavesInnerNull" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Ctor_WithMessage_PreservesMessage_AndLeavesInnerNull" methodname="Ctor_WithMessage_PreservesMessage_AndLeavesInnerNull" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="1063423547" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000273" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1151" name="Ctor_WithMessageAndInner_AcceptsNullInner" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Ctor_WithMessageAndInner_AcceptsNullInner" methodname="Ctor_WithMessageAndInner_AcceptsNullInner" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="1500285327" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000296" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1150" name="Ctor_WithMessageAndInner_PreservesBoth" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Ctor_WithMessageAndInner_PreservesBoth" methodname="Ctor_WithMessageAndInner_PreservesBoth" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="2048939424" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000258" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1152" name="PublicMembers_DoNotLeakKlakSpoutTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.PublicMembers_DoNotLeakKlakSpoutTypes" methodname="PublicMembers_DoNotLeakKlakSpoutTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="217148623" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000407" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1145" name="Type_DerivesFromSystemException" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Type_DerivesFromSystemException" methodname="Type_DerivesFromSystemException" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="2027327975" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000127" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1147" name="Type_HasSerializableAttribute" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Type_HasSerializableAttribute" methodname="Type_HasSerializableAttribute" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="1387692956" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000201" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1144" name="Type_IsPublicSealedClass" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Type_IsPublicSealedClass" methodname="Type_IsPublicSealedClass" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="878048137" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000147" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1146" name="Type_LivesInRuntimeAssembly_AndExpectedNamespace" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests.Type_LivesInRuntimeAssembly_AndExpectedNamespace" methodname="Type_LivesInRuntimeAssembly_AndExpectedNamespace" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderCreationExceptionTests" runstate="Runnable" seed="727708157" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000194" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1153" name="SpoutSenderIntegrationMarkerTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationMarkerTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationMarkerTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003052" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1154" name="EditModeAssembly_IsDiscoveredByTestRunner" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationMarkerTests.EditModeAssembly_IsDiscoveredByTestRunner" methodname="EditModeAssembly_IsDiscoveredByTestRunner" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationMarkerTests" runstate="Runnable" seed="1823982554" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <reason>
+                    <message><![CDATA[]]></message>
+                  </reason>
+                </test-case>
+                <test-case id="1155" name="PlayModeAssembly_IsDiscoveredByTestRunner" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationMarkerTests.PlayModeAssembly_IsDiscoveredByTestRunner" methodname="PlayModeAssembly_IsDiscoveredByTestRunner" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationMarkerTests" runstate="Runnable" seed="311450519" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001149" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <reason>
+                    <message><![CDATA[]]></message>
+                  </reason>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1156" name="SpoutSenderIntegrationScopeGuardTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.042293" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1157" name="IntegrationSources_DoNotAssignCameraRect" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests.IntegrationSources_DoNotAssignCameraRect" methodname="IntegrationSources_DoNotAssignCameraRect" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" runstate="Runnable" seed="1346786772" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001944" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1160" name="IntegrationSources_DoNotImportAlternativeTransportNamespaces" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests.IntegrationSources_DoNotImportAlternativeTransportNamespaces" methodname="IntegrationSources_DoNotImportAlternativeTransportNamespaces" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" runstate="Runnable" seed="1758860392" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.037374" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1158" name="RuntimeAssembly_DoesNotExposeAlternativeTransportPublicTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests.RuntimeAssembly_DoesNotExposeAlternativeTransportPublicTypes" methodname="RuntimeAssembly_DoesNotExposeAlternativeTransportPublicTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" runstate="Runnable" seed="347708334" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000825" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1161" name="RuntimeAssembly_DoesNotExposeHigherLevelAssignerOrFacadePublicTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests.RuntimeAssembly_DoesNotExposeHigherLevelAssignerOrFacadePublicTypes" methodname="RuntimeAssembly_DoesNotExposeHigherLevelAssignerOrFacadePublicTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" runstate="Runnable" seed="238400832" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000518" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1159" name="RuntimeAssembly_DoesNotExposeReceiverSideHelperPublicTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests.RuntimeAssembly_DoesNotExposeReceiverSideHelperPublicTypes" methodname="RuntimeAssembly_DoesNotExposeReceiverSideHelperPublicTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderIntegrationScopeGuardTests" runstate="Runnable" seed="689834612" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000358" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1162" name="SpoutSenderSlotPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.027161" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1174" name="ApplyCamera_AfterRelease_RejectsReuse" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyCamera_AfterRelease_RejectsReuse" methodname="ApplyCamera_AfterRelease_RejectsReuse" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="2013584259" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003658" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1171" name="ApplyCamera_DoesNotMutateInputCameraProperties" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyCamera_DoesNotMutateInputCameraProperties" methodname="ApplyCamera_DoesNotMutateInputCameraProperties" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="2084264368" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002704" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1169" name="ApplyCamera_DoesNotSelectCaptureMethodGameView" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyCamera_DoesNotSelectCaptureMethodGameView" methodname="ApplyCamera_DoesNotSelectCaptureMethodGameView" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="237588091" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001602" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1163" name="ApplyCamera_SetsCaptureMethodToCamera" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyCamera_SetsCaptureMethodToCamera" methodname="ApplyCamera_SetsCaptureMethodToCamera" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="465825041" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001444" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1164" name="ApplyCamera_SetsSourceCameraToInputCamera" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyCamera_SetsSourceCameraToInputCamera" methodname="ApplyCamera_SetsSourceCameraToInputCamera" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="1600682570" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001481" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1165" name="ApplyCamera_SetsSpoutNameToInputSenderNameVerbatim" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyCamera_SetsSpoutNameToInputSenderNameVerbatim" methodname="ApplyCamera_SetsSpoutNameToInputSenderNameVerbatim" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="2133465542" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001569" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1175" name="ApplyTexture_AfterRelease_RejectsReuse" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyTexture_AfterRelease_RejectsReuse" methodname="ApplyTexture_AfterRelease_RejectsReuse" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="920532077" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002296" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1170" name="ApplyTexture_DoesNotSelectCaptureMethodGameView" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyTexture_DoesNotSelectCaptureMethodGameView" methodname="ApplyTexture_DoesNotSelectCaptureMethodGameView" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="88146081" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001463" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1166" name="ApplyTexture_SetsCaptureMethodToTexture" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyTexture_SetsCaptureMethodToTexture" methodname="ApplyTexture_SetsCaptureMethodToTexture" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="921921181" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001507" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1167" name="ApplyTexture_SetsSourceTextureToInputRenderTexture" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyTexture_SetsSourceTextureToInputRenderTexture" methodname="ApplyTexture_SetsSourceTextureToInputRenderTexture" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="2122007985" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001533" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1168" name="ApplyTexture_SetsSpoutNameToInputSenderNameVerbatim" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.ApplyTexture_SetsSpoutNameToInputSenderNameVerbatim" methodname="ApplyTexture_SetsSpoutNameToInputSenderNameVerbatim" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="329233187" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001465" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1173" name="Release_AfterRelease_IsIdempotent" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.Release_AfterRelease_IsIdempotent" methodname="Release_AfterRelease_IsIdempotent" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="2079551663" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001903" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1172" name="Release_DestroysAssociatedGameObject" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests.Release_DestroysAssociatedGameObject" methodname="Release_DestroysAssociatedGameObject" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.SpoutSenderSlotPlayModeTests" runstate="Runnable" seed="237607711" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001802" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestSuite" id="1199" name="Support" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.010709" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1182" name="TestSupportSmokeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.010182" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1189" name="LogScope_CapturesError_AndSatisfiesLogAssertExpectation" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.LogScope_CapturesError_AndSatisfiesLogAssertExpectation" methodname="LogScope_CapturesError_AndSatisfiesLogAssertExpectation" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="1888765412" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001038" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[KlakSpoutSenderStore: simulated failure 1
+]]></output>
+                  </test-case>
+                  <test-case id="1190" name="LogScope_CapturesWarning_AndForwardingHelperRegistersExpectations" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.LogScope_CapturesWarning_AndForwardingHelperRegistersExpectations" methodname="LogScope_CapturesWarning_AndForwardingHelperRegistersExpectations" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="843247750" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.002538" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[KlakSpoutSenderStore: simulated warning A
+KlakSpoutSenderStore: simulated warning B
+]]></output>
+                  </test-case>
+                  <test-case id="1192" name="LogScope_Dispose_UnsubscribesFromApplicationLog" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.LogScope_Dispose_UnsubscribesFromApplicationLog" methodname="LogScope_Dispose_UnsubscribesFromApplicationLog" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="1980709227" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000938" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[KlakSpoutSenderStore: inside scope
+KlakSpoutSenderStore: after dispose
+]]></output>
+                  </test-case>
+                  <test-case id="1191" name="LogScope_Reset_ClearsCollectedEntries_ButKeepsSubscription" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.LogScope_Reset_ClearsCollectedEntries_ButKeepsSubscription" methodname="LogScope_Reset_ClearsCollectedEntries_ButKeepsSubscription" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="774885911" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001021" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[KlakSpoutSenderStore: pre-reset warning
+KlakSpoutSenderStore: post-reset warning
+]]></output>
+                  </test-case>
+                  <test-case id="1193" name="RecordingPolicy_AndLogScope_CanBeUsedTogether_FromASingleTest" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_AndLogScope_CanBeUsedTogether_FromASingleTest" methodname="RecordingPolicy_AndLogScope_CanBeUsedTogether_FromASingleTest" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="1087288088" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001216" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[KlakSpoutSenderStore: failure for displayIndex 0, sender 'RuntimeDisplaySelector_Display_0'
+]]></output>
+                  </test-case>
+                  <test-case id="1183" name="RecordingPolicy_IsSenderNamingPolicy_AndCanBeInjectedAsBaseType" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_IsSenderNamingPolicy_AndCanBeInjectedAsBaseType" methodname="RecordingPolicy_IsSenderNamingPolicy_AndCanBeInjectedAsBaseType" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="552173512" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000164" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1186" name="RecordingPolicy_RecordsMultipleCalls_InOrder" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_RecordsMultipleCalls_InOrder" methodname="RecordingPolicy_RecordsMultipleCalls_InOrder" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="1557225144" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000178" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1188" name="RecordingPolicy_ResetRecording_ClearsHistory_ButKeepsConfiguration" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_ResetRecording_ClearsHistory_ButKeepsConfiguration" methodname="RecordingPolicy_ResetRecording_ClearsHistory_ButKeepsConfiguration" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="1425993658" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000407" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1185" name="RecordingPolicy_Resolve_DefaultBehaviorMatchesBaseTemplate" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_Resolve_DefaultBehaviorMatchesBaseTemplate" methodname="RecordingPolicy_Resolve_DefaultBehaviorMatchesBaseTemplate" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="823321537" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000170" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1184" name="RecordingPolicy_Resolve_RecordsCallCountAndArguments" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_Resolve_RecordsCallCountAndArguments" methodname="RecordingPolicy_Resolve_RecordsCallCountAndArguments" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="273366725" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000293" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1187" name="RecordingPolicy_ResolveOverride_OverridesBaseTemplate_AndStillRecordsCalls" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests.RecordingPolicy_ResolveOverride_OverridesBaseTemplate_AndStillRecordsCalls" methodname="RecordingPolicy_ResolveOverride_OverridesBaseTemplate_AndStillRecordsCalls" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support.TestSupportSmokeTests" runstate="Runnable" seed="1764153707" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000329" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestFixture" id="1176" name="TraceabilityMatrixAuditTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.013047" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1181" name="RuntimeAssembly_DoesNotExposeOtherSpecResponsibilityPublicTypes" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests.RuntimeAssembly_DoesNotExposeOtherSpecResponsibilityPublicTypes" methodname="RuntimeAssembly_DoesNotExposeOtherSpecResponsibilityPublicTypes" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" runstate="Runnable" seed="1687918396" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.000335" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1177" name="TraceabilityMatrix_ContainsAllThirteenRequirementRows" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests.TraceabilityMatrix_ContainsAllThirteenRequirementRows" methodname="TraceabilityMatrix_ContainsAllThirteenRequirementRows" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" runstate="Runnable" seed="1734526504" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.004627" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1179" name="TraceabilityMatrix_DoesNotClaimOtherSpecResponsibilityFrIds" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests.TraceabilityMatrix_DoesNotClaimOtherSpecResponsibilityFrIds" methodname="TraceabilityMatrix_DoesNotClaimOtherSpecResponsibilityFrIds" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" runstate="Runnable" seed="776417629" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001269" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1178" name="TraceabilityMatrix_MentionsAllCoveredParentFrIds" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests.TraceabilityMatrix_MentionsAllCoveredParentFrIds" methodname="TraceabilityMatrix_MentionsAllCoveredParentFrIds" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" runstate="Runnable" seed="518108871" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.001931" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1180" name="TraceabilityRows_AreConsistentWithRequirementSectionTraceabilityLines" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests.TraceabilityRows_AreConsistentWithRequirementSectionTraceabilityLines" methodname="TraceabilityRows_AreConsistentWithRequirementSectionTraceabilityLines" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.TraceabilityMatrixAuditTests" runstate="Runnable" seed="1047679027" result="Passed" start-time="2026-04-25 20:43:16Z" end-time="2026-04-25 20:43:16Z" duration="0.003090" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

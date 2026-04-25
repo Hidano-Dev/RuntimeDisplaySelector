@@ -232,7 +232,7 @@
   - Runtime アセンブリに `UnityEditor` 参照がないことを静的検証で確認する (観測可能な完了条件)。
   - _Requirements: 8.1, 13.5_
 
-- [ ] 9.2 Edit / Play モード切替によるディスプレイ列挙表示 (TDD)
+- [x] 9.2 Edit / Play モード切替によるディスプレイ列挙表示 (TDD)
   - Edit Mode では `CreateDisplayInfoProvider()` 相当 (または `display-info-provider` 具象の直接 `new`) で一時 `IDisplayInfoProvider` を取得し、`using` で Dispose する実装を行う。
   - Play Mode では `RuntimeDisplaySelector.Current?.DisplayInfoProvider` から列挙結果を取得する。
   - 論理番号・名称・解像度を読み取り専用 UI で描画し、空配列のときは「ディスプレイ未検出」メッセージを表示する (観測可能な完了条件: Edit Mode で複数ディスプレイ列挙結果が HelpBox / GUILayout で可視)。
