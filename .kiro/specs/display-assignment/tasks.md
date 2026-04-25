@@ -239,7 +239,7 @@
   - _Depends: 10.1_
 
 - [ ] 11. エラー伝播と Dispose 連動の仕上げ
-- [ ] 11.1 `ISpoutSenderStore` 由来例外 (`SpoutSenderCreationException` / 未知例外) の再伝播と内部状態保全を実装する
+- [x] 11.1 `ISpoutSenderStore` 由来例外 (`SpoutSenderCreationException` / 未知例外) の再伝播と内部状態保全を実装する
   - テストを先に書く: `FakeSpoutSenderStore` が `SpoutSenderCreationException` を投げた場合、`DisplayAssigner` が同型の例外を再伝播し、内部スロットが操作前の状態を維持することを検証する
   - 未知例外 (`InvalidOperationException` 等) を投げた場合もラップせず再伝播され、内部スロットが変更されないことを検証する
   - 観測可能な完了条件: 例外ラップなし・内部状態 atomic 維持の 2 点を検証するテストがグリーンになること

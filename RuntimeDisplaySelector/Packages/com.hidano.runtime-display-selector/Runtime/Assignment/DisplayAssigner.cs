@@ -78,6 +78,20 @@ namespace Hidano.RuntimeDisplaySelector
         /// 使いたい場合は、ミラー送出ではなく <see cref="AssignRenderTexture"/> 等の別経路を検討する
         /// 必要がある。
         /// </para>
+        /// <para>
+        /// <b>下位層例外の再伝播契約 (タスク 11.1 / Req 5.6 / 5.7 / 10.5 / 10.6 / 10.7 / 10.8):</b>
+        /// 引数検証通過後に <see cref="ISpoutSenderStore"/> の呼び出しが
+        /// <see cref="SpoutSenderCreationException"/> を投げた場合、本メソッドは当該例外を
+        /// 独自例外型でラップせず同型・同一インスタンスのまま呼び出し元へ再伝播する。
+        /// <see cref="SpoutSenderCreationException"/> 以外の未知例外
+        /// (<see cref="InvalidOperationException"/> 等) も同様に再伝播され、ラッピングや
+        /// 差し替えは行わない (Req 10.6 / 10.7)。例外発生時の内部状態は呼び出し前と同一に
+        /// 維持される (<see cref="AssignmentSlotTable"/> への <c>Upsert</c> および
+        /// <see cref="Camera.rect"/> 上書きは下位層呼び出し成功後にのみ実施される設計;
+        /// Req 5.7 / 10.8 best-effort atomic 維持)。同様に
+        /// <see cref="IDisplayInfoProvider"/> の列挙 API が例外を伝播した場合も
+        /// そのまま再伝播され、内部状態は変更されない (Req 5.6)。
+        /// </para>
         /// </remarks>
         public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect = null)
         {
@@ -259,6 +273,17 @@ namespace Hidano.RuntimeDisplaySelector
         /// 各論理番号スロットは独立した <see cref="RenderTextureSlot"/> として保持され、
         /// 同一 RT インスタンスを参照しても <see cref="AssignmentSlotTable"/> の
         /// 主辞書はキー (論理番号) で一意化されるため両アサインは干渉しない (Req 7.5 / 8.4)。
+        /// </para>
+        /// <para>
+        /// <b>下位層例外の再伝播契約 (タスク 11.1 / Req 5.6 / 5.7 / 10.5 / 10.6 / 10.7 / 10.8):</b>
+        /// 引数検証通過後に <see cref="ISpoutSenderStore.AssignRenderTexture"/> が
+        /// <see cref="SpoutSenderCreationException"/> を投げた場合、本メソッドは当該例外を
+        /// 独自例外型でラップせず同型・同一インスタンスのまま呼び出し元へ再伝播する。
+        /// <see cref="SpoutSenderCreationException"/> 以外の未知例外
+        /// (<see cref="InvalidOperationException"/> 等) も同様に再伝播され、ラッピングや
+        /// 差し替えは行わない (Req 10.6 / 10.7)。例外発生時の内部状態は呼び出し前と同一に
+        /// 維持される (<see cref="AssignmentSlotTable"/> への <c>Upsert</c> は
+        /// 下位層呼び出し成功後にのみ実施される設計; Req 5.7 / 10.8 best-effort atomic 維持)。
         /// </para>
         /// </remarks>
         public void AssignRenderTexture(RenderTexture texture, int displayIndex)

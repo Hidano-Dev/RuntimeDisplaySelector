@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.0606624">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="368" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.060662" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1265" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="238" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.050697" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="65292" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1266" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="238" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.048267" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1267" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="238" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.046073" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1268" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="238" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.043793" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1269" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="238" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.041475" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1100" name="DisplayAssignerExceptionPropagationTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.032787" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1106" name="AssignCamera_WhenStoreThrows_PreservesUnrelatedExistingSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignCamera_WhenStoreThrows_PreservesUnrelatedExistingSlot" methodname="AssignCamera_WhenStoreThrows_PreservesUnrelatedExistingSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1751954250" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.013481" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="AssignCamera_WhenStoreThrowsSpoutSenderCreationException_DoesNotMutateCameraRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignCamera_WhenStoreThrowsSpoutSenderCreationException_DoesNotMutateCameraRect" methodname="AssignCamera_WhenStoreThrowsSpoutSenderCreationException_DoesNotMutateCameraRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1372801343" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.003320" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="AssignCamera_WhenStoreThrowsSpoutSenderCreationException_LeavesSlotTableEmpty" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignCamera_WhenStoreThrowsSpoutSenderCreationException_LeavesSlotTableEmpty" methodname="AssignCamera_WhenStoreThrowsSpoutSenderCreationException_LeavesSlotTableEmpty" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="605652412" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000900" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="AssignCamera_WhenStoreThrowsSpoutSenderCreationException_RethrowsSameInstance" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignCamera_WhenStoreThrowsSpoutSenderCreationException_RethrowsSameInstance" methodname="AssignCamera_WhenStoreThrowsSpoutSenderCreationException_RethrowsSameInstance" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="577965064" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000424" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="AssignCamera_WhenStoreThrowsUnknownException_LeavesSlotTableEmpty" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignCamera_WhenStoreThrowsUnknownException_LeavesSlotTableEmpty" methodname="AssignCamera_WhenStoreThrowsUnknownException_LeavesSlotTableEmpty" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="2057165717" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000519" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="AssignCamera_WhenStoreThrowsUnknownException_RethrowsSameInstanceWithoutWrap" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignCamera_WhenStoreThrowsUnknownException_RethrowsSameInstanceWithoutWrap" methodname="AssignCamera_WhenStoreThrowsUnknownException_RethrowsSameInstanceWithoutWrap" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="797437185" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000429" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1111" name="AssignRenderTexture_WhenStoreThrows_PreservesUnrelatedExistingSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignRenderTexture_WhenStoreThrows_PreservesUnrelatedExistingSlot" methodname="AssignRenderTexture_WhenStoreThrows_PreservesUnrelatedExistingSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1869897773" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.001798" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1108" name="AssignRenderTexture_WhenStoreThrowsSpoutSenderCreationException_LeavesSlotTableEmpty" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignRenderTexture_WhenStoreThrowsSpoutSenderCreationException_LeavesSlotTableEmpty" methodname="AssignRenderTexture_WhenStoreThrowsSpoutSenderCreationException_LeavesSlotTableEmpty" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1890128423" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000411" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1107" name="AssignRenderTexture_WhenStoreThrowsSpoutSenderCreationException_RethrowsSameInstance" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignRenderTexture_WhenStoreThrowsSpoutSenderCreationException_RethrowsSameInstance" methodname="AssignRenderTexture_WhenStoreThrowsSpoutSenderCreationException_RethrowsSameInstance" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1236599850" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000322" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1110" name="AssignRenderTexture_WhenStoreThrowsUnknownException_LeavesSlotTableEmpty" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignRenderTexture_WhenStoreThrowsUnknownException_LeavesSlotTableEmpty" methodname="AssignRenderTexture_WhenStoreThrowsUnknownException_LeavesSlotTableEmpty" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1858999" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000435" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1109" name="AssignRenderTexture_WhenStoreThrowsUnknownException_RethrowsSameInstanceWithoutWrap" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests.AssignRenderTexture_WhenStoreThrowsUnknownException_RethrowsSameInstanceWithoutWrap" methodname="AssignRenderTexture_WhenStoreThrowsUnknownException_RethrowsSameInstanceWithoutWrap" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerExceptionPropagationTests" runstate="Runnable" seed="1027660873" result="Passed" start-time="2026-04-25 13:07:02Z" end-time="2026-04-25 13:07:02Z" duration="0.000419" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
