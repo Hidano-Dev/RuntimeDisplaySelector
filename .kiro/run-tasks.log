@@ -353,3 +353,5 @@
 >>> Running: 7.2 OnDisable で Dispose しない契約の固定 (TDD) at 19:56:43
     Result: OK
 >>> Running: 7.3 多重配置破棄側の Dispose 抑止 (TDD) at 20:04:36
+    Result: OK
+>>> Running: 8.1 RuntimeDisplaySelector.prefab アセットの作成 at 20:10:31
