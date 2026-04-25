@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.0262011">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="131" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.026201" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.018597" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="46244" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1004" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.017991" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1005" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.017565" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1006" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.017190" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1007" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.016617" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="DisplayAssignerTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.015490" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="Constructor_WithInjectedAbstractions_CanBeInstantiated" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests.Constructor_WithInjectedAbstractions_CanBeInstantiated" methodname="Constructor_WithInjectedAbstractions_CanBeInstantiated" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests" runstate="Runnable" seed="1471536511" result="Passed" start-time="2026-04-25 08:23:18Z" end-time="2026-04-25 08:23:18Z" duration="0.007256" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
