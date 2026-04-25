@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector.Platform.Windows
 {
@@ -23,6 +24,9 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
     /// </remarks>
     public sealed class Win32DisplayInfoProvider : IDisplayInfoProvider
     {
+        private const string UnexpectedExceptionLogPrefix =
+            "[RuntimeDisplaySelector] Win32DisplayInfoProvider.GetDisplays caught unexpected exception: ";
+
         internal delegate IReadOnlyList<DisplayInfo> EnumerateDelegate(RateLimitedLogger logger);
 
         private readonly PlatformGate _gate;
@@ -70,13 +74,21 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// </remarks>
         public IReadOnlyList<DisplayInfo> GetDisplays()
         {
-            var isWindows = _isWindowsOverrideForTesting ?? _gate.IsWindows();
-            if (!isWindows)
+            try
             {
-                _gate.NotifyIfNonWindowsOnceForTesting(_logger, isWindows: false);
+                var isWindows = _isWindowsOverrideForTesting ?? _gate.IsWindows();
+                if (!isWindows)
+                {
+                    _gate.NotifyIfNonWindowsOnceForTesting(_logger, isWindows: false);
+                    return Array.Empty<DisplayInfo>();
+                }
+                return _enumerate(_logger);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(UnexpectedExceptionLogPrefix + ex);
                 return Array.Empty<DisplayInfo>();
             }
-            return _enumerate(_logger);
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text.RegularExpressions;
 using Hidano.RuntimeDisplaySelector.Platform.Windows;
+using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -178,6 +179,96 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             provider.GetDisplays();
 
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void GetDisplays_OnWindows_WhenAllWin32CallsFail_ReturnsEmptyAndLogsEnumDisplayMonitorsErrorOnce()
+        {
+            // Req 7.2 / 7.6 / 7.7: Win32 全段階失敗時は例外を伝播させず空リストを返し、
+            // EnumDisplayMonitorsW のエラーログがプロセス内 1 回のみ出力されることを検証する。
+            const int FakeLastError = 1234;
+            LogAssert.Expect(
+                LogType.Error,
+                new Regex(@"\[RuntimeDisplaySelector\] EnumDisplayMonitorsW failed with GetLastError=" + FakeLastError));
+
+            var bridge = new AlwaysFalseUser32Bridge(FakeLastError);
+            var provider = new Win32DisplayInfoProvider(
+                gate: new PlatformGate(),
+                logger: new RateLimitedLogger(),
+                isWindowsOverrideForTesting: true,
+                enumerate: logger => DisplayEnumerator.Enumerate(logger, bridge));
+
+            IReadOnlyList<DisplayInfo> result = null;
+            Assert.DoesNotThrow(() => result = provider.GetDisplays(),
+                "GetDisplays must never throw when all Win32 calls fail.");
+
+            Assert.That(result, Is.Not.Null, "GetDisplays must not return null even on Win32 failure.");
+            Assert.That(result.Count, Is.EqualTo(0),
+                "GetDisplays must return an empty list when EnumDisplayMonitors fails.");
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void GetDisplays_OnWindows_WhenEnumerateThrowsUnexpectedException_LogsErrorAndReturnsEmpty()
+        {
+            // Req 7.6 防衛的契約: 想定外の例外も呼び出し元に伝播させず、
+            // Debug.LogError で記録した上で空リストを返却することを検証する。
+            LogAssert.Expect(
+                LogType.Error,
+                new Regex(@"\[RuntimeDisplaySelector\].*Win32DisplayInfoProvider\.GetDisplays.*InvalidOperationException"));
+
+            var provider = new Win32DisplayInfoProvider(
+                gate: new PlatformGate(),
+                logger: new RateLimitedLogger(),
+                isWindowsOverrideForTesting: true,
+                enumerate: _ => throw new InvalidOperationException("injected for test"));
+
+            IReadOnlyList<DisplayInfo> result = null;
+            Assert.DoesNotThrow(() => result = provider.GetDisplays(),
+                "GetDisplays must never propagate unexpected exceptions to callers.");
+
+            Assert.That(result, Is.Not.Null,
+                "GetDisplays must not return null even when the enumerator throws.");
+            Assert.That(result.Count, Is.EqualTo(0),
+                "GetDisplays must return an empty list when the enumerator throws.");
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        private sealed class AlwaysFalseUser32Bridge : IUser32Bridge
+        {
+            private readonly int _lastError;
+
+            public AlwaysFalseUser32Bridge(int lastError)
+            {
+                _lastError = lastError;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                return false;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                return false;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                return false;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                return false;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return _lastError;
+            }
         }
 
         [Test]
