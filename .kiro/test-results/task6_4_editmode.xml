@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.0875887">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="696" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.087589" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1495" name="Hidano.RuntimeDisplaySelector.Facade.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.Tests.dll" runstate="Runnable" testcasecount="183" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.062830" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="42012" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1496" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="183" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.058781" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1497" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="183" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.054986" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1498" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="183" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.051525" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1499" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="183" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.048378" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1416" name="RuntimeDisplaySelectorLoggerPropertyTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.041274" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1421" name="Apply_AssignCameraException_LogsErrorViaInjectedLogger_NotUnityDebug" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Apply_AssignCameraException_LogsErrorViaInjectedLogger_NotUnityDebug" methodname="Apply_AssignCameraException_LogsErrorViaInjectedLogger_NotUnityDebug" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="1446686681" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.019899" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1422" name="Apply_NullCameraEntry_FallsBackToUnityDebug_WhenLoggerIsNull" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Apply_NullCameraEntry_FallsBackToUnityDebug_WhenLoggerIsNull" methodname="Apply_NullCameraEntry_FallsBackToUnityDebug_WhenLoggerIsNull" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="1216804013" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.002432" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector.InitialAssignments[0] (displayIndex=3) を camera が null のためスキップしました。
+]]></output>
+                </test-case>
+                <test-case id="1420" name="Apply_NullCameraEntry_LogsWarningViaInjectedLogger_NotUnityDebug" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Apply_NullCameraEntry_LogsWarningViaInjectedLogger_NotUnityDebug" methodname="Apply_NullCameraEntry_LogsWarningViaInjectedLogger_NotUnityDebug" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="1725920377" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.000478" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1417" name="Logger_Default_IsNull" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Logger_Default_IsNull" methodname="Logger_Default_IsNull" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="1656123884" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.000306" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1419" name="Logger_PropertyType_IsLogCallback" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Logger_PropertyType_IsLogCallback" methodname="Logger_PropertyType_IsLogCallback" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="749388363" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.000319" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1418" name="Logger_SetterAndGetter_RoundTrip" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Logger_SetterAndGetter_RoundTrip" methodname="Logger_SetterAndGetter_RoundTrip" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="436253809" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.000272" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1424" name="Restore_Throws_FallsBackToUnityDebug_WhenLoggerIsNull" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Restore_Throws_FallsBackToUnityDebug_WhenLoggerIsNull" methodname="Restore_Throws_FallsBackToUnityDebug_WhenLoggerIsNull" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="1780840365" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.003378" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector: IAssignmentStore.Restore で例外が発生したため復元処理を中断します。AutoRestoreTiming=AfterAwake, FilePath=<default>, Exception=System.InvalidOperationException: simulated restore failure fallback
+  at Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockAssignmentStore.Restore (System.String path) [0x00039] in .\Packages\com.hidano.runtime-display-selector\Tests\Runtime\Facade\Mocks\MockAssignmentStore.cs:112 
+  at (wrapper delegate-invoke) System.Func`2[System.String,Hidano.RuntimeDisplaySelector.RestoreResult].invoke_TResult_T(string)
+  at Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.InvokeAssignmentStoreRestoreAndApplyInitial (System.String filePath, System.Boolean applyInitialOnDefaultState) [0x00025] in .\Packages\com.hidano.runtime-display-selector\Runtime\Facade\RuntimeDisplaySelector.cs:502 
+]]></output>
+                </test-case>
+                <test-case id="1423" name="Restore_Throws_OnAfterAwake_LogsErrorViaInjectedLogger_NotUnityDebug" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests.Restore_Throws_OnAfterAwake_LogsErrorViaInjectedLogger_NotUnityDebug" methodname="Restore_Throws_OnAfterAwake_LogsErrorViaInjectedLogger_NotUnityDebug" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerPropertyTests" runstate="Runnable" seed="435457081" result="Passed" start-time="2026-04-25 19:34:09Z" end-time="2026-04-25 19:34:09Z" duration="0.000603" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

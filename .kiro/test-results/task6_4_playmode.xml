@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.0432269">
+  <test-suite type="TestSuite" id="1195" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="149" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.043227" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1024" name="Hidano.RuntimeDisplaySelector.Facade.PlayModeTests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.PlayModeTests.dll" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.034412" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61516" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1025" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.033333" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1026" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.032544" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1027" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.031833" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1028" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.031054" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1016" name="RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.029124" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1017" name="DuplicateDetection_DestroyNewInstance_LogsWarningViaInjectedLogger" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests.DuplicateDetection_DestroyNewInstance_LogsWarningViaInjectedLogger" methodname="DuplicateDetection_DestroyNewInstance_LogsWarningViaInjectedLogger" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorLoggerDuplicateDetectionPlayModeTests" runstate="Runnable" seed="1407765051" result="Passed" start-time="2026-04-25 19:34:55Z" end-time="2026-04-25 19:34:55Z" duration="0.021580" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Load target file not found at 'D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Assets/StreamingAssets\runtime-display-selector.json'. Returning default empty assignments (Req 5.1).
+Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

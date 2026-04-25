@@ -334,9 +334,10 @@ namespace Hidano.RuntimeDisplaySelector
                         "DuplicateInstanceBehavior が ThrowException のため例外を発生させます。");
                 }
 
-                // Req 5.3: DestroyNewInstance 選択時は新側 GameObject を Destroy し、
-                // LogWarning を 1 件出力する。既存 Current は維持される旨を文言に含める。
-                Debug.LogWarning(
+                // Req 5.3 + Req 6.6 / 9.4 / 9.5 / 12.3 (タスク 6.4): DestroyNewInstance 選択時は新側 GameObject を Destroy し、
+                // LogWarning を 1 件出力する。Logger プロパティ経由で差し替え可能なルートに集約する。
+                EmitLog(
+                    LogLevel.Warning,
                     "RuntimeDisplaySelector の多重配置が検知されました。" +
                     $"新たに Awake された GameObject '{gameObject.name}' を破棄します。" +
                     $"既存 Current は GameObject '{Current.gameObject.name}' で維持されます。");
@@ -479,9 +480,9 @@ namespace Hidano.RuntimeDisplaySelector
         // 設定が空文字 / null の場合は下位層既定パス使用のため null を渡す
         // (assignment-persistence Req 3.2 / D-4: JsonAssignmentStore.Restore は空文字に対し ArgumentException を
         // 投げる契約のため、Facade 側で null へ正規化することで「空 == 既定パス」を守る)。
-        // Restore が例外を伝播させた場合は Facade で catch し UnityEngine.Debug.LogError を 1 件出力した上で
-        // Awake / Start を中断させない (Req 6.6 / FR-08「既定状態で起動を継続」)。Logger プロパティ経路は
-        // タスク 6.4 で導入される予定で、本タスク段階では Debug.LogError へ直接書き込む。
+        // Restore が例外を伝播させた場合は Facade で catch し EmitLog 経由で LogLevel.Error を 1 件出力した上で
+        // Awake / Start を中断させない (Req 6.6 / FR-08「既定状態で起動を継続」)。Logger プロパティ (タスク 6.4)
+        // が差し込まれていれば そのコールバックへ転送され、null のときは UnityEngine.Debug.LogError へフォールバックする。
         private RestoreResult InvokeAssignmentStoreRestoreAndApplyInitial(bool applyInitialOnDefaultState)
         {
             return InvokeAssignmentStoreRestoreAndApplyInitial(_assignmentFilePath, applyInitialOnDefaultState);
@@ -502,9 +503,12 @@ namespace Hidano.RuntimeDisplaySelector
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogError(
+                    // Req 6.6 + タスク 6.4: Logger プロパティ経由で差し替え可能な集約ヘルパへ転送する。
+                    EmitLog(
+                        LogLevel.Error,
                         $"RuntimeDisplaySelector: IAssignmentStore.Restore で例外が発生したため復元処理を中断します。" +
-                        $"AutoRestoreTiming={_autoRestoreTiming}, FilePath={(path ?? "<default>")}, Exception={ex}");
+                        $"AutoRestoreTiming={_autoRestoreTiming}, FilePath={(path ?? "<default>")}, Exception={ex}",
+                        ex);
                 }
             }
 
@@ -551,8 +555,8 @@ namespace Hidano.RuntimeDisplaySelector
         // 後続要素の処理を継続する (Req 9.5、fail-not-fast per 要素)。
         // Awake からの直接呼び出しは行わない (Req 9.7)。タスク 5.3 で RestoreResult 判定に基づき
         // 起動経路 (Awake/Start 自動 / RestoreAssignments(RestoreOptions) 公開 API) と統合される。
-        // Logger プロパティ経由でのログ差し替えはタスク 6.4 で導入予定で、本タスク段階では
-        // UnityEngine.Debug の LogWarning / LogError を直接呼ぶ。
+        // タスク 6.4: 出力するログは EmitLog ヘルパ経由で Logger プロパティに差し替え可能なルートに集約する。
+        // Logger == null のときは UnityEngine.Debug.LogWarning / LogError へフォールバックする。
         private void ApplyInitialAssignments()
         {
             if (_assigner == null || _initialAssignments == null)
@@ -570,8 +574,9 @@ namespace Hidano.RuntimeDisplaySelector
                 {
                     // Req 9.4: Unity の overloaded == は実 null と destroyed (fake-null) の両方を null として
                     // 扱う。いずれの場合も適用不能のためスキップし、対象 displayIndex を含む Warning を
-                    // 1 件出す。
-                    Debug.LogWarning(
+                    // 1 件出す。タスク 6.4: Logger プロパティ経由で差し替え可能な集約ヘルパへ転送する。
+                    EmitLog(
+                        LogLevel.Warning,
                         $"RuntimeDisplaySelector.InitialAssignments[{i}] " +
                         $"(displayIndex={displayIndex}) を camera が null のためスキップしました。");
                     continue;
@@ -598,11 +603,46 @@ namespace Hidano.RuntimeDisplaySelector
                         cameraName = "<unavailable>";
                     }
 
-                    Debug.LogError(
+                    // Req 9.5 + タスク 6.4: Logger プロパティ経由で差し替え可能な集約ヘルパへ転送する。
+                    EmitLog(
+                        LogLevel.Error,
                         $"RuntimeDisplaySelector.InitialAssignments[{i}] " +
                         $"(displayIndex={displayIndex}, camera='{cameraName}') の適用で例外が発生しました: " +
-                        $"{ex.GetType().Name}: {ex.Message}");
+                        $"{ex.GetType().Name}: {ex.Message}",
+                        ex);
                 }
+            }
+        }
+
+        // Req 6.6 / 9.4 / 9.5 / 12.3 (タスク 6.4): Facade 層のログ出力を Logger プロパティ経由で差し替える
+        // 集約ヘルパ。Logger != null のときは差し込み済みコールバックへ転送し、null のときは
+        // UnityEngine.Debug.Log / LogWarning / LogError へフォールバックする (design.md L608 LogCallback Invariants / R-A)。
+        // 本ヘルパに集約することで、Awake 多重配置検知 / Restore 例外捕捉 / InitialAssignments 適用 / Dispose チェーン
+        // の 4 系統が同一の差し替え経路を共有する (Dispose チェーンはタスク 7.1 実装時に同ヘルパを再利用)。
+        // exception 引数は LogCallback デリゲートにそのまま転送するが、UnityEngine.Debug フォールバック側では
+        // (Unity API がメッセージ + Exception 同時出力を提供しない関係から) メッセージ単独を出力する経路に
+        // 限定する (例外詳細はメッセージ本文に文字列化して埋め込む既存実装と整合する)。
+        private void EmitLog(LogLevel level, string message, Exception exception = null)
+        {
+            var logger = Logger;
+            if (logger != null)
+            {
+                logger(level, message, exception);
+                return;
+            }
+
+            switch (level)
+            {
+                case LogLevel.Warning:
+                    Debug.LogWarning(message);
+                    break;
+                case LogLevel.Error:
+                    Debug.LogError(message);
+                    break;
+                case LogLevel.Info:
+                default:
+                    Debug.Log(message);
+                    break;
             }
         }
 
@@ -945,6 +985,35 @@ namespace Hidano.RuntimeDisplaySelector
         {
             return _displayInfoProvider.GetDisplays();
         }
+
+        /// <summary>
+        /// Facade 層のログ出力を差し替えるためのコールバック (Req 6.6 / 9.4 / 9.5 / 12.3)。
+        /// <c>null</c> (既定) の場合は <see cref="UnityEngine.Debug.Log"/> /
+        /// <see cref="UnityEngine.Debug.LogWarning"/> / <see cref="UnityEngine.Debug.LogError"/> へ
+        /// フォールバックする (design.md L608 LogCallback Invariants / R-A 対策)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 本プロパティは Facade 層 (<c>Awake</c> 多重配置検知 / 自動復元 (<see cref="AutoRestoreTiming"/>) 経路の
+        /// <c>Restore</c> 例外捕捉 / <see cref="InitialAssignments"/> 適用エンジン / <c>OnDestroy</c> Dispose
+        /// チェーン) の出力ログのみを差し替える。下位層 (<c>JsonAssignmentStore</c> / <c>DisplayAssigner</c> 等)
+        /// が直接 <c>UnityEngine.Debug</c> へ出力するログは本プロパティの差し替え対象外であり、各 spec の
+        /// 責務として Editor Console / <c>Player.log</c> へ流れる (Req 13.5 と整合)。
+        /// </para>
+        /// <para>
+        /// EditMode テストでは <see cref="UnityEngine.Debug"/> 直叩きを避けて Unity ライフサイクル依存を
+        /// 抑制したいケースがあるため (R-A)、テスト側は本プロパティに観測用デリゲート (例: テスト用
+        /// <c>CapturingLogger</c>) を差し込み、<see cref="LogLevel"/> / メッセージ / 例外 3 つ組を時系列で
+        /// 記録する。本デリゲート経路は Dispose チェーン (タスク 7.1 で実装) でも同一の
+        /// <c>EmitLog</c> ヘルパへ集約される。
+        /// </para>
+        /// <para>
+        /// setter は任意のタイミングで呼び出し可能であり、即時に以降の Facade ログが新値経由へ切り替わる
+        /// (Awake 完了後の再差し替えも有効)。<c>null</c> を再代入することで <see cref="UnityEngine.Debug"/>
+        /// フォールバックへ戻すこともできる。
+        /// </para>
+        /// </remarks>
+        public LogCallback Logger { get; set; }
 
         // ============ 下位層具象保持フィールド (Req 15) ============
         // 4 ファクトリで構築した具象を保持する。多重配置で破棄される側 (IsDiscardedAsDuplicate == true)
