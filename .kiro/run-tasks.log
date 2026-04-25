@@ -61,3 +61,5 @@
 >>> Running: 5.1 Win32DisplayInfoProvider の公開シグネチャと非 Windows フォールバックを TDD で実装する at 03:12:54
     Result: OK
 >>> Running: 5.2 公開シグネチャからの例外伝播禁止を TDD で保証する at 03:21:05
+    Result: OK
+>>> Running: 5.3 XML ドキュメントコメントで契約を明記する at 03:26:17
