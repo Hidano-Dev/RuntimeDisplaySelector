@@ -189,3 +189,5 @@
 >>> Running: 7.2 未アサイン Camera に対する SetViewportRect が InvalidOperationException を投げる経路を実装する at 11:36:33
     Result: OK
 >>> Running: 8.1 論理番号に対する Unassign 正常経路を実装する at 11:40:50
+    Result: OK
+>>> Running: 8.2 未アサイン論理番号への Unassign が no-op であることを保証する at 11:45:23
