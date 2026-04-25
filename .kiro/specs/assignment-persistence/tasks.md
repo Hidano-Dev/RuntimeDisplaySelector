@@ -182,7 +182,7 @@
   - _Boundary: RestoreResult, PersistedAssignmentDocument_
   - _Depends: 1.1_
 
-- [ ] 5.3 (P) スコープ境界 Req 11 に直接対応する「本 spec では提供しないもの」を保証する静的チェックまたはレビュー観点をまとめる
+- [x] 5.3 (P) スコープ境界 Req 11 に直接対応する「本 spec では提供しないもの」を保証する静的チェックまたはレビュー観点をまとめる
   - `JsonAssignmentStore` が `MonoBehaviour` / `ScriptableObject` を継承していないこと、`UnityEditor.*` への参照を持たないことをレビュアー向けチェックリスト化する (例: `ClassCleanupAttribute` 等ではなく、EditMode テストで `typeof(MonoBehaviour).IsAssignableFrom(typeof(JsonAssignmentStore)) == false` をアサートする形を採用)
   - テスト内で `typeof(JsonAssignmentStore).Assembly.GetReferencedAssemblies()` を走査し、`UnityEditor` 系アセンブリが含まれないことを検証する
   - 観測可能な完了条件: 上記 2 アサートを含む EditMode テストが通ることで、責務境界への侵食が CI で検出できる状態となる
