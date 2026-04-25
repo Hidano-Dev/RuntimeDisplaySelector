@@ -156,3 +156,5 @@
 >>> Running: 3.2 (P) DontDestroyOnLoad シーンのプレフィックス付与を実装する at 08:46:15
     Result: OK
 >>> Running: 3.3 (P) 加算シーン名プレフィックス ({sceneName}::) の付与を実装する at 08:49:57
+    Result: OK
+>>> Running: 3.4 (P) 同名兄弟 GameObject のインデックス (name[idx]) 付与を実装する at 08:54:03
