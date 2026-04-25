@@ -140,3 +140,5 @@
 >>> Running: 11.2 トレーサビリティマトリクスの最終反映 at 08:09:10
     Result: OK
 === End: spout-sender-integration at 2026-04-25T08:17:00Z ===
+=== Start: display-assignment at 2026-04-25T08:18:16Z ===
+>>> Running: 1.1 display-assignment 用 Runtime サブディレクトリとテストアセンブリの骨格を用意する at 08:18:16
