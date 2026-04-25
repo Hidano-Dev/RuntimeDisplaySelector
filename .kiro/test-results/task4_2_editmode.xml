@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.0440024">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="228" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.044002" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1106" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="98" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.035194" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="47944" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1107" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="98" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.033820" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1108" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="98" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.032647" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1109" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="98" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.031489" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1110" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="98" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.030291" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1047" name="DisplayIndexValidatorTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.026931" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1053" name="Validate_WhenProviderThrows_RePropagatesExceptionUnchanged" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WhenProviderThrows_RePropagatesExceptionUnchanged" methodname="Validate_WhenProviderThrows_RePropagatesExceptionUnchanged" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="1207730359" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.007996" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1054" name="Validate_WhenProviderThrowsCustomException_DoesNotWrapWithInvalidDisplayIndexException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WhenProviderThrowsCustomException_DoesNotWrapWithInvalidDisplayIndexException" methodname="Validate_WhenProviderThrowsCustomException_DoesNotWrapWithInvalidDisplayIndexException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="116431569" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.000287" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1052" name="Validate_WithEmptyEnumeration_ThrowsInvalidDisplayIndexExceptionWithEmptyValidIndexes" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WithEmptyEnumeration_ThrowsInvalidDisplayIndexExceptionWithEmptyValidIndexes" methodname="Validate_WithEmptyEnumeration_ThrowsInvalidDisplayIndexExceptionWithEmptyValidIndexes" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="2142563510" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.003879" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1049" name="Validate_WithIndexInProviderEnumeration_DoesNotInvokeProviderMoreThanOnce" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WithIndexInProviderEnumeration_DoesNotInvokeProviderMoreThanOnce" methodname="Validate_WithIndexInProviderEnumeration_DoesNotInvokeProviderMoreThanOnce" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="593263113" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.001261" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1048" name="Validate_WithIndexInProviderEnumeration_ReturnsDisplaysAndCallsProviderOnce" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WithIndexInProviderEnumeration_ReturnsDisplaysAndCallsProviderOnce" methodname="Validate_WithIndexInProviderEnumeration_ReturnsDisplaysAndCallsProviderOnce" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="2064111947" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.001081" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1050" name="Validate_WithIndexNotInEnumeration_ThrowsInvalidDisplayIndexExceptionWithSpecifiedAndValidIndexes" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WithIndexNotInEnumeration_ThrowsInvalidDisplayIndexExceptionWithSpecifiedAndValidIndexes" methodname="Validate_WithIndexNotInEnumeration_ThrowsInvalidDisplayIndexExceptionWithSpecifiedAndValidIndexes" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="1897113346" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.000958" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1051" name="Validate_WithNegativeIndex_ThrowsInvalidDisplayIndexException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WithNegativeIndex_ThrowsInvalidDisplayIndexException" methodname="Validate_WithNegativeIndex_ThrowsInvalidDisplayIndexException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="1602947839" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.000350" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1055" name="Validate_WithNullProvider_ThrowsArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests.Validate_WithNullProvider_ThrowsArgumentNullException" methodname="Validate_WithNullProvider_ThrowsArgumentNullException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayIndexValidatorTests" runstate="Runnable" seed="2087872511" result="Passed" start-time="2026-04-25 09:19:32Z" end-time="2026-04-25 09:19:32Z" duration="0.000301" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
