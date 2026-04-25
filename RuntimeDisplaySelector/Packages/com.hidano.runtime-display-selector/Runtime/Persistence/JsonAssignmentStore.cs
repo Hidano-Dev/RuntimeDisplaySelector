@@ -227,8 +227,59 @@ namespace Hidano.RuntimeDisplaySelector
             return Array.AsReadOnly(records);
         }
 
+        /// <summary>
+        /// アサイン情報を JSON ファイルから読み込み、現行 Scene の <see cref="Camera"/> へ
+        /// 再アサインを試みる (assignment-persistence Req 6.1 / 6.3 / 6.4 / 6.5、タスク 4.1)。
+        /// </summary>
+        /// <param name="filePath">
+        /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
+        /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする。空文字は契約違反として
+        /// <see cref="ArgumentException"/> を投げる (Req 5.5 と整合する fail-fast)。
+        /// </param>
+        /// <returns>
+        /// 復元結果のサマリ <see cref="RestoreResult"/> (Req 6.5)。
+        /// 対象ファイルが存在しなかった場合は <c>RestoreResult(0, 0, LoadedFromDefaultState: true)</c>
+        /// を即座に返す (Req 6.1 と整合する「ファイル不存在は既定状態として継続」方針)。
+        /// 対象ファイルが存在した場合は (パース失敗 / Version 非互換 / I/O 例外で
+        /// <see cref="Load(string)"/> が空リストを返すケースを含めて) <c>LoadedFromDefaultState=false</c>
+        /// とし、<c>AppliedCount</c> / <c>SkippedCount</c> をレコード走査結果に応じて返す
+        /// (走査ロジックの詳細はタスク 4.2 / 4.3 で実装される)。
+        /// </returns>
         public RestoreResult Restore(string filePath = null)
-            => throw new NotImplementedException();
+        {
+            if (filePath != null && filePath.Length == 0)
+            {
+                throw new ArgumentException(
+                    "filePath は空文字を指定できない。null または非空の絶対パスを指定する。",
+                    nameof(filePath));
+            }
+
+            var targetPath = ResolveTargetPath(filePath);
+            var fileExisted = File.Exists(targetPath);
+
+            var records = Load(filePath);
+
+            if (!fileExisted)
+            {
+                return new RestoreResult(
+                    appliedCount: 0,
+                    skippedCount: 0,
+                    loadedFromDefaultState: true);
+            }
+
+            var appliedCount = 0;
+            var skippedCount = 0;
+
+            // タスク 4.2 / 4.3 で各レコードの CameraPath 逆引き / 論理番号検証 /
+            // IDisplayAssigner.AssignCamera 呼び出しループを実装する。
+            // 4.1 の段階ではカウンタの初期化と LoadedFromDefaultState=false の早期合成のみを行う。
+            _ = records;
+
+            return new RestoreResult(
+                appliedCount: appliedCount,
+                skippedCount: skippedCount,
+                loadedFromDefaultState: false);
+        }
 
         void IAssignmentStore.Save(IReadOnlyList<AssignmentRecord> records, string path)
             => Save(records, path);
