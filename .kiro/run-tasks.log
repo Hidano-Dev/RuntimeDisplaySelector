@@ -159,3 +159,5 @@
     Result: OK
 >>> Running: 3.4 (P) 同名兄弟 GameObject のインデックス (name[idx]) 付与を実装する at 08:54:03
     Result: OK
+    Result: OK
+>>> Running: 3.5 規則適用順序と XML ドキュメントコメントを整備する at 09:00:28
