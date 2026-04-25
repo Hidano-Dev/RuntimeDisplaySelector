@@ -27,7 +27,7 @@
 
 ## 2. Core: JSON スキーマとシリアライズ層 (Save / Load のラウンドトリップ)
 
-- [ ] 2.1 `PersistedAssignmentDocument` の Newtonsoft.Json マッピングを確定し、`Version` / `Records` が固定名で直列化される契約をテストで pin する
+- [x] 2.1 `PersistedAssignmentDocument` の Newtonsoft.Json マッピングを確定し、`Version` / `Records` が固定名で直列化される契約をテストで pin する
   - `[JsonProperty("Version")]` / `[JsonProperty("Records")]` を付与し、`Records` の既定値を空配列とする
   - UTF-8 (BOM なし)、LF 改行、2 スペースインデントで直列化した出力から「`"Version": 1` と `"Records": []` を含む」ことを EditMode テストで検証する
   - 直列化設定として `Formatting.Indented` を用い、既定設定 (`TypeNameHandling = None`) が使われることを明示的に確認する
