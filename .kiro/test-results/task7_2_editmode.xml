@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Passed" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.0560321">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="284" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.056032" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1168" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="154" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.046470" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="47140" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1169" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="154" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.044190" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1170" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="154" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.040932" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1171" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="154" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.039004" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1172" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="154" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.036905" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1098" name="DisplayAssignerSetViewportRectTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.031869" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1100" name="SetViewportRect_OnExistingCameraSlot_PreservesCameraPathAndSlotIdentity" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_OnExistingCameraSlot_PreservesCameraPathAndSlotIdentity" methodname="SetViewportRect_OnExistingCameraSlot_PreservesCameraPathAndSlotIdentity" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="1491025942" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.015589" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1099" name="SetViewportRect_OnExistingCameraSlot_UpdatesCameraRectAndSlotViewportRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_OnExistingCameraSlot_UpdatesCameraRectAndSlotViewportRect" methodname="SetViewportRect_OnExistingCameraSlot_UpdatesCameraRectAndSlotViewportRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="970584248" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.001701" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1106" name="SetViewportRect_OnRenderTextureSlot_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_OnRenderTextureSlot_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" methodname="SetViewportRect_OnRenderTextureSlot_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="2131525888" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.002710" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="SetViewportRect_OnSlotAssignedToDifferentCamera_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_OnSlotAssignedToDifferentCamera_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" methodname="SetViewportRect_OnSlotAssignedToDifferentCamera_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="635272814" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.000618" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="SetViewportRect_OnUnassignedSlot_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_OnUnassignedSlot_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" methodname="SetViewportRect_OnUnassignedSlot_ThrowsInvalidOperationException_AndDoesNotModifyCameraRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="664780892" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.000535" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1102" name="SetViewportRect_WithNegativeComponent_ThrowsArgumentOutOfRangeException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_WithNegativeComponent_ThrowsArgumentOutOfRangeException" methodname="SetViewportRect_WithNegativeComponent_ThrowsArgumentOutOfRangeException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="1454920921" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.000615" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="SetViewportRect_WithNullCamera_ThrowsArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_WithNullCamera_ThrowsArgumentNullException" methodname="SetViewportRect_WithNullCamera_ThrowsArgumentNullException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="1764570057" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.000277" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="SetViewportRect_WithOutOfRangeRect_ThrowsArgumentOutOfRangeException_AndDoesNotModifyState" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests.SetViewportRect_WithOutOfRangeRect_ThrowsArgumentOutOfRangeException_AndDoesNotModifyState" methodname="SetViewportRect_WithOutOfRangeRect_ThrowsArgumentOutOfRangeException_AndDoesNotModifyState" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerSetViewportRectTests" runstate="Runnable" seed="1501643636" result="Passed" start-time="2026-04-25 11:40:13Z" end-time="2026-04-25 11:40:13Z" duration="0.000530" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

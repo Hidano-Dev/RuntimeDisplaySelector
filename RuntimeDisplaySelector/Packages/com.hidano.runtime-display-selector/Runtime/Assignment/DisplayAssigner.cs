@@ -131,18 +131,24 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// 既にアサイン済みの <paramref name="camera"/> × <paramref name="displayIndex"/> 組に対して
-        /// ViewportRect を再設定する (タスク 7.1 / Req 4.2 / 4.3 / 4.5)。
+        /// ViewportRect を再設定する (タスク 7.1 / 7.2 / Req 4.2 / 4.3 / 4.5 / 4.6)。
         /// </summary>
         /// <remarks>
         /// <para>
-        /// 引数検証は「<c>null</c> → Destroyed → ViewportRect 範囲」の順で fail-fast し、
+        /// 引数検証は「<c>null</c> → Destroyed → ViewportRect 範囲 → アサイン状態」の順で fail-fast し、
         /// いずれかが失敗した時点で <c>Camera.rect</c> およびスロットの <c>ViewportRect</c> を
-        /// 一切変更しない (Req 4.3 / 10.1 / 10.3 / 10.8)。検証通過後、対応スロットが
+        /// 一切変更しない (Req 4.3 / 4.6 / 10.1 / 10.3 / 10.8)。検証通過後、対応スロットが
         /// <see cref="CameraSlot"/> でかつ <see cref="ReferenceEquals(object, object)"/> による
         /// 一致であれば <paramref name="viewportRect"/> を <c>Camera.rect</c> へ反映し、
         /// 同じ <see cref="CameraSlot.CameraPath"/> を保持したままスロットを差し替えて
         /// <see cref="CameraSlot.ViewportRect"/> を更新する (Req 4.2 / 4.5)。
-        /// 該当スロットが存在しない / 異なる Camera が登録されている場合の振る舞いはタスク 7.2 で確定する。
+        /// </para>
+        /// <para>
+        /// 「未アサイン」と判定する条件 (タスク 7.2 / Req 4.6) は以下の 3 ケース:
+        /// (a) <paramref name="displayIndex"/> にスロットが存在しない、
+        /// (b) スロットは存在するが <see cref="RenderTextureSlot"/> である (Camera としては未アサイン)、
+        /// (c) スロットが <see cref="CameraSlot"/> だが Camera 参照が一致しない (異なる Camera が割り当てられている)。
+        /// いずれの場合も <see cref="InvalidOperationException"/> を投げ、<c>Camera.rect</c> を変更しない。
         /// </para>
         /// </remarks>
         /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
@@ -155,26 +161,36 @@ namespace Hidano.RuntimeDisplaySelector
         /// <exception cref="ArgumentOutOfRangeException">
         /// <paramref name="viewportRect"/> のいずれかの成分が <c>[0, 1]</c> 範囲外の場合 (Req 4.3)。
         /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// (<paramref name="camera"/>, <paramref name="displayIndex"/>) 組に対応する Camera スロットが
+        /// 現時点で存在しない場合 (Req 4.6)。
+        /// </exception>
         public void SetViewportRect(Camera camera, int displayIndex, Rect viewportRect)
         {
             // 引数検証共通パイプライン (Req 10.1 / 10.3 / 10.8)。失敗時は内部状態を変更しない。
             AssignmentArgumentValidator.RequireAliveUnityObject(camera, "Camera", nameof(camera));
             AssignmentArgumentValidator.RequireNormalizedViewportRect(viewportRect, nameof(viewportRect));
 
-            // タスク 7.1 (Req 4.2 / 4.5): 既存スロットが対象 Camera と一致する場合のみ更新する。
+            // タスク 7.1 (Req 4.2 / 4.5) / タスク 7.2 (Req 4.6):
+            // 既存スロットが対象 Camera と一致する場合のみ更新する。
             // ReferenceEquals による参照一致で判定する (Equals オーバーライドに依存しない)。
-            // 該当スロットが存在しない / 異なる Camera のケースはタスク 7.2 (InvalidOperationException) で扱う。
-            if (_slots.TryGet(displayIndex, out var existing)
-                && existing is CameraSlot existingCameraSlot
-                && ReferenceEquals(existingCameraSlot.Camera, camera))
+            // 該当スロットが存在しない / RenderTextureSlot / 異なる Camera のいずれの場合も
+            // 「(camera, displayIndex) は未アサイン」とみなし、Camera.rect を変更せずに
+            // InvalidOperationException を投げる (Req 4.6 / 10.8 状態 atomic)。
+            if (!_slots.TryGet(displayIndex, out var existing)
+                || !(existing is CameraSlot existingCameraSlot)
+                || !ReferenceEquals(existingCameraSlot.Camera, camera))
             {
-                camera.rect = viewportRect;
-                _slots.Upsert(new CameraSlot(
-                    existingCameraSlot.LogicalIndex,
-                    existingCameraSlot.Camera,
-                    viewportRect,
-                    existingCameraSlot.CameraPath));
+                throw new InvalidOperationException(
+                    $"Cannot set viewport rect: the (camera, displayIndex={displayIndex}) pair is not currently assigned. Call AssignCamera first.");
             }
+
+            camera.rect = viewportRect;
+            _slots.Upsert(new CameraSlot(
+                existingCameraSlot.LogicalIndex,
+                existingCameraSlot.Camera,
+                viewportRect,
+                existingCameraSlot.CameraPath));
         }
 
         /// <inheritdoc />
