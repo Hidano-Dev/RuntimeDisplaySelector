@@ -249,3 +249,4 @@
 >>> Running: 2.3 JsonAssignmentStore コンストラクタ注入と引数検証 (null 時 ArgumentNullException) を実装する at 14:12:27
     Result: OK
 >>> Running: 2.4 Save API の正常経路 (既定パス / オプションパス) を実装し、JSON ファイルが UTF-8 BOM なし + LF + 2 スペースインデント + Version=1 で書き出されることを検証する at 14:16:41
+    Result: OK
