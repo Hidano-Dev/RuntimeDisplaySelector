@@ -128,6 +128,49 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 "LogicalIndex must restart from 0 on each Enumerate call regardless of HMONITOR order changes.");
         }
 
+        [Test]
+        public void Enumerate_WhenGetMonitorInfoSucceeds_CapturesSzDeviceAsCarriedName()
+        {
+            var bridge = new FixedUser32Bridge(monitorCount: 1);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(
+                result[0].Name,
+                Is.EqualTo(@"\\.\DISPLAY1"),
+                "On GetMonitorInfoW success, szDevice must be captured and carried forward to subsequent Name resolution.");
+        }
+
+        [Test]
+        public void Enumerate_WhenGetMonitorInfoFails_BuildsFallbackDisplayInfoAndContinues()
+        {
+            const int FakeLastError = 5678;
+            LogAssert.Expect(
+                LogType.Error,
+                new Regex(@"\[RuntimeDisplaySelector\] GetMonitorInfoW failed with GetLastError=" + FakeLastError));
+
+            var bridge = new GetMonitorInfoFailingBridge(monitorCount: 2, lastError: FakeLastError);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(2), "Enumeration must continue even when GetMonitorInfoW fails.");
+
+            Assert.That(result[0].Index, Is.EqualTo(0));
+            Assert.That(result[0].Name, Is.EqualTo("Display 0"));
+            Assert.That(result[0].Width, Is.EqualTo(0));
+            Assert.That(result[0].Height, Is.EqualTo(0));
+
+            Assert.That(result[1].Index, Is.EqualTo(1));
+            Assert.That(result[1].Name, Is.EqualTo("Display 1"));
+            Assert.That(result[1].Width, Is.EqualTo(0));
+            Assert.That(result[1].Height, Is.EqualTo(0));
+
+            LogAssert.NoUnexpectedReceived();
+        }
+
         private sealed class FailingUser32Bridge : IUser32Bridge
         {
             private readonly int _lastError;
@@ -143,6 +186,11 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             {
                 EnumDisplayMonitorsCallCount++;
                 return false;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                return true;
             }
 
             public int GetLastWin32Error()
@@ -170,6 +218,12 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                         return true;
                     }
                 }
+                return true;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                lpmi.szDevice = @"\\.\DISPLAY" + hMonitor.ToInt64().ToString();
                 return true;
             }
 
@@ -206,9 +260,50 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 return true;
             }
 
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                lpmi.szDevice = @"\\.\DISPLAY" + hMonitor.ToInt64().ToString();
+                return true;
+            }
+
             public int GetLastWin32Error()
             {
                 return 0;
+            }
+        }
+
+        private sealed class GetMonitorInfoFailingBridge : IUser32Bridge
+        {
+            private readonly int _monitorCount;
+            private readonly int _lastError;
+
+            public GetMonitorInfoFailingBridge(int monitorCount, int lastError)
+            {
+                _monitorCount = monitorCount;
+                _lastError = lastError;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                var rect = default(RectStruct);
+                for (var i = 0; i < _monitorCount; i++)
+                {
+                    if (!lpfnEnum(new IntPtr(i + 1), IntPtr.Zero, ref rect, IntPtr.Zero))
+                    {
+                        return true;
+                    }
+                }
+                return true;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                return false;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return _lastError;
             }
         }
     }

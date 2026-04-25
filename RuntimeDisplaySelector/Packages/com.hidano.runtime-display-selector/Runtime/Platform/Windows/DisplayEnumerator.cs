@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
 
 namespace Hidano.RuntimeDisplaySelector.Platform.Windows
@@ -16,6 +17,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
     internal static class DisplayEnumerator
     {
         private const string EnumDisplayMonitorsFunctionName = "EnumDisplayMonitorsW";
+        private const string GetMonitorInfoFunctionName = "GetMonitorInfoW";
 
         private static readonly IUser32Bridge DefaultBridge = new Win32User32Bridge();
 
@@ -41,17 +43,42 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
             var results = new List<DisplayInfo>(hMonitors.Count);
             for (var i = 0; i < hMonitors.Count; i++)
             {
-                results.Add(BuildDisplayInfo(i, hMonitors[i]));
+                results.Add(BuildDisplayInfo(i, hMonitors[i], logger, user32));
             }
             return results.AsReadOnly();
         }
 
-        // 後続タスク (4.3 以降) で MONITORINFOEXW / EnumDisplayDevicesW / EnumDisplaySettingsW
-        // による Name / Width / Height の populate を本メソッド内に統合する。
-        // 本タスクでは論理番号 (Req 2.1, 2.4) のみを確定させ、他フィールドは既定値で初期化する。
-        private static DisplayInfo BuildDisplayInfo(int logicalIndex, IntPtr hMonitor)
+        // 4.3: GetMonitorInfoW で MONITORINFOEXW を取得し、szDevice を後続の Name 解決に
+        // 引き継ぐ。失敗時は fallback DisplayInfo (Name="Display {index}", Width=Height=0)
+        // を構築して列挙を継続する (Req 7.3)。後続タスクで EnumDisplayDevicesW /
+        // EnumDisplaySettingsW による Name / 解像度の精緻化を統合する。
+        private static DisplayInfo BuildDisplayInfo(
+            int logicalIndex,
+            IntPtr hMonitor,
+            RateLimitedLogger logger,
+            IUser32Bridge user32)
         {
-            return new DisplayInfo(logicalIndex, string.Empty, 0, 0);
+            var mi = new MonitorInfoExW { cbSize = Marshal.SizeOf<MonitorInfoExW>() };
+            if (!user32.GetMonitorInfo(hMonitor, ref mi))
+            {
+                logger.LogErrorOnce(GetMonitorInfoFunctionName, user32.GetLastWin32Error());
+                return BuildFallbackDisplayInfo(logicalIndex);
+            }
+
+            var name = string.IsNullOrEmpty(mi.szDevice)
+                ? FallbackName(logicalIndex)
+                : mi.szDevice;
+            return new DisplayInfo(logicalIndex, name, 0, 0);
+        }
+
+        private static DisplayInfo BuildFallbackDisplayInfo(int logicalIndex)
+        {
+            return new DisplayInfo(logicalIndex, FallbackName(logicalIndex), 0, 0);
+        }
+
+        private static string FallbackName(int logicalIndex)
+        {
+            return "Display " + logicalIndex.ToString();
         }
 
         private static List<IntPtr> CollectMonitorHandles(RateLimitedLogger logger, IUser32Bridge user32)

@@ -1,3 +1,4 @@
+using System;
 using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
 
 namespace Hidano.RuntimeDisplaySelector.Platform.Windows
@@ -13,6 +14,13 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// <c>EnumDisplayMonitors</c> を全画面 (clip 無し) で呼び出し、列挙の成否を返す。
         /// </summary>
         bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum);
+
+        /// <summary>
+        /// <c>GetMonitorInfoW</c> を呼び出し、指定 HMONITOR の <see cref="MonitorInfoExW"/> を取得する。
+        /// 呼び出し前に <c>cbSize</c> が <c>Marshal.SizeOf&lt;MonitorInfoExW&gt;()</c> で初期化された
+        /// 構造体を渡す前提で、戻り値は API の成否 (<c>BOOL</c>) を表す。
+        /// </summary>
+        bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi);
 
         /// <summary>
         /// 直前の Win32 失敗に対する <c>Marshal.GetLastWin32Error()</c> を返す。

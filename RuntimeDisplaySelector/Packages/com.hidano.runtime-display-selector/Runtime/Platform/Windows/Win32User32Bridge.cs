@@ -14,6 +14,11 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
             return User32.EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, lpfnEnum, IntPtr.Zero);
         }
 
+        public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+        {
+            return User32.GetMonitorInfo(hMonitor, ref lpmi);
+        }
+
         public int GetLastWin32Error()
         {
             return Marshal.GetLastWin32Error();
