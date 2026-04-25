@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Hidano.RuntimeDisplaySelector
 {
@@ -14,8 +15,13 @@ namespace Hidano.RuntimeDisplaySelector
     ///     各レベルの <see cref="GameObject.name"/> をシーンルートから <c>/</c> 区切りで連結する (Req 9.1)。
     /// (2) DontDestroyOnLoad プレフィックス — 対象 Camera が属するシーン名が
     ///     <c>"DontDestroyOnLoad"</c> のとき、基本パスの先頭に <c>[DontDestroyOnLoad]/</c> を付与する (Req 9.2)。
-    /// 加算シーン名プレフィックス (Req 9.3) / 同名兄弟インデックス (Req 9.4) は後続タスク (3.3 / 3.4) で
-    /// 順次追加され、最終的に Req 9.5 が定める固定順序で合成される。
+    /// (3) 加算シーン名プレフィックス — <see cref="SceneManager.sceneCount"/> が 2 以上で、
+    ///     対象 Camera のシーンが DDoL 以外のとき、基本パスの先頭に <c>{sceneName}::</c> を付与する (Req 9.3)。
+    ///     DDoL プレフィックスと同時に成立しうる場合は、DDoL プレフィックスの直後 (基本パスの直前) に
+    ///     加算シーン名プレフィックスを置く (Req 9.5)。実運用上は Camera が属するシーンは 1 つしかないため
+    ///     両者は排他的だが、合成順序を XML doc で明示しておく。
+    /// 同名兄弟インデックス (Req 9.4) は後続タスク (3.4) で追加され、
+    /// 最終的に Req 9.5 が定める固定順序で合成される。
     /// </para>
     /// <para>
     /// 本クラスは internal 静的 API として公開される。呼び出し側 (主に
@@ -26,9 +32,10 @@ namespace Hidano.RuntimeDisplaySelector
     /// <para>
     /// EditMode ユニットテストでは Camera を実際に <c>DontDestroyOnLoad</c> シーンへ移動できないため
     /// (本来 <c>Object.DontDestroyOnLoad</c> は PlayMode 専用)、テスト用 internal オーバーロード
-    /// <see cref="ResolveWithSceneName(Camera, string)"/> でシーン名を直接渡してプレフィックス付与挙動を
-    /// 検証可能とする。公開 API <see cref="Resolve(Camera)"/> は実行時に
-    /// <c>camera.gameObject.scene.name</c> を参照する。
+    /// <see cref="ResolveWithSceneName(Camera, string)"/> および
+    /// <see cref="ResolveWithSceneInfo(Camera, string, int)"/> でシーン名 / シーン数を直接渡して
+    /// プレフィックス付与挙動を検証可能とする。公開 API <see cref="Resolve(Camera)"/> は実行時に
+    /// <c>camera.gameObject.scene.name</c> および <see cref="SceneManager.sceneCount"/> を参照する。
     /// </para>
     /// </remarks>
     internal static class CameraPathResolver
@@ -44,8 +51,15 @@ namespace Hidano.RuntimeDisplaySelector
         internal const string DontDestroyOnLoadPrefix = "[DontDestroyOnLoad]/";
 
         /// <summary>
-        /// 指定 Camera から CameraPath を生成する。Camera が属するシーン名が
-        /// <c>"DontDestroyOnLoad"</c> のときは先頭に <c>[DontDestroyOnLoad]/</c> を付与する。
+        /// 加算シーン名プレフィックスとパス本体を区切るセパレータ (Req 9.3)。
+        /// </summary>
+        internal const string AdditiveSceneSeparator = "::";
+
+        /// <summary>
+        /// 指定 Camera から CameraPath を生成する。
+        /// シーン名が <c>"DontDestroyOnLoad"</c> のときは先頭に <c>[DontDestroyOnLoad]/</c> を付与し、
+        /// <see cref="SceneManager.sceneCount"/> が 2 以上で DDoL 以外のシーンに属する場合は
+        /// 先頭に <c>{sceneName}::</c> を付与する。
         /// </summary>
         /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
         /// <returns>シーンルートから対象 Camera までの <see cref="GameObject.name"/> を <c>/</c> で連結した非空文字列。</returns>
@@ -58,12 +72,16 @@ namespace Hidano.RuntimeDisplaySelector
         {
             ValidateCamera(camera);
             var sceneName = camera.gameObject.scene.name;
-            return BuildPath(camera, sceneName);
+            var sceneCount = SceneManager.sceneCount;
+            return BuildPath(camera, sceneName, sceneCount);
         }
 
         /// <summary>
         /// テスト用オーバーロード: シーン名を引数として受け取り、
         /// PlayMode 依存なしに DontDestroyOnLoad プレフィックス付与挙動を検証可能とする。
+        /// 加算シーン状態を伴わない (sceneCount == 1) ケースとして扱うため、
+        /// <c>{sceneName}::</c> プレフィックスは付与されない。加算シーンの挙動も合わせて
+        /// 検証したい場合は <see cref="ResolveWithSceneInfo(Camera, string, int)"/> を利用する。
         /// </summary>
         /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
         /// <param name="sceneName">
@@ -78,17 +96,58 @@ namespace Hidano.RuntimeDisplaySelector
         internal static string ResolveWithSceneName(Camera camera, string sceneName)
         {
             ValidateCamera(camera);
-            return BuildPath(camera, sceneName);
+            return BuildPath(camera, sceneName, sceneCount: 1);
         }
 
-        private static string BuildPath(Camera camera, string sceneName)
+        /// <summary>
+        /// テスト用オーバーロード: シーン名と <see cref="SceneManager.sceneCount"/> 相当の値を
+        /// 引数として受け取り、加算シーン状態を含む全プレフィックス付与挙動を PlayMode 非依存で検証する。
+        /// </summary>
+        /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
+        /// <param name="sceneName">
+        /// 当該 Camera が属するシーンの名前。<c>"DontDestroyOnLoad"</c> のときは DDoL プレフィックスを付与する。
+        /// それ以外の非空文字列で <paramref name="sceneCount"/> が 2 以上のときに加算シーンプレフィックス
+        /// <c>{sceneName}::</c> を付与する (Req 9.3)。
+        /// </param>
+        /// <param name="sceneCount">
+        /// <see cref="SceneManager.sceneCount"/> に相当するロード済みシーン数。
+        /// 2 以上のときに加算シーン状態と判定する。
+        /// </param>
+        /// <returns>プレフィックス適用後の CameraPath。</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="camera"/> が <c>null</c> の場合。</exception>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="camera"/> が Destroyed 状態 (fake-null) の場合。
+        /// </exception>
+        internal static string ResolveWithSceneInfo(Camera camera, string sceneName, int sceneCount)
+        {
+            ValidateCamera(camera);
+            return BuildPath(camera, sceneName, sceneCount);
+        }
+
+        private static string BuildPath(Camera camera, string sceneName, int sceneCount)
         {
             var basePath = BuildHierarchyPath(camera);
+            var result = basePath;
+
+            // (3) 加算シーン名プレフィックス: sceneCount > 1 かつ DDoL 以外のシーン (Req 9.3)。
+            //     DDoL シーンでは付与しない。基本パスの直前 (DDoL プレフィックス適用後は
+            //     その内側) に置く。
+            if (sceneCount > 1
+                && !string.IsNullOrEmpty(sceneName)
+                && sceneName != DontDestroyOnLoadSceneName)
+            {
+                result = sceneName + AdditiveSceneSeparator + result;
+            }
+
+            // (2) DontDestroyOnLoad プレフィックス: シーン名が "DontDestroyOnLoad" のときに
+            //     最先頭に付与する (Req 9.2)。加算シーンプレフィックスとは排他的だが、
+            //     合成順序としては DDoL → 加算シーン → 基本パスとなる (Req 9.5)。
             if (sceneName == DontDestroyOnLoadSceneName)
             {
-                return DontDestroyOnLoadPrefix + basePath;
+                result = DontDestroyOnLoadPrefix + result;
             }
-            return basePath;
+
+            return result;
         }
 
         private static string BuildHierarchyPath(Camera camera)
