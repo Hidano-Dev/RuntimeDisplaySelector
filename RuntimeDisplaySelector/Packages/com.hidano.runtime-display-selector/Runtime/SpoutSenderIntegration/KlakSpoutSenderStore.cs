@@ -39,6 +39,7 @@ namespace Hidano.RuntimeDisplaySelector
     {
         private readonly SenderNamingPolicy _namingPolicy;
         private readonly Dictionary<int, SpoutSenderSlot> _slots;
+        private readonly Func<int, KlakSpoutSenderHost> _hostFactory;
         private bool _disposed;
 
         /// <summary>
@@ -60,6 +61,18 @@ namespace Hidano.RuntimeDisplaySelector
         /// <paramref name="namingPolicy"/> が <c>null</c> の場合 (Req 6.5)。
         /// </exception>
         public KlakSpoutSenderStore(SenderNamingPolicy namingPolicy)
+            : this(namingPolicy, hostFactory: null)
+        {
+        }
+
+        /// <summary>
+        /// 内部管理 GameObject 生成のシーム (テスト注入用) を受け取るコンストラクタ。
+        /// <paramref name="hostFactory"/> が <c>null</c> の場合は本番経路 (
+        /// <c>new KlakSpoutSenderHost(displayIndex)</c>) を採用する。タスク 6.3 で追加された
+        /// fail-fast 経路の検証 (生成失敗注入) を Tests アセンブリから差し替えるための
+        /// <c>internal</c> 限定シームであり、公開 API には漏出しない (Req 2.1 / 2.4)。
+        /// </summary>
+        internal KlakSpoutSenderStore(SenderNamingPolicy namingPolicy, Func<int, KlakSpoutSenderHost> hostFactory)
         {
             if (namingPolicy == null)
             {
@@ -68,6 +81,7 @@ namespace Hidano.RuntimeDisplaySelector
 
             _namingPolicy = namingPolicy;
             _slots = new Dictionary<int, SpoutSenderSlot>();
+            _hostFactory = hostFactory ?? (displayIndex => new KlakSpoutSenderHost(displayIndex));
             _disposed = false;
         }
 
@@ -80,8 +94,14 @@ namespace Hidano.RuntimeDisplaySelector
         /// (Req 3.1、<paramref name="senderName"/> をそのまま <c>spoutName</c> に反映 — Req 6.2 / 6.6)、
         /// (6) 内部レジストリへの登録 (Req 5.1) で固定する。
         /// 同一 <paramref name="displayIndex"/> に対して常に 1 スロットの不変を保つ
-        /// (1 GO = 1 SpoutSender 原則, design.md D-5)。失敗時の巻き戻し / fail-fast 経路は
-        /// タスク 6.3 で追加される。
+        /// (1 GO = 1 SpoutSender 原則, design.md D-5)。
+        /// <para>
+        /// 生成または初期化に失敗した場合 (Req 3.8 / 3.9) は (a) 生成済み内部管理 GameObject を
+        /// 巻き戻し破棄し、(b) <see cref="_slots"/> に新規エントリを登録せず、
+        /// (c) <see cref="SpoutSenderCreationException"/> を <see cref="Exception.InnerException"/>
+        /// に原因を保持した形でスローし、(d) <see cref="Debug.LogError(object)"/> を
+        /// 1 回のみ呼び出す (二重ログ防止) ことで fail-fast 契約を担保する。
+        /// </para>
         /// </remarks>
         public void AssignCamera(int displayIndex, string senderName, Camera camera)
         {
@@ -94,11 +114,37 @@ namespace Hidano.RuntimeDisplaySelector
             if (_slots.TryGetValue(displayIndex, out var existing))
             {
                 existing.Release();
+                _slots.Remove(displayIndex);
             }
 
-            var host = new KlakSpoutSenderHost(displayIndex);
-            var slot = new SpoutSenderSlot(host, displayIndex);
-            slot.ApplyCamera(camera, senderName);
+            KlakSpoutSenderHost host = null;
+            SpoutSenderSlot slot;
+            try
+            {
+                host = _hostFactory(displayIndex);
+                slot = new SpoutSenderSlot(host, displayIndex);
+                slot.ApplyCamera(camera, senderName);
+            }
+            catch (Exception inner)
+            {
+                if (host != null)
+                {
+                    try
+                    {
+                        host.DestroyHost();
+                    }
+                    catch
+                    {
+                        // 二次クリーンアップ中の例外は飲み込み、原因例外を伝播優先する
+                        // (fail-fast の原因情報を保持するため、design.md D-2)。
+                    }
+                }
+
+                var creationException = new SpoutSenderCreationException(displayIndex, senderName, inner);
+                Debug.LogError(creationException.Message);
+                throw creationException;
+            }
+
             _slots[displayIndex] = slot;
         }
 
