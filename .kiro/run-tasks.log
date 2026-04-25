@@ -314,3 +314,5 @@
 >>> Running: 3.1 RuntimeDisplaySelector クラスの宣言と Inspector 設定フィールドの雛形 (Red フェーズ) at 17:09:48
     Result: OK
 >>> Running: 3.2 Current static プロパティの仕様固定 (TDD) at 17:17:49
+    Result: OK
+>>> Running: 3.3 多重配置検知ロジックの実装 (TDD) at 17:27:12
