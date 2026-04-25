@@ -271,3 +271,5 @@
 >>> Running: 4.1 Restore API の基本骨格 (Load 合成 / 空結果の早期 return / RestoreResult の生成) を実装する at 15:13:51
     Result: OK
 >>> Running: 4.2 Restore ループで CameraPath 空 / 論理番号無効 / Camera 未解決 / IDisplayAssigner 例外の 4 種類のスキップ経路を実装する at 15:20:37
+    Result: OK
+>>> Running: 4.3 Restore が IDisplayAssigner.AssignCamera を呼び出す際に、AssignmentRecord.ViewportRect の有無に応じた引数を渡すことを検証する at 15:31:16
