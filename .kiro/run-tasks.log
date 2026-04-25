@@ -233,3 +233,7 @@
 >>> Running: 13.2 下位層例外再伝播の統合検証とアサイン 100 件の軽量ベンチマーク at 13:37:50
     Result: OK
 >>> Running: 13.3 要件カバレッジ / トレーサビリティの最終確認 at 13:43:33
+    Result: OK
+=== End: display-assignment at 2026-04-25T13:49:28Z ===
+=== Start: assignment-persistence at 2026-04-25T13:50:06Z ===
+>>> Running: 1.1 Persistence サブ名前空間の骨格を準備し、本 spec で追加する public 型 3 種と internal 型 1 種のソースファイルを最小シグネチャで配置する at 13:50:06
