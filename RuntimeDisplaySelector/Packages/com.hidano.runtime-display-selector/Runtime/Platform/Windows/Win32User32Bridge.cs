@@ -1,0 +1,22 @@
+using System;
+using System.Runtime.InteropServices;
+using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
+
+namespace Hidano.RuntimeDisplaySelector.Platform.Windows
+{
+    /// <summary>
+    /// 実機 <c>user32.dll</c> へ委譲する <see cref="IUser32Bridge"/> の既定実装。
+    /// </summary>
+    internal sealed class Win32User32Bridge : IUser32Bridge
+    {
+        public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+        {
+            return User32.EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, lpfnEnum, IntPtr.Zero);
+        }
+
+        public int GetLastWin32Error()
+        {
+            return Marshal.GetLastWin32Error();
+        }
+    }
+}
