@@ -65,3 +65,5 @@
 >>> Running: 5.3 XML ドキュメントコメントで契約を明記する at 03:26:17
     Result: OK
 >>> Running: 6.1 InMemoryDisplayInfoProvider を Tests アセンブリに配置して TDD で実装する at 03:29:49
+    Result: OK
+>>> Running: 7.1 Windows Editor での統合 EditMode テストを追加する at 03:33:33
