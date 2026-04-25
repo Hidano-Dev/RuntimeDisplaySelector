@@ -89,3 +89,5 @@
     Result: OK
     Result: OK
 >>> Running: 3.1 KlakSpoutSenderHost 生成・DontDestroyOnLoad 移送・IsAlive 検出の PlayMode テスト先行記述 at 04:26:45
+    Result: OK
+>>> Running: 3.2 KlakSpoutSenderHost の生成・破棄ロジック実装 at 04:37:53
