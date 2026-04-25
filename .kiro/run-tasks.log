@@ -224,3 +224,5 @@
 >>> Running: 11.2 IDisposable 実装と Dispose 連動 (全スロット Release + 中間 RT 解放) を実装する at 13:10:08
     Result: OK
 >>> Running: 12.1 スコープ境界遵守 (Win32 / KlakSpout / JSON / Facade への非依存) をレビューする at 13:15:41
+    Result: OK
+>>> Running: 12.2 ピュア C# 原則とテスタビリティの総合チェック at 13:20:14
