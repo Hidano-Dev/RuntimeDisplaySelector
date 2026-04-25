@@ -100,3 +100,5 @@
 >>> Running: 5.1 コンストラクタとポリシー注入・Dispose 後状態のテスト先行記述 at 05:05:01
     Result: OK
 >>> Running: 5.2 KlakSpoutSenderStore の骨格実装 (コンストラクタ・IDisposable・内部レジストリ) at 05:21:06
+    Result: OK
+>>> Running: 6.1 Camera モードアサインのテスト先行記述 (Req 3) at 05:29:39
