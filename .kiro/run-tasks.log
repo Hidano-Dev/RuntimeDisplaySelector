@@ -175,3 +175,5 @@
     Result: OK
     Result: OK
 >>> Running: 5.3 同一論理番号への複数 Camera アサイン (Rect 分割) 経路を実装する at 09:40:24
+    Result: OK
+>>> Running: 6.1 (P) AssignRenderTexture の正常経路を実装する at 09:46:50
