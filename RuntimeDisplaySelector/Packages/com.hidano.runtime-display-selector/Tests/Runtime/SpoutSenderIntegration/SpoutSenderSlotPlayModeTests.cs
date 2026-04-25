@@ -230,6 +230,40 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         }
 
         // =================================================================
+        // 副作用不在 (Req 8.4) — 入力 Camera のプロパティを書き換えない
+        // (タスク 4.2 で 4.1 のテストへ追記する不変)
+        // =================================================================
+
+        [UnityTest]
+        public IEnumerator ApplyCamera_DoesNotMutateInputCameraProperties()
+        {
+            const int displayIndex = 12;
+            const string senderName = "TestSender_NoCameraMutation";
+
+            var fixture = CreateSlotFixture(displayIndex);
+            var camera = CreateTrackedCamera("ApplyCamera_NoCameraMutation_TestCamera");
+
+            // 既知の初期値を設定し、ApplyCamera 通過後にこれらが保たれていることを検証する。
+            camera.allowHDR = false;
+            camera.targetTexture = null;
+            camera.cameraType = CameraType.Game;
+            var originalRect = new Rect(0.10f, 0.20f, 0.30f, 0.40f);
+            camera.rect = originalRect;
+
+            InvokeApplyCamera(fixture.Slot, camera, senderName);
+            yield return null;
+
+            Assert.That(camera.allowHDR, Is.False,
+                "ApplyCamera must not modify Camera.allowHDR (Req 8.4).");
+            Assert.That(camera.targetTexture, Is.Null,
+                "ApplyCamera must not modify Camera.targetTexture (Req 8.4).");
+            Assert.That(camera.cameraType, Is.EqualTo(CameraType.Game),
+                "ApplyCamera must not modify Camera.cameraType (Req 8.4).");
+            Assert.That(camera.rect, Is.EqualTo(originalRect),
+                "ApplyCamera must not modify Camera.rect (Req 8.4).");
+        }
+
+        // =================================================================
         // Release (Req 5.3 / 5.7) — 関連 GameObject の破棄と再利用不可状態
         // =================================================================
 
