@@ -228,3 +228,4 @@
 >>> Running: 12.2 ピュア C# 原則とテスタビリティの総合チェック at 13:20:14
     Result: OK
 >>> Running: 13.1 実 Camera / RenderTexture を使った EditMode 統合テストを追加する at 13:24:13
+    Result: OK

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.2412304">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="380" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.241230" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1279" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="250" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.230132" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61900" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1280" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="250" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.226584" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1281" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="250" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.222874" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1282" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="250" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.219052" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1283" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="250" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.212085" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1130" name="DisplayAssignerIntegrationTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.200559" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1131" name="E2E_AssignCamera_WithViewportRect_AppliesEqualValueToRealCameraRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests.E2E_AssignCamera_WithViewportRect_AppliesEqualValueToRealCameraRect" methodname="E2E_AssignCamera_WithViewportRect_AppliesEqualValueToRealCameraRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" seed="1675279579" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.027855" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1134" name="E2E_CameraPathResolver_AdditiveSceneViaRealSceneManager_PrependsActualSceneName" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests.E2E_CameraPathResolver_AdditiveSceneViaRealSceneManager_PrependsActualSceneName" methodname="E2E_CameraPathResolver_AdditiveSceneViaRealSceneManager_PrependsActualSceneName" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" seed="1388374448" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.011827" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1136" name="E2E_CameraPathResolver_AdditiveSceneWithSameNameSiblings_PreservesIndexUnderRealScenePrefix" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests.E2E_CameraPathResolver_AdditiveSceneWithSameNameSiblings_PreservesIndexUnderRealScenePrefix" methodname="E2E_CameraPathResolver_AdditiveSceneWithSameNameSiblings_PreservesIndexUnderRealScenePrefix" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" seed="200894978" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.003718" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1135" name="E2E_CameraPathResolver_EditModeDefaultScene_DoesNotPrependDontDestroyOnLoadPrefix" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests.E2E_CameraPathResolver_EditModeDefaultScene_DoesNotPrependDontDestroyOnLoadPrefix" methodname="E2E_CameraPathResolver_EditModeDefaultScene_DoesNotPrependDontDestroyOnLoadPrefix" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" seed="462749330" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.002902" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1133" name="E2E_Mirror_AssignTwoIndexes_TargetTextureBecomesNonNull_ThenAllUnassign_RestoresNull" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests.E2E_Mirror_AssignTwoIndexes_TargetTextureBecomesNonNull_ThenAllUnassign_RestoresNull" methodname="E2E_Mirror_AssignTwoIndexes_TargetTextureBecomesNonNull_ThenAllUnassign_RestoresNull" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" seed="2110764499" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.009459" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'E2E_MirrorCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1132" name="E2E_SetViewportRect_UpdatesRealCameraRectAfterAssign" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests.E2E_SetViewportRect_UpdatesRealCameraRectAfterAssign" methodname="E2E_SetViewportRect_UpdatesRealCameraRectAfterAssign" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerIntegrationTests" runstate="Runnable" seed="1065304098" result="Passed" start-time="2026-04-25 13:36:12Z" end-time="2026-04-25 13:36:12Z" duration="0.002266" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
