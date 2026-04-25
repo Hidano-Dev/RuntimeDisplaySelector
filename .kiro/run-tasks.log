@@ -183,3 +183,5 @@
 !!! Task failed. Stopping batch.
 === Start: display-assignment at 2026-04-25T11:27:10Z ===
 >>> Running: 6.2 Camera/RT モード切替時の解放先行ロジックを実装する at 11:27:10
+    Result: OK
+>>> Running: 7.1 既存スロットに対する SetViewportRect 正常経路を実装する at 11:32:30
