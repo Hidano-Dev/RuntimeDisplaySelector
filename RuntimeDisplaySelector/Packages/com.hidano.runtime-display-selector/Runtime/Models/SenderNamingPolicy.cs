@@ -16,8 +16,15 @@ namespace Hidano.RuntimeDisplaySelector
     /// <c>{Index}</c> の数値フォーマットは地域設定に依存しないよう <see cref="System.Globalization.CultureInfo.InvariantCulture"/>
     /// を用いて整形される。
     /// </para>
+    /// <para>
+    /// 本クラスは <see langword="virtual"/> な <see cref="Resolve(int)"/> を持ち、テストダブル
+    /// (例: <c>RecordingSenderNamingPolicy</c>) からのオーバーライドによる呼び出し記録 (spy)
+    /// を許容する (R-D / 設計フェーズの注入可能性)。本番コードでは <see cref="Default"/>
+    /// もしくは <see cref="WithPrefix(string)"/> / <see cref="WithTemplate(string)"/> 経由で
+    /// 構築した不変インスタンスのみを利用する想定である。
+    /// </para>
     /// </summary>
-    public sealed class SenderNamingPolicy
+    public class SenderNamingPolicy
     {
         /// <summary>
         /// 既定プリフィックス <c>"RuntimeDisplaySelector_Display_"</c>。
@@ -79,7 +86,11 @@ namespace Hidano.RuntimeDisplaySelector
         /// </summary>
         /// <param name="displayIndex">0 始まりの論理ディスプレイ番号。</param>
         /// <returns>解決されたセンダー名文字列。</returns>
-        public string Resolve(int displayIndex)
+        /// <remarks>
+        /// 本メソッドはテストダブル (記録 / 戻り値書き換え) からのオーバーライドを許容する。
+        /// 本番実装は <see cref="Template"/> / <see cref="Prefix"/> による決定的置換のみを行う。
+        /// </remarks>
+        public virtual string Resolve(int displayIndex)
         {
             return Template
                 .Replace("{Prefix}", Prefix)
