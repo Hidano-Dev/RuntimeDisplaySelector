@@ -207,3 +207,5 @@
 >>> Running: 9.4 (P) Editor Play Mode におけるミラー送出警告ログ (1 回のみ) を実装する at 12:25:01
     Result: OK
 >>> Running: 9.5 (P) 同一 RenderTexture の複数論理番号アサイン (中間 RT 不要) 経路を実装する at 12:30:52
+    Result: OK
+>>> Running: 9.6 ミラー送出の解除と中間 RT の参照カウント解放を実装する at 12:37:07
