@@ -13,15 +13,27 @@ namespace Hidano.RuntimeDisplaySelector
     /// 本タスク段階では以下の規則を実装する:
     /// (1) 基本ヒエラルキーパス生成 — 対象 Camera の <see cref="Transform"/> を親方向に遡り、
     ///     各レベルの <see cref="GameObject.name"/> をシーンルートから <c>/</c> 区切りで連結する (Req 9.1)。
-    /// (2) DontDestroyOnLoad プレフィックス — 対象 Camera が属するシーン名が
+    /// (2) 同名兄弟インデックス — 各レベルで <see cref="Transform.parent"/> が非 <c>null</c> のとき、
+    ///     親直下の同名兄弟を <see cref="Transform.childCount"/> 走査で抽出し、2 つ以上存在する場合は
+    ///     当該 GameObject の名前に <c>name[idx]</c> 形式の 0 始まりインデックスを付与する (Req 9.4)。
+    ///     <see cref="Transform.parent"/> が <c>null</c> のシーンルートレベルでは
+    ///     兄弟インデックスを付与しない (要件は「同一親 Transform の下に」と限定するため)。
+    /// (3) DontDestroyOnLoad プレフィックス — 対象 Camera が属するシーン名が
     ///     <c>"DontDestroyOnLoad"</c> のとき、基本パスの先頭に <c>[DontDestroyOnLoad]/</c> を付与する (Req 9.2)。
-    /// (3) 加算シーン名プレフィックス — <see cref="SceneManager.sceneCount"/> が 2 以上で、
+    /// (4) 加算シーン名プレフィックス — <see cref="SceneManager.sceneCount"/> が 2 以上で、
     ///     対象 Camera のシーンが DDoL 以外のとき、基本パスの先頭に <c>{sceneName}::</c> を付与する (Req 9.3)。
     ///     DDoL プレフィックスと同時に成立しうる場合は、DDoL プレフィックスの直後 (基本パスの直前) に
     ///     加算シーン名プレフィックスを置く (Req 9.5)。実運用上は Camera が属するシーンは 1 つしかないため
     ///     両者は排他的だが、合成順序を XML doc で明示しておく。
-    /// 同名兄弟インデックス (Req 9.4) は後続タスク (3.4) で追加され、
-    /// 最終的に Req 9.5 が定める固定順序で合成される。
+    /// 適用順序は (1) 基本パス生成 → (2) 兄弟インデックス → (3) DDoL プレフィックス →
+    /// (4) 加算シーン プレフィックス で固定される (Req 9.5)。
+    /// </para>
+    /// <para>
+    /// 動的に生成された Camera / 祖先 GameObject が実行時に増減すると、
+    /// 兄弟インデックス (項目 (2)) は同じ Camera 参照に対しても変動し得る。
+    /// 永続化された <c>CameraPath</c> 値と実行時 CameraPath が乖離する可能性があるため、
+    /// 永続化を併用する場合は、兄弟インデックスが安定する命名規約 (同名兄弟を作らない)
+    /// を運用側で保証することが望ましい (Req 9.7)。
     /// </para>
     /// <para>
     /// 本クラスは internal 静的 API として公開される。呼び出し側 (主に
@@ -156,12 +168,57 @@ namespace Hidano.RuntimeDisplaySelector
             var current = camera.transform;
             while (current != null)
             {
-                names.Add(current.gameObject.name);
+                names.Add(BuildIndexedName(current));
                 current = current.parent;
             }
 
             names.Reverse();
             return string.Join("/", names);
+        }
+
+        /// <summary>
+        /// 指定 <see cref="Transform"/> の <see cref="GameObject.name"/> に、必要に応じて
+        /// 同名兄弟インデックス <c>[idx]</c> を付与した識別名を返す (Req 9.4)。
+        /// </summary>
+        /// <remarks>
+        /// 親 Transform 直下の同名兄弟を <see cref="Transform.childCount"/> 走査で数え、
+        /// 2 つ以上ある場合のみ 0 始まりの登場順インデックスを付与する。
+        /// シーンルート (<see cref="Transform.parent"/> が <c>null</c>) ではインデックスを付与しない。
+        /// </remarks>
+        private static string BuildIndexedName(Transform target)
+        {
+            var name = target.gameObject.name;
+            var parent = target.parent;
+            if (parent == null)
+            {
+                return name;
+            }
+
+            var sameNameCount = 0;
+            var indexAmongSameName = -1;
+            var childCount = parent.childCount;
+            for (var i = 0; i < childCount; i++)
+            {
+                var sibling = parent.GetChild(i);
+                if (sibling.gameObject.name != name)
+                {
+                    continue;
+                }
+
+                if (sibling == target)
+                {
+                    indexAmongSameName = sameNameCount;
+                }
+
+                sameNameCount++;
+            }
+
+            if (sameNameCount > 1)
+            {
+                return name + "[" + indexAmongSameName + "]";
+            }
+
+            return name;
         }
 
         private static void ValidateCamera(Camera camera)

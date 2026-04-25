@@ -6,14 +6,15 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
 {
     /// <summary>
     /// <see cref="CameraPathResolver"/> 基本ヒエラルキーパス生成 (タスク 3.1)、
-    /// DontDestroyOnLoad シーンプレフィックス付与 (タスク 3.2)、および
-    /// 加算シーン名プレフィックス <c>{sceneName}::</c> 付与 (タスク 3.3) の EditMode テスト。
-    /// シーンルートから <c>/</c> 区切りで連結する基本規則、防御的引数検証
-    /// (<see cref="ArgumentNullException"/> / <see cref="ArgumentException"/>)、
+    /// DontDestroyOnLoad シーンプレフィックス付与 (タスク 3.2)、
+    /// 加算シーン名プレフィックス <c>{sceneName}::</c> 付与 (タスク 3.3)、および
+    /// 同名兄弟 GameObject に対するインデックス付与 <c>name[idx]</c> (タスク 3.4)
+    /// の EditMode テスト。シーンルートから <c>/</c> 区切りで連結する基本規則、
+    /// 防御的引数検証 (<see cref="ArgumentNullException"/> / <see cref="ArgumentException"/>)、
     /// <c>scene.name == "DontDestroyOnLoad"</c> のときの <c>[DontDestroyOnLoad]/</c> 付与、
-    /// および <c>SceneManager.sceneCount &gt; 1</c> かつ DDoL 以外のシーンに所属する
-    /// Camera で <c>{sceneName}::</c> が DDoL プレフィックス直後 (または最先頭) に
-    /// 付与されることを固定する。本タスク段階では兄弟インデックス規則 (3.4) を扱わない。
+    /// <c>SceneManager.sceneCount &gt; 1</c> かつ DDoL 以外のシーンでの <c>{sceneName}::</c> 付与、
+    /// および同一親直下の同名兄弟が 2 以上ある場合の 0 始まり登場順インデックス付与 (Req 9.4)
+    /// を固定する。
     /// </summary>
     public sealed class CameraPathResolverTests
     {
@@ -372,6 +373,260 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
             finally
             {
                 UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        // ----- タスク 3.4: 同名兄弟 GameObject のインデックス (name[idx]) 付与 -----
+        //
+        // 同一親 Transform 直下に同名兄弟が 2 つ以上存在する場合、当該レベルで
+        // 0 始まり登場順インデックスを `name[idx]` 形式で付与する (Req 9.4)。
+        // 兄弟が 1 つ (=同名兄弟なし) の場合はインデックスを付与しない。
+        // シーンルートレベル (parent == null) ではインデックス付与を行わない
+        // (要件は「同一親 Transform の下に」と限定するため)。
+
+        [Test]
+        public void Resolve_SameNameSiblings_AppendsZeroBasedIndexInDocumentOrder()
+        {
+            var parent = new GameObject("Parent");
+            try
+            {
+                var firstGo = new GameObject("Cam");
+                firstGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var firstCam = firstGo.AddComponent<Camera>();
+
+                var secondGo = new GameObject("Cam");
+                secondGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var secondCam = secondGo.AddComponent<Camera>();
+
+                var firstPath = CameraPathResolver.Resolve(firstCam);
+                var secondPath = CameraPathResolver.Resolve(secondCam);
+
+                Assert.That(firstPath, Is.EqualTo("Parent/Cam[0]"),
+                    "同名兄弟 2 つのうち最初に出現する GameObject のインデックスは 0 (Req 9.4)。");
+                Assert.That(secondPath, Is.EqualTo("Parent/Cam[1]"),
+                    "同名兄弟 2 つのうち 2 番目に出現する GameObject のインデックスは 1 (Req 9.4)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
+            }
+        }
+
+        [Test]
+        public void Resolve_ThreeSameNameSiblings_AppliesZeroOneTwoIndexInOrder()
+        {
+            var parent = new GameObject("Parent");
+            try
+            {
+                var firstGo = new GameObject("Cam");
+                firstGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var firstCam = firstGo.AddComponent<Camera>();
+
+                var secondGo = new GameObject("Cam");
+                secondGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var secondCam = secondGo.AddComponent<Camera>();
+
+                var thirdGo = new GameObject("Cam");
+                thirdGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var thirdCam = thirdGo.AddComponent<Camera>();
+
+                Assert.That(CameraPathResolver.Resolve(firstCam), Is.EqualTo("Parent/Cam[0]"));
+                Assert.That(CameraPathResolver.Resolve(secondCam), Is.EqualTo("Parent/Cam[1]"));
+                Assert.That(CameraPathResolver.Resolve(thirdCam), Is.EqualTo("Parent/Cam[2]"),
+                    "3 つ以上の同名兄弟でも、登場順に 0/1/2... と決定的にインデックス付与される (Req 9.4 / 9.5)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
+            }
+        }
+
+        [Test]
+        public void Resolve_DifferentNameSiblings_DoesNotAppendIndex()
+        {
+            var parent = new GameObject("Parent");
+            try
+            {
+                var camGo = new GameObject("CamA");
+                camGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var camera = camGo.AddComponent<Camera>();
+
+                var siblingGo = new GameObject("CamB");
+                siblingGo.transform.SetParent(parent.transform, worldPositionStays: false);
+
+                var path = CameraPathResolver.Resolve(camera);
+
+                Assert.That(path, Is.EqualTo("Parent/CamA"),
+                    "兄弟が存在しても名前が異なれば同名兄弟ではないため [idx] は付与されない (Req 9.4 negative)。");
+                Assert.That(path, Does.Not.Contain("["));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
+            }
+        }
+
+        [Test]
+        public void Resolve_SingleChildUnderParent_DoesNotAppendIndex()
+        {
+            var parent = new GameObject("Parent");
+            try
+            {
+                var go = new GameObject("Cam");
+                go.transform.SetParent(parent.transform, worldPositionStays: false);
+                var camera = go.AddComponent<Camera>();
+
+                var path = CameraPathResolver.Resolve(camera);
+
+                Assert.That(path, Is.EqualTo("Parent/Cam"),
+                    "同名兄弟が 1 つしかない (= 自分自身のみ) ときは [idx] を付与しない (Req 9.4 negative)。");
+                Assert.That(path, Does.Not.Contain("["));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
+            }
+        }
+
+        [Test]
+        public void Resolve_SameNameAncestor_AppendsIndexAtAncestorLevelOnly()
+        {
+            // ヒエラルキー:
+            //   Root
+            //     Group (#0)
+            //       Cam
+            //     Group (#1)
+            //       Cam <- target (Group[1] 直下に Cam は 1 つしかない)
+            var root = new GameObject("Root");
+            try
+            {
+                var group0 = new GameObject("Group");
+                group0.transform.SetParent(root.transform, worldPositionStays: false);
+                var cam0Go = new GameObject("Cam");
+                cam0Go.transform.SetParent(group0.transform, worldPositionStays: false);
+                cam0Go.AddComponent<Camera>();
+
+                var group1 = new GameObject("Group");
+                group1.transform.SetParent(root.transform, worldPositionStays: false);
+                var targetGo = new GameObject("Cam");
+                targetGo.transform.SetParent(group1.transform, worldPositionStays: false);
+                var targetCam = targetGo.AddComponent<Camera>();
+
+                var path = CameraPathResolver.Resolve(targetCam);
+
+                Assert.That(path, Is.EqualTo("Root/Group[1]/Cam"),
+                    "祖先に同名兄弟があるときは祖先名にインデックスが付与され、Camera 自身のレベルに同名兄弟がなければ Camera 名には付与しない (Req 9.4 / 9.5)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void Resolve_SameNameAtMultipleLevels_AppendsIndexAtEachAffectedLevel()
+        {
+            // ヒエラルキー:
+            //   Root
+            //     Group (#0)
+            //       Cam (#0)
+            //       Cam (#1)
+            //     Group (#1) <- target は Group[1]/Cam (Group[1] 直下に Cam は 1 つ)
+            //       Cam <- target
+            var root = new GameObject("Root");
+            try
+            {
+                var group0 = new GameObject("Group");
+                group0.transform.SetParent(root.transform, worldPositionStays: false);
+                var c00 = new GameObject("Cam");
+                c00.transform.SetParent(group0.transform, worldPositionStays: false);
+                c00.AddComponent<Camera>();
+                var c01 = new GameObject("Cam");
+                c01.transform.SetParent(group0.transform, worldPositionStays: false);
+                c01.AddComponent<Camera>();
+
+                var group1 = new GameObject("Group");
+                group1.transform.SetParent(root.transform, worldPositionStays: false);
+                var targetGo = new GameObject("Cam");
+                targetGo.transform.SetParent(group1.transform, worldPositionStays: false);
+                var targetCam = targetGo.AddComponent<Camera>();
+
+                var path = CameraPathResolver.Resolve(targetCam);
+
+                Assert.That(path, Is.EqualTo("Root/Group[1]/Cam"),
+                    "ある祖先レベルに同名兄弟があり、対象 Camera 自身のレベルに同名兄弟がなければ、祖先のみインデックス付与される (Req 9.4 / 9.5)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void Resolve_SameNameAtBothAncestorAndCameraLevel_AppendsIndexAtEachLevel()
+        {
+            // ヒエラルキー:
+            //   Root
+            //     Group (#0)
+            //       Cam
+            //     Group (#1)
+            //       Cam (#0) <- target
+            //       Cam (#1)
+            var root = new GameObject("Root");
+            try
+            {
+                var group0 = new GameObject("Group");
+                group0.transform.SetParent(root.transform, worldPositionStays: false);
+                var loneCam = new GameObject("Cam");
+                loneCam.transform.SetParent(group0.transform, worldPositionStays: false);
+                loneCam.AddComponent<Camera>();
+
+                var group1 = new GameObject("Group");
+                group1.transform.SetParent(root.transform, worldPositionStays: false);
+
+                var targetGo = new GameObject("Cam");
+                targetGo.transform.SetParent(group1.transform, worldPositionStays: false);
+                var targetCam = targetGo.AddComponent<Camera>();
+
+                var siblingGo = new GameObject("Cam");
+                siblingGo.transform.SetParent(group1.transform, worldPositionStays: false);
+                siblingGo.AddComponent<Camera>();
+
+                var path = CameraPathResolver.Resolve(targetCam);
+
+                Assert.That(path, Is.EqualTo("Root/Group[1]/Cam[0]"),
+                    "祖先と Camera 自身の両方のレベルで同名兄弟がある場合は、各レベルで独立に [idx] が付与される (Req 9.4 / 9.5)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void Resolve_SameNameSiblings_PreservedUnderAdditiveScenePrefix()
+        {
+            // タスク 3.3 の {sceneName}:: と兄弟インデックスが共存しても、
+            // インデックスは基本パス内部の該当レベルに保持される (Req 9.5 適用順序)。
+            var parent = new GameObject("Parent");
+            try
+            {
+                var firstGo = new GameObject("Cam");
+                firstGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                firstGo.AddComponent<Camera>();
+
+                var secondGo = new GameObject("Cam");
+                secondGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var secondCam = secondGo.AddComponent<Camera>();
+
+                var path = CameraPathResolver.ResolveWithSceneInfo(secondCam, "AdditiveScene", sceneCount: 2);
+
+                Assert.That(path, Is.EqualTo("AdditiveScene::Parent/Cam[1]"),
+                    "兄弟インデックスは基本パス内部に組み込まれ、加算シーンプレフィックスはその外側に付与される (Req 9.5 適用順序)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
             }
         }
     }
