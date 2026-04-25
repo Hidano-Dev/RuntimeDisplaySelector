@@ -353,5 +353,86 @@ namespace Hidano.RuntimeDisplaySelector
                 // best-effort: 一時ファイル削除の失敗はログをさらに増やさない (Req 4.6)。
             }
         }
+
+        /// <summary>
+        /// Restore 中に <see cref="IDisplayInfoProvider.GetDisplays"/> を 1 回だけ呼び出し、
+        /// 戻り値から <see cref="DisplayInfo.Index"/> 集合を O(1) で引ける <see cref="HashSet{T}"/> を構築する
+        /// (assignment-persistence Req 8.1 / 8.4)。
+        /// 下位層例外 (<paramref name="displayInfoProvider"/> からの例外) は意図的に伝播させ、
+        /// 呼び出し元 (Restore) へ再 throw される (Req 8.5)。
+        /// </summary>
+        internal static HashSet<int> BuildValidLogicalIndexSet(IDisplayInfoProvider displayInfoProvider)
+        {
+            var displays = displayInfoProvider.GetDisplays();
+            var set = new HashSet<int>();
+            if (displays == null)
+            {
+                return set;
+            }
+
+            for (var i = 0; i < displays.Count; i++)
+            {
+                set.Add(displays[i].Index);
+            }
+            return set;
+        }
+
+        /// <summary>
+        /// レコードの論理ディスプレイ番号 <paramref name="displayIndex"/> が
+        /// <paramref name="validIndexSet"/> に含まれるかを検証する
+        /// (assignment-persistence Req 8.2 / 8.3)。
+        /// 含まれる場合は <c>true</c> を返し副作用を持たない。含まれない場合は
+        /// <see cref="Debug.LogWarning(object)"/> 1 回 (CameraPath / 無効番号 / 検証時点で有効な番号範囲) を
+        /// 出力した上で <c>false</c> を返す。
+        /// </summary>
+        internal static bool TryValidateLogicalIndex(
+            string cameraPath,
+            int displayIndex,
+            HashSet<int> validIndexSet)
+        {
+            if (validIndexSet.Contains(displayIndex))
+            {
+                return true;
+            }
+
+            LogInvalidLogicalIndex(cameraPath, displayIndex, validIndexSet);
+            return false;
+        }
+
+        private static void LogInvalidLogicalIndex(
+            string cameraPath,
+            int invalidIndex,
+            HashSet<int> validIndexSet)
+        {
+            Debug.LogWarning(string.Format(
+                "[JsonAssignmentStore] Skipped restore for CameraPath '{0}'. Logical display index {1} is not currently valid. Valid indexes at this moment: {2} (Req 8.3).",
+                cameraPath ?? "<null>",
+                invalidIndex.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                FormatValidIndexRange(validIndexSet)));
+        }
+
+        private static string FormatValidIndexRange(HashSet<int> validIndexSet)
+        {
+            if (validIndexSet.Count == 0)
+            {
+                return "[]";
+            }
+
+            var sorted = new List<int>(validIndexSet);
+            sorted.Sort();
+
+            var sb = new StringBuilder();
+            sb.Append('[');
+            for (var i = 0; i < sorted.Count; i++)
+            {
+                if (i > 0)
+                {
+                    sb.Append(", ");
+                }
+                sb.Append(sorted[i].ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+            sb.Append(']');
+            return sb.ToString();
+        }
     }
 }

@@ -101,7 +101,7 @@
 
 ## 3. Core: 論理番号検証と CameraPath 逆引きアルゴリズム
 
-- [ ] 3.1 論理ディスプレイ番号の有効性検証ヘルパーを実装する
+- [x] 3.1 論理ディスプレイ番号の有効性検証ヘルパーを実装する
   - Restore 中に `IDisplayInfoProvider.GetDisplays()` を 1 回だけ呼び出し、戻り値から `LogicalIndex` 集合を O(1) で引けるデータ構造 (例: `HashSet<int>`) を構築する
   - ある `AssignmentRecord` の `DisplayIndex` がこの集合に含まれなければ無効とみなし、`CameraPath` と無効番号、検証時点で有効な番号範囲を含めた `Debug.LogWarning` を出力する
   - `IDisplayInfoProvider` が例外を伝播した場合は catch せず呼び出し元へ再 throw する (下位層例外隠蔽の禁止)
