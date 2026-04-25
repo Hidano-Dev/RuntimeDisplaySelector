@@ -55,3 +55,5 @@
     Result: OK
     Result: OK
 >>> Running: 4.5 解像度取得 (DEVMODEW 一次 / rcMonitor 補助) を TDD で実装する at 03:01:30
+    Result: OK
+>>> Running: 4.6 列挙結果の読み取り専用化と呼び出し毎の再実行を TDD で保証する at 03:08:39
