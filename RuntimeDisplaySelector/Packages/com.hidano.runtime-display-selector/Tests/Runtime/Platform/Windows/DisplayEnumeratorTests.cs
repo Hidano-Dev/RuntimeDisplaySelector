@@ -90,6 +90,44 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             Assert.That(result.Count, Is.EqualTo(3));
         }
 
+        [Test]
+        public void Enumerate_WithMockBridgeYielding3Monitors_AssignsLogicalIndexesZeroOneTwo()
+        {
+            var bridge = new FixedUser32Bridge(monitorCount: 3);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(3));
+            Assert.That(
+                new[] { result[0].Index, result[1].Index, result[2].Index },
+                Is.EqualTo(new[] { 0, 1, 2 }),
+                "LogicalIndex must be assigned as 0-based ascending integers in enumeration order.");
+        }
+
+        [Test]
+        public void Enumerate_CalledTwiceWithReorderedHandles_RecomputesLogicalIndexFromZero()
+        {
+            var bridge = new ReorderableUser32Bridge(
+                new[] { new IntPtr(10), new IntPtr(20), new IntPtr(30) });
+            var logger = new RateLimitedLogger();
+
+            var first = DisplayEnumerator.Enumerate(logger, bridge);
+            Assert.That(first.Count, Is.EqualTo(3));
+            Assert.That(
+                new[] { first[0].Index, first[1].Index, first[2].Index },
+                Is.EqualTo(new[] { 0, 1, 2 }));
+
+            bridge.SetHandles(new[] { new IntPtr(30), new IntPtr(10), new IntPtr(20) });
+
+            var second = DisplayEnumerator.Enumerate(logger, bridge);
+            Assert.That(second.Count, Is.EqualTo(3));
+            Assert.That(
+                new[] { second[0].Index, second[1].Index, second[2].Index },
+                Is.EqualTo(new[] { 0, 1, 2 }),
+                "LogicalIndex must restart from 0 on each Enumerate call regardless of HMONITOR order changes.");
+        }
+
         private sealed class FailingUser32Bridge : IUser32Bridge
         {
             private readonly int _lastError;
@@ -128,6 +166,39 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 for (var i = 0; i < _monitorCount; i++)
                 {
                     if (!lpfnEnum(new IntPtr(i + 1), IntPtr.Zero, ref rect, IntPtr.Zero))
+                    {
+                        return true;
+                    }
+                }
+                return true;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return 0;
+            }
+        }
+
+        private sealed class ReorderableUser32Bridge : IUser32Bridge
+        {
+            private IntPtr[] _handles;
+
+            public ReorderableUser32Bridge(IntPtr[] handles)
+            {
+                _handles = handles;
+            }
+
+            public void SetHandles(IntPtr[] handles)
+            {
+                _handles = handles;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                var rect = default(RectStruct);
+                foreach (var h in _handles)
+                {
+                    if (!lpfnEnum(h, IntPtr.Zero, ref rect, IntPtr.Zero))
                     {
                         return true;
                     }

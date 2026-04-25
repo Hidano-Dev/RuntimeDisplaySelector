@@ -41,9 +41,17 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
             var results = new List<DisplayInfo>(hMonitors.Count);
             for (var i = 0; i < hMonitors.Count; i++)
             {
-                results.Add(new DisplayInfo(0, string.Empty, 0, 0));
+                results.Add(BuildDisplayInfo(i, hMonitors[i]));
             }
             return results.AsReadOnly();
+        }
+
+        // 後続タスク (4.3 以降) で MONITORINFOEXW / EnumDisplayDevicesW / EnumDisplaySettingsW
+        // による Name / Width / Height の populate を本メソッド内に統合する。
+        // 本タスクでは論理番号 (Req 2.1, 2.4) のみを確定させ、他フィールドは既定値で初期化する。
+        private static DisplayInfo BuildDisplayInfo(int logicalIndex, IntPtr hMonitor)
+        {
+            return new DisplayInfo(logicalIndex, string.Empty, 0, 0);
         }
 
         private static List<IntPtr> CollectMonitorHandles(RateLimitedLogger logger, IUser32Bridge user32)
