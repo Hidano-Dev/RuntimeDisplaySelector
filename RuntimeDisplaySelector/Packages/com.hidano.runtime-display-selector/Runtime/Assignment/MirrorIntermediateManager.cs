@@ -25,6 +25,17 @@ namespace Hidano.RuntimeDisplaySelector
     /// 後続の異解像度アサインでもリサイズしない。
     /// </para>
     /// <para>
+    /// ViewportRect (<see cref="Camera.rect"/>) との関係 (タスク 9.7 / Req 4.7 / Req 7.7 / D-11):
+    /// 本マネージャは <see cref="Camera.targetTexture"/> を中間 RT に差し替えるのみで、
+    /// 中間 RT への描画は Camera 1 回ぶんに集約される。そのため <see cref="Camera.rect"/> は
+    /// 中間 RT への描画に 1 回のみ適用され、ミラー先論理番号ごとに異なる Rect を意味あるように
+    /// 同時適用することはできない (= ミラー送出と画面分割の併用は成立しない)。
+    /// 利用者からは Camera 入力 API への呼び出し順で「最後に適用された値」が
+    /// <see cref="Camera.rect"/> に残るように観測される (詳細な利用者向け契約は
+    /// <see cref="DisplayAssigner.AssignCamera"/> および
+    /// <see cref="DisplayAssigner.SetViewportRect"/> の XML ドキュメントコメント参照)。
+    /// </para>
+    /// <para>
     /// 本クラスは Unity メインスレッド専用で、ロックを持たない (Req 11.1 / 11.2 ピュア C# 原則)。
     /// Tests アセンブリ (<c>InternalsVisibleTo</c>) からのみ参照可能な internal 型として配置し、
     /// Runtime 公開 API サーフェスには出現しない (Req 11.4 / 12.4)。

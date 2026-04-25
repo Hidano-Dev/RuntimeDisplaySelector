@@ -57,6 +57,28 @@ namespace Hidano.RuntimeDisplaySelector
         internal MirrorIntermediateManager MirrorManager => _mirrorManager;
 
         /// <inheritdoc />
+        /// <remarks>
+        /// <para>
+        /// ミラー送出時の ViewportRect 取り扱い (タスク 9.7 / Req 4.7 / Req 7.7 / D-11):
+        /// 同一 <see cref="Camera"/> が 2 以上の論理ディスプレイ番号にアサインされた状態
+        /// (= ミラー送出) では、本実装は中間 <see cref="RenderTexture"/> を介した Texture モード
+        /// 経路に切替える。Camera は中間 RT に対して 1 回だけ描画されるため、
+        /// <see cref="Camera.rect"/> は中間 RT の描画に 1 回のみ適用され、
+        /// <see cref="Camera.rect"/> の値はアサイン API 呼び出し順で「最後に適用された値」が
+        /// そのまま残る (Unity の <see cref="Camera.rect"/> は 1 つしか保持できないため)。
+        /// </para>
+        /// <para>
+        /// 上記の帰結として、ミラー送出と画面分割 (論理番号ごとに異なる
+        /// <paramref name="viewportRect"/> を指定する利用形態) の併用は成立しない。
+        /// 内部のアサインスロット (<see cref="AssignmentSlot"/>) には論理番号ごとに
+        /// 独立した <paramref name="viewportRect"/> が引き続き保存されるが、
+        /// それらは <see cref="GetCurrentAssignments"/> のクエリ結果で参照可能なメタデータに
+        /// とどまり、ミラー描画中の <see cref="Camera.rect"/> として「論理番号ごとに異なる Rect を
+        /// 同時に適用する」効果は得られない。複数論理番号で異なる ViewportRect を意味あるように
+        /// 使いたい場合は、ミラー送出ではなく <see cref="AssignRenderTexture"/> 等の別経路を検討する
+        /// 必要がある。
+        /// </para>
+        /// </remarks>
         public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect = null)
         {
             // 引数検証共通パイプライン (Req 1.5 / 1.6 / 2.6 / 2.7 / 4.3 / 5.3 / 10.1 / 10.3 / 10.8)。
@@ -293,6 +315,17 @@ namespace Hidano.RuntimeDisplaySelector
         /// (b) スロットは存在するが <see cref="RenderTextureSlot"/> である (Camera としては未アサイン)、
         /// (c) スロットが <see cref="CameraSlot"/> だが Camera 参照が一致しない (異なる Camera が割り当てられている)。
         /// いずれの場合も <see cref="InvalidOperationException"/> を投げ、<c>Camera.rect</c> を変更しない。
+        /// </para>
+        /// <para>
+        /// ミラー送出時の挙動 (タスク 9.7 / Req 4.7 / Req 7.7 / D-11):
+        /// <paramref name="camera"/> が 2 以上の論理ディスプレイ番号に並行アサインされている
+        /// ミラー送出状態下では、<see cref="Camera.rect"/> は中間 <see cref="RenderTexture"/> への
+        /// 描画に 1 回だけ適用される。本メソッドを論理番号ごとに繰り返し呼び出しても、
+        /// Unity の <see cref="Camera.rect"/> は 1 つしか保持できないため、
+        /// 呼び出し順で「最後に適用された値」だけが <see cref="Camera.rect"/> に残る。
+        /// 各論理番号スロットの <see cref="CameraSlot.ViewportRect"/> は引き続き独立に更新されるが、
+        /// それらはクエリ用メタデータに留まり、ミラー描画中の Rect として「論理番号ごとに異なる
+        /// Rect を同時に適用する」効果は得られない (= ミラー送出と画面分割の併用は成立しない)。
         /// </para>
         /// </remarks>
         /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
