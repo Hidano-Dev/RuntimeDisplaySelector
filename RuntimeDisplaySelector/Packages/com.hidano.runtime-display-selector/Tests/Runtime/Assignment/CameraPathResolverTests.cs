@@ -629,5 +629,128 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
                 UnityEngine.Object.DestroyImmediate(parent);
             }
         }
+
+        // ----- タスク 3.5: 規則適用順序の複合シナリオ統合検証 -----
+        //
+        // 規則 (1) 基本パス / 規則 (2) DontDestroyOnLoad プレフィックス /
+        // 規則 (3) 加算シーン名プレフィックス / 規則 (4) 同名兄弟インデックスが
+        // 同時に成立しうる複合シナリオで、Req 9.5 の決定的順序が保たれることを固定する。
+        // 規則 (2) と (3) は実運用上排他 (Camera のシーンは 1 つ) だが、テスト用オーバーロードを
+        // 介して両条件が成立した状況での挙動 (規則 (2) 優先) を観測可能にする。
+
+        [Test]
+        public void ResolveWithSceneInfo_Composite_DontDestroyOnLoadAndAdditiveAndSiblings_AppliesDontDestroyOnLoadPrefixAndSiblingIndex()
+        {
+            // 複合シナリオ: DDoL 判定 + 加算シーン状態 (sceneCount > 1) + 同名兄弟。
+            // 期待: DDoL プレフィックスが優先 (規則 (2) > 規則 (3) の排他関係)、
+            //       兄弟インデックスは基本パス内部に保持 (規則 (4) は基本パス構築時に同時適用)。
+            //   ヒエラルキー:
+            //     Parent
+            //       Cam (#0)
+            //       Cam (#1) <- target
+            var parent = new GameObject("Parent");
+            try
+            {
+                var firstGo = new GameObject("Cam");
+                firstGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                firstGo.AddComponent<Camera>();
+
+                var secondGo = new GameObject("Cam");
+                secondGo.transform.SetParent(parent.transform, worldPositionStays: false);
+                var secondCam = secondGo.AddComponent<Camera>();
+
+                var path = CameraPathResolver.ResolveWithSceneInfo(secondCam, "DontDestroyOnLoad", sceneCount: 3);
+
+                Assert.That(path, Is.EqualTo("[DontDestroyOnLoad]/Parent/Cam[1]"),
+                    "Camera が DDoL シーンに属する場合は規則 (2) が規則 (3) を抑止し、規則 (4) の兄弟インデックスは基本パス内部に保持される (Req 9.5 適用順序)。");
+                Assert.That(path, Does.StartWith("[DontDestroyOnLoad]/"),
+                    "規則 (2) DDoL プレフィックスは結果文字列の最先頭に付与される (Req 9.2)。");
+                Assert.That(path, Does.Not.Contain("DontDestroyOnLoad::"),
+                    "規則 (3) 加算シーン名プレフィックスは DDoL シーンでは付与しない (Req 9.3)。");
+                Assert.That(path, Does.Contain("Cam[1]"),
+                    "規則 (4) 兄弟インデックスは複合状況下でも基本パス内部に保持される (Req 9.4 / 9.5)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
+            }
+        }
+
+        [Test]
+        public void ResolveWithSceneInfo_Composite_AdditiveSceneWithSiblingIndexAtAncestorAndLeaf_PreservesOrder()
+        {
+            // 複合シナリオ: 加算シーン + 祖先と Camera の両レベルで同名兄弟。
+            // 期待: 加算シーン名プレフィックスは外側、兄弟インデックスは各レベルに独立に付与。
+            //   ヒエラルキー:
+            //     Root
+            //       Group (#0)
+            //         Cam
+            //       Group (#1) <- 祖先側に同名兄弟
+            //         Cam (#0) <- target (leaf 側にも同名兄弟)
+            //         Cam (#1)
+            var root = new GameObject("Root");
+            try
+            {
+                var group0 = new GameObject("Group");
+                group0.transform.SetParent(root.transform, worldPositionStays: false);
+                var loneCam = new GameObject("Cam");
+                loneCam.transform.SetParent(group0.transform, worldPositionStays: false);
+                loneCam.AddComponent<Camera>();
+
+                var group1 = new GameObject("Group");
+                group1.transform.SetParent(root.transform, worldPositionStays: false);
+
+                var targetGo = new GameObject("Cam");
+                targetGo.transform.SetParent(group1.transform, worldPositionStays: false);
+                var targetCam = targetGo.AddComponent<Camera>();
+
+                var siblingGo = new GameObject("Cam");
+                siblingGo.transform.SetParent(group1.transform, worldPositionStays: false);
+                siblingGo.AddComponent<Camera>();
+
+                var path = CameraPathResolver.ResolveWithSceneInfo(targetCam, "MyScene", sceneCount: 2);
+
+                Assert.That(path, Is.EqualTo("MyScene::Root/Group[1]/Cam[0]"),
+                    "規則 (3) 加算シーン名プレフィックスは結果文字列の (DDoL 不在時) 最先頭、規則 (4) 兄弟インデックスは祖先と leaf の両レベルに独立に付与される (Req 9.5 適用順序)。");
+                Assert.That(path, Does.StartWith("MyScene::"),
+                    "規則 (3) は結果文字列の最先頭に付与される (DDoL 不在時、Req 9.3)。");
+                Assert.That(path.IndexOf("Group[1]", StringComparison.Ordinal),
+                    Is.LessThan(path.IndexOf("Cam[0]", StringComparison.Ordinal)),
+                    "規則 (4) 兄弟インデックスは Hierarchy の出現順 (祖先 → leaf) に保持される。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void ResolveWithSceneInfo_Composite_AllRulesPresent_DeterministicResult()
+        {
+            // 規則 (1)〜(4) 全てが成立する状況での結果文字列の決定的固定。
+            //   ヒエラルキー:
+            //     Parent
+            //       Cam <- target (Hierarchy 内に他の "Cam" は存在せず leaf レベル兄弟は未成立)
+            //   シーン: 加算 (sceneCount=2)
+            //   ※ DDoL と加算が排他である運用前提を反映するため、本ケースでは加算シーンを採用し、
+            //     DDoL 排他の確認は別テストで担う。規則 (4) 兄弟インデックスの非適用ケースを
+            //     合わせて固定し、「同名兄弟なしでは [idx] を付けない」決定性を含む。
+            var parent = new GameObject("Parent");
+            try
+            {
+                var go = new GameObject("Cam");
+                go.transform.SetParent(parent.transform, worldPositionStays: false);
+                var camera = go.AddComponent<Camera>();
+
+                var path = CameraPathResolver.ResolveWithSceneInfo(camera, "MyScene", sceneCount: 2);
+
+                Assert.That(path, Is.EqualTo("MyScene::Parent/Cam"),
+                    "規則 (1) 基本パス + 規則 (3) 加算シーン名プレフィックスのみ成立し、規則 (2) (4) 不成立では [idx] / [DontDestroyOnLoad]/ は付与されない (Req 9.5)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(parent);
+            }
+        }
     }
 }

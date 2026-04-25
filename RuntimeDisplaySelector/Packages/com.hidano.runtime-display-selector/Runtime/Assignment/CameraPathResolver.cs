@@ -10,36 +10,64 @@ namespace Hidano.RuntimeDisplaySelector
     /// </summary>
     /// <remarks>
     /// <para>
-    /// 本タスク段階では以下の規則を実装する:
-    /// (1) 基本ヒエラルキーパス生成 — 対象 Camera の <see cref="Transform"/> を親方向に遡り、
-    ///     各レベルの <see cref="GameObject.name"/> をシーンルートから <c>/</c> 区切りで連結する (Req 9.1)。
-    /// (2) 同名兄弟インデックス — 各レベルで <see cref="Transform.parent"/> が非 <c>null</c> のとき、
-    ///     親直下の同名兄弟を <see cref="Transform.childCount"/> 走査で抽出し、2 つ以上存在する場合は
-    ///     当該 GameObject の名前に <c>name[idx]</c> 形式の 0 始まりインデックスを付与する (Req 9.4)。
-    ///     <see cref="Transform.parent"/> が <c>null</c> のシーンルートレベルでは
-    ///     兄弟インデックスを付与しない (要件は「同一親 Transform の下に」と限定するため)。
-    /// (3) DontDestroyOnLoad プレフィックス — 対象 Camera が属するシーン名が
-    ///     <c>"DontDestroyOnLoad"</c> のとき、基本パスの先頭に <c>[DontDestroyOnLoad]/</c> を付与する (Req 9.2)。
-    /// (4) 加算シーン名プレフィックス — <see cref="SceneManager.sceneCount"/> が 2 以上で、
-    ///     対象 Camera のシーンが DDoL 以外のとき、基本パスの先頭に <c>{sceneName}::</c> を付与する (Req 9.3)。
-    ///     DDoL プレフィックスと同時に成立しうる場合は、DDoL プレフィックスの直後 (基本パスの直前) に
-    ///     加算シーン名プレフィックスを置く (Req 9.5)。実運用上は Camera が属するシーンは 1 つしかないため
-    ///     両者は排他的だが、合成順序を XML doc で明示しておく。
-    /// 適用順序は (1) 基本パス生成 → (2) 兄弟インデックス → (3) DDoL プレフィックス →
-    /// (4) 加算シーン プレフィックス で固定される (Req 9.5)。
+    /// CameraPath 生成は以下の 4 規則 (Req 9.1〜9.4) で構成される:
+    /// </para>
+    /// <list type="number">
+    ///   <item>
+    ///     <term>規則 (1) 基本ヒエラルキーパス生成 (Req 9.1)</term>
+    ///     <description>
+    ///     対象 Camera の <see cref="Transform"/> を親方向に遡り、各レベルの
+    ///     <see cref="GameObject.name"/> をシーンルートから <c>/</c> 区切りで連結する。
+    ///     </description>
+    ///   </item>
+    ///   <item>
+    ///     <term>規則 (2) DontDestroyOnLoad プレフィックス (Req 9.2)</term>
+    ///     <description>
+    ///     対象 Camera が属するシーン名が <c>"DontDestroyOnLoad"</c> のとき、結果文字列の
+    ///     最先頭に <c>[DontDestroyOnLoad]/</c> を付与する。
+    ///     </description>
+    ///   </item>
+    ///   <item>
+    ///     <term>規則 (3) 加算シーン名プレフィックス (Req 9.3)</term>
+    ///     <description>
+    ///     <see cref="SceneManager.sceneCount"/> が 2 以上で、かつ対象 Camera のシーンが
+    ///     DontDestroyOnLoad 以外のとき、基本パスの直前 (DDoL プレフィックスが付く場合は
+    ///     その内側) に <c>{sceneName}::</c> を付与する。Camera が属するシーンは 1 つに限られる
+    ///     ため規則 (2) と (3) は実運用上排他だが、合成順序は規則 (2) → 規則 (3) → 基本パスで固定する。
+    ///     </description>
+    ///   </item>
+    ///   <item>
+    ///     <term>規則 (4) 同名兄弟インデックス (Req 9.4)</term>
+    ///     <description>
+    ///     <see cref="Transform.parent"/> が非 <c>null</c> の各レベルで、親直下の同名兄弟を
+    ///     <see cref="Transform.childCount"/> 走査で抽出し、2 つ以上存在する場合は
+    ///     当該 GameObject の名前に <c>name[idx]</c> 形式の 0 始まりインデックスを付与する。
+    ///     シーンルートレベル (parent が <c>null</c>) ではインデックスを付与しない (要件が
+    ///     「同一親 Transform の下に」と限定するため)。インデックスは基本パス内部に組み込まれ、
+    ///     規則 (2) (3) のプレフィックスは合成後の文字列の外側に置かれる。
+    ///     </description>
+    ///   </item>
+    /// </list>
+    /// <para>
+    /// 規則の決定的適用順序 (Req 9.5): 規則 (1) 基本パス生成 → 規則 (4) 兄弟インデックス
+    /// (基本パス構築の各レベルで同時に適用) → 規則 (3) 加算シーン名プレフィックス →
+    /// 規則 (2) DontDestroyOnLoad プレフィックス。最終的な文字列構造は
+    /// <c>[DontDestroyOnLoad]/{sceneName}::{root}[idx]/.../{leaf}[idx]</c> となる
+    /// (規則 (2) (3) は実運用上排他、規則 (4) は当該レベルに同名兄弟がない場合は省略)。
+    /// この順序は永続化 JSON を手編集する場合にも再現可能である (Req 9.6)。
     /// </para>
     /// <para>
-    /// 動的に生成された Camera / 祖先 GameObject が実行時に増減すると、
-    /// 兄弟インデックス (項目 (2)) は同じ Camera 参照に対しても変動し得る。
-    /// 永続化された <c>CameraPath</c> 値と実行時 CameraPath が乖離する可能性があるため、
-    /// 永続化を併用する場合は、兄弟インデックスが安定する命名規約 (同名兄弟を作らない)
-    /// を運用側で保証することが望ましい (Req 9.7)。
+    /// 注意 (Req 9.7): 動的に生成された Camera または祖先 GameObject が実行時に増減する環境では、
+    /// 規則 (4) の兄弟インデックスは同じ Camera 参照に対しても変動し得る。永続化された
+    /// <c>CameraPath</c> 値と実行時 CameraPath が乖離する可能性があるため、永続化を併用する場合は
+    /// 兄弟インデックスが安定する命名規約 (同名兄弟を作らない、または起動時固定の Hierarchy を保つ)
+    /// を運用側で保証することが望ましい。
     /// </para>
     /// <para>
     /// 本クラスは internal 静的 API として公開される。呼び出し側 (主に
     /// <see cref="DisplayAssigner"/>) は事前に null / Destroyed 検証を済ませている前提だが、
     /// 防御的に <see cref="ArgumentNullException"/> および <see cref="ArgumentException"/>
-    /// を投げる (Req 9.5 / 9.6)。
+    /// を投げる。
     /// </para>
     /// <para>
     /// EditMode ユニットテストでは Camera を実際に <c>DontDestroyOnLoad</c> シーンへ移動できないため
@@ -68,13 +96,18 @@ namespace Hidano.RuntimeDisplaySelector
         internal const string AdditiveSceneSeparator = "::";
 
         /// <summary>
-        /// 指定 Camera から CameraPath を生成する。
-        /// シーン名が <c>"DontDestroyOnLoad"</c> のときは先頭に <c>[DontDestroyOnLoad]/</c> を付与し、
-        /// <see cref="SceneManager.sceneCount"/> が 2 以上で DDoL 以外のシーンに属する場合は
-        /// 先頭に <c>{sceneName}::</c> を付与する。
+        /// 指定 Camera から CameraPath を生成する。クラスのコメントに記載した規則 (1)〜(4)
+        /// (基本パス / DDoL プレフィックス / 加算シーン名プレフィックス / 同名兄弟インデックス) を
+        /// Req 9.5 で定めた決定的順序で適用し、<c>AssignmentRecord.CameraPath</c> として利用可能な
+        /// 文字列 (Req 9.8) を返す。
         /// </summary>
         /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
-        /// <returns>シーンルートから対象 Camera までの <see cref="GameObject.name"/> を <c>/</c> で連結した非空文字列。</returns>
+        /// <returns>
+        /// 生成された CameraPath。シーンルートから対象 Camera までの
+        /// <see cref="GameObject.name"/> を <c>/</c> で連結した基本パスに、必要に応じて
+        /// 同名兄弟インデックス・加算シーン名プレフィックス・DontDestroyOnLoad プレフィックスが
+        /// 付与された非空文字列。
+        /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="camera"/> が <c>null</c> の場合。</exception>
         /// <exception cref="ArgumentException">
         /// <paramref name="camera"/> が Unity の <c>==</c> 演算子で fake-null と判定される
