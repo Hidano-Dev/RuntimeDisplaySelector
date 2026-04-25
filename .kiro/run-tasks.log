@@ -94,3 +94,5 @@
     Result: OK
 >>> Running: 4.1 SpoutSenderSlot モード適用・解放のテスト先行記述 at 04:46:11
     Result: OK
+    Result: OK
+>>> Running: 4.2 SpoutSenderSlot の実装 (Camera / Texture モードの適用と解放) at 04:59:19
