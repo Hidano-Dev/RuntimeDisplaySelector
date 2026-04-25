@@ -119,7 +119,7 @@
   - _Boundary: JsonAssignmentStore (CameraPath parser)_
   - _Depends: 2.3_
 
-- [ ] 3.3 パーサ結果を使って現行ロードシーン + DontDestroyOnLoad から Camera を逆引きするロジックを実装する
+- [x] 3.3 パーサ結果を使って現行ロードシーン + DontDestroyOnLoad から Camera を逆引きするロジックを実装する
   - `SceneManager` からロード中の全シーン列を取得し、プレフィックスに応じて探索対象シーンを絞り込む
   - 指定シーンのルート GameObject 配下を `/` 区切りでたどり、同名兄弟のうち指定インデックスの `Transform` を選択する
   - 葉ノードに `Camera` コンポーネントが存在する場合のみ成功とみなし、見つからない場合は null を返して「CameraPath 未解決」として警告ログを出すようにする (副作用なし、GameObject 変更禁止)

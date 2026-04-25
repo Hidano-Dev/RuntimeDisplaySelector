@@ -605,5 +605,199 @@ namespace Hidano.RuntimeDisplaySelector
 
             public IReadOnlyList<CameraPathToken> Tokens { get; }
         }
+
+        private const string DontDestroyOnLoadSceneName = "DontDestroyOnLoad";
+
+        /// <summary>
+        /// パース済み <see cref="ParsedCameraPath"/> と Restore ループでキャッシュされた
+        /// <see cref="Camera"/> 列を入力として、現行ロードシーン + DontDestroyOnLoad シーンから
+        /// 一致する <see cref="Camera"/> を逆引きする (assignment-persistence Req 7.1〜7.7)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 探索範囲はパース結果のプレフィックスに応じて以下のように決定論的に絞り込まれる
+        /// (display-assignment spec Req 9 規則の逆引き適用):
+        /// <list type="bullet">
+        ///   <item><c>[DontDestroyOnLoad]/</c> プレフィックスあり → DontDestroyOnLoad シーンのみ (Req 7.3)</item>
+        ///   <item><c>{sceneName}::</c> プレフィックスあり → 該当名のロード済みシーンのみ (Req 7.4)</item>
+        ///   <item>プレフィックスなし → 現在ロードされている全シーン (DontDestroyOnLoad を含む)</item>
+        /// </list>
+        /// 絞り込まれたシーンに属する各 <see cref="Camera"/> について、その <see cref="Transform"/> を
+        /// ルートに向かって遡りながらトークン列を末尾から順に照合し、すべてのトークン (名前 + 兄弟インデックス)
+        /// が一致した場合のみ成功とみなす (Req 7.5)。マッチした最初の <see cref="Camera"/> を返却する。
+        /// </para>
+        /// <para>
+        /// 一致が見つからない場合は <c>null</c> を返し、CameraPath 文字列を含めた
+        /// <see cref="Debug.LogWarning(object)"/> を 1 回出力する (Req 7.6)。
+        /// 探索は副作用を持たず、GameObject ヒエラルキーや Camera コンポーネントを変更しない (Req 7.7)。
+        /// </para>
+        /// </remarks>
+        /// <param name="cameraPath">逆引き対象の元 CameraPath 文字列 (ログ出力用)。</param>
+        /// <param name="parsed">事前にパースされた <see cref="ParsedCameraPath"/>。</param>
+        /// <param name="cameraCache">
+        /// Restore ループで <see cref="UnityEngine.Object.FindObjectsByType{T}(FindObjectsSortMode)"/>
+        /// により 1 度だけ取得されたシーン内 Camera の列。<c>null</c> の場合は空相当として扱う。
+        /// </param>
+        /// <returns>マッチした <see cref="Camera"/>。見つからない場合は <c>null</c>。</returns>
+        internal static Camera ResolveCameraByPath(
+            string cameraPath,
+            ParsedCameraPath parsed,
+            IReadOnlyList<Camera> cameraCache)
+        {
+            if (cameraCache == null || cameraCache.Count == 0 || parsed.Tokens.Count == 0)
+            {
+                LogCameraPathUnresolved(cameraPath);
+                return null;
+            }
+
+            for (var i = 0; i < cameraCache.Count; i++)
+            {
+                var camera = cameraCache[i];
+                if (camera == null)
+                {
+                    continue;
+                }
+
+                if (!IsCameraInScopedScene(camera, parsed))
+                {
+                    continue;
+                }
+
+                if (DoesCameraMatchTokens(camera, parsed.Tokens))
+                {
+                    return camera;
+                }
+            }
+
+            LogCameraPathUnresolved(cameraPath);
+            return null;
+        }
+
+        /// <summary>
+        /// <see cref="ResolveCameraByPath(string, ParsedCameraPath, IReadOnlyList{Camera})"/> の
+        /// パース込みオーバーロード。Restore ループ外 (テスト等) で 1 行で呼び出すための糖衣で、
+        /// 内部で <see cref="ParseCameraPath(string)"/> を 1 回呼んだのち本体に委譲する。
+        /// </summary>
+        internal static Camera ResolveCameraByPath(
+            string cameraPath,
+            IReadOnlyList<Camera> cameraCache)
+        {
+            var parsed = ParseCameraPath(cameraPath);
+            return ResolveCameraByPath(cameraPath, parsed, cameraCache);
+        }
+
+        private static bool IsCameraInScopedScene(Camera camera, ParsedCameraPath parsed)
+        {
+            var gameObject = camera.gameObject;
+            if (gameObject == null)
+            {
+                return false;
+            }
+
+            var scene = gameObject.scene;
+            if (!scene.IsValid())
+            {
+                return false;
+            }
+
+            var sceneName = scene.name;
+            var isDontDestroyOnLoad = string.Equals(
+                sceneName, DontDestroyOnLoadSceneName, StringComparison.Ordinal);
+
+            if (parsed.HasDontDestroyOnLoadPrefix)
+            {
+                return isDontDestroyOnLoad;
+            }
+
+            if (parsed.SceneName != null)
+            {
+                return string.Equals(sceneName, parsed.SceneName, StringComparison.Ordinal);
+            }
+
+            return true;
+        }
+
+        private static bool DoesCameraMatchTokens(
+            Camera camera,
+            IReadOnlyList<CameraPathToken> tokens)
+        {
+            var transform = camera.transform;
+            for (var i = tokens.Count - 1; i >= 0; i--)
+            {
+                if (transform == null)
+                {
+                    return false;
+                }
+
+                var token = tokens[i];
+                if (!string.Equals(transform.name, token.Name, StringComparison.Ordinal))
+                {
+                    return false;
+                }
+
+                if (GetSiblingIndexAmongSameName(transform) != token.SiblingIndex)
+                {
+                    return false;
+                }
+
+                transform = transform.parent;
+            }
+
+            return transform == null;
+        }
+
+        private static int GetSiblingIndexAmongSameName(Transform target)
+        {
+            var name = target.name;
+            var parent = target.parent;
+            if (parent == null)
+            {
+                var scene = target.gameObject.scene;
+                if (!scene.IsValid())
+                {
+                    return -1;
+                }
+
+                var roots = scene.GetRootGameObjects();
+                var index = 0;
+                for (var i = 0; i < roots.Length; i++)
+                {
+                    var root = roots[i];
+                    if (ReferenceEquals(root, target.gameObject))
+                    {
+                        return index;
+                    }
+                    if (string.Equals(root.name, name, StringComparison.Ordinal))
+                    {
+                        index++;
+                    }
+                }
+                return -1;
+            }
+
+            var sameNameIndex = 0;
+            var childCount = parent.childCount;
+            for (var i = 0; i < childCount; i++)
+            {
+                var child = parent.GetChild(i);
+                if (ReferenceEquals(child, target))
+                {
+                    return sameNameIndex;
+                }
+                if (string.Equals(child.name, name, StringComparison.Ordinal))
+                {
+                    sameNameIndex++;
+                }
+            }
+            return -1;
+        }
+
+        private static void LogCameraPathUnresolved(string cameraPath)
+        {
+            Debug.LogWarning(string.Format(
+                "[JsonAssignmentStore] Skipped restore for CameraPath '{0}'. " +
+                "No matching Camera was found in the currently loaded scenes (Req 7.6).",
+                cameraPath ?? "<null>"));
+        }
     }
 }
