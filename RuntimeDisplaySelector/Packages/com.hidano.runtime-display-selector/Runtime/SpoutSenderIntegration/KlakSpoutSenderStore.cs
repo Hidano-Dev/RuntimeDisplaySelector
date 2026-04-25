@@ -149,12 +149,70 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <inheritdoc/>
+        /// <remarks>
+        /// 処理順序は (1) <paramref name="texture"/> の null チェック (Req 4.4)、
+        /// (2) <see cref="Dispose"/> 後ガード (Req 5.5)、(3) 既存スロットの解放 (Req 4.5 / 5.2)、
+        /// (4) <see cref="KlakSpoutSenderHost"/> 生成 (Req 4.2 / 5.8)、
+        /// (5) <see cref="SpoutSenderSlot.ApplyTexture"/> による Texture モード適用
+        /// (Req 4.1、<paramref name="senderName"/> をそのまま <c>spoutName</c> に反映 — Req 6.2 / 6.6)、
+        /// (6) 内部レジストリへの登録 (Req 5.1) で固定する。
+        /// 同一 <paramref name="displayIndex"/> に対して常に 1 スロットの不変を保つ
+        /// (1 GO = 1 SpoutSender 原則, design.md D-5)。
+        /// <para>
+        /// 入力 <see cref="RenderTexture"/> のフォーマット変換は本ラッパー層で行わず、KlakSpout 側の
+        /// 挙動 (R8G8B8A8 UNorm 固定、フォーマット不一致時の送出可否) をそのまま委譲する (Req 8.2 / 8.5)。
+        /// </para>
+        /// <para>
+        /// 生成または初期化に失敗した場合 (Req 4.9 / 4.10) は (a) 生成済み内部管理 GameObject を
+        /// 巻き戻し破棄し、(b) <see cref="_slots"/> に新規エントリを登録せず、
+        /// (c) <see cref="SpoutSenderCreationException"/> を <see cref="Exception.InnerException"/>
+        /// に原因を保持した形でスローし、(d) <see cref="Debug.LogError(object)"/> を
+        /// 1 回のみ呼び出す (二重ログ防止) ことで fail-fast 契約を担保する。
+        /// </para>
+        /// </remarks>
         public void AssignRenderTexture(int displayIndex, string senderName, RenderTexture texture)
         {
+            if (texture == null)
+            {
+                throw new ArgumentNullException(nameof(texture));
+            }
             EnsureNotDisposed();
-            // Texture モードの本体実装はタスク 7.2 で追加される (design.md Camera/Texture 生成フロー)。
-            throw new NotImplementedException(
-                "AssignRenderTexture implementation is deferred to task 7.2 (Texture mode assignment).");
+
+            if (_slots.TryGetValue(displayIndex, out var existing))
+            {
+                existing.Release();
+                _slots.Remove(displayIndex);
+            }
+
+            KlakSpoutSenderHost host = null;
+            SpoutSenderSlot slot;
+            try
+            {
+                host = _hostFactory(displayIndex);
+                slot = new SpoutSenderSlot(host, displayIndex);
+                slot.ApplyTexture(texture, senderName);
+            }
+            catch (Exception inner)
+            {
+                if (host != null)
+                {
+                    try
+                    {
+                        host.DestroyHost();
+                    }
+                    catch
+                    {
+                        // 二次クリーンアップ中の例外は飲み込み、原因例外を伝播優先する
+                        // (fail-fast の原因情報を保持するため、design.md D-2)。
+                    }
+                }
+
+                var creationException = new SpoutSenderCreationException(displayIndex, senderName, inner);
+                Debug.LogError(creationException.Message);
+                throw creationException;
+            }
+
+            _slots[displayIndex] = slot;
         }
 
         /// <inheritdoc/>
