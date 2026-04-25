@@ -34,7 +34,7 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         private const string HostTypeFullName = "Hidano.RuntimeDisplaySelector.Internal.KlakSpoutSenderHost";
         private const string RuntimeAssemblyName = "Hidano.RuntimeDisplaySelector";
         private const string KlakSpoutSenderTypeFullName = "Klak.Spout.SpoutSender";
-        private const string KlakSpoutAssemblyName = "Klak.Spout";
+        private const string KlakSpoutAssemblyName = "Klak.Spout.Runtime";
 
         private const string DontDestroyOnLoadSceneName = "DontDestroyOnLoad";
 

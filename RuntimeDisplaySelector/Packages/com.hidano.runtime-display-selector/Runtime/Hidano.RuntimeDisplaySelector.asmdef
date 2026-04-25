@@ -3,7 +3,7 @@
   "rootNamespace": "Hidano.RuntimeDisplaySelector",
   "references": [
     "Unity.RenderPipelines.Universal.Runtime",
-    "Klak.Spout",
+    "Klak.Spout.Runtime",
     "Newtonsoft.Json"
   ],
   "includePlatforms": [],
