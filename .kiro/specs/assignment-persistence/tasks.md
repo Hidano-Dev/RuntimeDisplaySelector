@@ -211,7 +211,7 @@
   - _Boundary: JsonAssignmentStore (CameraPath reverse lookup)_
   - _Depends: 3.3_
 
-- [ ] 6.3 (P) Restore のパーシャル成功・完全失敗・既定状態の統合シナリオをテストで pin する
+- [x] 6.3 (P) Restore のパーシャル成功・完全失敗・既定状態の統合シナリオをテストで pin する
   - 3 レコード (うち 1 件は無効 LogicalIndex) の Restore が `AppliedCount=2 / SkippedCount=1` となること
   - ファイル不存在での Restore が `RestoreResult(0,0,LoadedFromDefaultState=true)` を返すこと
   - `IDisplayAssigner` がすべての呼び出しで例外を投げるモックでの Restore が `AppliedCount=0` かつ呼び出し元へ例外が伝播しないこと (`LogError` のみ)
