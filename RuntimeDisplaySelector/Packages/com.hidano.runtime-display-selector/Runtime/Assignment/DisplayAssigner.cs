@@ -40,12 +40,29 @@ namespace Hidano.RuntimeDisplaySelector
         /// <inheritdoc />
         public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect = null)
         {
+            // 引数検証共通パイプライン (Req 1.5 / 1.6 / 2.6 / 2.7 / 4.3 / 5.3 / 10.1 / 10.3 / 10.8)。
+            // 検証順序は「null → Destroyed → 論理番号 → ViewportRect 範囲」で先行させ、
+            // いずれかが失敗した時点で ISpoutSenderStore を一切呼ばない (Req 10.8)。
+            AssignmentArgumentValidator.RequireAliveUnityObject(camera, "Camera", nameof(camera));
+            DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
+            if (viewportRect.HasValue)
+            {
+                AssignmentArgumentValidator.RequireNormalizedViewportRect(
+                    viewportRect.Value, nameof(viewportRect));
+            }
+
             throw new NotImplementedException();
         }
 
         /// <inheritdoc />
         public void AssignRenderTexture(RenderTexture texture, int displayIndex)
         {
+            // 引数検証共通パイプライン (Req 1.5 / 1.6 / 3.5 / 3.6 / 5.3 / 10.1 / 10.3 / 10.8)。
+            // RenderTexture モードでは ViewportRect を受け付けない (Req 3.3 / D-9) ため
+            // 範囲検証は対象外。
+            AssignmentArgumentValidator.RequireAliveUnityObject(texture, "RenderTexture", nameof(texture));
+            DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
+
             throw new NotImplementedException();
         }
 
