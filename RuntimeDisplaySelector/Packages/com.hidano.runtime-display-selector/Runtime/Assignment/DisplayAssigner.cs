@@ -194,9 +194,30 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <inheritdoc />
+        /// <remarks>
+        /// <para>
+        /// 正常経路 (タスク 8.1 / Req 6.1 / 6.2): 内部スロットテーブルに <paramref name="displayIndex"/> の
+        /// エントリが存在する場合、<see cref="ISpoutSenderStore.Release(int)"/> を呼んで送出側センダーを
+        /// 解放した上で、当該スロットを <see cref="AssignmentSlotTable"/> から削除する。
+        /// 削除は <see cref="ISpoutSenderStore.Release(int)"/> 呼び出し後に実施され、
+        /// 下位層が例外を投げた場合は内部スロットは未変更のまま例外を再伝播させる契約 (Req 10.5〜10.8) と整合する。
+        /// </para>
+        /// <para>
+        /// 未アサイン論理番号 (スロット未登録) の取り扱い (タスク 8.2 / Req 6.3) と
+        /// 有効集合外論理番号への許可 (タスク 8.3 / Req 6.7) は後続タスクで詳細化する。
+        /// 本タスクでは「スロットが存在しない場合は何もしない」最小実装に留めることで、
+        /// 上位 <see cref="IDisplayAssigner"/> 契約 (no-op / 例外を投げない) を満たす。
+        /// </para>
+        /// </remarks>
         public void Unassign(int displayIndex)
         {
-            throw new NotImplementedException();
+            if (!_slots.TryGet(displayIndex, out _))
+            {
+                return;
+            }
+
+            _spoutSenderStore.Release(displayIndex);
+            _slots.Remove(displayIndex);
         }
 
         /// <inheritdoc />
