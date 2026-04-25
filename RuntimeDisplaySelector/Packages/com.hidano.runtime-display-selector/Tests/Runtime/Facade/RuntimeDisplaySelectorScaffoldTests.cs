@@ -57,13 +57,6 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
         }
 
         [Test]
-        public void Class_IsSealed()
-        {
-            // design.md line 433: public sealed class RuntimeDisplaySelector ...
-            Assert.That(typeof(RuntimeDisplaySelector).IsSealed, Is.True);
-        }
-
-        [Test]
         public void Class_IsInExpectedNamespace()
         {
             // Req 1.2: Hidano.RuntimeDisplaySelector 名前空間配下。

@@ -12,14 +12,16 @@ namespace Hidano.RuntimeDisplaySelector
     /// </summary>
     /// <remarks>
     /// <para>
-    /// 本ファイルは entry-point-facade tasks.md タスク 3.1〜3.3 の段階的実装であり、
+    /// 本ファイルは entry-point-facade tasks.md タスク 3.1〜3.4 / 4.1 の段階的実装であり、
     /// クラス宣言・Inspector 設定 6 項目 (Req 7.1)・<c>Current</c> static アクセサと
     /// <c>Awake</c> / <c>OnDestroy</c> による単純なライフサイクル更新ロジック (Req 4) と
-    /// 多重配置検知 (Req 5) を保持する。以下は後続タスクで段階的に追加される (本ファイルでは未実装):
+    /// 多重配置検知 (Req 5)・<c>PersistAcrossScenes</c> 連動 (Req 14)・4 ファクトリの
+    /// <c>protected virtual</c> 宣言と <c>Awake</c> 構築呼び出し (Req 3 / 13.4 / 15) を保持する。
+    /// 以下は後続タスクで段階的に追加される:
     /// </para>
     /// <list type="bullet">
-    /// <item><description>タスク 3.4: <c>PersistAcrossScenes</c> / <c>DontDestroyOnLoad</c> の連動 (Req 14)。</description></item>
-    /// <item><description>タスク 4.1〜4.4: 4 ファクトリと <c>Awake</c> 構築シーケンス、下位層アクセサ (Req 3 / 15)。</description></item>
+    /// <item><description>タスク 4.2: 4 ファクトリの既定実装 (具象 <c>new</c>) と具象参照の局在化 (Req 3.1〜3.4 / 16)。</description></item>
+    /// <item><description>タスク 4.3: ファクトリ <c>null</c> 戻り値時の <c>InvalidOperationException</c> / 例外伝播 (Req 3.6 / 3.7)。</description></item>
     /// <item><description>タスク 5.1〜5.3: 自動復元と <c>InitialAssignments</c> 適用ロジック (Req 6 / 9 / 11)。</description></item>
     /// <item><description>タスク 6.1〜6.4: 公開操作 API と <c>Logger</c> 経路 (Req 7.6 / 9 / 12.3)。</description></item>
     /// <item><description>タスク 7.1〜7.3: <c>OnDestroy</c> Dispose チェーン (Req 12)。</description></item>
@@ -32,8 +34,14 @@ namespace Hidano.RuntimeDisplaySelector
     /// 一切行わず、その結果 <c>OnDestroy</c> 時の Dispose チェーン (Req 12.7、タスク 7.x) も
     /// スキップされる契約とする (Req 5.5 / 12.7)。
     /// </para>
+    /// <para>
+    /// 本クラスは <c>sealed</c> ではない。Req 13.4 / D-4 が要求する 4 つの <c>protected virtual</c>
+    /// ファクトリメソッド (<see cref="CreateDisplayInfoProvider"/> / <see cref="CreateSenderStore"/> /
+    /// <see cref="CreateAssigner"/> / <see cref="CreateAssignmentStore"/>) を EditMode テストで
+    /// 継承 override しモック具象に差し替えるため、継承可能性を保持する。
+    /// </para>
     /// </remarks>
-    public sealed class RuntimeDisplaySelector : MonoBehaviour
+    public class RuntimeDisplaySelector : MonoBehaviour
     {
         /// <summary>
         /// 現在シーン上で有効化されている唯一の Facade インスタンスを返す static アクセサ
@@ -214,14 +222,16 @@ namespace Hidano.RuntimeDisplaySelector
             set => _persistAcrossScenes = value;
         }
 
-        // タスク 3.2 / 3.3 / 3.4: Awake で多重配置を検知し (Req 5.1)、DuplicateBehavior に従って
+        // タスク 3.2 / 3.3 / 3.4 / 4.1: Awake で多重配置を検知し (Req 5.1)、DuplicateBehavior に従って
         // 新側を破棄 (Req 5.3) または例外送出 (Req 5.4) を行う。多重配置でない場合のみ
         // Current を本インスタンスに設定し (Req 4.3)、PersistAcrossScenes == true なら
         // DontDestroyOnLoad(gameObject) を呼ぶ (Req 14.2)。検知は Awake のみで実施し
         // OnEnable では再検知しない (Req 5.6)。多重配置で破棄/例外側になった Facade は
         // IsDiscardedAsDuplicate == true となり、下位層構築 (Req 3) と DontDestroyOnLoad を
         // 一切行わない (Req 5.5 / 14.2 後段)。
-        // 4 ファクトリ呼び出し (Req 3) はタスク 4.x で追加。
+        // 多重配置検知通過後に 4 ファクトリを依存順 (1→2→3→4) で呼び出して下位層具象を
+        // 構築する (Req 3.1〜3.5)。null 戻り値時の InvalidOperationException 投げ分けと
+        // 例外伝播 (Req 3.6 / 3.7) はタスク 4.3 で追加される。
         private void Awake()
         {
             if (Current != null && Current != this)
@@ -263,6 +273,123 @@ namespace Hidano.RuntimeDisplaySelector
             {
                 DontDestroyOnLoad(gameObject);
             }
+
+            // Req 3.1〜3.5: 4 ファクトリを依存順 (1→2→3→4) で呼び出し、下位層具象を構築する。
+            // ベースクラス既定実装 (本タスク 4.1 段階) は null を返す。タスク 4.2 で具象 new、
+            // タスク 4.3 で null / 例外ハンドリングを追加する。
+            _displayInfoProvider = CreateDisplayInfoProvider();
+            _senderStore = CreateSenderStore();
+            _assigner = CreateAssigner(_displayInfoProvider, _senderStore);
+            _assignmentStore = CreateAssignmentStore(_assigner, _displayInfoProvider);
+        }
+
+        // ============ 下位層具象保持フィールド (Req 15) ============
+        // 4 ファクトリで構築した具象を保持する。多重配置で破棄される側 (IsDiscardedAsDuplicate == true)
+        // ではこれらの代入は行われず null のままとなる (Req 5.5 / 12.7)。
+        private IDisplayInfoProvider _displayInfoProvider;
+        private ISpoutSenderStore _senderStore;
+        private IDisplayAssigner _assigner;
+        private IAssignmentStore _assignmentStore;
+
+        // ============ 下位層アクセサ (Req 15) ============
+        // 4 つの抽象型を返す read-only public プロパティ。Awake 完了後から OnDestroy 完了前まで
+        // 同一インスタンスを返し続ける (Req 15)。多重配置検知で破棄される側 / Awake 未実行の場合は
+        // null を返す (タスク 4.4 で XML doc を最終整備、本タスクでは骨格のみ提供)。
+        /// <summary>
+        /// <see cref="CreateDisplayInfoProvider"/> ファクトリで構築された <see cref="IDisplayInfoProvider"/>
+        /// 具象を抽象型として返す (Req 15.1 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
+        /// <c>null</c>。
+        /// </summary>
+        public IDisplayInfoProvider DisplayInfoProvider => _displayInfoProvider;
+
+        /// <summary>
+        /// <see cref="CreateSenderStore"/> ファクトリで構築された <see cref="ISpoutSenderStore"/>
+        /// 具象を抽象型として返す (Req 15.2 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
+        /// <c>null</c>。
+        /// </summary>
+        public ISpoutSenderStore SenderStore => _senderStore;
+
+        /// <summary>
+        /// <see cref="CreateAssigner"/> ファクトリで構築された <see cref="IDisplayAssigner"/>
+        /// 具象を抽象型として返す (Req 15.3 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
+        /// <c>null</c>。
+        /// </summary>
+        public IDisplayAssigner Assigner => _assigner;
+
+        /// <summary>
+        /// <see cref="CreateAssignmentStore"/> ファクトリで構築された <see cref="IAssignmentStore"/>
+        /// 具象を抽象型として返す (Req 15.4 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
+        /// <c>null</c>。
+        /// </summary>
+        public IAssignmentStore AssignmentStore => _assignmentStore;
+
+        // ============ 拡張ポイント: 4 ファクトリ (Req 3.1〜3.4 / 13.4 / D-4) ============
+        // 4 つの protected virtual ファクトリメソッド。EditMode テストでは Facade を継承して
+        // override し、モック具象を返すことで MonoBehaviour ライフサイクル込みでテスト可能となる
+        // (Req 13.4)。本タスク 4.1 段階の既定実装は null を返す。タスク 4.2 で各 spec の具象
+        // (Win32DisplayInfoProvider / KlakSpoutSenderStore / DisplayAssigner / JsonAssignmentStore)
+        // を new する既定実装が追加される。
+        /// <summary>
+        /// <see cref="IDisplayInfoProvider"/> 具象を構築するファクトリ (Req 3.1 / 13.4 / D-3 / D-4)。
+        /// 既定実装はタスク 4.2 で <c>display-info-provider</c> spec の具象 <c>Win32DisplayInfoProvider</c>
+        /// を <c>new</c> する経路として追加される。本タスク 4.1 段階の既定戻り値は <c>null</c>。
+        /// </summary>
+        /// <remarks>
+        /// 本メソッドは <see cref="Awake"/> から呼び出される。サブクラスが override してモック具象を
+        /// 返すことで EditMode テストにおける MonoBehaviour ライフサイクル検証が可能となる (Req 13.4)。
+        /// </remarks>
+        /// <returns><see cref="IDisplayInfoProvider"/> 具象。タスク 4.2 以降は <c>null</c> 不可。</returns>
+        protected virtual IDisplayInfoProvider CreateDisplayInfoProvider()
+        {
+            // タスク 4.1: 既定実装は null。タスク 4.2 で Win32DisplayInfoProvider を new する。
+            return null;
+        }
+
+        /// <summary>
+        /// <see cref="ISpoutSenderStore"/> 具象を構築するファクトリ (Req 3.2 / 13.4 / D-3 / D-4)。
+        /// 既定実装はタスク 4.2 で <c>spout-sender-integration</c> spec の具象 <c>KlakSpoutSenderStore</c>
+        /// を <c>new</c> する経路として追加される。本タスク 4.1 段階の既定戻り値は <c>null</c>。
+        /// </summary>
+        /// <returns><see cref="ISpoutSenderStore"/> 具象。タスク 4.2 以降は <c>null</c> 不可。</returns>
+        protected virtual ISpoutSenderStore CreateSenderStore()
+        {
+            // タスク 4.1: 既定実装は null。タスク 4.2 で KlakSpoutSenderStore を new する。
+            return null;
+        }
+
+        /// <summary>
+        /// <see cref="IDisplayAssigner"/> 具象を構築するファクトリ (Req 3.3 / 3.5 / 13.4 / D-3 / D-4)。
+        /// <paramref name="info"/> / <paramref name="store"/> は <see cref="CreateDisplayInfoProvider"/> /
+        /// <see cref="CreateSenderStore"/> で構築済みの具象であり、依存順
+        /// (1) <see cref="CreateDisplayInfoProvider"/> → (2) <see cref="CreateSenderStore"/> →
+        /// (3) <see cref="CreateAssigner"/> でコンストラクタ注入される (Req 3.5)。
+        /// 既定実装はタスク 4.2 で <c>display-assignment</c> spec の具象 <c>DisplayAssigner</c>
+        /// を <c>new</c> する経路として追加される。本タスク 4.1 段階の既定戻り値は <c>null</c>。
+        /// </summary>
+        /// <param name="info">先行構築済みの <see cref="IDisplayInfoProvider"/> 具象。</param>
+        /// <param name="store">先行構築済みの <see cref="ISpoutSenderStore"/> 具象。</param>
+        /// <returns><see cref="IDisplayAssigner"/> 具象。タスク 4.2 以降は <c>null</c> 不可。</returns>
+        protected virtual IDisplayAssigner CreateAssigner(IDisplayInfoProvider info, ISpoutSenderStore store)
+        {
+            // タスク 4.1: 既定実装は null。タスク 4.2 で DisplayAssigner を new する。
+            return null;
+        }
+
+        /// <summary>
+        /// <see cref="IAssignmentStore"/> 具象を構築するファクトリ (Req 3.4 / 3.5 / 13.4 / D-3 / D-4)。
+        /// <paramref name="assigner"/> / <paramref name="info"/> は <see cref="CreateAssigner"/> /
+        /// <see cref="CreateDisplayInfoProvider"/> で構築済みの具象であり、依存順 (1→2→3→4) で
+        /// 最後に呼び出される (Req 3.5)。既定実装はタスク 4.2 で <c>assignment-persistence</c> spec の
+        /// 具象 <c>JsonAssignmentStore</c> を <c>new</c> する経路として追加される。本タスク 4.1 段階の
+        /// 既定戻り値は <c>null</c>。
+        /// </summary>
+        /// <param name="assigner">先行構築済みの <see cref="IDisplayAssigner"/> 具象。</param>
+        /// <param name="info">先行構築済みの <see cref="IDisplayInfoProvider"/> 具象。</param>
+        /// <returns><see cref="IAssignmentStore"/> 具象。タスク 4.2 以降は <c>null</c> 不可。</returns>
+        protected virtual IAssignmentStore CreateAssignmentStore(IDisplayAssigner assigner, IDisplayInfoProvider info)
+        {
+            // タスク 4.1: 既定実装は null。タスク 4.2 で JsonAssignmentStore を new する。
+            return null;
         }
 
         // タスク 3.2: Current == this のときのみ null に戻す (Req 4.4 / 12.5)。
