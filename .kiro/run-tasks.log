@@ -69,3 +69,5 @@
 >>> Running: 7.1 Windows Editor での統合 EditMode テストを追加する at 03:33:33
     Result: OK
 >>> Running: 7.2 マニュアル検証シナリオを README / テストドキュメントに記録する (任意) at 03:38:22
+    Result: OK
+>>> Running: 7.3 親要求定義書トレーサビリティを最終確認する at 03:42:17
