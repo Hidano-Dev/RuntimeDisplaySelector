@@ -55,6 +55,13 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         internal int DisplayIndex => _displayIndex;
 
         /// <summary>
+        /// 内部管理 GameObject (本スロットが保有する <see cref="KlakSpoutSenderHost"/> 配下) が
+        /// 現存するかを Unity の fake-null 判定で返す (Req 5.9 手動削除検出の主観測点)。
+        /// 解放済み (<see cref="Release"/> 後) または初期化前は <c>false</c> を返す。
+        /// </summary>
+        internal bool IsHostAlive => !_released && _host != null && _host.IsAlive;
+
+        /// <summary>
         /// Camera モードを適用する。<see cref="Klak.Spout.SpoutSender.captureMethod"/> を
         /// <see cref="Klak.Spout.CaptureMethod.Camera"/>、<c>sourceCamera</c> を引数 Camera、
         /// <c>spoutName</c> を引数 senderName に設定する (Req 3.1)。

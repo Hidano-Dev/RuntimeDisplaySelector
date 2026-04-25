@@ -156,7 +156,7 @@
   - 観測可能な完了状態: 8.1 のテストと「複数スロット一括 Dispose 後に Hierarchy 上の該当 GO が全滅」の PlayMode テストが Green
   - _Requirements: 5.3, 5.4, 5.5, 5.6, 5.7, 7.4_
 
-- [ ] 8.3 手動削除 recovery のテストと実装 (Req 5.9 / R-A)
+- [x] 8.3 手動削除 recovery のテストと実装 (Req 5.9 / R-A)
   - `AssignCamera` で生成した内部 GO をテスト側で `Object.Destroy` → 次フレームで再度 `AssignCamera(0, otherCamera)` を呼ぶと、警告ログ 1 回 + 新 GO が 1 個生成されて整合性を回復することをアサートする
   - 実装は Assign / Release 呼び出し時点で `host.IsAlive == false` のエントリを検出し、辞書からの除去 + 警告ログ + 通常フローでの再生成を行う (フレーム単位の能動監視は追加しない — Req 9.3)
   - 観測可能な完了状態: 手動削除ケースで警告ログが観測され、新 GO が `DontDestroyOnLoad` 下に復元される

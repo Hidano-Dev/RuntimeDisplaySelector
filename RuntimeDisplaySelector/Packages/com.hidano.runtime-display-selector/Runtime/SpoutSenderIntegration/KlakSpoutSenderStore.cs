@@ -111,11 +111,7 @@ namespace Hidano.RuntimeDisplaySelector
             }
             EnsureNotDisposed();
 
-            if (_slots.TryGetValue(displayIndex, out var existing))
-            {
-                existing.Release();
-                _slots.Remove(displayIndex);
-            }
+            DiscardExistingSlotForReassignment(displayIndex);
 
             KlakSpoutSenderHost host = null;
             SpoutSenderSlot slot;
@@ -178,11 +174,7 @@ namespace Hidano.RuntimeDisplaySelector
             }
             EnsureNotDisposed();
 
-            if (_slots.TryGetValue(displayIndex, out var existing))
-            {
-                existing.Release();
-                _slots.Remove(displayIndex);
-            }
+            DiscardExistingSlotForReassignment(displayIndex);
 
             KlakSpoutSenderHost host = null;
             SpoutSenderSlot slot;
@@ -229,6 +221,14 @@ namespace Hidano.RuntimeDisplaySelector
             if (_slots.TryGetValue(displayIndex, out var slot))
             {
                 _slots.Remove(displayIndex);
+
+                if (!slot.IsHostAlive)
+                {
+                    // 手動削除が先行していたケースを検出: 警告ログを記録して整合性を回復する
+                    // (Req 5.9 / R-A、フレーム単位の能動監視は行わない — Req 9.3)。
+                    LogManualDeletionRecovery(displayIndex);
+                }
+
                 slot.Release();
             }
         }
@@ -321,6 +321,49 @@ namespace Hidano.RuntimeDisplaySelector
             {
                 throw new ObjectDisposedException(nameof(KlakSpoutSenderStore));
             }
+        }
+
+        /// <summary>
+        /// 再アサイン要求の先頭で既存スロットを処理する (Req 3.6 / 4.5 / 4.6 / 5.2 / 5.9)。
+        /// </summary>
+        /// <remarks>
+        /// 既存スロットの内部管理 GameObject がユーザー操作で先に破棄されていた場合
+        /// (<see cref="SpoutSenderSlot.IsHostAlive"/> が <c>false</c>) を Req 5.9 / R-A の
+        /// ベストエフォート recovery 経路として検出する。検出時は
+        /// <see cref="Debug.LogWarning(object)"/> を 1 回だけ記録し、辞書からエントリを除去
+        /// したうえで通常のアサインフロー (新 GameObject の生成) に戻る (能動監視は導入しない、
+        /// Req 9.3)。スロットの <c>Release()</c> 自体は idempotent かつ
+        /// <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/> を fake-null 安全に
+        /// 経由するため、手動削除の有無に関わらず安全に呼び出せる。
+        /// </remarks>
+        private void DiscardExistingSlotForReassignment(int displayIndex)
+        {
+            if (!_slots.TryGetValue(displayIndex, out var existing))
+            {
+                return;
+            }
+
+            _slots.Remove(displayIndex);
+
+            if (!existing.IsHostAlive)
+            {
+                LogManualDeletionRecovery(displayIndex);
+            }
+
+            existing.Release();
+        }
+
+        /// <summary>
+        /// 手動削除 recovery の警告ログ (Req 5.9 / R-A) を記録する。
+        /// 同一文面で 1 回だけ呼び出され、<see cref="Debug.LogError(object)"/> は使用しない
+        /// (運用継続可能なベストエフォート recovery のため warning 階層に固定)。
+        /// </summary>
+        private static void LogManualDeletionRecovery(int displayIndex)
+        {
+            Debug.LogWarning(
+                "RuntimeDisplaySelector: Internal management GameObject for display index " +
+                displayIndex +
+                " was destroyed externally; recreating to recover consistency (Req 5.9 best-effort recovery).");
         }
     }
 }
