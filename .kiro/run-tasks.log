@@ -287,3 +287,5 @@
 >>> Running: 6.2 (P) PlayMode で CameraPath 逆引きの実環境動作を検証する at 15:54:35
     Result: OK
 >>> Running: 6.3 (P) Restore のパーシャル成功・完全失敗・既定状態の統合シナリオをテストで pin する at 16:08:17
+    Result: OK
+>>> Running: 6.4 原子的書き込みと並行アクセスのエッジケースを pin する at 16:12:43
