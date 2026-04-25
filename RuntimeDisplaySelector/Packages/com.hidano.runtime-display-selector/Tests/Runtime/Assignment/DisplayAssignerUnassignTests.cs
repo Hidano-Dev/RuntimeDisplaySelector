@@ -282,5 +282,188 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
                 "Req 6.3: 未アサインの no-op 経路では論理番号の有効性検証も発生しない (Provider 非依存)。");
             Assert.That(assigner.Slots.Count, Is.EqualTo(0));
         }
+
+        // ======== タスク 8.3: IDisplayInfoProvider の有効集合から外れた番号への Unassign も許可する ========
+        // Req 6.7 / design line 278「6.7 有効集合外番号の Unassign を許可 | DisplayAssigner | - | -」:
+        //   - アサイン済みの論理番号がその後 IDisplayInfoProvider の有効集合から外れた場合でも、
+        //     Unassign は ISpoutSenderStore.Release を呼んで内部スロットを削除する。
+        //   - InvalidDisplayIndexException は投げない (有効性検証を迂回する条件分岐)。
+        //   - 「掃除」操作が常に成功することを保証することで、ホットプラグ等で構成が変化した
+        //     後の状態整合性回復を可能にする。
+
+        [Test]
+        public void Unassign_OnIndexNoLongerInValidSet_StillReleasesAndRemovesSlot()
+        {
+            // Req 6.7: provider が当初 [0,1,2] を返す状況で 2 にアサイン → provider を [0,1] に
+            // 構成変更 (2 が有効集合外になった状態) → Unassign(2) で Release(2) が呼ばれ、
+            // 内部スロットが削除されること。InvalidDisplayIndexException は投げない。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraForUnassignOutOfValidSet");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                assigner.AssignCamera(camera, 2, null);
+                Assert.That(assigner.Slots.TryGet(2, out _), Is.True,
+                    "前提: AssignCamera 完了時点では 2 は有効集合内のためスロットが存在する。");
+
+                // 構成変更: 論理番号 2 を有効集合から外す (ホットプラグで切断された状況に相当)。
+                provider.Configure(new[] { 0, 1 }, 1920, 1080);
+                Assert.That(provider.CurrentDisplays.Count, Is.EqualTo(2),
+                    "前提: provider は [0,1] のみを返す状態に変更された (2 は有効集合外)。");
+
+                store.ResetRecording();
+                provider.ResetRecording();
+
+                // Req 6.7: 有効集合外の番号への Unassign でも例外を投げない。
+                Assert.DoesNotThrow(() => assigner.Unassign(2),
+                    "Req 6.7: 有効集合外の番号への Unassign で InvalidDisplayIndexException を投げない。");
+
+                // Req 6.7 / design 278: Release(2) が 1 回呼ばれる。
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(1),
+                    "Req 6.7: 有効集合外であっても Unassign は ISpoutSenderStore.Release を 1 回呼ぶ。");
+                Assert.That(store.Calls[0].Kind, Is.EqualTo(FakeSpoutSenderStore.CallKind.Release));
+                Assert.That(store.Calls[0].DisplayIndex, Is.EqualTo(2),
+                    "Req 6.7: Release は当初アサインされていた論理番号 2 に対して呼ばれる。");
+
+                // Req 6.7: 内部スロットから該当エントリが削除される (掃除完了)。
+                Assert.That(assigner.Slots.TryGet(2, out _), Is.False,
+                    "Req 6.7: 有効集合外であってもスロットは削除される (掃除許可)。");
+                Assert.That(assigner.Slots.Count, Is.EqualTo(0));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Unassign_OnIndexNoLongerInValidSet_BypassesProviderValidation()
+        {
+            // Req 6.7 / design line 388 「Unassign 経路では論理番号の有効性検証を迂回する条件分岐」:
+            // 有効集合外でも Unassign は DisplayIndexValidator を呼ばない。
+            // Provider.GetDisplays が呼び出されない (= 検証が走らない) ことを観測可能にする。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraForUnassignBypassValidator");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                assigner.AssignCamera(camera, 2, null);
+
+                // 構成変更: 2 を有効集合外へ。
+                provider.Configure(new[] { 0, 1 }, 1920, 1080);
+
+                store.ResetRecording();
+                provider.ResetRecording();
+
+                assigner.Unassign(2);
+
+                // Req 6.7: Unassign 経路では論理番号の有効性検証を行わない。
+                // 直接の観測点として、Provider.GetDisplays が一度も呼ばれていないことを検証する。
+                Assert.That(provider.GetDisplaysCallCount, Is.EqualTo(0),
+                    "Req 6.7 / design 388: Unassign 経路では DisplayIndexValidator を呼ばないため "
+                    + "IDisplayInfoProvider.GetDisplays は呼び出されない。");
+
+                // 副次的な観測: Release は呼ばれ、スロットは削除される。
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(1));
+                Assert.That(assigner.Slots.TryGet(2, out _), Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Unassign_OnIndexAfterProviderBecameEmpty_StillReleasesAndRemovesSlot()
+        {
+            // Req 6.7: provider が空の有効集合に変化した極端なケースでも、
+            // 既にアサイン済みのスロットは Unassign で掃除可能であること。
+            // (全ディスプレイが切断された後の整合性回復シナリオ)
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraForUnassignProviderEmpty");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                assigner.AssignCamera(camera, 0, null);
+
+                // すべてのディスプレイが切断された状況に相当 (有効集合が空)。
+                provider.Configure(System.Array.Empty<int>(), 1920, 1080);
+
+                store.ResetRecording();
+
+                Assert.DoesNotThrow(() => assigner.Unassign(0),
+                    "Req 6.7: 有効集合が空であっても、既存スロットへの Unassign は例外を投げない。");
+
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(1),
+                    "Req 6.7: 空有効集合でも Release は呼ばれる (掃除許可)。");
+                Assert.That(store.Calls[0].DisplayIndex, Is.EqualTo(0));
+                Assert.That(assigner.Slots.TryGet(0, out _), Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Unassign_OnRenderTextureSlotNoLongerInValidSet_StillReleasesAndRemovesSlot()
+        {
+            // Req 6.7: RenderTexture モードでアサインされたスロットでも、有効集合外への変化後の
+            // Unassign が同様に Release + 削除で動作する (Camera モードと対称的に振る舞う)。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            RenderTexture rt = null;
+            try
+            {
+                rt = new RenderTexture(64, 64, 0);
+                rt.Create();
+                assigner.AssignRenderTexture(rt, 2);
+                Assert.That(assigner.Slots.TryGet(2, out _), Is.True,
+                    "前提: RenderTexture アサイン後はスロットが存在する。");
+
+                // 構成変更: 2 を有効集合外へ。
+                provider.Configure(new[] { 0, 1 }, 1920, 1080);
+
+                store.ResetRecording();
+                provider.ResetRecording();
+
+                Assert.DoesNotThrow(() => assigner.Unassign(2),
+                    "Req 6.7: RenderTexture スロットでも有効集合外で例外を投げない。");
+
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(1),
+                    "Req 6.7: RenderTexture スロットでも Release は呼ばれる。");
+                Assert.That(store.Calls[0].DisplayIndex, Is.EqualTo(2));
+                Assert.That(provider.GetDisplaysCallCount, Is.EqualTo(0),
+                    "Req 6.7: RenderTexture スロットでも有効性検証は迂回される。");
+                Assert.That(assigner.Slots.TryGet(2, out _), Is.False);
+            }
+            finally
+            {
+                if (rt != null)
+                {
+                    rt.Release();
+                    UnityEngine.Object.DestroyImmediate(rt);
+                }
+            }
+        }
     }
 }

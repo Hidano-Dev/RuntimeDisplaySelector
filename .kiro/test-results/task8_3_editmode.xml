@@ -1,8 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="0" result="Passed" total="0" passed="0" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 07:14:17Z" end-time="2026-04-25 07:14:17Z" duration="0.0047151">
-  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="130" result="Passed" start-time="2026-04-25 07:14:17Z" end-time="2026-04-25 07:14:17Z" duration="0.004715" total="0" passed="0" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.0584936">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="295" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.058494" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
+    <test-suite type="Assembly" id="1180" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="165" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.048006" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="61788" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1181" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="165" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.045405" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1182" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="165" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.042984" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1183" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="165" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.040591" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1184" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="165" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.038321" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1109" name="DisplayAssignerUnassignTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.033139" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1110" name="Unassign_OnAssignedCameraSlot_CallsStoreReleaseAndRemovesSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnAssignedCameraSlot_CallsStoreReleaseAndRemovesSlot" methodname="Unassign_OnAssignedCameraSlot_CallsStoreReleaseAndRemovesSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="339445435" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.014849" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1111" name="Unassign_OnAssignedRenderTextureSlot_CallsStoreReleaseAndRemovesSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnAssignedRenderTextureSlot_CallsStoreReleaseAndRemovesSlot" methodname="Unassign_OnAssignedRenderTextureSlot_CallsStoreReleaseAndRemovesSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="1562685256" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.001945" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1112" name="Unassign_OnAssignedSlot_DoesNotAffectOtherAssignedSlots" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnAssignedSlot_DoesNotAffectOtherAssignedSlots" methodname="Unassign_OnAssignedSlot_DoesNotAffectOtherAssignedSlots" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="745475036" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.001708" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1113" name="Unassign_OnEmptyTable_IsNoOpAndDoesNotThrow" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnEmptyTable_IsNoOpAndDoesNotThrow" methodname="Unassign_OnEmptyTable_IsNoOpAndDoesNotThrow" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="1103180679" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000788" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1119" name="Unassign_OnIndexAfterProviderBecameEmpty_StillReleasesAndRemovesSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnIndexAfterProviderBecameEmpty_StillReleasesAndRemovesSlot" methodname="Unassign_OnIndexAfterProviderBecameEmpty_StillReleasesAndRemovesSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="258830674" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000458" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1118" name="Unassign_OnIndexNoLongerInValidSet_BypassesProviderValidation" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnIndexNoLongerInValidSet_BypassesProviderValidation" methodname="Unassign_OnIndexNoLongerInValidSet_BypassesProviderValidation" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="945049118" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000418" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1117" name="Unassign_OnIndexNoLongerInValidSet_StillReleasesAndRemovesSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnIndexNoLongerInValidSet_StillReleasesAndRemovesSlot" methodname="Unassign_OnIndexNoLongerInValidSet_StillReleasesAndRemovesSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="593832877" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000531" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1116" name="Unassign_OnNegativeIndexWhenUnassigned_IsNoOpAndDoesNotValidate" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnNegativeIndexWhenUnassigned_IsNoOpAndDoesNotValidate" methodname="Unassign_OnNegativeIndexWhenUnassigned_IsNoOpAndDoesNotValidate" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="714163759" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000288" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="Unassign_OnPreviouslyAssignedThenUnassignedIndex_IsNoOpOnSecondCall" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnPreviouslyAssignedThenUnassignedIndex_IsNoOpOnSecondCall" methodname="Unassign_OnPreviouslyAssignedThenUnassignedIndex_IsNoOpOnSecondCall" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="727065878" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000405" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1120" name="Unassign_OnRenderTextureSlotNoLongerInValidSet_StillReleasesAndRemovesSlot" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnRenderTextureSlotNoLongerInValidSet_StillReleasesAndRemovesSlot" methodname="Unassign_OnRenderTextureSlotNoLongerInValidSet_StillReleasesAndRemovesSlot" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="42374921" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000418" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1114" name="Unassign_OnUnassignedIndexWithOtherSlotsPresent_IsNoOpAndPreservesState" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests.Unassign_OnUnassignedIndexWithOtherSlotsPresent_IsNoOpAndPreservesState" methodname="Unassign_OnUnassignedIndexWithOtherSlotsPresent_IsNoOpAndPreservesState" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerUnassignTests" runstate="Runnable" seed="1342595387" result="Passed" start-time="2026-04-25 11:53:28Z" end-time="2026-04-25 11:53:28Z" duration="0.000497" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
   </test-suite>
 </test-run>

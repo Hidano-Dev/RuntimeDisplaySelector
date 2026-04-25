@@ -193,3 +193,4 @@
 >>> Running: 8.2 未アサイン論理番号への Unassign が no-op であることを保証する at 11:45:23
     Result: OK
 >>> Running: 8.3 IDisplayInfoProvider の有効集合から外れた番号への Unassign も許可する at 11:50:24
+    Result: OK

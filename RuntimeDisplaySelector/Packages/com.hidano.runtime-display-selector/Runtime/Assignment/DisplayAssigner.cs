@@ -214,17 +214,29 @@ namespace Hidano.RuntimeDisplaySelector
         /// 同じ番号に対する Unassign の連続呼び出し (冪等) も本契約の自然な帰結である。
         /// </para>
         /// <para>
-        /// 有効集合外論理番号への許可 (タスク 8.3 / Req 6.7) は後続タスクで詳細化する。
+        /// 有効集合外論理番号の掃除許可 (タスク 8.3 / Req 6.7 / design line 388):
+        /// <paramref name="displayIndex"/> が現時点の <see cref="IDisplayInfoProvider"/> 有効集合に
+        /// 含まれていなくても、内部スロットにエントリが存在する限り Unassign は通常通り進行する。
+        /// 具体的には、Camera または RenderTexture のアサインが完了した後に
+        /// <see cref="IDisplayInfoProvider.GetDisplays"/> の戻り値から該当論理番号が消えた場合
+        /// (ホットプラグや構成変更で論理番号が再割当てされたケース) でも、本メソッドは
+        /// <see cref="InvalidDisplayIndexException"/> を投げずに <see cref="ISpoutSenderStore.Release(int)"/>
+        /// を呼んで送出を停止し、当該スロットを削除する。これは設計上の「掃除を可能にする」要件
+        /// (Req 6.7) を実装で実現するためのもので、Unassign 経路では <see cref="DisplayIndexValidator"/>
+        /// による有効性検証を実施しない条件分岐 (= Validator を呼ばない設計) によって実現されている。
         /// </para>
         /// </remarks>
         public void Unassign(int displayIndex)
         {
+            // タスク 8.3 / Req 6.7 / design line 388:
+            // Unassign 経路では論理番号の有効性検証 (DisplayIndexValidator) を迂回する。
+            // スロットに登録されている限り、現時点で IDisplayInfoProvider の有効集合外であっても
+            // Release を発行しスロットを削除して「掃除」を可能にする。
             if (!_slots.TryGet(displayIndex, out _))
             {
                 // タスク 8.2 / Req 6.3 / design 6.3 row:
                 // 未アサイン論理番号 (スロット未登録) は no-op で正常終了する。
-                // ISpoutSenderStore.Release を呼ばず、論理番号の有効性検証 (DisplayIndexValidator) も
-                // 実施せず、内部スロット状態を変更せずに即座にリターンする。
+                // ISpoutSenderStore.Release を呼ばず、内部スロット状態を変更せずに即座にリターンする。
                 return;
             }
 
