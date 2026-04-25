@@ -45,7 +45,7 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// アサイン情報を JSON ファイルへ保存する (assignment-persistence Req 2.5 / 3.1〜3.5 / 4.1〜4.7)。
+        /// アサイン情報を JSON ファイルへ保存する (assignment-persistence Req 2.5 / 3.1〜3.5 / 4.1〜4.7 / 9.1 / 9.2)。
         /// </summary>
         /// <param name="records">
         /// 保存対象のレコード列。<c>null</c> 不可 (契約違反は <see cref="ArgumentNullException"/> で fail-fast、Req 4.5)。
@@ -64,6 +64,12 @@ namespace Hidano.RuntimeDisplaySelector
         /// 削除し、既存ファイルがある状況で原子的リネームの直前に失敗しても既存ファイルは元の内容を保持する
         /// (Req 4.6)。
         /// </returns>
+        /// <remarks>
+        /// v0.1.0 のスコープ制約として、<see cref="AssignmentRecord.CameraPath"/> が空または
+        /// <c>null</c> のレコード (RenderTexture アサイン相当) は JSON 出力から除外され、
+        /// 除外件数が 1 件以上のときは <see cref="Debug.LogWarning(object)"/> を 1 回だけ出力する
+        /// (Req 9.1 / 9.2)。除外 0 件のときは警告を出さない。
+        /// </remarks>
         public bool Save(IReadOnlyList<AssignmentRecord> records, string filePath = null)
         {
             if (records == null)
@@ -81,11 +87,17 @@ namespace Hidano.RuntimeDisplaySelector
             var targetPath = ResolveTargetPath(filePath);
             var tempPath = targetPath + ".tmp";
 
+            var filteredRecords = FilterRecordsForPersistence(records, out var excludedCount);
+            if (excludedCount > 0)
+            {
+                LogRenderTextureScopeWarning(excludedCount);
+            }
+
             try
             {
                 EnsureDirectoryExists(targetPath);
 
-                var document = BuildDocument(records);
+                var document = BuildDocument(filteredRecords);
                 var json = SerializeWithLfNewlines(document);
 
                 File.WriteAllText(tempPath, json, Utf8NoBom);
@@ -162,6 +174,36 @@ namespace Hidano.RuntimeDisplaySelector
                 Version = CurrentSchemaVersion,
                 Records = array,
             };
+        }
+
+        private static IReadOnlyList<AssignmentRecord> FilterRecordsForPersistence(
+            IReadOnlyList<AssignmentRecord> records,
+            out int excludedCount)
+        {
+            var filtered = new List<AssignmentRecord>(records.Count);
+            var excluded = 0;
+            for (var i = 0; i < records.Count; i++)
+            {
+                var record = records[i];
+                if (record == null || string.IsNullOrEmpty(record.CameraPath))
+                {
+                    excluded++;
+                    continue;
+                }
+
+                filtered.Add(record);
+            }
+
+            excludedCount = excluded;
+            return filtered;
+        }
+
+        private static void LogRenderTextureScopeWarning(int excludedCount)
+        {
+            Debug.LogWarning(string.Format(
+                "[JsonAssignmentStore] {0} 件のレコードに CameraPath が無いため Save 対象から除外しました。" +
+                " RenderTexture アサインは v0.1.0 では永続化されません (Req 9.1 / 9.2)。",
+                excludedCount));
         }
 
         private static string SerializeWithLfNewlines(PersistedAssignmentDocument document)

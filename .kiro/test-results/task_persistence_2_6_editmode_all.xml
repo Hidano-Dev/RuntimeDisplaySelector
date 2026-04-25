@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="37" result="Passed" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.241993">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="422" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.241993" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1335" name="Hidano.RuntimeDisplaySelector.Persistence.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Persistence.Tests.dll" runstate="Runnable" testcasecount="37" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.228654" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2504" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1336" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="37" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.228031" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1337" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="37" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.227566" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1338" name="Persistence" fullname="Hidano.RuntimeDisplaySelector.Persistence" runstate="Runnable" testcasecount="37" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.227130" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1339" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests" runstate="Runnable" testcasecount="37" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.226612" total="37" passed="37" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1340" name="Internal" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.085471" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1322" name="AssignmentRecordRoundTripTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.078027" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1326" name="Deserialize_DocumentWithUnknownFields_DoesNotThrowAndKeepsKnownFields" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests.Deserialize_DocumentWithUnknownFields_DoesNotThrowAndKeepsKnownFields" methodname="Deserialize_DocumentWithUnknownFields_DoesNotThrowAndKeepsKnownFields" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests" runstate="Runnable" seed="2106435142" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.056497" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1323" name="RoundTrip_NonNullViewportAndSenderName_PreservesAllFields" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests.RoundTrip_NonNullViewportAndSenderName_PreservesAllFields" methodname="RoundTrip_NonNullViewportAndSenderName_PreservesAllFields" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests" runstate="Runnable" seed="1765091035" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.010717" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1324" name="RoundTrip_NullViewportAndSenderName_PreservesNullSemantics" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests.RoundTrip_NullViewportAndSenderName_PreservesNullSemantics" methodname="RoundTrip_NullViewportAndSenderName_PreservesNullSemantics" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests" runstate="Runnable" seed="1295819394" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000740" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1325" name="RoundTrip_RecordCollection_PreservesOrderAndPerFieldEquality" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests.RoundTrip_RecordCollection_PreservesOrderAndPerFieldEquality" methodname="RoundTrip_RecordCollection_PreservesOrderAndPerFieldEquality" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.AssignmentRecordRoundTripTests" runstate="Runnable" seed="386408729" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000893" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1327" name="PersistedAssignmentDocumentSerializationTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.006196" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1333" name="DefaultSerializerSettings_HaveTypeNameHandlingNone" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.DefaultSerializerSettings_HaveTypeNameHandlingNone" methodname="DefaultSerializerSettings_HaveTypeNameHandlingNone" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="1448005747" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000823" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1330" name="Records_DefaultsToEmptyArray" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.Records_DefaultsToEmptyArray" methodname="Records_DefaultsToEmptyArray" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="987841853" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.001531" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1329" name="Records_HasJsonPropertyAttribute_WithExactName" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.Records_HasJsonPropertyAttribute_WithExactName" methodname="Records_HasJsonPropertyAttribute_WithExactName" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="1632698794" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000280" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1332" name="Serialize_EmptyDocument_ContainsVersionAndRecordsTokens" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.Serialize_EmptyDocument_ContainsVersionAndRecordsTokens" methodname="Serialize_EmptyDocument_ContainsVersionAndRecordsTokens" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="1443263635" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000467" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1334" name="Serialize_EmptyDocument_DoesNotEmitTypeMetadata" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.Serialize_EmptyDocument_DoesNotEmitTypeMetadata" methodname="Serialize_EmptyDocument_DoesNotEmitTypeMetadata" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="850073361" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000312" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1331" name="Serialize_EmptyDocument_ProducesExactExpectedJson" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.Serialize_EmptyDocument_ProducesExactExpectedJson" methodname="Serialize_EmptyDocument_ProducesExactExpectedJson" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="1664589162" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000246" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1328" name="Version_HasJsonPropertyAttribute_WithExactName" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests.Version_HasJsonPropertyAttribute_WithExactName" methodname="Version_HasJsonPropertyAttribute_WithExactName" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.Internal.PersistedAssignmentDocumentSerializationTests" runstate="Runnable" seed="788595702" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000226" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+              <test-suite type="TestFixture" id="1292" name="JsonAssignmentStoreConstructionTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.008173" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1293" name="Ctor_WithBothDependenciesNonNull_BuildsInstance_WithoutThrowingOrLogging" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithBothDependenciesNonNull_BuildsInstance_WithoutThrowingOrLogging" methodname="Ctor_WithBothDependenciesNonNull_BuildsInstance_WithoutThrowingOrLogging" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="527557042" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.002139" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1298" name="Ctor_WithBothDependenciesNull_ThrowsArgumentNullException_ForDisplayAssignerFirst" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithBothDependenciesNull_ThrowsArgumentNullException_ForDisplayAssignerFirst" methodname="Ctor_WithBothDependenciesNull_ThrowsArgumentNullException_ForDisplayAssignerFirst" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1389683664" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000965" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1295" name="Ctor_WithNullDisplayAssigner_DoesNotEmitAnyLog" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayAssigner_DoesNotEmitAnyLog" methodname="Ctor_WithNullDisplayAssigner_DoesNotEmitAnyLog" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1065101551" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000392" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1294" name="Ctor_WithNullDisplayAssigner_ThrowsArgumentNullException_WithExactParamName" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayAssigner_ThrowsArgumentNullException_WithExactParamName" methodname="Ctor_WithNullDisplayAssigner_ThrowsArgumentNullException_WithExactParamName" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="227533583" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000294" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1297" name="Ctor_WithNullDisplayInfoProvider_DoesNotEmitAnyLog" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayInfoProvider_DoesNotEmitAnyLog" methodname="Ctor_WithNullDisplayInfoProvider_DoesNotEmitAnyLog" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1698447169" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000243" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1296" name="Ctor_WithNullDisplayInfoProvider_ThrowsArgumentNullException_WithExactParamName" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayInfoProvider_ThrowsArgumentNullException_WithExactParamName" methodname="Ctor_WithNullDisplayInfoProvider_ThrowsArgumentNullException_WithExactParamName" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1599944606" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.000231" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1299" name="JsonAssignmentStoreSaveCameraPathFilterTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.041370" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1304" name="Save_WhenAllRecordsHaveEmptyCameraPath_EmitsSingleWarningAndWritesEmptyRecords" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests.Save_WhenAllRecordsHaveEmptyCameraPath_EmitsSingleWarningAndWritesEmptyRecords" methodname="Save_WhenAllRecordsHaveEmptyCameraPath_EmitsSingleWarningAndWritesEmptyRecords" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" runstate="Runnable" seed="2085660577" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.017859" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] 2 件のレコードに CameraPath が無いため Save 対象から除外しました。 RenderTexture アサインは v0.1.0 では永続化されません (Req 9.1 / 9.2)。
+]]></output>
+                </test-case>
+                <test-case id="1303" name="Save_WhenAllRecordsHaveValidCameraPath_DoesNotEmitWarning" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests.Save_WhenAllRecordsHaveValidCameraPath_DoesNotEmitWarning" methodname="Save_WhenAllRecordsHaveValidCameraPath_DoesNotEmitWarning" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" runstate="Runnable" seed="458683525" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.002664" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1300" name="Save_WithEmptyCameraPathRecord_ExcludesItAndEmitsSingleWarning" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests.Save_WithEmptyCameraPathRecord_ExcludesItAndEmitsSingleWarning" methodname="Save_WithEmptyCameraPathRecord_ExcludesItAndEmitsSingleWarning" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" runstate="Runnable" seed="563772272" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.003421" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] 1 件のレコードに CameraPath が無いため Save 対象から除外しました。 RenderTexture アサインは v0.1.0 では永続化されません (Req 9.1 / 9.2)。
+]]></output>
+                </test-case>
+                <test-case id="1302" name="Save_WithMultipleEmptyCameraPathRecords_EmitsWarningOnlyOnce" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests.Save_WithMultipleEmptyCameraPathRecords_EmitsWarningOnlyOnce" methodname="Save_WithMultipleEmptyCameraPathRecords_EmitsWarningOnlyOnce" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" runstate="Runnable" seed="1281520674" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.004477" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] 3 件のレコードに CameraPath が無いため Save 対象から除外しました。 RenderTexture アサインは v0.1.0 では永続化されません (Req 9.1 / 9.2)。
+]]></output>
+                </test-case>
+                <test-case id="1301" name="Save_WithNullCameraPathInput_ExcludesItAndEmitsSingleWarning" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests.Save_WithNullCameraPathInput_ExcludesItAndEmitsSingleWarning" methodname="Save_WithNullCameraPathInput_ExcludesItAndEmitsSingleWarning" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveCameraPathFilterTests" runstate="Runnable" seed="443221308" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.007608" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] 1 件のレコードに CameraPath が無いため Save 対象から除外しました。 RenderTexture アサインは v0.1.0 では永続化されません (Req 9.1 / 9.2)。
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1305" name="JsonAssignmentStoreSaveFailureTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.038528" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1310" name="Save_FailureLog_ContainsExceptionTypeAndTargetPath" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests.Save_FailureLog_ContainsExceptionTypeAndTargetPath" methodname="Save_FailureLog_ContainsExceptionTypeAndTargetPath" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" runstate="Runnable" seed="292771023" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.007548" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Save failed for path 'C:\Users\Hidano\AppData\Local\Temp\rds-persist-2_5-18204986712e4c7b8aaab485cb4c4e14\log_fmt.json'. IOException: 既に存在するファイルを作成することはできません。
+]]></output>
+                </test-case>
+                <test-case id="1309" name="Save_WhenExistingTargetIsReadOnly_LogsErrorAndReturnsFalse_AndPreservesOriginal" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests.Save_WhenExistingTargetIsReadOnly_LogsErrorAndReturnsFalse_AndPreservesOriginal" methodname="Save_WhenExistingTargetIsReadOnly_LogsErrorAndReturnsFalse_AndPreservesOriginal" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" runstate="Runnable" seed="818907515" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.009137" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Save failed for path 'C:\Users\Hidano\AppData\Local\Temp\rds-persist-2_5-7013b04d531a4514ba48aa48f8ee4fc5\readonly.json'. UnauthorizedAccessException: Access to the path is denied.
+]]></output>
+                </test-case>
+                <test-case id="1308" name="Save_WhenTargetPathIsExistingDirectory_DeletesTempFile" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests.Save_WhenTargetPathIsExistingDirectory_DeletesTempFile" methodname="Save_WhenTargetPathIsExistingDirectory_DeletesTempFile" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" runstate="Runnable" seed="2125400953" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.003992" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Save failed for path 'C:\Users\Hidano\AppData\Local\Temp\rds-persist-2_5-7c525759dbc34febba7496e22cd8c2be\tmp_cleanup.json'. IOException: 既に存在するファイルを作成することはできません。
+]]></output>
+                </test-case>
+                <test-case id="1307" name="Save_WhenTargetPathIsExistingDirectory_DoesNotPropagateException" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests.Save_WhenTargetPathIsExistingDirectory_DoesNotPropagateException" methodname="Save_WhenTargetPathIsExistingDirectory_DoesNotPropagateException" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" runstate="Runnable" seed="233064736" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.004228" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Save failed for path 'C:\Users\Hidano\AppData\Local\Temp\rds-persist-2_5-0e91a21bbd444a1fa62d496d3679672f\no_throw.json'. IOException: 既に存在するファイルを作成することはできません。
+]]></output>
+                </test-case>
+                <test-case id="1306" name="Save_WhenTargetPathIsExistingDirectory_LogsErrorAndReturnsFalse" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests.Save_WhenTargetPathIsExistingDirectory_LogsErrorAndReturnsFalse" methodname="Save_WhenTargetPathIsExistingDirectory_LogsErrorAndReturnsFalse" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveFailureTests" runstate="Runnable" seed="824097723" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.006947" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Save failed for path 'C:\Users\Hidano\AppData\Local\Temp\rds-persist-2_5-2fdec7d76da64b5e8b785c09176ce102\conflict.json'. IOException: 既に存在するファイルを作成することはできません。
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1311" name="JsonAssignmentStoreSaveTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.046235" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1313" name="CurrentSchemaVersion_PinsOne" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.CurrentSchemaVersion_PinsOne" methodname="CurrentSchemaVersion_PinsOne" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="560228374" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.001520" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1312" name="DefaultFileName_PinsRuntimeDisplaySelectorJson" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.DefaultFileName_PinsRuntimeDisplaySelectorJson" methodname="DefaultFileName_PinsRuntimeDisplaySelectorJson" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="297330674" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.001038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1317" name="Save_OptionalPath_OneRecord_DoesNotContainCrInBytes" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_OptionalPath_OneRecord_DoesNotContainCrInBytes" methodname="Save_OptionalPath_OneRecord_DoesNotContainCrInBytes" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="827623932" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.005763" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1318" name="Save_OptionalPath_OneRecord_DoesNotLeaveTempFile" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_OptionalPath_OneRecord_DoesNotLeaveTempFile" methodname="Save_OptionalPath_OneRecord_DoesNotLeaveTempFile" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="933216919" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.002252" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1316" name="Save_OptionalPath_OneRecord_ProducesUtf8NoBomLfTwoSpaceIndentVersionOneJson" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_OptionalPath_OneRecord_ProducesUtf8NoBomLfTwoSpaceIndentVersionOneJson" methodname="Save_OptionalPath_OneRecord_ProducesUtf8NoBomLfTwoSpaceIndentVersionOneJson" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="1625822865" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.003808" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1320" name="Save_WhenTargetAlreadyExists_OverwritesContentViaFileReplace" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_WhenTargetAlreadyExists_OverwritesContentViaFileReplace" methodname="Save_WhenTargetAlreadyExists_OverwritesContentViaFileReplace" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="1778310968" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.005375" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1315" name="Save_WithEmptyFilePath_ThrowsArgumentException_WithoutLog" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_WithEmptyFilePath_ThrowsArgumentException_WithoutLog" methodname="Save_WithEmptyFilePath_ThrowsArgumentException_WithoutLog" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="1695695366" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.002493" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1319" name="Save_WithNonExistentDirectory_CreatesDirectoryAndWritesFile" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_WithNonExistentDirectory_CreatesDirectoryAndWritesFile" methodname="Save_WithNonExistentDirectory_CreatesDirectoryAndWritesFile" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="953012255" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.003345" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1321" name="Save_WithNullPath_ResolvesToStreamingAssetsDefault" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_WithNullPath_ResolvesToStreamingAssetsDefault" methodname="Save_WithNullPath_ResolvesToStreamingAssetsDefault" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="152915726" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.006298" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1314" name="Save_WithNullRecords_ThrowsArgumentNullException_WithoutLog" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests.Save_WithNullRecords_ThrowsArgumentNullException_WithoutLog" methodname="Save_WithNullRecords_ThrowsArgumentNullException_WithoutLog" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreSaveTests" runstate="Runnable" seed="331663597" result="Passed" start-time="2026-04-25 14:35:17Z" end-time="2026-04-25 14:35:17Z" duration="0.001469" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
