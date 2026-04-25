@@ -124,3 +124,5 @@
 >>> Running: 8.3 手動削除 recovery のテストと実装 (Req 5.9 / R-A) at 07:07:38
     Result: OK
 >>> Running: 9.1 (P) 抽象境界 (KlakSpout 型非漏出) の網羅的検査テスト at 07:15:37
+    Result: OK
+>>> Running: 9.2 (P) XML doc / README 更新 (フォーマット・ライセンス・推奨構成の案内) at 07:26:09
