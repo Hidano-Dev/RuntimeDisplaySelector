@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector
@@ -323,6 +324,99 @@ namespace Hidano.RuntimeDisplaySelector
                     $"{nameof(CreateAssignmentStore)} returned null. " +
                     "Factory methods must return a non-null instance (Req 3.6).");
             }
+
+            // Req 6.5: 構築直後に Restore メソッドを 1 回だけリフレクション解決し、以降の自動 / 手動
+            // 復元呼び出しは強型付け済みデリゲート経由で起動する。IAssignmentStore 抽象は Save / Load の
+            // 2 メソッドのみを規定し (assignment-persistence Req 7.1)、Restore は具象 (JsonAssignmentStore /
+            // テスト用 MockAssignmentStore) が個別に公開している命名規約。Facade は具象型名を露出させない
+            // (Req 16.4) ため、リフレクションベースのデリゲート構築でこの命名規約を間接的に拾う。
+            // 解決に失敗した場合 (Restore が公開されていない / 戻り値型が異なる) は復元呼び出しを no-op 化する
+            // (本タスク 5.1 段階では LogError は出さず、5.x で AssignmentStore 契約と整合させる)。
+            _restoreInvoker = ResolveRestoreInvoker(_assignmentStore);
+
+            // Req 6.2: AutoRestoreTiming == AfterAwake のとき、4 ファクトリ構築完了直後に Restore を 1 度だけ
+            // 起動する (Awake 末尾フェーズ)。例外伝播時は InvokeAssignmentStoreRestore() 内で catch + LogError し
+            // Awake を継続させる (Req 6.6)。
+            if (_autoRestoreTiming == AutoRestoreTiming.AfterAwake)
+            {
+                InvokeAssignmentStoreRestore();
+            }
+        }
+
+        /// <summary>
+        /// Req 6.3: <see cref="AutoRestoreTiming.AfterStart"/> のとき Unity の Start コールバックで
+        /// <c>IAssignmentStore.Restore</c> を 1 度だけ起動する。<see cref="AutoRestoreTiming.AfterAwake"/> /
+        /// <see cref="AutoRestoreTiming.None"/> では Start で Restore を呼ばない (Req 6.2 / 6.4)。
+        /// 多重配置検知で破棄される側 (<see cref="IsDiscardedAsDuplicate"/> == <c>true</c>) では下位層構築自体が
+        /// 行われていないため (Req 5.5)、Start でも Restore は呼ばない (no-op、Req 12.7 と整合)。
+        /// </summary>
+        private void Start()
+        {
+            if (IsDiscardedAsDuplicate)
+            {
+                return;
+            }
+
+            if (_autoRestoreTiming == AutoRestoreTiming.AfterStart)
+            {
+                InvokeAssignmentStoreRestore();
+            }
+        }
+
+        // Req 6.5 / 6.6: AssignmentFilePath を Restore へ転送し、例外を catch + LogError で吸収する。
+        // 設定が空文字 / null の場合は下位層既定パス使用のため null を渡す
+        // (assignment-persistence Req 3.2 / D-4: JsonAssignmentStore.Restore は空文字に対し ArgumentException を
+        // 投げる契約のため、Facade 側で null へ正規化することで「空 == 既定パス」を守る)。
+        // Restore が例外を伝播させた場合は Facade で catch し UnityEngine.Debug.LogError を 1 件出力した上で
+        // Awake / Start を中断させない (Req 6.6 / FR-08「既定状態で起動を継続」)。Logger プロパティ経路は
+        // タスク 6.4 で導入される予定で、本タスク段階では Debug.LogError へ直接書き込む。
+        private void InvokeAssignmentStoreRestore()
+        {
+            if (_restoreInvoker == null)
+            {
+                return;
+            }
+
+            var path = string.IsNullOrEmpty(_assignmentFilePath) ? null : _assignmentFilePath;
+            try
+            {
+                _restoreInvoker(path);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(
+                    $"RuntimeDisplaySelector: IAssignmentStore.Restore で例外が発生したため復元処理を中断します。" +
+                    $"AutoRestoreTiming={_autoRestoreTiming}, FilePath={(path ?? "<default>")}, Exception={ex}");
+            }
+        }
+
+        // Req 6.5 / Req 16.4: IAssignmentStore 抽象は Save / Load のみを規定するため、Restore メソッドは具象が
+        // 命名規約 (RestoreResult Restore(string)) で公開する想定。具象型名を Facade 内部に露出させずに
+        // 起動するため、リフレクションで MethodInfo を解決し Func<string, RestoreResult> へバインドする。
+        // 解決失敗時は null を返し、呼び出し側で no-op として扱う (本タスク 5.1 段階の最小実装)。
+        private static Func<string, RestoreResult> ResolveRestoreInvoker(IAssignmentStore store)
+        {
+            if (store == null)
+            {
+                return null;
+            }
+
+            var method = store.GetType().GetMethod(
+                "Restore",
+                BindingFlags.Instance | BindingFlags.Public,
+                binder: null,
+                types: new[] { typeof(string) },
+                modifiers: null);
+
+            if (method == null || method.ReturnType != typeof(RestoreResult))
+            {
+                return null;
+            }
+
+            return (Func<string, RestoreResult>)Delegate.CreateDelegate(
+                typeof(Func<string, RestoreResult>),
+                store,
+                method);
         }
 
         // ============ 下位層具象保持フィールド (Req 15) ============
@@ -332,6 +426,10 @@ namespace Hidano.RuntimeDisplaySelector
         private ISpoutSenderStore _senderStore;
         private IDisplayAssigner _assigner;
         private IAssignmentStore _assignmentStore;
+
+        // Req 6.5: 構築直後に解決した IAssignmentStore.Restore へのデリゲート (タスク 5.1)。
+        // 解決失敗時は null となり、自動 / 手動 Restore 経路は no-op になる。
+        private Func<string, RestoreResult> _restoreInvoker;
 
         // ============ 下位層アクセサ (Req 15 / タスク 4.4) ============
         // 4 つの抽象型を返す read-only public プロパティ。Awake 完了後から OnDestroy 完了前まで
