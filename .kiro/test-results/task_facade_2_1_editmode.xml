@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.0703074">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="530" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.070307" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1312" name="Hidano.RuntimeDisplaySelector.Facade.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.Tests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.027284" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="58720" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1313" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.026543" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1314" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.026120" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1315" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.025759" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1316" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.025356" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1292" name="DuplicateInstanceBehaviorTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.022415" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1293" name="Default_IsDestroyNewInstance" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.Default_IsDestroyNewInstance" methodname="Default_IsDestroyNewInstance" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="805039348" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.009283" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1294" name="DestroyNewInstance_IsZero" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.DestroyNewInstance_IsZero" methodname="DestroyNewInstance_IsZero" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="2124595727" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.001029" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1296" name="Enum_ContainsExactlyTwoValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.Enum_ContainsExactlyTwoValues" methodname="Enum_ContainsExactlyTwoValues" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="351668308" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.000211" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1297" name="Enum_DefinedNames_AreDestroyNewInstanceAndThrowException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.Enum_DefinedNames_AreDestroyNewInstanceAndThrowException" methodname="Enum_DefinedNames_AreDestroyNewInstanceAndThrowException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="195642028" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.000787" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1295" name="ThrowException_IsOne" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.ThrowException_IsOne" methodname="ThrowException_IsOne" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="86409599" result="Passed" start-time="2026-04-25 16:50:05Z" end-time="2026-04-25 16:50:05Z" duration="0.000130" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
