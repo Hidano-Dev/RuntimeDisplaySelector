@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.0640929">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="374" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.064093" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1272" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="244" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.054285" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="60608" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1273" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="244" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.051857" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1274" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="244" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.049695" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1275" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="244" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.047525" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1276" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="244" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.045302" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1094" name="DisplayAssignerDisposeTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.036410" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1097" name="Dispose_CalledMultipleTimes_DoesNotThrowAndDoesNotRecallRelease" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests.Dispose_CalledMultipleTimes_DoesNotThrowAndDoesNotRecallRelease" methodname="Dispose_CalledMultipleTimes_DoesNotThrowAndDoesNotRecallRelease" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" seed="1307500543" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.017820" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'DisposeIdempotentCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1098" name="Dispose_DoesNotCallReleaseAllOnStore" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests.Dispose_DoesNotCallReleaseAllOnStore" methodname="Dispose_DoesNotCallReleaseAllOnStore" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" seed="802578503" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.000916" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'DisposeNoReleaseAllCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1100" name="Dispose_OnEmptyAssignerWithNoAssignments_DoesNotThrowAndDoesNotCallRelease" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests.Dispose_OnEmptyAssignerWithNoAssignments_DoesNotThrowAndDoesNotCallRelease" methodname="Dispose_OnEmptyAssignerWithNoAssignments_DoesNotThrowAndDoesNotCallRelease" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" seed="2110355424" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.000269" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1096" name="Dispose_OnMirrorState_DestroysIntermediateRenderTextureAndRestoresTargetTexture" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests.Dispose_OnMirrorState_DestroysIntermediateRenderTextureAndRestoresTargetTexture" methodname="Dispose_OnMirrorState_DestroysIntermediateRenderTextureAndRestoresTargetTexture" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" seed="770423683" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.002083" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'DisposeMirrorCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1095" name="Dispose_OnMultipleAssignedSlots_CallsStoreReleaseForEachIndex" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests.Dispose_OnMultipleAssignedSlots_CallsStoreReleaseForEachIndex" methodname="Dispose_OnMultipleAssignedSlots_CallsStoreReleaseForEachIndex" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" seed="66917374" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.001722" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'DisposeMultipleAssignedCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1099" name="Dispose_WhenStoreReleaseThrows_LogsErrorAndContinuesRemainingReleases" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests.Dispose_WhenStoreReleaseThrows_LogsErrorAndContinuesRemainingReleases" methodname="Dispose_WhenStoreReleaseThrows_LogsErrorAndContinuesRemainingReleases" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerDisposeTests" runstate="Runnable" seed="1219876141" result="Passed" start-time="2026-04-25 13:14:42Z" end-time="2026-04-25 13:14:42Z" duration="0.004457" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'DisposeReleaseFailureCam', Width: 1920, Height: 1080)
+[DisplayAssigner] Failed to release sender for displayIndex=0: System.InvalidOperationException: forced release failure on index 0
+  at Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.FakeSpoutSenderStore.Release (System.Int32 displayIndex) [0x00034] in .\Packages\com.hidano.runtime-display-selector\Tests\Runtime\Assignment\Support\FakeSpoutSenderStore.cs:199 
+  at Hidano.RuntimeDisplaySelector.DisplayAssigner.Dispose () [0x0002f] in .\Packages\com.hidano.runtime-display-selector\Runtime\Assignment\DisplayAssigner.cs:588 
+[DisplayAssigner] Failed to release sender for displayIndex=1: System.InvalidOperationException: forced release failure on index 1
+  at Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.FakeSpoutSenderStore.Release (System.Int32 displayIndex) [0x00034] in .\Packages\com.hidano.runtime-display-selector\Tests\Runtime\Assignment\Support\FakeSpoutSenderStore.cs:199 
+  at Hidano.RuntimeDisplaySelector.DisplayAssigner.Dispose () [0x0002f] in .\Packages\com.hidano.runtime-display-selector\Runtime\Assignment\DisplayAssigner.cs:588 
+[DisplayAssigner] Failed to release sender for displayIndex=2: System.InvalidOperationException: forced release failure on index 2
+  at Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.FakeSpoutSenderStore.Release (System.Int32 displayIndex) [0x00034] in .\Packages\com.hidano.runtime-display-selector\Tests\Runtime\Assignment\Support\FakeSpoutSenderStore.cs:199 
+  at Hidano.RuntimeDisplaySelector.DisplayAssigner.Dispose () [0x0002f] in .\Packages\com.hidano.runtime-display-selector\Runtime\Assignment\DisplayAssigner.cs:588 
+Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

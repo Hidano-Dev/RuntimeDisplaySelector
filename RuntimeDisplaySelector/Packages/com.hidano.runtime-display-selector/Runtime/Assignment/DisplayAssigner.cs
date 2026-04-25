@@ -21,6 +21,7 @@ namespace Hidano.RuntimeDisplaySelector
         private readonly SenderNamingPolicy _senderNamingPolicy;
         private readonly AssignmentSlotTable _slots = new AssignmentSlotTable();
         private readonly MirrorIntermediateManager _mirrorManager = new MirrorIntermediateManager();
+        private bool _disposed;
 
         /// <summary>
         /// <see cref="DisplayAssigner"/> の新しいインスタンスを生成する。
@@ -542,10 +543,61 @@ namespace Hidano.RuntimeDisplaySelector
             return records;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// 全アサインスロットの Release 連動および中間 RT の解放を行う終端処理 (タスク 11.2 / Req 7.6 / 11.5)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 連動解放 (Req 11.5 / design line 213-223): 現時点で登録されている全 <see cref="AssignmentSlot"/> に対して
+        /// <see cref="ISpoutSenderStore.Release(int)"/> を呼び、続いて
+        /// <see cref="MirrorIntermediateManager.Dispose"/> を呼び出して全中間
+        /// <see cref="RenderTexture"/> を破棄する (各 Camera の <see cref="Camera.targetTexture"/> は
+        /// ミラー化前の値に復元される)。<see cref="ISpoutSenderStore"/> 自身の <c>Dispose</c> は呼ばない
+        /// (オーナーシップは外部 / R-D / design line 231)。
+        /// </para>
+        /// <para>
+        /// 冪等性 (Req 11.5): 複数回呼び出しても例外を投げず、2 回目以降は
+        /// <see cref="ISpoutSenderStore.Release(int)"/> を再実行しない。1 回目の終了直後に
+        /// <c>_disposed</c> フラグが <c>true</c> へ遷移し、以降の呼び出しは即座に no-op で帰る。
+        /// </para>
+        /// <para>
+        /// ベストエフォート継続 (design line 745 / spout-sender-integration Req 5.6 整合):
+        /// Dispose 中に下位層 <see cref="ISpoutSenderStore.Release(int)"/> が例外を投げた場合は
+        /// <see cref="Debug.LogError"/> で記録し、残りの論理番号に対する解放処理を継続する。
+        /// 中間 RT の破棄も <see cref="MirrorIntermediateManager"/> 側で個別 try-catch されており、
+        /// 1 件の失敗が他の解放処理を阻害しない。
+        /// </para>
+        /// </remarks>
         public void Dispose()
         {
-            throw new NotImplementedException();
+            if (_disposed)
+            {
+                return;
+            }
+            _disposed = true;
+
+            // 全アサインスロットに対して Release を発行する (Req 11.5 / design line 219)。
+            // Snapshot は新規 List を返すため、列挙中に内部 _slots を変更しても安全。
+            // 下位層が例外を投げてもベストエフォートで継続する (design line 745)。
+            var slots = _slots.Snapshot();
+            for (var i = 0; i < slots.Count; i++)
+            {
+                var slot = slots[i];
+                try
+                {
+                    _spoutSenderStore.Release(slot.LogicalIndex);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError(
+                        $"[DisplayAssigner] Failed to release sender for displayIndex={slot.LogicalIndex}: {ex}");
+                }
+            }
+
+            // 中間 RT の破棄および Camera.targetTexture の復元 (Req 7.6)。
+            // MirrorIntermediateManager.Dispose は内部で個別 try-catch する設計のため、
+            // ここでは追加のラップは不要。
+            _mirrorManager.Dispose();
         }
     }
 }
