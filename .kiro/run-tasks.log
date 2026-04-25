@@ -217,3 +217,5 @@
 >>> Running: 10.1 GetAssignments が AssignmentRecord の不変スナップショットを返す経路を実装する at 12:51:20
     Result: OK
 >>> Running: 10.2 RenderTexture スロットのクエリ結果表現 (CameraPath の扱い) を実装する at 12:56:07
+    Result: OK
+>>> Running: 11.1 ISpoutSenderStore 由来例外 (SpoutSenderCreationException / 未知例外) の再伝播と内部状態保全を実装する at 13:01:53
