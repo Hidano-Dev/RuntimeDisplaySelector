@@ -359,3 +359,5 @@
 >>> Running: 8.2 Prefab 既定値の確定とリグレッションテスト at 20:14:55
     Result: OK
 >>> Running: 9.1 Editor アセンブリ定義と RuntimeDisplaySelectorEditor 雛形 at 20:27:17
+    Result: OK
+>>> Running: 9.2 Edit / Play モード切替によるディスプレイ列挙表示 (TDD) at 20:36:10
