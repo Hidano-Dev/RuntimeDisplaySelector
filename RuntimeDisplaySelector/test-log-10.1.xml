@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.0604963">
+  <test-suite type="TestSuite" id="1140" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.060496" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1132" name="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.dll" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.052880" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="5536" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1133" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.050971" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1134" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.049171" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1135" name="SpoutSenderIntegration" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.047479" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1136" name="Tests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests" runstate="Runnable" testcasecount="114" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.045711" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1081" name="MultiSlotIntegrationPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.040217" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1082" name="FourSlotMixed_AfterAssign_AllGameObjectsArePresentAndIsolatedInDontDestroyOnLoad" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_AfterAssign_AllGameObjectsArePresentAndIsolatedInDontDestroyOnLoad" methodname="FourSlotMixed_AfterAssign_AllGameObjectsArePresentAndIsolatedInDontDestroyOnLoad" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1627918675" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.021049" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1084" name="FourSlotMixed_DisposeOnce_DestroysAllGameObjectsAndLeavesNoResidual" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_DisposeOnce_DestroysAllGameObjectsAndLeavesNoResidual" methodname="FourSlotMixed_DisposeOnce_DestroysAllGameObjectsAndLeavesNoResidual" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1006057811" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.002245" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1083" name="FourSlotMixed_IndividualRelease_LeavesNoResidualGameObjects" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_IndividualRelease_LeavesNoResidualGameObjects" methodname="FourSlotMixed_IndividualRelease_LeavesNoResidualGameObjects" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1137621531" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.004283" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1085" name="FourSlotMixed_PlayModeEndDisposalSequence_LeavesNoResidualNamedGameObjects" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.FourSlotMixed_PlayModeEndDisposalSequence_LeavesNoResidualNamedGameObjects" methodname="FourSlotMixed_PlayModeEndDisposalSequence_LeavesNoResidualNamedGameObjects" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="1977150759" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.002191" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1086" name="MirrorSameCameraToTwoSlots_HasIndependentGameObjectsInDontDestroyOnLoadAndDistinctSpoutNames" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests.MirrorSameCameraToTwoSlots_HasIndependentGameObjectsInDontDestroyOnLoadAndDistinctSpoutNames" methodname="MirrorSameCameraToTwoSlots_HasIndependentGameObjectsInDontDestroyOnLoadAndDistinctSpoutNames" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.MultiSlotIntegrationPlayModeTests" runstate="Runnable" seed="609675752" result="Passed" start-time="2026-04-25 07:46:11Z" end-time="2026-04-25 07:46:11Z" duration="0.002139" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
