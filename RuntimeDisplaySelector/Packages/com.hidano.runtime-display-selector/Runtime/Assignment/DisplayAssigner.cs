@@ -129,6 +129,54 @@ namespace Hidano.RuntimeDisplaySelector
             _slots.Upsert(new RenderTextureSlot(displayIndex, texture));
         }
 
+        /// <summary>
+        /// 既にアサイン済みの <paramref name="camera"/> × <paramref name="displayIndex"/> 組に対して
+        /// ViewportRect を再設定する (タスク 7.1 / Req 4.2 / 4.3 / 4.5)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 引数検証は「<c>null</c> → Destroyed → ViewportRect 範囲」の順で fail-fast し、
+        /// いずれかが失敗した時点で <c>Camera.rect</c> およびスロットの <c>ViewportRect</c> を
+        /// 一切変更しない (Req 4.3 / 10.1 / 10.3 / 10.8)。検証通過後、対応スロットが
+        /// <see cref="CameraSlot"/> でかつ <see cref="ReferenceEquals(object, object)"/> による
+        /// 一致であれば <paramref name="viewportRect"/> を <c>Camera.rect</c> へ反映し、
+        /// 同じ <see cref="CameraSlot.CameraPath"/> を保持したままスロットを差し替えて
+        /// <see cref="CameraSlot.ViewportRect"/> を更新する (Req 4.2 / 4.5)。
+        /// 該当スロットが存在しない / 異なる Camera が登録されている場合の振る舞いはタスク 7.2 で確定する。
+        /// </para>
+        /// </remarks>
+        /// <param name="camera">対象 Camera。<c>null</c> 不可、Destroyed 不可。</param>
+        /// <param name="displayIndex">対象アサインの 0 始まり論理ディスプレイ番号。</param>
+        /// <param name="viewportRect">新しい ViewportRect。各成分 <c>[0, 1]</c>。</param>
+        /// <exception cref="ArgumentNullException"><paramref name="camera"/> が <c>null</c> の場合。</exception>
+        /// <exception cref="DestroyedUnityObjectException">
+        /// <paramref name="camera"/> が Destroyed 状態の場合。
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="viewportRect"/> のいずれかの成分が <c>[0, 1]</c> 範囲外の場合 (Req 4.3)。
+        /// </exception>
+        public void SetViewportRect(Camera camera, int displayIndex, Rect viewportRect)
+        {
+            // 引数検証共通パイプライン (Req 10.1 / 10.3 / 10.8)。失敗時は内部状態を変更しない。
+            AssignmentArgumentValidator.RequireAliveUnityObject(camera, "Camera", nameof(camera));
+            AssignmentArgumentValidator.RequireNormalizedViewportRect(viewportRect, nameof(viewportRect));
+
+            // タスク 7.1 (Req 4.2 / 4.5): 既存スロットが対象 Camera と一致する場合のみ更新する。
+            // ReferenceEquals による参照一致で判定する (Equals オーバーライドに依存しない)。
+            // 該当スロットが存在しない / 異なる Camera のケースはタスク 7.2 (InvalidOperationException) で扱う。
+            if (_slots.TryGet(displayIndex, out var existing)
+                && existing is CameraSlot existingCameraSlot
+                && ReferenceEquals(existingCameraSlot.Camera, camera))
+            {
+                camera.rect = viewportRect;
+                _slots.Upsert(new CameraSlot(
+                    existingCameraSlot.LogicalIndex,
+                    existingCameraSlot.Camera,
+                    viewportRect,
+                    existingCameraSlot.CameraPath));
+            }
+        }
+
         /// <inheritdoc />
         public void Unassign(int displayIndex)
         {
