@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Security;
 using System.Text;
+using System.Text.RegularExpressions;
 using Hidano.RuntimeDisplaySelector.Internal;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -433,6 +434,176 @@ namespace Hidano.RuntimeDisplaySelector
             }
             sb.Append(']');
             return sb.ToString();
+        }
+
+        private const string DontDestroyOnLoadPathPrefix = "[DontDestroyOnLoad]/";
+
+        private const string SceneNameSeparator = "::";
+
+        private const char HierarchySeparator = '/';
+
+        private static readonly CameraPathToken[] EmptyTokens = Array.Empty<CameraPathToken>();
+
+        private static readonly Regex SiblingIndexSuffixRegex = new Regex(
+            @"^(?<name>.+?)\[(?<idx>\d+)\]$",
+            RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// CameraPath 文字列から DontDestroyOnLoad プレフィックスの有無、加算シーン名、
+        /// ヒエラルキートークン列 (各トークンは名前と兄弟インデックス) を抽出する内部パーサ
+        /// (assignment-persistence Req 7.2 / 7.3 / 7.4 / 7.5)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 受理する書式は <c>display-assignment</c> spec Req 9 で pin された規則に従う:
+        /// <list type="bullet">
+        ///   <item><c>Root/Camera</c> (基本パス)</item>
+        ///   <item><c>[DontDestroyOnLoad]/Root/Camera</c> (DontDestroyOnLoad プレフィックス)</item>
+        ///   <item><c>SceneName::Root/Camera</c> (加算シーン名プレフィックス)</item>
+        ///   <item><c>[DontDestroyOnLoad]/SceneName::Root/Camera</c> (両方併用)</item>
+        ///   <item><c>Root/Group/Camera[1]</c> (兄弟インデックス、0 始まり)</item>
+        /// </list>
+        /// </para>
+        /// <para>
+        /// 安全側倒しの方針として、<c>idx</c> 指定がない場合は 0 番目として扱い、
+        /// 数値でない <c>[...]</c> 記法 (例: <c>Camera[abc]</c>, <c>Camera[]</c>) は
+        /// 構文エラーとせず「名前の一部」と判定する。<c>::</c> は最初の <c>/</c>
+        /// より手前に出現する場合のみ加算シーン名プレフィックスとして扱い、
+        /// それ以降に現れる <c>::</c> はトークン名の一部として残す。
+        /// パーサは副作用を持たず、<see cref="UnityEngine.SceneManagement.Scene"/> 等の
+        /// Unity API を参照しない (Req 7.7 / 10.1)。
+        /// </para>
+        /// </remarks>
+        /// <param name="cameraPath">解析対象の CameraPath 文字列。<c>null</c> や空文字も許容され、空のトークン列を返す。</param>
+        /// <returns>抽出されたプレフィックス情報とトークン列。<c>Tokens</c> は常に非 <c>null</c>。</returns>
+        internal static ParsedCameraPath ParseCameraPath(string cameraPath)
+        {
+            var hasDontDestroyOnLoad = false;
+            string sceneName = null;
+            var remaining = cameraPath ?? string.Empty;
+
+            if (remaining.StartsWith(DontDestroyOnLoadPathPrefix, StringComparison.Ordinal))
+            {
+                hasDontDestroyOnLoad = true;
+                remaining = remaining.Substring(DontDestroyOnLoadPathPrefix.Length);
+            }
+
+            var sceneSeparatorIndex = remaining.IndexOf(SceneNameSeparator, StringComparison.Ordinal);
+            if (sceneSeparatorIndex >= 0)
+            {
+                var firstSlashIndex = remaining.IndexOf(HierarchySeparator);
+                if (firstSlashIndex < 0 || sceneSeparatorIndex < firstSlashIndex)
+                {
+                    sceneName = remaining.Substring(0, sceneSeparatorIndex);
+                    remaining = remaining.Substring(sceneSeparatorIndex + SceneNameSeparator.Length);
+                }
+            }
+
+            if (remaining.Length == 0)
+            {
+                return new ParsedCameraPath(hasDontDestroyOnLoad, sceneName, EmptyTokens);
+            }
+
+            var segments = remaining.Split(HierarchySeparator);
+            var tokens = new CameraPathToken[segments.Length];
+            for (var i = 0; i < segments.Length; i++)
+            {
+                tokens[i] = ParseCameraPathToken(segments[i]);
+            }
+            return new ParsedCameraPath(hasDontDestroyOnLoad, sceneName, tokens);
+        }
+
+        private static CameraPathToken ParseCameraPathToken(string segment)
+        {
+            if (string.IsNullOrEmpty(segment))
+            {
+                return new CameraPathToken(segment ?? string.Empty, 0);
+            }
+
+            var match = SiblingIndexSuffixRegex.Match(segment);
+            if (match.Success)
+            {
+                var name = match.Groups["name"].Value;
+                if (name.Length > 0 && int.TryParse(
+                        match.Groups["idx"].Value,
+                        System.Globalization.NumberStyles.None,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out var siblingIndex))
+                {
+                    return new CameraPathToken(name, siblingIndex);
+                }
+            }
+            return new CameraPathToken(segment, 0);
+        }
+
+        /// <summary>
+        /// CameraPath 解析結果の 1 ノード (名前 + 兄弟インデックス)。
+        /// 兄弟インデックスは 0 始まりで、<c>name[idx]</c> 記法が無いトークンは <c>0</c> とする
+        /// (assignment-persistence Req 7.5)。
+        /// </summary>
+        internal readonly struct CameraPathToken : IEquatable<CameraPathToken>
+        {
+            public CameraPathToken(string name, int siblingIndex)
+            {
+                Name = name ?? string.Empty;
+                SiblingIndex = siblingIndex;
+            }
+
+            public string Name { get; }
+
+            public int SiblingIndex { get; }
+
+            public bool Equals(CameraPathToken other)
+            {
+                return string.Equals(Name, other.Name, StringComparison.Ordinal)
+                    && SiblingIndex == other.SiblingIndex;
+            }
+
+            public override bool Equals(object obj) => obj is CameraPathToken other && Equals(other);
+
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    return ((Name != null ? Name.GetHashCode() : 0) * 397) ^ SiblingIndex;
+                }
+            }
+
+            public override string ToString()
+            {
+                return SiblingIndex == 0
+                    ? Name ?? string.Empty
+                    : (Name ?? string.Empty) + "[" + SiblingIndex.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]";
+            }
+        }
+
+        /// <summary>
+        /// CameraPath 文字列のパース結果 (assignment-persistence Req 7.2 / 7.3 / 7.4 / 7.5)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// <see cref="HasDontDestroyOnLoadPrefix"/> と <see cref="SceneName"/> は探索範囲の絞り込みに用いる
+        /// (Req 7.3 / 7.4)。<see cref="Tokens"/> は <c>/</c> 区切りで分割されたヒエラルキートークン列で、
+        /// 入力が空または DontDestroyOnLoad プレフィックスのみ / シーン名プレフィックスのみで終わる場合は空配列となる。
+        /// </para>
+        /// </remarks>
+        internal readonly struct ParsedCameraPath
+        {
+            public ParsedCameraPath(
+                bool hasDontDestroyOnLoadPrefix,
+                string sceneName,
+                IReadOnlyList<CameraPathToken> tokens)
+            {
+                HasDontDestroyOnLoadPrefix = hasDontDestroyOnLoadPrefix;
+                SceneName = sceneName;
+                Tokens = tokens ?? EmptyTokens;
+            }
+
+            public bool HasDontDestroyOnLoadPrefix { get; }
+
+            public string SceneName { get; }
+
+            public IReadOnlyList<CameraPathToken> Tokens { get; }
         }
     }
 }
