@@ -357,3 +357,5 @@
 >>> Running: 8.1 RuntimeDisplaySelector.prefab アセットの作成 at 20:10:31
     Result: OK
 >>> Running: 8.2 Prefab 既定値の確定とリグレッションテスト at 20:14:55
+    Result: OK
+>>> Running: 9.1 Editor アセンブリ定義と RuntimeDisplaySelectorEditor 雛形 at 20:27:17
