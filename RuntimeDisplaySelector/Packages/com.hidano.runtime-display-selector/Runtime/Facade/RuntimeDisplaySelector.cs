@@ -180,14 +180,33 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// シーン跨ぎで本 Facade を維持するフラグ (Req 7.1 / 14.1 / 10.6)。Prefab メタ上の既定値は
-        /// <c>false</c> (Req 10.6 / D-10)。<c>true</c> 設定時の <c>DontDestroyOnLoad</c> 連動は
-        /// タスク 3.4 で実装する (本ファイルでは値の保持のみ)。
+        /// <c>false</c> (Req 10.6 / D-10)。<c>true</c> のとき <see cref="Awake"/> 内の多重配置検知 (Req 5)
+        /// 通過後に <see cref="UnityEngine.Object.DontDestroyOnLoad(UnityEngine.Object)"/> が
+        /// 呼び出され、本 Facade の GameObject はシーンロードで自動破棄されなくなる (Req 14.2)。
+        /// <c>false</c> の場合は <c>DontDestroyOnLoad</c> を呼ばず、シーンロード時に他の通常 GameObject と
+        /// 同様に自動破棄される (Req 14.3)。
         /// </summary>
         /// <remarks>
+        /// <para>
         /// <c>PersistAcrossScenes == true</c> 時はシーン切替で Camera が新シーンに存在しないため、
         /// 既存アサインが参照切れになる可能性がある (display-assignment D-4 の
         /// <c>DestroyedUnityObjectException</c> は予防的に機能するが、Facade は能動的な再検証を行わない)。
         /// 利用者がアサイン再適用の責務を負う (R-C, design.md Risks)。
+        /// </para>
+        /// <para>
+        /// <c>PersistAcrossScenes == true</c> 時は本 Facade の GameObject が <c>DontDestroyOnLoad</c> 下に
+        /// 移動するため、利用者が明示的に <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/> を
+        /// 呼ばない限り Dispose チェーン (Req 12) が実行されない (Req 14.5)。さらに
+        /// <c>spout-sender-integration</c> D-6 により <c>SpoutSender</c> 管理 GameObject 自身は
+        /// 既に <c>DontDestroyOnLoad</c> 下にあるため、本フラグは Facade 自身の生存スコープのみを
+        /// 制御する (SpoutSender 側の生存スコープには影響しない、Req 14.5)。
+        /// </para>
+        /// <para>
+        /// 多重配置検知で破棄/例外側になった Facade (<see cref="IsDiscardedAsDuplicate"/> == <c>true</c>) では
+        /// <c>DontDestroyOnLoad</c> は呼び出されない (Req 5.5 / 14.2、Awake 早期 return より後の処理が
+        /// すべてスキップされる契約)。新シーン側に同型 Facade が配置されたケースでは新 Facade に対して
+        /// 多重配置検知 (Req 5) が起動し、既存 Facade が維持される (Req 14.6)。
+        /// </para>
         /// </remarks>
         public bool PersistAcrossScenes
         {
@@ -195,12 +214,14 @@ namespace Hidano.RuntimeDisplaySelector
             set => _persistAcrossScenes = value;
         }
 
-        // タスク 3.2 / 3.3: Awake で多重配置を検知し (Req 5.1)、DuplicateBehavior に従って
+        // タスク 3.2 / 3.3 / 3.4: Awake で多重配置を検知し (Req 5.1)、DuplicateBehavior に従って
         // 新側を破棄 (Req 5.3) または例外送出 (Req 5.4) を行う。多重配置でない場合のみ
-        // Current を本インスタンスに設定する (Req 4.3)。検知は Awake のみで実施し
+        // Current を本インスタンスに設定し (Req 4.3)、PersistAcrossScenes == true なら
+        // DontDestroyOnLoad(gameObject) を呼ぶ (Req 14.2)。検知は Awake のみで実施し
         // OnEnable では再検知しない (Req 5.6)。多重配置で破棄/例外側になった Facade は
-        // IsDiscardedAsDuplicate == true となり、下位層構築 (Req 3) を一切行わない (Req 5.5)。
-        // DontDestroyOnLoad 連動 (Req 14) / 4 ファクトリ呼び出し (Req 3) はタスク 3.4 / 4.x で追加。
+        // IsDiscardedAsDuplicate == true となり、下位層構築 (Req 3) と DontDestroyOnLoad を
+        // 一切行わない (Req 5.5 / 14.2 後段)。
+        // 4 ファクトリ呼び出し (Req 3) はタスク 4.x で追加。
         private void Awake()
         {
             if (Current != null && Current != this)
@@ -233,6 +254,14 @@ namespace Hidano.RuntimeDisplaySelector
             if (Current == null)
             {
                 Current = this;
+            }
+
+            // Req 14.2: PersistAcrossScenes == true のときのみ、多重配置検知通過後に
+            // DontDestroyOnLoad(gameObject) を呼んで本 Facade の GameObject をシーンロード時の
+            // 自動破棄対象から除外する。false (既定) のときは何もせず、自動破棄を許容する (Req 14.3)。
+            if (_persistAcrossScenes)
+            {
+                DontDestroyOnLoad(gameObject);
             }
         }
 
