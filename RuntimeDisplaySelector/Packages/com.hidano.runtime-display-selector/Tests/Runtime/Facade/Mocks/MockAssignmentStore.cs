@@ -25,6 +25,8 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks
 
         private RestoreResult _restoreResult = new RestoreResult(0, 0, true);
 
+        private bool _saveReturnValue = true;
+
         public MockAssignmentStore()
         {
             Recorder = new MockCallRecorder();
@@ -53,7 +55,19 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks
             _restoreResult = result;
         }
 
-        public void Save(IReadOnlyList<AssignmentRecord> records, string path = null)
+        /// <summary>
+        /// Facade <c>SaveAssignments</c> 経路 (タスク 6.2 / Req 7.6) が <c>JsonAssignmentStore.Save</c> 具象が公開する
+        /// <c>bool Save(IReadOnlyList&lt;AssignmentRecord&gt;, string)</c> オーバーロードと等価な mock API を必要とするため、
+        /// 本 mock の <see cref="Save(IReadOnlyList{AssignmentRecord}, string)"/> は <c>bool</c> 戻り値版を公開し、
+        /// 戻り値を <see cref="ConfigureSaveResult"/> で差し替えられる。<see cref="IAssignmentStore.Save"/> は
+        /// 明示インターフェース実装で本メソッドへ委譲する (<c>JsonAssignmentStore</c> と同パターン)。
+        /// </summary>
+        public void ConfigureSaveResult(bool result)
+        {
+            _saveReturnValue = result;
+        }
+
+        public bool Save(IReadOnlyList<AssignmentRecord> records, string path = null)
         {
             Recorder.Record(nameof(Save), records, path);
 
@@ -62,7 +76,12 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks
             {
                 throw ex;
             }
+
+            return _saveReturnValue;
         }
+
+        void IAssignmentStore.Save(IReadOnlyList<AssignmentRecord> records, string path)
+            => Save(records, path);
 
         public IReadOnlyList<AssignmentRecord> Load(string path = null)
         {

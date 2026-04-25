@@ -334,6 +334,15 @@ namespace Hidano.RuntimeDisplaySelector
             // (本タスク 5.1 段階では LogError は出さず、5.x で AssignmentStore 契約と整合させる)。
             _restoreInvoker = ResolveRestoreInvoker(_assignmentStore);
 
+            // タスク 6.2 / Req 7.6 / Req 8.6: SaveAssignments 公開 API は IAssignmentStore 抽象が定義する
+            // void Save(...) ではなく、具象 (JsonAssignmentStore) が公開する bool Save(IReadOnlyList<AssignmentRecord>, string)
+            // オーバーロードを呼び出す必要がある (assignment-persistence Req 4.2 / 4.3 / 4.7、Save 失敗時は LogError + bool false)。
+            // 具象型名を Facade 内部に露出させないため、Restore と同じ命名規約 (具象が bool Save(...) を公開している前提) で
+            // リフレクション解決し、Func<IReadOnlyList<AssignmentRecord>, string, bool> デリゲートにバインドする。
+            // 解決失敗時 (具象が bool 戻り値版 Save を持たない場合等) は SaveAssignments 経路で interface 経由の
+            // void Save にフォールバックし、例外なし完了を成功 true として扱う (本 Facade 段階での fail-soft)。
+            _saveInvoker = ResolveSaveInvoker(_assignmentStore);
+
             // Req 6.2 / 11.1 / 11.2 / 11.3: AutoRestoreTiming == AfterAwake のとき、4 ファクトリ構築完了直後に
             // Restore を 1 度だけ起動し (Awake 末尾フェーズ)、RestoreResult を判定して条件成立時に
             // InitialAssignments を適用する (Restore → 判定 → 条件付き適用、design.md Awake-Start Seq)。
@@ -546,6 +555,36 @@ namespace Hidano.RuntimeDisplaySelector
                 method);
         }
 
+        // Req 7.6 / Req 8.6 (タスク 6.2): IAssignmentStore 抽象は void Save(...) のみを規定するが、具象 (JsonAssignmentStore)
+        // は assignment-persistence Req 4.2 / 4.7 に従い bool Save(IReadOnlyList<AssignmentRecord>, string) を public で公開する。
+        // 具象型名を Facade に露出させずに bool 戻り値経路を起動するため、Restore と同じリフレクション + Delegate.CreateDelegate
+        // パターンで bool 戻り値版を解決し、Func<...,bool> へバインドする。解決失敗時 (具象が bool 版を持たない場合) は
+        // null を返し、SaveAssignments 公開 API 側で interface 経由の void Save にフォールバックする。
+        private static Func<IReadOnlyList<AssignmentRecord>, string, bool> ResolveSaveInvoker(IAssignmentStore store)
+        {
+            if (store == null)
+            {
+                return null;
+            }
+
+            var method = store.GetType().GetMethod(
+                "Save",
+                BindingFlags.Instance | BindingFlags.Public,
+                binder: null,
+                types: new[] { typeof(IReadOnlyList<AssignmentRecord>), typeof(string) },
+                modifiers: null);
+
+            if (method == null || method.ReturnType != typeof(bool))
+            {
+                return null;
+            }
+
+            return (Func<IReadOnlyList<AssignmentRecord>, string, bool>)Delegate.CreateDelegate(
+                typeof(Func<IReadOnlyList<AssignmentRecord>, string, bool>),
+                store,
+                method);
+        }
+
         /// <summary>
         /// Req 11.5 / 6.5 / 7.6: 利用者が明示的に呼び出す手動復元 API。指定された
         /// <paramref name="options"/> に従って <c>IAssignmentStore.Restore</c> を起動し、
@@ -668,6 +707,128 @@ namespace Hidano.RuntimeDisplaySelector
             _assigner.Unassign(displayIndex);
         }
 
+        // ============ 公開操作 API: Save / Restore / Get 系 (タスク 6.2 / Req 7.6 / Req 8.6 / Req 11.5) ============
+        // Save / Restore / Get の 3 系統を下位層 IDisplayAssigner / IAssignmentStore / IDisplayInfoProvider へ委譲する。
+        //
+        // 設計の要点:
+        // - SaveAssignments(): _assigner.GetCurrentAssignments() を取得し _assignmentStore へ Save する。
+        //   下位層 (assignment-persistence Req 4.2 / 4.7) が bool 戻り値で成否を返し、I/O 失敗時は LogError + bool false で
+        //   例外を伝播させない。Facade はその bool をそのまま返す (design.md L491 の Postcondition と整合)。
+        //   契約違反 (records=null など。本 Facade では _assigner.GetCurrentAssignments() が null を返さない契約のため発生しない)
+        //   や具象側の予期しない例外は伝播させる (design.md L487 公開 API Preconditions)。
+        // - RestoreAssignments(): RestoreAssignments(RestoreOptions.Default) と等価で、_assignmentFilePath / 既定の
+        //   ApplyInitialOnDefaultState=true で復元する (Req 7.6)。判定ロジックはタスク 5.3 と完全共有 (Req 11.5)。
+        // - GetAssignments(): _assigner.GetCurrentAssignments() を直接返す (display-assignment Req 6.5 と整合)。
+        // - GetDisplays(): _displayInfoProvider.GetDisplays() を呼び出すたびに再実行し、最新スナップショットを返す
+        //   (display-info-provider Req 4.3 / 5 / Req 8.6 と整合)。
+
+        /// <summary>
+        /// 現在のアサインを下位層 <see cref="IAssignmentStore"/> 経由で永続化する (Req 7.6)。
+        /// 保存先は <see cref="AssignmentFilePath"/> プロパティ (Inspector / API 設定値) を使用する
+        /// (空文字列または <c>null</c> の場合は下位層既定パス、<c>assignment-persistence</c> Req 3.2)。
+        /// </summary>
+        /// <remarks>
+        /// 下位層 <c>JsonAssignmentStore</c> の <c>bool Save(...)</c> オーバーロードへ委譲する
+        /// (<c>assignment-persistence</c> Req 4.2 / 4.3 / 4.7)。I/O 失敗時は下位層が <c>Debug.LogError</c> 1 件を
+        /// 出力した上で <c>false</c> を返し、Facade は例外を伝播させずに同じ <c>false</c> を返す
+        /// (design.md L491 / Req 7.6)。契約違反 (<see cref="ArgumentNullException"/> 等の予期しない例外) は Facade で
+        /// catch せず呼び出し元へ伝播させる。
+        /// </remarks>
+        /// <returns>保存成功時 <c>true</c>、I/O 失敗等で下位層が失敗を通知した場合 <c>false</c>。</returns>
+        public bool SaveAssignments()
+        {
+            return SaveAssignments(_assignmentFilePath);
+        }
+
+        /// <summary>
+        /// 現在のアサインを指定された <paramref name="filePath"/> へ下位層 <see cref="IAssignmentStore"/> 経由で
+        /// 永続化する (Req 7.6)。<paramref name="filePath"/> が <c>null</c> または空文字列の場合は下位層既定パスを
+        /// 使用する (<c>assignment-persistence</c> Req 3.2)。
+        /// </summary>
+        /// <remarks>
+        /// 本オーバーロードは <see cref="AssignmentFilePath"/> 設定とは独立に保存先を上書きする。
+        /// 戻り値・例外伝播契約は引数なしオーバーロードと同一。
+        /// </remarks>
+        /// <param name="filePath">保存先ファイルパス。<c>null</c> または空文字列で下位層既定パス使用。</param>
+        /// <returns>保存成功時 <c>true</c>、I/O 失敗等で下位層が失敗を通知した場合 <c>false</c>。</returns>
+        public bool SaveAssignments(string filePath)
+        {
+            // Req 7.6 / Req 6.5: filePath が null / 空文字列のときは下位層既定パスを使用する。
+            // assignment-persistence Req 3.2 / D-4: JsonAssignmentStore.Save は空文字列を ArgumentException として
+            // fail-fast するため、Facade 側で null へ正規化することで「空 == 既定パス」契約を守る。
+            var path = string.IsNullOrEmpty(filePath) ? null : filePath;
+
+            // Req 7.6: 現在のアサインスナップショット取得は下位層 IDisplayAssigner.GetCurrentAssignments() の責務
+            // (display-assignment Req 6.5、AssignmentRecord.DisplayIndex 昇順 / 不変性保証)。
+            var records = _assigner.GetCurrentAssignments();
+
+            // Req 7.6 / Req 8.6: 具象が bool Save(...) を公開している場合はそちら経由で bool を返す。
+            // 解決失敗時 (Mock などが bool 版を持たない場合) は interface 経由 void Save にフォールバックし、
+            // 例外なし完了を成功 true として返す (本 Facade レイヤでの fail-soft フォールバック)。
+            if (_saveInvoker != null)
+            {
+                return _saveInvoker(records, path);
+            }
+
+            _assignmentStore.Save(records, path);
+            return true;
+        }
+
+        /// <summary>
+        /// 設定済み <see cref="AssignmentFilePath"/> および <see cref="RestoreOptions.Default"/> 相当のオプションで
+        /// アサインを復元する (Req 7.6 / 11.5)。<see cref="RestoreAssignments(RestoreOptions)"/> と判定ロジックを
+        /// 完全共有する (Req 11.5、自動復元タイミング 5.x で固定された分岐の再利用)。
+        /// </summary>
+        /// <remarks>
+        /// 内部的には <c>RestoreAssignments(new RestoreOptions(AssignmentFilePath, applyInitialOnDefaultState: true))</c>
+        /// と等価。Restore が例外を伝播させた場合は Facade で catch + <c>LogError</c> 1 件出力し、
+        /// <c>default(RestoreResult)</c> を返す (Req 6.6)。
+        /// </remarks>
+        /// <returns>下位層 <c>IAssignmentStore.Restore</c> の結果。例外発生時は <c>default(RestoreResult)</c>。</returns>
+        public RestoreResult RestoreAssignments()
+        {
+            if (IsDiscardedAsDuplicate)
+            {
+                return default(RestoreResult);
+            }
+
+            // Req 11.5 / 7.6: 引数なし版は AssignmentFilePath 設定をそのまま FilePath として渡し、
+            // ApplyInitialOnDefaultState は既定 true。RestoreAssignments(RestoreOptions) の判定ロジックを共有する。
+            return InvokeAssignmentStoreRestoreAndApplyInitial(_assignmentFilePath, applyInitialOnDefaultState: true);
+        }
+
+        /// <summary>
+        /// 現在のアサインスナップショットを下位層 <see cref="IDisplayAssigner.GetCurrentAssignments"/> から取得して返す
+        /// (Req 7.6)。要素は <see cref="AssignmentRecord.DisplayIndex"/> 昇順 (display-assignment Req 6.5 と整合)。
+        /// </summary>
+        /// <remarks>
+        /// 戻り値は <c>null</c> にならず (アサインなしのときは空リスト)、要素 <see cref="AssignmentRecord"/> は
+        /// 不変構造体として観測される (package-foundation Req 7.3 と整合)。下位層の例外は Facade で catch せず伝播する
+        /// (design.md L487 公開 API Preconditions)。
+        /// </remarks>
+        /// <returns><see cref="AssignmentRecord.DisplayIndex"/> 昇順に並んだ読み取り専用リスト。</returns>
+        public IReadOnlyList<AssignmentRecord> GetAssignments()
+        {
+            return _assigner.GetCurrentAssignments();
+        }
+
+        /// <summary>
+        /// 現在 OS が認識しているディスプレイの読み取り専用一覧を返す (Req 7.6 / 8.6)。
+        /// 呼び出すたびに下位層 <see cref="IDisplayInfoProvider.GetDisplays"/> を再実行し、その時点での最新
+        /// ディスプレイ構成スナップショットを返す (display-info-provider Req 4.3 / 5)。
+        /// </summary>
+        /// <remarks>
+        /// Inspector の CustomEditor が表示するディスプレイ一覧と同一の列挙結果を返す API であり、
+        /// Inspector / API の等価性 (FR-11 / Req 8.6) を担保する。下位層が例外を伝播させた場合は Facade で
+        /// catch せず呼び出し元へ伝播する (design.md L487 公開 API Preconditions、Inspector 経路は CustomEditor 内で
+        /// 別途 catch されるが API 経路は伝播)。
+        /// </remarks>
+        /// <returns>0 始まり昇順に並んだ <see cref="DisplayInfo"/> の読み取り専用リスト。</returns>
+        public IReadOnlyList<DisplayInfo> GetDisplays()
+        {
+            return _displayInfoProvider.GetDisplays();
+        }
+
         // ============ 下位層具象保持フィールド (Req 15) ============
         // 4 ファクトリで構築した具象を保持する。多重配置で破棄される側 (IsDiscardedAsDuplicate == true)
         // ではこれらの代入は行われず null のままとなる (Req 5.5 / 12.7)。
@@ -679,6 +840,12 @@ namespace Hidano.RuntimeDisplaySelector
         // Req 6.5: 構築直後に解決した IAssignmentStore.Restore へのデリゲート (タスク 5.1)。
         // 解決失敗時は null となり、自動 / 手動 Restore 経路は no-op になる。
         private Func<string, RestoreResult> _restoreInvoker;
+
+        // Req 7.6 (タスク 6.2): 構築直後に解決した IAssignmentStore 具象 bool Save(...) オーバーロードへのデリゲート。
+        // assignment-persistence Req 4.2 / 4.3 / 4.7 の「失敗時は LogError + bool false」契約に整合する経路として、
+        // 具象 (JsonAssignmentStore / MockAssignmentStore) が公開する bool 戻り値版を呼び出す。解決失敗時は null となり、
+        // SaveAssignments 経路は interface 経由の void Save (IAssignmentStore.Save) にフォールバックする。
+        private Func<IReadOnlyList<AssignmentRecord>, string, bool> _saveInvoker;
 
         // ============ 下位層アクセサ (Req 15 / タスク 4.4) ============
         // 4 つの抽象型を返す read-only public プロパティ。Awake 完了後から OnDestroy 完了前まで
