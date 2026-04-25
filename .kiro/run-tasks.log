@@ -302,3 +302,5 @@
 >>> Running: 1.3 LogCallback キャプチャ用ヘルパの実装 at 16:41:41
     Result: OK
 >>> Running: 2.1 (P) DuplicateInstanceBehavior enum の実装 at 16:47:33
+    Result: OK
+>>> Running: 2.2 (P) AutoRestoreTiming enum の実装 at 16:50:50
