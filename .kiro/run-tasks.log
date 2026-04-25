@@ -267,3 +267,5 @@
 >>> Running: 3.2 (P) CameraPath プレフィックス解析 ([DontDestroyOnLoad]/ と {sceneName}::) と兄弟インデックス記法 (name[idx]) のパーサを実装する at 14:52:45
     Result: OK
 >>> Running: 3.3 パーサ結果を使って現行ロードシーン + DontDestroyOnLoad から Camera を逆引きするロジックを実装する at 15:05:03
+    Result: OK
+>>> Running: 4.1 Restore API の基本骨格 (Load 合成 / 空結果の早期 return / RestoreResult の生成) を実装する at 15:13:51
