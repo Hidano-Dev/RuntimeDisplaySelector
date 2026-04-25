@@ -72,12 +72,34 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <inheritdoc/>
+        /// <remarks>
+        /// 処理順序は (1) <paramref name="camera"/> の null チェック (Req 3.5)、
+        /// (2) <see cref="Dispose"/> 後ガード (Req 5.5)、(3) 既存スロットの解放 (Req 3.6 / 5.2)、
+        /// (4) <see cref="KlakSpoutSenderHost"/> 生成 (Req 3.2 / 3.3 / 5.8)、
+        /// (5) <see cref="SpoutSenderSlot.ApplyCamera"/> による Camera モード適用
+        /// (Req 3.1、<paramref name="senderName"/> をそのまま <c>spoutName</c> に反映 — Req 6.2 / 6.6)、
+        /// (6) 内部レジストリへの登録 (Req 5.1) で固定する。
+        /// 同一 <paramref name="displayIndex"/> に対して常に 1 スロットの不変を保つ
+        /// (1 GO = 1 SpoutSender 原則, design.md D-5)。失敗時の巻き戻し / fail-fast 経路は
+        /// タスク 6.3 で追加される。
+        /// </remarks>
         public void AssignCamera(int displayIndex, string senderName, Camera camera)
         {
+            if (camera == null)
+            {
+                throw new ArgumentNullException(nameof(camera));
+            }
             EnsureNotDisposed();
-            // Camera モードの本体実装はタスク 6.2 で追加される (design.md Camera/Texture 生成フロー)。
-            throw new NotImplementedException(
-                "AssignCamera implementation is deferred to task 6.2 (Camera mode assignment).");
+
+            if (_slots.TryGetValue(displayIndex, out var existing))
+            {
+                existing.Release();
+            }
+
+            var host = new KlakSpoutSenderHost(displayIndex);
+            var slot = new SpoutSenderSlot(host, displayIndex);
+            slot.ApplyCamera(camera, senderName);
+            _slots[displayIndex] = slot;
         }
 
         /// <inheritdoc/>
