@@ -18,6 +18,8 @@ namespace Hidano.RuntimeDisplaySelector
     {
         private readonly IDisplayInfoProvider _displayInfoProvider;
         private readonly ISpoutSenderStore _spoutSenderStore;
+        private readonly SenderNamingPolicy _senderNamingPolicy;
+        private readonly AssignmentSlotTable _slots = new AssignmentSlotTable();
 
         /// <summary>
         /// <see cref="DisplayAssigner"/> の新しいインスタンスを生成する。
@@ -35,7 +37,15 @@ namespace Hidano.RuntimeDisplaySelector
                 ?? throw new ArgumentNullException(nameof(displayInfoProvider));
             _spoutSenderStore = spoutSenderStore
                 ?? throw new ArgumentNullException(nameof(spoutSenderStore));
+            _senderNamingPolicy = SenderNamingPolicy.Default;
         }
+
+        /// <summary>
+        /// 内部アサインスロットテーブル。Tests アセンブリ (<c>InternalsVisibleTo</c>) から
+        /// 観測可能な形で公開し、Unit テストでスロット状態 (Camera / RenderTexture / ViewportRect /
+        /// CameraPath) を直接検証できるようにする。Runtime 公開 API サーフェスには出現しない (Req 11.4)。
+        /// </summary>
+        internal AssignmentSlotTable Slots => _slots;
 
         /// <inheritdoc />
         public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect = null)
@@ -51,7 +61,17 @@ namespace Hidano.RuntimeDisplaySelector
                     viewportRect.Value, nameof(viewportRect));
             }
 
-            throw new NotImplementedException();
+            // 検証通過後の正常経路 (タスク 5.1: ViewportRect 未指定経路)。
+            // センダー名の解決は SenderNamingPolicy.Default に委譲し (Req 2.2 / FR-04)、
+            // CameraPath は CameraPathResolver で解決して内部スロットへ転写する (Req 9.8)。
+            // ViewportRect 未指定 (null) の場合は Camera.rect を変更しない (Req 2.4 / D-8)。
+            // ViewportRect 明示指定時の Camera.rect 反映はタスク 5.2 で実装される。
+            var senderName = _senderNamingPolicy.Resolve(displayIndex);
+            var cameraPath = CameraPathResolver.Resolve(camera);
+
+            _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
+
+            _slots.Upsert(new CameraSlot(displayIndex, camera, viewportRect, cameraPath));
         }
 
         /// <inheritdoc />
