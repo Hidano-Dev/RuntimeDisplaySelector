@@ -61,11 +61,38 @@ namespace Hidano.RuntimeDisplaySelector
                     viewportRect.Value, nameof(viewportRect));
             }
 
-            // 検証通過後の正常経路 (タスク 5.1 / 5.2 / 5.3)。
+            // 検証通過後の正常経路 (タスク 5.1 / 5.2 / 5.3 / 8.4)。
             // センダー名の解決は SenderNamingPolicy.Default に委譲し (Req 2.2 / FR-04)、
             // CameraPath は CameraPathResolver で解決して内部スロットへ転写する (Req 9.8)。
             // ViewportRect 未指定 (null) の場合は Camera.rect を変更しない (Req 2.4 / D-8)、
             // 明示指定時は Camera.rect へ代入し、同時にスロットにも保存する (Req 2.3 / 4.1 / 4.2)。
+            //
+            // タスク 8.4 / Req 6.6 / D-5 (差し替え抑止経路):
+            // 既存スロットが CameraSlot かつ Camera 参照一致の場合は「同一 Camera 同一論理番号への
+            // 重複アサイン」とみなし、ISpoutSenderStore.AssignCamera および Release を一切呼ばずに
+            // ViewportRect の更新のみを行う。検出は ReferenceEquals による参照一致で判定する
+            // (Equals オーバーライドに依存しない、SetViewportRect と同じ判定方式)。
+            //   - viewportRect 明示指定: Camera.rect へ代入し、スロットの ViewportRect を更新する
+            //   - viewportRect 未指定 (null): Camera.rect を変更せず、スロットの ViewportRect も
+            //                                   既存値を維持する (D-8 と整合)
+            // CameraPath は同じ Camera で同じヒエラルキーのため再解決しても同一文字列となるため、
+            // 既存値を維持して再解決を省略する (恒常呼び出し時の GC.Alloc を抑制)。
+            if (_slots.TryGet(displayIndex, out var existing)
+                && existing is CameraSlot existingSameSlot
+                && ReferenceEquals(existingSameSlot.Camera, camera))
+            {
+                if (viewportRect.HasValue)
+                {
+                    camera.rect = viewportRect.Value;
+                    _slots.Upsert(new CameraSlot(
+                        existingSameSlot.LogicalIndex,
+                        existingSameSlot.Camera,
+                        viewportRect,
+                        existingSameSlot.CameraPath));
+                }
+                return;
+            }
+
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             var cameraPath = CameraPathResolver.Resolve(camera);
 
@@ -73,20 +100,13 @@ namespace Hidano.RuntimeDisplaySelector
             // 検出し、新規 AssignCamera より先行して ISpoutSenderStore.Release(index) を発行する。
             //   - 既存が CameraSlot かつ別 Camera: Camera 差し替え (Req 4.4 / 6.4)
             //   - 既存が RenderTextureSlot:        RT→Camera モード切替 (Req 6.4 / design 230)
-            //   - 既存が CameraSlot かつ同 Camera: 重複アサインのため Release は発行しない
-            //                                      (タスク 8.4 で扱う ViewportRect のみ更新経路)
+            //   - 既存が CameraSlot かつ同 Camera: 上記 8.4 経路で early return 済みのため
+            //                                      ここには到達しない
             // 各 Camera.rect は独立に保持され、旧スロットの Camera 参照は
             // AssignmentSlotTable.Upsert によって副次インデックスからも自動的に除外される。
-            if (_slots.TryGet(displayIndex, out var existing))
+            if (existing != null)
             {
-                var needsRelease =
-                    (existing is CameraSlot existingCameraSlot
-                        && !ReferenceEquals(existingCameraSlot.Camera, camera))
-                    || existing is RenderTextureSlot;
-                if (needsRelease)
-                {
-                    _spoutSenderStore.Release(displayIndex);
-                }
+                _spoutSenderStore.Release(displayIndex);
             }
 
             _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
