@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="17" result="Passed" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.0758857">
+  <test-suite type="TestSuite" id="1193" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="148" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.075886" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1022" name="Hidano.RuntimeDisplaySelector.Facade.PlayModeTests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.PlayModeTests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.067646" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="62024" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1023" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.066850" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1024" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.066407" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1025" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.065976" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1026" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.065516" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="RuntimeDisplaySelectorCurrentPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.027664" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="Current_AfterAwakeInPlayMode_PointsToFacade_ThenNullAfterDestroy" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests.Current_AfterAwakeInPlayMode_PointsToFacade_ThenNullAfterDestroy" methodname="Current_AfterAwakeInPlayMode_PointsToFacade_ThenNullAfterDestroy" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" seed="1198086338" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.013366" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests.Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake" methodname="Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" seed="1430057471" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.004002" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1004" name="Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests.Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged" methodname="Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorCurrentPlayModeTests" runstate="Runnable" seed="925577507" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.002290" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1005" name="RuntimeDisplaySelectorDuplicateInstancePlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.014837" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1006" name="DestroyNewInstance_OnDifferentGameObject_DestroysSecondAndKeepsFirstCurrent" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.DestroyNewInstance_OnDifferentGameObject_DestroysSecondAndKeepsFirstCurrent" methodname="DestroyNewInstance_OnDifferentGameObject_DestroysSecondAndKeepsFirstCurrent" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="890729434" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.002451" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1007" name="DestroyNewInstance_OnSameGameObject_DestroysGameObjectAndLogsWarning" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.DestroyNewInstance_OnSameGameObject_DestroysGameObjectAndLogsWarning" methodname="DestroyNewInstance_OnSameGameObject_DestroysGameObjectAndLogsWarning" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="2145804799" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001994" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'SameGo' を破棄します。既存 Current は GameObject 'SameGo' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1010" name="IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath" methodname="IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="353021068" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.004629" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'First' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:249)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<IsDiscardedAsDuplicate_IsTrue_OnThrowExceptionPath>d__7:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorDuplicateInstancePlayModeTests.cs:219)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1008" name="ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent" methodname="ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="411029145" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.002101" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'First' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:249)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<ThrowException_OnDifferentGameObject_ThrowsAndKeepsFirstCurrent>d__5:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorDuplicateInstancePlayModeTests.cs:146)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1009" name="ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests.ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent" methodname="ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorDuplicateInstancePlayModeTests" runstate="Runnable" seed="415547608" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.002132" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'SameGo' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:249)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<ThrowException_OnSameGameObject_ThrowsAndKeepsFirstCurrent>d__6:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorDuplicateInstancePlayModeTests.cs:186)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1011" name="RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.010818" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1013" name="AccessorReturnTypes_AreAbstract_NotConcrete" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.AccessorReturnTypes_AreAbstract_NotConcrete" methodname="AccessorReturnTypes_AreAbstract_NotConcrete" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="198150628" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.003987" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="DefaultFactories_AfterAwake_PopulateAllFourAccessorsWithConcretes" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.DefaultFactories_AfterAwake_PopulateAllFourAccessorsWithConcretes" methodname="DefaultFactories_AfterAwake_PopulateAllFourAccessorsWithConcretes" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="928265513" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.002848" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1015" name="DefaultSenderStore_UsesSenderNamingPolicyDefault_WhenInspectorPolicyIsNull" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.DefaultSenderStore_UsesSenderNamingPolicyDefault_WhenInspectorPolicyIsNull" methodname="DefaultSenderStore_UsesSenderNamingPolicyDefault_WhenInspectorPolicyIsNull" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="956468719" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001277" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="FactoryReturnTypes_AreAbstract_NotConcrete" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests.FactoryReturnTypes_AreAbstract_NotConcrete" methodname="FactoryReturnTypes_AreAbstract_NotConcrete" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorFactoryDefaultsPlayModeTests" runstate="Runnable" seed="253788320" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001280" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1016" name="RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.010765" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1017" name="PersistAcrossScenes_False_DoesNotMoveGameObjectToDontDestroyOnLoadScene" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_False_DoesNotMoveGameObjectToDontDestroyOnLoadScene" methodname="PersistAcrossScenes_False_DoesNotMoveGameObjectToDontDestroyOnLoadScene" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="1720380919" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001787" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="PersistAcrossScenes_True_MovesGameObjectToDontDestroyOnLoadScene" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_MovesGameObjectToDontDestroyOnLoadScene" methodname="PersistAcrossScenes_True_MovesGameObjectToDontDestroyOnLoadScene" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="2079780631" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001272" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1020" name="PersistAcrossScenes_True_NewFacadeAfterPersisted_TriggersDuplicateDetection" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_NewFacadeAfterPersisted_TriggersDuplicateDetection" methodname="PersistAcrossScenes_True_NewFacadeAfterPersisted_TriggersDuplicateDetection" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="1108062550" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001934" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'NewSceneFacade' を破棄します。既存 Current は GameObject 'PersistedFirst' で維持されます。
+]]></output>
+                </test-case>
+                <test-case id="1021" name="PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting" methodname="PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="332548541" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.002422" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[InvalidOperationException: RuntimeDisplaySelector の多重配置が検知されました。既存インスタンスは GameObject 'PersistedFirst' に存在します (Current は維持されます)。DuplicateInstanceBehavior が ThrowException のため例外を発生させます。
+Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Awake () (at ./Packages/com.hidano.runtime-display-selector/Runtime/Facade/RuntimeDisplaySelector.cs:249)
+UnityEngine.GameObject:SetActive(Boolean)
+Hidano.RuntimeDisplaySelector.Tests.Facade.<PersistAcrossScenes_True_NewFacadeWithThrowException_ThrowsAndKeepsExisting>d__8:MoveNext() (at ./Packages/com.hidano.runtime-display-selector/Tests/Runtime/Facade.PlayMode/RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.cs:205)
+UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+
+]]></output>
+                </test-case>
+                <test-case id="1019" name="PersistAcrossScenes_True_OnDuplicateDestroyedSide_DoesNotCallDontDestroyOnLoad" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests.PersistAcrossScenes_True_OnDuplicateDestroyedSide_DoesNotCallDontDestroyOnLoad" methodname="PersistAcrossScenes_True_OnDuplicateDestroyedSide_DoesNotCallDontDestroyOnLoad" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorPersistAcrossScenesPlayModeTests" runstate="Runnable" seed="836289235" result="Passed" start-time="2026-04-25 18:13:14Z" end-time="2026-04-25 18:13:14Z" duration="0.001958" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[RuntimeDisplaySelector の多重配置が検知されました。新たに Awake された GameObject 'Second' を破棄します。既存 Current は GameObject 'First' で維持されます。
+Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -278,15 +278,51 @@ namespace Hidano.RuntimeDisplaySelector
             }
 
             // Req 3.1〜3.5: 4 ファクトリを依存順 (1→2→3→4) で呼び出し、下位層具象を構築する。
-            // ベースクラス既定実装 (タスク 4.2 完了) は各 spec の具象 (Win32DisplayInfoProvider /
+            // ベースクラス既定実装 (タスク 4.2) は各 spec の具象 (Win32DisplayInfoProvider /
             // KlakSpoutSenderStore / DisplayAssigner / JsonAssignmentStore) を new で構築する。
             // 具象型名は各ファクトリメソッド本体内のみで参照され、本 Awake 経路には露出しない
             // (Req 16.1〜16.4 / D-3、design.md File Structure Plan の局在化方針)。
-            // タスク 4.3 で null / 例外ハンドリング (Req 3.6 / 3.7) を追加する。
+            //
+            // Req 3.6: いずれかのファクトリが null を返した場合は InvalidOperationException を
+            // 即時 throw して以降のファクトリ呼び出しを行わない (fail-fast / プログラミングエラー)。
+            // 例外送出時、本 Facade のインスタンスフィールド (_displayInfoProvider 等) は
+            // 直前ステップまで成功した分のみが代入された状態となるが、Req 3.6 後段により Start /
+            // 自動復元処理は実行されないため、不完全な構築結果が外部 API から観測されることはない。
+            //
+            // Req 3.7: ファクトリが例外を伝播させた場合は本 Facade で catch せず、Awake から
+            // そのまま伝播させる (try/catch を介在させない)。spout-sender-integration D-2 /
+            // display-assignment D-3 / assignment-persistence D-17 の fail-fast 方針と整合。
             _displayInfoProvider = CreateDisplayInfoProvider();
+            if (_displayInfoProvider == null)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(CreateDisplayInfoProvider)} returned null. " +
+                    "Factory methods must return a non-null instance (Req 3.6).");
+            }
+
             _senderStore = CreateSenderStore();
+            if (_senderStore == null)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(CreateSenderStore)} returned null. " +
+                    "Factory methods must return a non-null instance (Req 3.6).");
+            }
+
             _assigner = CreateAssigner(_displayInfoProvider, _senderStore);
+            if (_assigner == null)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(CreateAssigner)} returned null. " +
+                    "Factory methods must return a non-null instance (Req 3.6).");
+            }
+
             _assignmentStore = CreateAssignmentStore(_assigner, _displayInfoProvider);
+            if (_assignmentStore == null)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(CreateAssignmentStore)} returned null. " +
+                    "Factory methods must return a non-null instance (Req 3.6).");
+            }
         }
 
         // ============ 下位層具象保持フィールド (Req 15) ============
