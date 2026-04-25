@@ -332,3 +332,5 @@
 >>> Running: 5.1 AutoRestoreTiming による Restore 呼び出し分岐 (TDD) at 18:21:52
     Result: OK
 >>> Running: 5.2 InitialAssignments 適用エンジンの実装 (TDD) at 18:36:21
+    Result: OK
+>>> Running: 5.3 Restore ↔ InitialAssignments 適用条件の統合 (TDD) at 18:42:20
