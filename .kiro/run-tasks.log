@@ -339,3 +339,5 @@
 >>> Running: 6.1 (P) Camera / RenderTexture アサイン API の実装 (TDD) at 18:51:10
     Result: OK
 >>> Running: 6.2 (P) Save / Restore / Get 系 API の実装 (TDD) at 18:56:25
+    Result: OK
+>>> Running: 6.3 (P) SenderNamingPolicy / AssignmentFilePath setter の下位層伝播 (TDD) at 19:10:06
