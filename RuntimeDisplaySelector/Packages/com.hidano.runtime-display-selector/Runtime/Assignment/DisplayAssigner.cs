@@ -98,11 +98,19 @@ namespace Hidano.RuntimeDisplaySelector
         {
             // 引数検証共通パイプライン (Req 1.5 / 1.6 / 3.5 / 3.6 / 5.3 / 10.1 / 10.3 / 10.8)。
             // RenderTexture モードでは ViewportRect を受け付けない (Req 3.3 / D-9) ため
-            // 範囲検証は対象外。
+            // 範囲検証は対象外。シグネチャに Rect が存在しないことで型レベルでも保証される。
             AssignmentArgumentValidator.RequireAliveUnityObject(texture, "RenderTexture", nameof(texture));
             DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
 
-            throw new NotImplementedException();
+            // 検証通過後の正常経路 (タスク 6.1)。センダー名解決は SenderNamingPolicy.Default に
+            // 委譲し (Req 3.2 / FR-04)、ISpoutSenderStore.AssignRenderTexture へ転送する
+            // (spout-sender-integration Req 4)。内部スロットは RenderTextureSlot として登録され
+            // (Req 3.4)、AssignmentSlotTable.Upsert によって既存 Camera スロットが存在した場合の
+            // Camera 副次インデックスの整合性 (排他性) も自動的に維持される (Req 7.5 / 8.4)。
+            // Camera↔RT モード切替時の Release 先行ロジック (Req 3.7 / 6.4) はタスク 6.2 で扱う。
+            var senderName = _senderNamingPolicy.Resolve(displayIndex);
+            _spoutSenderStore.AssignRenderTexture(displayIndex, senderName, texture);
+            _slots.Upsert(new RenderTextureSlot(displayIndex, texture));
         }
 
         /// <inheritdoc />
