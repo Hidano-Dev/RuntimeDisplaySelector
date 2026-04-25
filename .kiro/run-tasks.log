@@ -59,3 +59,5 @@
 >>> Running: 4.6 列挙結果の読み取り専用化と呼び出し毎の再実行を TDD で保証する at 03:08:39
     Result: OK
 >>> Running: 5.1 Win32DisplayInfoProvider の公開シグネチャと非 Windows フォールバックを TDD で実装する at 03:12:54
+    Result: OK
+>>> Running: 5.2 公開シグネチャからの例外伝播禁止を TDD で保証する at 03:21:05
