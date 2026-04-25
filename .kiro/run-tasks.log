@@ -296,3 +296,5 @@
 === End: assignment-persistence at 2026-04-25T16:23:20Z ===
 === Start: entry-point-facade at 2026-04-25T16:23:51Z ===
 >>> Running: 1.1 Tests アセンブリ定義とディレクトリ構成の整備 at 16:23:51
+    Result: OK
+>>> Running: 1.2 モック下位層 (4 抽象) の実装 at 16:30:48
