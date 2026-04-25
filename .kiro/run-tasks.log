@@ -319,3 +319,5 @@
     Result: OK
 >>> Running: 3.4 PersistAcrossScenes フラグと DontDestroyOnLoad の実装 (TDD) at 17:37:54
     Result: OK
+    Result: OK
+>>> Running: 4.1 4 ファクトリメソッドの protected virtual 宣言 (TDD) at 17:43:47
