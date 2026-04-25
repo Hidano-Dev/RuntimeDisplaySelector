@@ -129,34 +129,28 @@ namespace Hidano.RuntimeDisplaySelector
                 }
             }
 
-            // タスク 5.3 / 6.2 / Req 4.4 / 6.4 / 3.7 (design line 230): 既存スロットの種別差分を
-            // 検出し、新規 AssignCamera より先行して ISpoutSenderStore.Release(index) を発行する。
-            //   - 既存が CameraSlot かつ別 Camera: Camera 差し替え (Req 4.4 / 6.4)
-            //   - 既存が RenderTextureSlot:        RT→Camera モード切替 (Req 6.4 / design 230)
-            //   - 既存が CameraSlot かつ同 Camera: 上記 8.4 経路で early return 済みのため
-            //                                      ここには到達しない
-            // 各 Camera.rect は独立に保持され、旧スロットの Camera 参照は
-            // AssignmentSlotTable.Upsert によって副次インデックスからも自動的に除外される。
-            if (existing != null)
-            {
-                _spoutSenderStore.Release(displayIndex);
-            }
-
-            _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
-
-            // タスク 9.2 / Req 7.1 / 7.2 / R-C: ミラー検知時に中間 RT を確保し、
-            // Camera.targetTexture を中間 RT へ差し替え、参照カウントを 1 つ目のミラー化から開始する。
-            // 解像度は「最初にミラー化された論理番号 (= 既存アサイン番号 A)」の DisplayInfo を採用し、
-            // 後続の異解像度アサインでもリサイズしない (R-C / design line 543)。
-            //
-            // 初回ミラー検知 (既存ハンドル無し) では、A と B の両端点が中間 RT を参照する状態に
-            // 遷移するため EnsureMirrorTexture を 2 回呼ぶ (RefCount: 0 → 1 → 2)。3 つ目以降の
-            // 追加ミラーアサインでは既存 RT を共有して RefCount を +1 する。
-            //
-            // ISpoutSenderStore 側のモード切替 (Camera→Texture / Release→AssignRenderTexture) は
-            // タスク 9.3 の責務であり、本タスクのスコープ外。
             if (wouldBeMirror)
             {
+                // ===== タスク 9.3 / Req 7.1: ミラー Texture モード経路 =====
+                // ミラー検知時は ISpoutSenderStore を Texture モードに切り替える。Camera モードでは
+                // Camera.rect を 1 回しか適用できず、複数論理番号への並行送出には中間 RT 経由の
+                // Texture モード接続が必要 (D-11 / design line 187 - 209)。
+                //
+                // 初回ミラー検知 (既存ハンドル無し):
+                //   1) 新規 displayIndex に既存スロットがある場合は Release(displayIndex) (差し替えの先行)
+                //   2) Release(firstMirroredIndex) で A の Camera モードセンダーを解放
+                //   3) 中間 RT を確保 (RefCount: 0 → 1) し、Camera.targetTexture を中間 RT に差し替え
+                //   4) AssignRenderTexture(firstMirroredIndex, senderA, RT) で A を Texture モードで再接続
+                //   5) RefCount を B 端点ぶん進める (1 → 2)
+                //   6) AssignRenderTexture(displayIndex, senderB, RT) で B を Texture モードで接続
+                //
+                // 既ミラー検知 (3 つ目以降の追加先 / 既存ハンドル有り):
+                //   1) 新規 displayIndex に既存スロットがある場合は Release(displayIndex)
+                //   2) 既存 RT を共有し RefCount を +1 (リサイズしない / R-C / design line 543)
+                //   3) AssignRenderTexture(displayIndex, sender, RT) で Texture モード接続
+                //
+                // 解像度は「最初にミラー化された論理番号 (= 既存アサイン番号 A)」の DisplayInfo を採用し、
+                // 後続の異解像度アサインでもリサイズしない (R-C / design line 543)。
                 var firstWidth = 1;
                 var firstHeight = 1;
                 for (var i = 0; i < displays.Count; i++)
@@ -169,25 +163,66 @@ namespace Hidano.RuntimeDisplaySelector
                     }
                 }
 
+                // 新規 displayIndex に既存スロット (別 Camera / RT) がある場合は差し替えの先行解放
+                // (Req 3.7 / 6.4 / design line 230)。同一 Camera 同一番号の重複は上記 early-return で
+                // 既に弾かれているためここには到達しない。
+                if (existing != null)
+                {
+                    _spoutSenderStore.Release(displayIndex);
+                }
+
+                IntermediateTextureHandle handle;
                 if (_mirrorManager.TryGetHandle(camera, out _))
                 {
-                    // 既にミラー状態 (3 つ目以降の追加先): 既存 RT を共有し RefCount を +1 のみ。
-                    _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
+                    // 既ミラー状態下の追加アサイン: 既存 RT 共有 + RefCount +1。
+                    handle = _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
                 }
                 else
                 {
-                    // 初回ミラー検知: A と B の両端点ぶん RefCount を進める (0 → 1 → 2)。
-                    _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
+                    // 初回ミラー検知: A の Camera モード解放 → 中間 RT 確保 → A を Texture 再接続。
+                    var firstSenderName = _senderNamingPolicy.Resolve(firstMirroredIndex);
+                    _spoutSenderStore.Release(firstMirroredIndex);
+                    handle = _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
+                    _spoutSenderStore.AssignRenderTexture(firstMirroredIndex, firstSenderName, handle.Rt);
+                    // B 端点ぶん RefCount を進める (RefCount: 1 → 2)。
                     _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
                 }
-            }
 
-            if (viewportRect.HasValue)
+                // B (新規 displayIndex) を Texture モードで接続。
+                _spoutSenderStore.AssignRenderTexture(displayIndex, senderName, handle.Rt);
+
+                if (viewportRect.HasValue)
+                {
+                    camera.rect = viewportRect.Value;
+                }
+
+                _slots.Upsert(new CameraSlot(displayIndex, camera, viewportRect, cameraPath));
+            }
+            else
             {
-                camera.rect = viewportRect.Value;
-            }
+                // ===== 通常 Camera モード経路 =====
+                // タスク 5.3 / 6.2 / Req 4.4 / 6.4 / 3.7 (design line 230): 既存スロットの種別差分を
+                // 検出し、新規 AssignCamera より先行して ISpoutSenderStore.Release(index) を発行する。
+                //   - 既存が CameraSlot かつ別 Camera: Camera 差し替え (Req 4.4 / 6.4)
+                //   - 既存が RenderTextureSlot:        RT→Camera モード切替 (Req 6.4 / design 230)
+                //   - 既存が CameraSlot かつ同 Camera: 上記 8.4 経路で early return 済みのため
+                //                                      ここには到達しない
+                // 各 Camera.rect は独立に保持され、旧スロットの Camera 参照は
+                // AssignmentSlotTable.Upsert によって副次インデックスからも自動的に除外される。
+                if (existing != null)
+                {
+                    _spoutSenderStore.Release(displayIndex);
+                }
 
-            _slots.Upsert(new CameraSlot(displayIndex, camera, viewportRect, cameraPath));
+                _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
+
+                if (viewportRect.HasValue)
+                {
+                    camera.rect = viewportRect.Value;
+                }
+
+                _slots.Upsert(new CameraSlot(displayIndex, camera, viewportRect, cameraPath));
+            }
         }
 
         /// <inheritdoc />

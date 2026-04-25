@@ -202,3 +202,4 @@
 >>> Running: 9.2 中間 RenderTexture の確保と Camera.targetTexture 切替を実装する at 12:03:06
     Result: OK
 >>> Running: 9.3 ミラー検知時の ISpoutSenderStore 側モード切替 (Release → Texture 接続) を実装する at 12:15:11
+    Result: OK
