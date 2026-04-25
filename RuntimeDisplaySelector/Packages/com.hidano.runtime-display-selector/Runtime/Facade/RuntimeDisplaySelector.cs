@@ -1266,16 +1266,68 @@ namespace Hidano.RuntimeDisplaySelector
             return new JsonAssignmentStore(assigner, info);
         }
 
-        // タスク 3.2: Current == this のときのみ null に戻す (Req 4.4 / 12.5)。
-        // 多重配置で破棄される側 (IsDiscardedAsDuplicate == true) は Current != this のため、
-        // ここで Current を変更しない (Req 4.4 / 5.3 後段 / 12.7 と整合)。
-        // Dispose チェーン (Req 12.1〜12.4) はタスク 7.1 で追加される。タスク 7.3 で
-        // IsDiscardedAsDuplicate == true 時に Dispose チェーンをスキップする実装が追加される。
+        // タスク 3.2 / 7.1 (Req 4.4 / 12.1〜12.5): OnDestroy で 4 下位層を依存逆順 (AssignmentStore →
+        // Assigner → SenderStore → InfoProvider) に IDisposable 動的判定の上 Dispose し、各 Dispose を
+        // 個別 try/catch で保護する。失敗 1 件につき LogError を 1 件出力し (Logger 経由 / 未差し替え時は
+        // UnityEngine.Debug.LogError へフォールバック、design.md L608)、後続 Dispose を継続する。
+        // 完了後に 4 下位層フィールド参照を null 化し (Req 12.4)、Current == this のときのみ Current を
+        // null に戻す (Req 4.4 / 12.5)。多重配置で破棄される側 (IsDiscardedAsDuplicate == true) は
+        // 下位層が未構築 (4 フィールド = null) のため、本ループでは何も呼ばれない (Req 5.5 / 12.7 と整合;
+        // タスク 7.3 で同条件の追加検証を行う)。
         private void OnDestroy()
         {
+            // Req 12.1: 依存逆順 (AssignmentStore → Assigner → SenderStore → InfoProvider) で
+            // is IDisposable 動的判定 + Dispose を実行する。各ステップは TryDisposeDownstream に集約する。
+            TryDisposeDownstream(_assignmentStore, "AssignmentStore");
+            TryDisposeDownstream(_assigner, "Assigner");
+            TryDisposeDownstream(_senderStore, "SenderStore");
+            TryDisposeDownstream(_displayInfoProvider, "InfoProvider");
+
+            // Req 12.4: 4 下位層フィールド参照を null 化する (GC が下位層オブジェクトを回収できる状態へ)。
+            _assignmentStore = null;
+            _assigner = null;
+            _senderStore = null;
+            _displayInfoProvider = null;
+
+            // Req 4.4 / Req 12.5: Current == this のときのみ Current を null に戻す。
+            // 多重配置で破棄される側 (IsDiscardedAsDuplicate == true) は Current != this のため
+            // ここで Current を変更しない (Req 4.4 / 5.3 後段 / 12.7 と整合)。
             if (Current == this)
             {
                 Current = null;
+            }
+        }
+
+        // Req 12.1〜12.3 (タスク 7.1): 単一下位層に対する Dispose 試行を集約するヘルパ。
+        // - target が null の場合は no-op (多重配置破棄側 / 既に null 化済みの場合)。
+        // - target が IDisposable を実装していない場合は動的判定で skip (Req 12.1 末尾、R-A 対応)。
+        // - Dispose 例外は catch し、Logger 経由 (未差し替え時は UnityEngine.Debug.LogError) で
+        //   ラベル + 例外型名 + 例外メッセージを含む 1 件の Error を出力する (Req 12.3)。
+        // - 例外を伝播させない (Req 12.2 / 後続 Dispose 継続のため)。
+        private void TryDisposeDownstream(object target, string label)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            if (!(target is IDisposable disposable))
+            {
+                return;
+            }
+
+            try
+            {
+                disposable.Dispose();
+            }
+            catch (Exception ex)
+            {
+                // Req 12.3: Dispose 失敗時は LogError 1 件 (例外型名 + メッセージ + どの下位層かを識別)。
+                EmitLog(
+                    LogLevel.Error,
+                    $"RuntimeDisplaySelector.OnDestroy: '{label}' の Dispose で例外が発生しました: " +
+                    $"{ex.GetType().Name}: {ex.Message}",
+                    ex);
             }
         }
     }

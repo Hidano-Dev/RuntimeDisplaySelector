@@ -188,7 +188,7 @@
 - [ ] 7. Dispose チェーンと OnDisable / OnDestroy 契約
   - 下位層の解放順序と try/catch 保護、`OnDisable` で Dispose しない契約を TDD で固定する。
 
-- [ ] 7.1 OnDestroy Dispose チェーン順序の実装 (TDD)
+- [x] 7.1 OnDestroy Dispose チェーン順序の実装 (TDD)
   - 依存逆順 (AssignmentStore → Assigner → SenderStore → InfoProvider) で `is IDisposable d` 動的チェックの上 Dispose を呼び出す。
   - 各 Dispose を個別 try/catch で保護し、1 件失敗しても後続を継続することをモック具象のログ順で検証する。
   - 完了後に 4 フィールド参照を `null` 化し、Req 12.5 の `Current == this` 時 null 化を連動させる (観測可能な完了条件: モックの Dispose 順序ログが Persist→Assign→Store→InfoProvider となる)。
