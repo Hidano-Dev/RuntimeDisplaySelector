@@ -53,3 +53,5 @@
     Result: OK
 >>> Running: 4.4 Friendly Name → Device Name → 代替文字列フォールバックを TDD で実装する at 02:53:49
     Result: OK
+    Result: OK
+>>> Running: 4.5 解像度取得 (DEVMODEW 一次 / rcMonitor 補助) を TDD で実装する at 03:01:30
