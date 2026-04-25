@@ -1266,6 +1266,21 @@ namespace Hidano.RuntimeDisplaySelector
             return new JsonAssignmentStore(assigner, info);
         }
 
+        // タスク 7.2 (Req 12.6 / D-15): OnDisable では 4 下位層に対する Dispose を一切呼ばない。
+        // 理由 — Unity の OnDisable は Destroy 直前にも発火するため、ここで Dispose すると OnDestroy 経路
+        // (Req 12.1) と合わせて二重解放となる (D-15)。また、enabled の toggle / SetActive の toggle で
+        // OnDisable / OnEnable が走るたびに SpoutSender などを破棄 / 再生成すると、再有効化コストが大きく
+        // 利用者の意図に反する (D-15: 「送出一時停止」要件は v0.1.0 では未対応で OnDisable は no-op)。
+        // 解放は OnDestroy でのみ実行する (Req 12.1 / タスク 7.1)。
+        // 本メソッドは意図的に空である (将来「OnDisable に処理を入れたくなる」ケースで誤って Dispose を
+        // 追加することを防ぐため、no-op の境界を明示する目的で定義する)。Unity 側は本メソッドを
+        // OnDisable ライフサイクル時にのみ呼び出すため、Awake / OnDestroy のロジックには影響しない。
+        private void OnDisable()
+        {
+            // 意図的な no-op (Req 12.6 / D-15)。
+            // Dispose / Current 変更 / Logger 出力のいずれも行わない。
+        }
+
         // タスク 3.2 / 7.1 (Req 4.4 / 12.1〜12.5): OnDestroy で 4 下位層を依存逆順 (AssignmentStore →
         // Assigner → SenderStore → InfoProvider) に IDisposable 動的判定の上 Dispose し、各 Dispose を
         // 個別 try/catch で保護する。失敗 1 件につき LogError を 1 件出力し (Logger 経由 / 未差し替え時は
