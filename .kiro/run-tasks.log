@@ -173,3 +173,5 @@
     Result: OK
 >>> Running: 5.2 AssignCamera の ViewportRect 明示指定経路を実装する at 09:36:39
     Result: OK
+    Result: OK
+>>> Running: 5.3 同一論理番号への複数 Camera アサイン (Rect 分割) 経路を実装する at 09:40:24
