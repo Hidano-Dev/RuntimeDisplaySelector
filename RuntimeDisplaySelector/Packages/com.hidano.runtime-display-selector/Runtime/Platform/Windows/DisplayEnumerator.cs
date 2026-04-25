@@ -26,6 +26,12 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// <summary>
         /// 既定の <c>user32.dll</c> ブリッジでディスプレイを列挙する。
         /// </summary>
+        /// <remarks>
+        /// 呼び出し毎に Win32 API (<c>EnumDisplayMonitors</c> ほか) を再実行し、結果をプロセスや
+        /// クラス内にキャッシュしない (Req 5.1, 5.2)。ホットプラグや解像度変更は、次回の呼び出しで
+        /// 自動的に反映される (Req 5.3, 5.4)。戻り値は読み取り専用ビュー (<see cref="IReadOnlyList{T}"/>)
+        /// として返却され、呼び出し側からの書き換えは契約違反 (Req 1.4)。
+        /// </remarks>
         internal static IReadOnlyList<DisplayInfo> Enumerate(RateLimitedLogger logger)
         {
             return Enumerate(logger, DefaultBridge);
@@ -34,6 +40,11 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// <summary>
         /// 指定したブリッジでディスプレイを列挙する (テスト注入用)。
         /// </summary>
+        /// <remarks>
+        /// 呼び出し毎に <paramref name="user32"/> の API を再実行する (Req 5.1, 5.2)。
+        /// 戻り値は読み取り専用ビューであり、呼び出し側からの書き換えを許さない (Req 1.4)。
+        /// 本メソッドはステートレスで、呼び出し間に共有状態を保持しない (Req 5.2)。
+        /// </remarks>
         internal static IReadOnlyList<DisplayInfo> Enumerate(RateLimitedLogger logger, IUser32Bridge user32)
         {
             var hMonitors = CollectMonitorHandles(logger, user32);

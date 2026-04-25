@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Hidano.RuntimeDisplaySelector.Platform.Windows;
 using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
@@ -355,6 +356,72 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
         }
 
         [Test]
+        public void Enumerate_Result_IsReadOnlyAndWriteAttemptThrows()
+        {
+            var bridge = new FixedUser32Bridge(monitorCount: 2);
+            var logger = new RateLimitedLogger();
+
+            IReadOnlyList<DisplayInfo> result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(2));
+
+            // Per Req 1.4 the returned list must not be mutable through any cast.
+            // ReadOnlyCollection<T> implements IList<T>, so the cast itself succeeds,
+            // but write members must throw NotSupportedException. If a future
+            // implementation returns a type that does not implement IList<T>, the
+            // cast itself would throw InvalidCastException instead - both are valid.
+            var caught = Assert.Catch<Exception>(() =>
+            {
+                var mutable = (IList<DisplayInfo>)result;
+                mutable.Add(new DisplayInfo(99, "Injected", 0, 0));
+            });
+
+            Assert.That(
+                caught,
+                Is.InstanceOf<InvalidCastException>().Or.InstanceOf<NotSupportedException>(),
+                "DisplayEnumerator.Enumerate must return a read-only collection that rejects writes via IList<T> cast.");
+        }
+
+        [Test]
+        public void Enumerate_CalledTwice_InvokesEnumDisplayMonitorsEachTime_NoCache()
+        {
+            var bridge = new CallCountingReconfigurableBridge(initialMonitorCount: 2);
+            var logger = new RateLimitedLogger();
+
+            var first = DisplayEnumerator.Enumerate(logger, bridge);
+            var second = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(first.Count, Is.EqualTo(2));
+            Assert.That(second.Count, Is.EqualTo(2));
+            Assert.That(
+                bridge.EnumDisplayMonitorsCallCount,
+                Is.EqualTo(2),
+                "Per Req 5.1/5.2, DisplayEnumerator must invoke EnumDisplayMonitors on every Enumerate call (no caching across calls).");
+        }
+
+        [Test]
+        public void Enumerate_AfterReconfiguration_ReflectsNewConfigurationOnSecondCall()
+        {
+            var bridge = new CallCountingReconfigurableBridge(initialMonitorCount: 1);
+            var logger = new RateLimitedLogger();
+
+            var first = DisplayEnumerator.Enumerate(logger, bridge);
+            Assert.That(first.Count, Is.EqualTo(1));
+
+            bridge.SetMonitorCount(3);
+
+            var second = DisplayEnumerator.Enumerate(logger, bridge);
+            Assert.That(
+                second.Count,
+                Is.EqualTo(3),
+                "Per Req 5.3/5.4, the next Enumerate call must reflect the latest display configuration (mock hot-plug analogue).");
+            Assert.That(
+                new[] { second[0].Index, second[1].Index, second[2].Index },
+                Is.EqualTo(new[] { 0, 1, 2 }),
+                "LogicalIndex must be re-assigned from 0 on each Enumerate call.");
+        }
+
+        [Test]
         public void Enumerate_WidthAndHeight_AreAlwaysNonNegative_AcrossRepresentativeCases()
         {
             var cases = new[]
@@ -673,6 +740,60 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             public int GetLastWin32Error()
             {
                 return _lastError;
+            }
+        }
+
+        private sealed class CallCountingReconfigurableBridge : IUser32Bridge
+        {
+            private int _monitorCount;
+
+            public CallCountingReconfigurableBridge(int initialMonitorCount)
+            {
+                _monitorCount = initialMonitorCount;
+            }
+
+            public int EnumDisplayMonitorsCallCount { get; private set; }
+
+            public void SetMonitorCount(int count)
+            {
+                _monitorCount = count;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                EnumDisplayMonitorsCallCount++;
+                var rect = default(RectStruct);
+                for (var i = 0; i < _monitorCount; i++)
+                {
+                    if (!lpfnEnum(new IntPtr(i + 1), IntPtr.Zero, ref rect, IntPtr.Zero))
+                    {
+                        return true;
+                    }
+                }
+                return true;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                lpmi.szDevice = @"\\.\DISPLAY" + hMonitor.ToInt64().ToString();
+                return true;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                return false;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                lpDevMode.dmPelsWidth = 1920;
+                lpDevMode.dmPelsHeight = 1080;
+                return true;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return 0;
             }
         }
 
