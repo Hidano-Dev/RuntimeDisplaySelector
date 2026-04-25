@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="21" result="Passed" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.2886618">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="346" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.288662" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1239" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="216" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.270370" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="63328" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1240" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="216" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.264623" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1241" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="216" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.259211" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1242" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="216" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.252271" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1243" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="216" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.235179" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1112" name="DisplayAssignerMirrorUnassignTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.071262" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1116" name="Unassign_FirstThenLastOfTwoMirroredIndexes_TargetTextureTransitionsNonNullToNull" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests.Unassign_FirstThenLastOfTwoMirroredIndexes_TargetTextureTransitionsNonNullToNull" methodname="Unassign_FirstThenLastOfTwoMirroredIndexes_TargetTextureTransitionsNonNullToNull" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" seed="430003179" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.023909" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorUnassignTransitionCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1114" name="Unassign_LastOfTwoMirroredIndexes_DestroysIntermediateRtAndRestoresTargetTextureToNull" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests.Unassign_LastOfTwoMirroredIndexes_DestroysIntermediateRtAndRestoresTargetTextureToNull" methodname="Unassign_LastOfTwoMirroredIndexes_DestroysIntermediateRtAndRestoresTargetTextureToNull" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" seed="2112710654" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.005760" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorUnassignFinalCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1117" name="Unassign_NonMirrorCameraSlot_DoesNotAffectMirrorManager" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests.Unassign_NonMirrorCameraSlot_DoesNotAffectMirrorManager" methodname="Unassign_NonMirrorCameraSlot_DoesNotAffectMirrorManager" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" seed="1927207794" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.001644" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1115" name="Unassign_OneOfThreeMirroredIndexes_KeepsIntermediateRtAndDecrementsRefCount" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests.Unassign_OneOfThreeMirroredIndexes_KeepsIntermediateRtAndDecrementsRefCount" methodname="Unassign_OneOfThreeMirroredIndexes_KeepsIntermediateRtAndDecrementsRefCount" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" seed="1827613002" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.002612" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorUnassignThreeCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1113" name="Unassign_OneOfTwoMirroredIndexes_KeepsIntermediateRtAndDecrementsRefCountToOne" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests.Unassign_OneOfTwoMirroredIndexes_KeepsIntermediateRtAndDecrementsRefCountToOne" methodname="Unassign_OneOfTwoMirroredIndexes_KeepsIntermediateRtAndDecrementsRefCountToOne" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" seed="917483605" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.008152" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorUnassignPartialCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1118" name="Unassign_RenderTextureSlot_DoesNotAffectMirrorManager" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests.Unassign_RenderTextureSlot_DoesNotAffectMirrorManager" methodname="Unassign_RenderTextureSlot_DoesNotAffectMirrorManager" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerMirrorUnassignTests" runstate="Runnable" seed="931204331" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.001224" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1173" name="MirrorIntermediateManagerTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.023956" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1178" name="EnsureMirrorTexture_DifferentCameras_AllocatesIndependentRts" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_DifferentCameras_AllocatesIndependentRts" methodname="EnsureMirrorTexture_DifferentCameras_AllocatesIndependentRts" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="919737206" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.001320" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorIndepA', Width: 1920, Height: 1080)
+[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorIndepB', Width: 800, Height: 600)
+]]></output>
+                </test-case>
+                <test-case id="1174" name="EnsureMirrorTexture_FirstCall_AllocatesRenderTextureWithSpecifiedDimensionsAndFormat" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_FirstCall_AllocatesRenderTextureWithSpecifiedDimensionsAndFormat" methodname="EnsureMirrorTexture_FirstCall_AllocatesRenderTextureWithSpecifiedDimensionsAndFormat" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="2112863259" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.002777" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorAllocCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1176" name="EnsureMirrorTexture_FirstCall_StartsReferenceCountAtOne" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_FirstCall_StartsReferenceCountAtOne" methodname="EnsureMirrorTexture_FirstCall_StartsReferenceCountAtOne" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1562732215" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.001169" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorRefCountCam', Width: 1280, Height: 720)
+]]></output>
+                </test-case>
+                <test-case id="1175" name="EnsureMirrorTexture_FirstCall_SwapsCameraTargetTextureToIntermediateRt" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_FirstCall_SwapsCameraTargetTextureToIntermediateRt" methodname="EnsureMirrorTexture_FirstCall_SwapsCameraTargetTextureToIntermediateRt" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1741652195" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.006763" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorSwapCam', Width: 800, Height: 600)
+]]></output>
+                </test-case>
+                <test-case id="1181" name="EnsureMirrorTexture_NullCamera_ThrowsArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_NullCamera_ThrowsArgumentNullException" methodname="EnsureMirrorTexture_NullCamera_ThrowsArgumentNullException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="359975286" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000810" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1188" name="EnsureMirrorTexture_PreservesPreExistingTargetTextureForLaterRestoration" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_PreservesPreExistingTargetTextureForLaterRestoration" methodname="EnsureMirrorTexture_PreservesPreExistingTargetTextureForLaterRestoration" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1072008126" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000819" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorPreservePrevCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1177" name="EnsureMirrorTexture_SecondCallSameCamera_ReusesExistingHandleAndIncrementsRefCount" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.EnsureMirrorTexture_SecondCallSameCamera_ReusesExistingHandleAndIncrementsRefCount" methodname="EnsureMirrorTexture_SecondCallSameCamera_ReusesExistingHandleAndIncrementsRefCount" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1297248913" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000720" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorReuseCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1187" name="OnCameraUnassigned_AfterMultipleAcquires_DestroysOnlyOnLastDecrement" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.OnCameraUnassigned_AfterMultipleAcquires_DestroysOnlyOnLastDecrement" methodname="OnCameraUnassigned_AfterMultipleAcquires_DestroysOnlyOnLastDecrement" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1372802556" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000685" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorOnUnassignMultiCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1182" name="OnCameraUnassigned_DecrementsRefCountAndKeepsRtWhenMoreThanZero" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.OnCameraUnassigned_DecrementsRefCountAndKeepsRtWhenMoreThanZero" methodname="OnCameraUnassigned_DecrementsRefCountAndKeepsRtWhenMoreThanZero" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="619475894" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000682" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorOnUnassignKeepCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1183" name="OnCameraUnassigned_DestroysRtAndRestoresTargetTextureWhenRefCountReachesZero" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.OnCameraUnassigned_DestroysRtAndRestoresTargetTextureWhenRefCountReachesZero" methodname="OnCameraUnassigned_DestroysRtAndRestoresTargetTextureWhenRefCountReachesZero" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="271227369" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000657" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorOnUnassignDestroyCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1186" name="OnCameraUnassigned_NullCamera_ReturnsFalseWithoutThrow" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.OnCameraUnassigned_NullCamera_ReturnsFalseWithoutThrow" methodname="OnCameraUnassigned_NullCamera_ReturnsFalseWithoutThrow" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="760931260" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000286" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1185" name="OnCameraUnassigned_OnUnregisteredCamera_IsNoOpAndReturnsFalse" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.OnCameraUnassigned_OnUnregisteredCamera_IsNoOpAndReturnsFalse" methodname="OnCameraUnassigned_OnUnregisteredCamera_IsNoOpAndReturnsFalse" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="861580467" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000233" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1184" name="OnCameraUnassigned_RestoresPreExistingTargetTextureWhenRefCountReachesZero" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.OnCameraUnassigned_RestoresPreExistingTargetTextureWhenRefCountReachesZero" methodname="OnCameraUnassigned_RestoresPreExistingTargetTextureWhenRefCountReachesZero" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1215415776" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000699" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorOnUnassignRestorePrevCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1180" name="TryGetHandle_AfterAcquire_ReturnsExistingHandle" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.TryGetHandle_AfterAcquire_ReturnsExistingHandle" methodname="TryGetHandle_AfterAcquire_ReturnsExistingHandle" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="119797447" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000607" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。同一 Camera が複数の論理ディスプレイ番号にアサインされたため、Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。 (Camera: 'MirrorTryGetAfterCam', Width: 1920, Height: 1080)
+]]></output>
+                </test-case>
+                <test-case id="1179" name="TryGetHandle_BeforeAcquire_ReturnsFalse" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests.TryGetHandle_BeforeAcquire_ReturnsFalse" methodname="TryGetHandle_BeforeAcquire_ReturnsFalse" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.MirrorIntermediateManagerTests" runstate="Runnable" seed="1318986946" result="Passed" start-time="2026-04-25 12:42:56Z" end-time="2026-04-25 12:42:56Z" duration="0.000251" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

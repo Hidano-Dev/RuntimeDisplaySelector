@@ -121,6 +121,56 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
+        /// 指定 Camera のミラー送出が 1 つ解除された旨を通知し、参照カウントを 1 減らす
+        /// (タスク 9.6 / Req 7.6)。減算後 <see cref="IntermediateTextureHandle.RefCount"/> が
+        /// 0 に到達した場合、中間 <see cref="RenderTexture"/> を破棄し
+        /// <see cref="Camera.targetTexture"/> を <see cref="IntermediateTextureHandle.OriginalTargetTexture"/>
+        /// に復元したうえで内部辞書からハンドルを除外する。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 該当 Camera にミラーハンドルが登録されていない場合は no-op で <c>false</c> を返す
+        /// (Camera モード単独アサインの解除など、ミラー状態でない経路で安全に呼べる)。
+        /// </para>
+        /// <para>
+        /// RT の破棄は <see cref="UnityEngine.Application.isPlaying"/> に応じて
+        /// <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/> または
+        /// <see cref="UnityEngine.Object.DestroyImmediate(UnityEngine.Object)"/> を選択する
+        /// (タスク 9.6 / design line 494)。Camera が既に Destroyed 状態 (Unity の <c>==</c> で
+        /// fake-null 判定) の場合は <see cref="Camera.targetTexture"/> 復元をスキップし、
+        /// RT 破棄のみ実施する。
+        /// </para>
+        /// </remarks>
+        /// <param name="camera">対象 Camera。<c>null</c> の場合は no-op で <c>false</c> を返す。</param>
+        /// <returns>参照カウントが 0 に到達して中間 RT を破棄した場合 <c>true</c>、それ以外は <c>false</c>。</returns>
+        public bool OnCameraUnassigned(Camera camera)
+        {
+            if (ReferenceEquals(camera, null))
+            {
+                return false;
+            }
+
+            if (!_handles.TryGetValue(camera, out var handle))
+            {
+                return false;
+            }
+
+            var reachedZero = handle.DecrementRef();
+            if (!reachedZero)
+            {
+                return false;
+            }
+
+            if (camera != null)
+            {
+                camera.targetTexture = handle.OriginalTargetTexture;
+            }
+            DestroyRenderTextureBestEffort(handle.Rt);
+            _handles.Remove(camera);
+            return true;
+        }
+
+        /// <summary>
         /// 全中間 RT を破棄し、各 Camera の <see cref="Camera.targetTexture"/> を退避値に復元する
         /// (Req 7.6 / 11.5 の Dispose 連動)。
         /// </summary>

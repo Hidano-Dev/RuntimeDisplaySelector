@@ -376,7 +376,7 @@ namespace Hidano.RuntimeDisplaySelector
             // Unassign 経路では論理番号の有効性検証 (DisplayIndexValidator) を迂回する。
             // スロットに登録されている限り、現時点で IDisplayInfoProvider の有効集合外であっても
             // Release を発行しスロットを削除して「掃除」を可能にする。
-            if (!_slots.TryGet(displayIndex, out _))
+            if (!_slots.TryGet(displayIndex, out var existing))
             {
                 // タスク 8.2 / Req 6.3 / design 6.3 row:
                 // 未アサイン論理番号 (スロット未登録) は no-op で正常終了する。
@@ -385,6 +385,20 @@ namespace Hidano.RuntimeDisplaySelector
             }
 
             _spoutSenderStore.Release(displayIndex);
+
+            // タスク 9.6 / Req 7.6: ミラー送出中の Camera スロットを解除した場合、
+            // MirrorIntermediateManager の参照カウントを 1 減算する。最後のミラー送出先が
+            // 解除された時点 (RefCount = 0 到達) で中間 RT を破棄し、Camera.targetTexture を
+            // 退避値 (= ミラー化前の値) に復元する処理は MirrorIntermediateManager 側で実施される。
+            // 非ミラー Camera スロット / RenderTextureSlot の場合は MirrorManager にハンドルが
+            // 登録されていないため OnCameraUnassigned は no-op として安全に呼び出せる
+            // (TryGetHandle による事前ガード)。
+            if (existing is CameraSlot cameraSlot
+                && _mirrorManager.TryGetHandle(cameraSlot.Camera, out _))
+            {
+                _mirrorManager.OnCameraUnassigned(cameraSlot.Camera);
+            }
+
             _slots.Remove(displayIndex);
         }
 

@@ -220,6 +220,176 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
             }
         }
 
+        // ======== タスク 9.6: ミラー送出の解除と中間 RT の参照カウント解放 ========
+
+        [Test]
+        public void OnCameraUnassigned_DecrementsRefCountAndKeepsRtWhenMoreThanZero()
+        {
+            // タスク 9.6: 2 つ取得 (RefCount=2) → 1 つ解除 → RefCount=1 / 中間 RT 維持。
+            var go = new GameObject("MirrorOnUnassignKeepCam");
+            MirrorIntermediateManager manager = null;
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                manager = new MirrorIntermediateManager();
+
+                manager.EnsureMirrorTexture(camera, 1920, 1080); // RefCount=1
+                manager.EnsureMirrorTexture(camera, 1920, 1080); // RefCount=2
+
+                var reachedZero = manager.OnCameraUnassigned(camera);
+
+                Assert.That(reachedZero, Is.False,
+                    "RefCount > 0 のため戻り値は false (= 中間 RT は破棄されない)。");
+                Assert.That(manager.TryGetHandle(camera, out var handle), Is.True,
+                    "中間 RT ハンドルは維持される。");
+                Assert.That(handle.RefCount, Is.EqualTo(1),
+                    "RefCount は 2 → 1 に減算される。");
+                Assert.That(camera.targetTexture, Is.SameAs(handle.Rt),
+                    "中間 RT が維持されるため Camera.targetTexture も維持される。");
+            }
+            finally
+            {
+                manager?.Dispose();
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void OnCameraUnassigned_DestroysRtAndRestoresTargetTextureWhenRefCountReachesZero()
+        {
+            // タスク 9.6: 1 つ取得 (RefCount=1) → 1 つ解除 → RefCount=0 → 中間 RT 破棄 + targetTexture 復元。
+            var go = new GameObject("MirrorOnUnassignDestroyCam");
+            MirrorIntermediateManager manager = null;
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                manager = new MirrorIntermediateManager();
+
+                var handle = manager.EnsureMirrorTexture(camera, 1920, 1080); // RefCount=1
+                Assert.That(camera.targetTexture, Is.SameAs(handle.Rt),
+                    "前提: targetTexture は中間 RT を指す。");
+
+                var reachedZero = manager.OnCameraUnassigned(camera);
+
+                Assert.That(reachedZero, Is.True,
+                    "RefCount=0 到達のため戻り値は true (= 中間 RT が破棄された)。");
+                Assert.That(manager.TryGetHandle(camera, out _), Is.False,
+                    "中間 RT ハンドルは MirrorManager から除外される。");
+                Assert.That(camera.targetTexture, Is.Null,
+                    "Camera.targetTexture はミラー化前の退避値 (= null) に復元される (タスク 9.6 観測条件)。");
+            }
+            finally
+            {
+                manager?.Dispose();
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void OnCameraUnassigned_RestoresPreExistingTargetTextureWhenRefCountReachesZero()
+        {
+            // タスク 9.6: ミラー化前の Camera.targetTexture が非 null だった場合、
+            // RefCount=0 到達時は退避値 (= ミラー化前の値) に復元される。
+            var go = new GameObject("MirrorOnUnassignRestorePrevCam");
+            RenderTexture preExisting = null;
+            MirrorIntermediateManager manager = null;
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                preExisting = new RenderTexture(64, 64, 0);
+                preExisting.Create();
+                camera.targetTexture = preExisting;
+
+                manager = new MirrorIntermediateManager();
+                var handle = manager.EnsureMirrorTexture(camera, 1920, 1080);
+                Assert.That(camera.targetTexture, Is.SameAs(handle.Rt));
+                Assert.That(handle.OriginalTargetTexture, Is.SameAs(preExisting),
+                    "前提: 事前 targetTexture が退避されている。");
+
+                manager.OnCameraUnassigned(camera);
+
+                Assert.That(camera.targetTexture, Is.SameAs(preExisting),
+                    "RefCount=0 到達時は退避値 (ミラー化前の値) を Camera.targetTexture に復元する。");
+            }
+            finally
+            {
+                // Camera を先に破棄 (targetTexture 参照を切る) してから RT を破棄する。
+                manager?.Dispose();
+                UnityEngine.Object.DestroyImmediate(go);
+                if (preExisting != null) UnityEngine.Object.DestroyImmediate(preExisting);
+            }
+        }
+
+        [Test]
+        public void OnCameraUnassigned_OnUnregisteredCamera_IsNoOpAndReturnsFalse()
+        {
+            // 該当 Camera にハンドルが無い場合は no-op で false を返す
+            // (Camera モード単独アサインの解除など、ミラー状態でない経路で安全に呼べる)。
+            var go = new GameObject("MirrorOnUnassignNoopCam");
+            MirrorIntermediateManager manager = null;
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                manager = new MirrorIntermediateManager();
+
+                var reachedZero = manager.OnCameraUnassigned(camera);
+
+                Assert.That(reachedZero, Is.False,
+                    "未登録 Camera への OnCameraUnassigned は no-op で false を返す。");
+                Assert.That(camera.targetTexture, Is.Null,
+                    "未登録 Camera への呼び出しは Camera.targetTexture を変更しない。");
+            }
+            finally
+            {
+                manager?.Dispose();
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void OnCameraUnassigned_NullCamera_ReturnsFalseWithoutThrow()
+        {
+            // ReferenceEquals(camera, null) が true の場合は no-op で false を返す。
+            using (var manager = new MirrorIntermediateManager())
+            {
+                bool reachedZero = false;
+                Assert.DoesNotThrow(() => reachedZero = manager.OnCameraUnassigned(null));
+                Assert.That(reachedZero, Is.False);
+            }
+        }
+
+        [Test]
+        public void OnCameraUnassigned_AfterMultipleAcquires_DestroysOnlyOnLastDecrement()
+        {
+            // 3 取得 → 3 解除でのみ RefCount=0 到達 / RT 破棄。
+            var go = new GameObject("MirrorOnUnassignMultiCam");
+            MirrorIntermediateManager manager = null;
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                manager = new MirrorIntermediateManager();
+
+                manager.EnsureMirrorTexture(camera, 1920, 1080);
+                manager.EnsureMirrorTexture(camera, 1920, 1080);
+                manager.EnsureMirrorTexture(camera, 1920, 1080);
+
+                Assert.That(manager.OnCameraUnassigned(camera), Is.False,
+                    "1 回目の解除 (3 → 2): 中間 RT は破棄されない。");
+                Assert.That(manager.OnCameraUnassigned(camera), Is.False,
+                    "2 回目の解除 (2 → 1): 中間 RT は破棄されない。");
+                Assert.That(manager.OnCameraUnassigned(camera), Is.True,
+                    "3 回目の解除 (1 → 0): 中間 RT が破棄される。");
+
+                Assert.That(manager.TryGetHandle(camera, out _), Is.False);
+                Assert.That(camera.targetTexture, Is.Null);
+            }
+            finally
+            {
+                manager?.Dispose();
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
         [Test]
         public void EnsureMirrorTexture_PreservesPreExistingTargetTextureForLaterRestoration()
         {

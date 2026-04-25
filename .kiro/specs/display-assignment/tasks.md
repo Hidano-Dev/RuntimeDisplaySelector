@@ -208,7 +208,7 @@
   - _Requirements: 7.4_
   - _Boundary: Runtime/Assignment (DisplayAssigner RT ミラー経路)_
   - _Depends: 6.1_
-- [ ] 9.6 ミラー送出の解除と中間 RT の参照カウント解放を実装する
+- [x] 9.6 ミラー送出の解除と中間 RT の参照カウント解放を実装する
   - テストを先に書く: 2 番号にミラー中の片方を `Unassign` すると中間 RT は破棄されず (refCount=1)、残り 1 つも `Unassign` すると中間 RT が破棄され `camera.targetTexture` が `null` に戻ることを検証する
   - 参照カウント Decrement と 0 到達時の `Object.Destroy` / `DestroyImmediate` 呼び分けを実装する
   - 観測可能な完了条件: 実 Camera + 実 RT で `targetTexture` 遷移 (非 null → null) が検証できること
