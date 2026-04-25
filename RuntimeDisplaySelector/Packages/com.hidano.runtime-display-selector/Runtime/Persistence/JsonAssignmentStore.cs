@@ -350,9 +350,10 @@ namespace Hidano.RuntimeDisplaySelector
                 }
 
                 // (4) IDisplayAssigner.AssignCamera が例外を投げた場合 (Req 6.6 partial-failure)
+                var viewportRect = ToRect(record.ViewportRect);
                 try
                 {
-                    _displayAssigner.AssignCamera(camera, record.DisplayIndex, null);
+                    _displayAssigner.AssignCamera(camera, record.DisplayIndex, viewportRect);
                     appliedCount++;
                 }
                 catch (Exception ex)
@@ -491,6 +492,23 @@ namespace Hidano.RuntimeDisplaySelector
             {
                 // best-effort: 一時ファイル削除の失敗はログをさらに増やさない (Req 4.6)。
             }
+        }
+
+        /// <summary>
+        /// <see cref="AssignmentRecord.ViewportRect"/> を <see cref="IDisplayAssigner.AssignCamera"/>
+        /// 第 3 引数 <see cref="Rect"/>? へ変換する (assignment-persistence Req 6.4 / タスク 4.3)。
+        /// <c>null</c> の場合は <c>null</c> をそのまま伝播し、既存 <see cref="Camera.rect"/> を変更しない意図を保持する
+        /// (display-assignment Req 6.3 / FR-06)。
+        /// </summary>
+        private static Rect? ToRect(ViewportRectValue? value)
+        {
+            if (!value.HasValue)
+            {
+                return null;
+            }
+
+            var v = value.Value;
+            return new Rect(v.X, v.Y, v.Width, v.Height);
         }
 
         private static void LogEmptyCameraPathSkip(AssignmentRecord record)

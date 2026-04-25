@@ -151,7 +151,7 @@
   - _Boundary: JsonAssignmentStore_
   - _Depends: 3.1, 3.3, 4.1_
 
-- [ ] 4.3 Restore が `IDisplayAssigner.AssignCamera` を呼び出す際に、`AssignmentRecord.ViewportRect` の有無に応じた引数を渡すことを検証する
+- [x] 4.3 Restore が `IDisplayAssigner.AssignCamera` を呼び出す際に、`AssignmentRecord.ViewportRect` の有無に応じた引数を渡すことを検証する
   - `ViewportRect` が存在する場合は `UnityEngine.Rect` に変換して渡し、null の場合は `Rect?` として null を渡す (既存 `Camera.rect` を変更しない意図)
   - モック `IDisplayAssigner` の呼び出し履歴を検証して、レコード入力通りの引数が伝播していることをアサートする
   - `AppliedCount` が成功コール数と一致することを確認する
