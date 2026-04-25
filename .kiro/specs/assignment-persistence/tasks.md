@@ -89,7 +89,7 @@
   - _Boundary: JsonAssignmentStore_
   - _Depends: 2.1, 2.4_
 
-- [ ] 2.8 Save → Load のラウンドトリップを EditMode テストで担保する
+- [x] 2.8 Save → Load のラウンドトリップを EditMode テストで担保する
   - 任意一時ファイルへ 3 件の `AssignmentRecord` を Save し、Load 後に同一内容 (CameraPath / DisplayIndex / ViewportRect / SenderName) が返ることを検証する
   - `ViewportRect` が null の `AssignmentRecord` と非 null の `AssignmentRecord` の両方を同一バッチに含める
   - 観測可能な完了条件: 入出力コレクションが順序・フィールド単位で完全一致するアサーションが成功する
