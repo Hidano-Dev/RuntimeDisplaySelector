@@ -220,3 +220,5 @@
     Result: OK
 >>> Running: 11.1 ISpoutSenderStore 由来例外 (SpoutSenderCreationException / 未知例外) の再伝播と内部状態保全を実装する at 13:01:53
     Result: OK
+    Result: OK
+>>> Running: 11.2 IDisposable 実装と Dispose 連動 (全スロット Release + 中間 RT 解放) を実装する at 13:10:08
