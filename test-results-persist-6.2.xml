@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.1192387">
+  <test-suite type="TestSuite" id="1167" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="131" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.119239" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1006" name="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.dll" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.111690" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="59796" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1007" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.111177" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1008" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.110809" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1009" name="Persistence" fullname="Hidano.RuntimeDisplaySelector.Persistence" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.110425" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1010" name="PlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.110051" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.109109" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="ResolveCameraByPath_AdditiveScenes_ResolveOnlyTargetSceneCamera" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_AdditiveScenes_ResolveOnlyTargetSceneCamera" methodname="ResolveCameraByPath_AdditiveScenes_ResolveOnlyTargetSceneCamera" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="1305139870" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.020647" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1003" name="ResolveCameraByPath_DontDestroyOnLoadPath_ResolvesMovedCamera" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_DontDestroyOnLoadPath_ResolvesMovedCamera" methodname="ResolveCameraByPath_DontDestroyOnLoadPath_ResolvesMovedCamera" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="2070466995" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.002120" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="ResolveCameraByPath_NonExistent_NullAndRestoreSkippedCountIncrements" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_NonExistent_NullAndRestoreSkippedCountIncrements" methodname="ResolveCameraByPath_NonExistent_NullAndRestoreSkippedCountIncrements" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="567296561" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.074399" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[JsonAssignmentStore] Skipped restore for CameraPath 'RDS_Missing_6_2_Root/RDS_Missing_6_2_Cam'. No matching Camera was found in the currently loaded scenes (Req 7.6).
+[JsonAssignmentStore] Skipped restore for CameraPath 'RDS_Missing_6_2_Root/RDS_Missing_6_2_Cam'. No matching Camera was found in the currently loaded scenes (Req 7.6).
+]]></output>
+                </test-case>
+                <test-case id="1004" name="ResolveCameraByPath_SiblingIndex_DeterministicallySelectsCamera" fullname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests.ResolveCameraByPath_SiblingIndex_DeterministicallySelectsCamera" methodname="ResolveCameraByPath_SiblingIndex_DeterministicallySelectsCamera" classname="Hidano.RuntimeDisplaySelector.Persistence.PlayModeTests.JsonAssignmentStoreCameraPathReverseLookupPlayModeTests" runstate="Runnable" seed="395580684" result="Passed" start-time="2026-04-25 16:06:57Z" end-time="2026-04-25 16:06:57Z" duration="0.003173" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
