@@ -26,13 +26,40 @@ namespace Hidano.RuntimeDisplaySelector
     /// <para>
     /// Unity メインスレッド前提で利用される。本クラスはマルチスレッドからの並行呼び出しを想定しない
     /// (Req 9.4: 排他制御を追加せず、台数増加に対する線形スケールを担保)。
+    /// すべての公開メソッド (<see cref="AssignCamera"/> / <see cref="AssignRenderTexture"/> /
+    /// <see cref="Release"/> / <see cref="ReleaseAll"/> / <see cref="Contains"/> /
+    /// <see cref="Dispose"/>) は Unity メインスレッドからのみ呼び出すこと。Editor Play Mode と
+    /// Standalone Windows ビルド (x86 / x64, Direct3D 11 / 12) で同一に振る舞う (Req 7.1 / 7.2)。
+    /// Editor Play Mode 終了時 / Standalone 終了時の挙動同一性は <c>samples-and-docs</c> spec の
+    /// 手動チェックリスト (R-E) と PlayMode テストで担保される。
     /// </para>
     /// <para>
-    /// 本ファイルはタスク 5.2 で導入した骨格であり、Camera / Texture モードのアサインおよび
-    /// 解放処理の本体は後続タスク (6.2 / 7.2 / 8.2) で本クラスに追加される。
-    /// 骨格段階では Assign* / Release / ReleaseAll / Contains は <see cref="NotImplementedException"/>
-    /// を投げ、<see cref="Dispose"/> 後の呼び出しのみ <see cref="ObjectDisposedException"/> で
-    /// 拒否する状態遷移を提供する。
+    /// <b>送信フォーマット (Req 8.1 / 8.2)</b>:
+    /// 送信フォーマットは KlakSpout 仕様により <b>R8G8B8A8 UNorm 固定</b> である。
+    /// HDR / 10bit 以上 / 別 DXGI フォーマット (例: R16G16B16A16_FLOAT) への差し替えは本ラッパー層で
+    /// 行わない。入力 <see cref="UnityEngine.RenderTexture"/> のフォーマット変換も本ラッパー層では
+    /// 行わず、KlakSpout 側の挙動 (フォーマット不一致時の送出可否) をそのまま委譲する (Req 8.5)。
+    /// </para>
+    /// <para>
+    /// <b>アルファ透過 (Req 8.3)</b>:
+    /// アルファチャンネル付きで送出したい場合は、<see cref="AssignRenderTexture"/> による Texture モード
+    /// 送信と URP の Alpha Output 設定を組み合わせる構成を推奨する。Camera モード送信は URP の
+    /// レンダリング結果に依存するため、アルファ透過の保持は URP 側設定 (Post Processing /
+    /// UniversalRenderPipelineAsset の Alpha Output) で担保する必要がある。
+    /// </para>
+    /// <para>
+    /// <b>入力 Camera への副作用 (Req 8.4)</b>:
+    /// <see cref="AssignCamera"/> は入力 <see cref="UnityEngine.Camera"/> の
+    /// <c>allowHDR</c> / <c>targetTexture</c> / <c>cameraType</c> / <c>rect</c> 等のプロパティを
+    /// 副作用として書き換えない。Spout 送信は KlakSpout 側で <c>SpoutSender</c> コンポーネントを
+    /// 内部管理 GameObject に attach し、対象 Camera を参照のみで保持する形で実現される。
+    /// 利用側 Camera の構成は呼び出し前後で完全に保たれる。
+    /// </para>
+    /// <para>
+    /// <b>ライセンス (Req 10.5)</b>:
+    /// 本パッケージは MIT License で配布される。依存ライブラリの <c>jp.keijiro.klak.spout</c>
+    /// (KlakSpout) は <see href="https://unlicense.org/">Unlicense</see> で配布されており、
+    /// MIT × Unlicense の併用に法的問題はない。
     /// </para>
     /// </remarks>
     public sealed partial class KlakSpoutSenderStore : ISpoutSenderStore, IDisposable
