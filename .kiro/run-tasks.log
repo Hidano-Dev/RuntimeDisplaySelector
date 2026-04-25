@@ -187,3 +187,5 @@
 >>> Running: 7.1 既存スロットに対する SetViewportRect 正常経路を実装する at 11:32:30
     Result: OK
 >>> Running: 7.2 未アサイン Camera に対する SetViewportRect が InvalidOperationException を投げる経路を実装する at 11:36:33
+    Result: OK
+>>> Running: 8.1 論理番号に対する Unassign 正常経路を実装する at 11:40:50
