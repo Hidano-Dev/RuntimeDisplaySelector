@@ -344,3 +344,5 @@
     Result: OK
 >>> Running: 6.4 (P) Logger プロパティによるログ差し替え経路の実装 (TDD) at 19:22:17
     Result: OK
+    Result: OK
+>>> Running: 7.1 OnDestroy Dispose チェーン順序の実装 (TDD) at 19:37:12
