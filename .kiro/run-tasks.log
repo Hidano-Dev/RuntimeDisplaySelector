@@ -316,3 +316,5 @@
 >>> Running: 3.2 Current static プロパティの仕様固定 (TDD) at 17:17:49
     Result: OK
 >>> Running: 3.3 多重配置検知ロジックの実装 (TDD) at 17:27:12
+    Result: OK
+>>> Running: 3.4 PersistAcrossScenes フラグと DontDestroyOnLoad の実装 (TDD) at 17:37:54
