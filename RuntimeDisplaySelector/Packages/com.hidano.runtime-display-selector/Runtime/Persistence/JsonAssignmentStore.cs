@@ -22,6 +22,14 @@ namespace Hidano.RuntimeDisplaySelector
         private static readonly UTF8Encoding Utf8NoBom =
             new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
 
+        private static readonly IReadOnlyList<AssignmentRecord> EmptyRecords =
+            Array.AsReadOnly(Array.Empty<AssignmentRecord>());
+
+        private static readonly JsonSerializerSettings LoadSerializerSettings = new JsonSerializerSettings
+        {
+            MissingMemberHandling = MissingMemberHandling.Ignore,
+        };
+
         private readonly IDisplayAssigner _displayAssigner;
         private readonly IDisplayInfoProvider _displayInfoProvider;
 
@@ -133,8 +141,90 @@ namespace Hidano.RuntimeDisplaySelector
             }
         }
 
+        /// <summary>
+        /// アサイン情報を JSON ファイルから読み込む (assignment-persistence Req 2.6 / 2.7 / 3.1 / 3.2 / 3.3 /
+        /// 5.1〜5.7)。
+        /// </summary>
+        /// <param name="filePath">
+        /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
+        /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする (Req 3.1 / 3.2)。空文字は契約違反として
+        /// <see cref="ArgumentException"/> を投げる (Req 5.5 と整合する fail-fast)。
+        /// </param>
+        /// <returns>
+        /// 正常経路では JSON の <c>Records</c> 配列を <see cref="IReadOnlyList{T}"/> として返す (Req 5.6)。
+        /// ファイル不存在は <see cref="Debug.LogWarning(object)"/> を 1 回出力した上で空リストを返す (Req 5.1)。
+        /// JSON パース失敗 / 型不整合 (<see cref="JsonException"/>) は <see cref="Debug.LogError(object)"/>
+        /// + 空リスト (Req 2.7 / 5.2)、<see cref="IOException"/> /
+        /// <see cref="UnauthorizedAccessException"/> / <see cref="SecurityException"/> は
+        /// <see cref="Debug.LogError(object)"/> + 空リスト (Req 5.3) を返し、いずれの非例外経路でも
+        /// 例外は呼び出し元へ伝播させない (Req 5.4)。<c>Version</c> 欠落または <c>Version != 1</c> の場合は
+        /// スキーマ非互換ガードとして <see cref="Debug.LogWarning(object)"/> + 空リストを返す (Req 2.6)。
+        /// 戻り値は常に非 <c>null</c> である (Req 5.7)。
+        /// </returns>
         public IReadOnlyList<AssignmentRecord> Load(string filePath = null)
-            => throw new NotImplementedException();
+        {
+            if (filePath != null && filePath.Length == 0)
+            {
+                throw new ArgumentException(
+                    "filePath は空文字を指定できない。null または非空の絶対パスを指定する。",
+                    nameof(filePath));
+            }
+
+            var targetPath = ResolveTargetPath(filePath);
+
+            if (!File.Exists(targetPath))
+            {
+                LogLoadFileMissing(targetPath);
+                return EmptyRecords;
+            }
+
+            string json;
+            try
+            {
+                json = File.ReadAllText(targetPath, Utf8NoBom);
+            }
+            catch (IOException ex)
+            {
+                LogLoadFailure(ex, targetPath);
+                return EmptyRecords;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                LogLoadFailure(ex, targetPath);
+                return EmptyRecords;
+            }
+            catch (SecurityException ex)
+            {
+                LogLoadFailure(ex, targetPath);
+                return EmptyRecords;
+            }
+
+            PersistedAssignmentDocument document;
+            try
+            {
+                document = JsonConvert.DeserializeObject<PersistedAssignmentDocument>(json, LoadSerializerSettings);
+            }
+            catch (JsonException ex)
+            {
+                LogLoadFailure(ex, targetPath);
+                return EmptyRecords;
+            }
+
+            if (document == null)
+            {
+                LogUnsupportedSchemaVersion(targetPath, versionPresent: false, version: 0);
+                return EmptyRecords;
+            }
+
+            if (document.Version != CurrentSchemaVersion)
+            {
+                LogUnsupportedSchemaVersion(targetPath, versionPresent: true, version: document.Version);
+                return EmptyRecords;
+            }
+
+            var records = document.Records ?? Array.Empty<AssignmentRecord>();
+            return Array.AsReadOnly(records);
+        }
 
         public RestoreResult Restore(string filePath = null)
             => throw new NotImplementedException();
@@ -219,6 +309,34 @@ namespace Hidano.RuntimeDisplaySelector
                 targetPath,
                 ex.GetType().Name,
                 ex.Message));
+        }
+
+        private static void LogLoadFileMissing(string targetPath)
+        {
+            Debug.LogWarning(string.Format(
+                "[JsonAssignmentStore] Load target file not found at '{0}'. Returning default empty assignments (Req 5.1).",
+                targetPath));
+        }
+
+        private static void LogLoadFailure(Exception ex, string targetPath)
+        {
+            Debug.LogError(string.Format(
+                "[JsonAssignmentStore] Load failed for path '{0}'. {1}: {2}",
+                targetPath,
+                ex.GetType().Name,
+                ex.Message));
+        }
+
+        private static void LogUnsupportedSchemaVersion(string targetPath, bool versionPresent, int version)
+        {
+            var versionDescription = versionPresent
+                ? version.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : "<missing>";
+            Debug.LogWarning(string.Format(
+                "[JsonAssignmentStore] Unsupported schema version '{0}' at '{1}'. Expected Version={2}. Returning default empty assignments (Req 2.6).",
+                versionDescription,
+                targetPath,
+                CurrentSchemaVersion));
         }
 
         private static void TryDeleteTempFile(string tempPath)

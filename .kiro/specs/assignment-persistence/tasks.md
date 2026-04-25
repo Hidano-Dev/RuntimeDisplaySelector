@@ -79,7 +79,7 @@
   - _Boundary: JsonAssignmentStore_
   - _Depends: 2.4_
 
-- [ ] 2.7 Load API のファイル存在・パース・Version 検証経路と非例外フォールバックを実装する
+- [x] 2.7 Load API のファイル存在・パース・Version 検証経路と非例外フォールバックを実装する
   - `filePath` null → 既定パス、空文字 → `ArgumentException`、ファイル不存在 → `Debug.LogWarning` + 空 `IReadOnlyList<AssignmentRecord>` 返却とする
   - `JsonException` / 型不整合 → `Debug.LogError` + 空リスト、`IOException` / `UnauthorizedAccessException` / `SecurityException` → `Debug.LogError` + 空リストを返却する
   - `Version` フィールド欠落または `Version != 1` の場合は `Debug.LogWarning` を出して空リストを返す (スキーマ非互換ガード)
