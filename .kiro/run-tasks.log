@@ -170,3 +170,5 @@
 >>> Running: 4.3 引数検証 (null / Destroyed / Rect 範囲外) の共通パイプラインを実装する at 09:23:33
     Result: OK
 >>> Running: 5.1 AssignCamera の正常経路 (ViewportRect 未指定) を実装する at 09:30:06
+    Result: OK
+>>> Running: 5.2 AssignCamera の ViewportRect 明示指定経路を実装する at 09:36:39
