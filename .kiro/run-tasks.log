@@ -351,3 +351,5 @@
 !!! Task failed. Stopping batch.
 === Start: entry-point-facade at 2026-04-25T19:56:43Z ===
 >>> Running: 7.2 OnDisable で Dispose しない契約の固定 (TDD) at 19:56:43
+    Result: OK
+>>> Running: 7.3 多重配置破棄側の Dispose 抑止 (TDD) at 20:04:36
