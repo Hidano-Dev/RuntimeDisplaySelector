@@ -216,39 +216,53 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <inheritdoc/>
+        /// <remarks>
+        /// アサイン済み <paramref name="displayIndex"/> に対しては内部 <see cref="SpoutSenderSlot"/>
+        /// の <c>Release()</c> を呼び出して内部管理 GameObject を破棄したうえで、内部レジストリ
+        /// <c>_slots</c> から該当エントリを除去する (Req 5.3 / 5.7)。未アサインの
+        /// <paramref name="displayIndex"/> に対しては no-op として正常終了する (Req 5.4)。
+        /// </remarks>
         public void Release(int displayIndex)
         {
             EnsureNotDisposed();
-            // 通常解放および no-op 契約 (Req 5.3 / 5.4) の本体実装はタスク 8.2 で追加される。
-            throw new NotImplementedException(
-                "Release implementation is deferred to task 8.2 (Release / Dispose lifecycle).");
+
+            if (_slots.TryGetValue(displayIndex, out var slot))
+            {
+                _slots.Remove(displayIndex);
+                slot.Release();
+            }
         }
 
         /// <inheritdoc/>
+        /// <remarks>
+        /// 管理下の全スロットに対して <see cref="SpoutSenderSlot.Release"/> を try/catch で個別に呼び、
+        /// 1 件の解放失敗が他スロットの解放を止めない (Req 5.6)。失敗時は
+        /// <see cref="Debug.LogError(object)"/> で原因を記録するが例外は外部に伝播させない。
+        /// 完了後に内部レジストリ <c>_slots</c> をクリアし、以降の問合せ・解放は no-op となる。
+        /// </remarks>
         public void ReleaseAll()
         {
             EnsureNotDisposed();
-            // 全件解放 (Req 5.5 / 5.6) の本体実装はタスク 8.2 で追加される。
-            throw new NotImplementedException(
-                "ReleaseAll implementation is deferred to task 8.2 (Release / Dispose lifecycle).");
+            ReleaseAllSlotsBestEffort();
         }
 
         /// <inheritdoc/>
         public bool Contains(int displayIndex)
         {
             EnsureNotDisposed();
-            // 内部レジストリ参照 (Req 5.1) の本体実装はタスク 6.2 / 7.2 で登録経路と併せて追加される。
-            throw new NotImplementedException(
-                "Contains implementation is deferred to task 6.2 / 7.2 (slot registration).");
+            return _slots.ContainsKey(displayIndex);
         }
 
         /// <summary>
-        /// 本ストアを破棄する (Req 5.5 / 7.4)。
+        /// 本ストアを破棄する (Req 5.5 / 5.6 / 7.4)。
         /// </summary>
         /// <remarks>
-        /// 骨格段階 (タスク 5.2) では <c>_disposed = true</c> への状態遷移のみを行い、
-        /// 管理下スロットの全件解放処理はタスク 8.2 で追加される (
-        /// 1 件の例外が他スロットの解放を止めない try/catch ベストエフォート, Req 5.6)。
+        /// 管理下の全スロットに対して <see cref="SpoutSenderSlot.Release"/> を try/catch で個別に呼び、
+        /// 1 件の解放失敗が他スロットの解放を止めない (Req 5.6 ベストエフォート方式)。
+        /// すべての解放を試行した後に内部レジストリ <c>_slots</c> をクリアし、
+        /// <c>_disposed = true</c> へ状態遷移する。以降の <see cref="AssignCamera"/> /
+        /// <see cref="AssignRenderTexture"/> / <see cref="Release"/> / <see cref="ReleaseAll"/> /
+        /// <see cref="Contains"/> 呼び出しは <see cref="ObjectDisposedException"/> を投げる。
         /// 多重呼び出しは安全 (idempotent) であり、2 回目以降は no-op となる。
         /// </remarks>
         public void Dispose()
@@ -258,7 +272,47 @@ namespace Hidano.RuntimeDisplaySelector
                 return;
             }
 
+            ReleaseAllSlotsBestEffort();
             _disposed = true;
+        }
+
+        /// <summary>
+        /// 管理下の全スロットを try/catch で個別に解放し、内部レジストリをクリアする
+        /// (Req 5.5 / 5.6 共通処理)。
+        /// </summary>
+        private void ReleaseAllSlotsBestEffort()
+        {
+            if (_slots.Count == 0)
+            {
+                return;
+            }
+
+            // 列挙中の Dictionary 変更を避けるため、一旦値をコピーしてから解放する。
+            var slotsSnapshot = new SpoutSenderSlot[_slots.Count];
+            var i = 0;
+            foreach (var entry in _slots)
+            {
+                slotsSnapshot[i++] = entry.Value;
+            }
+            _slots.Clear();
+
+            foreach (var slot in slotsSnapshot)
+            {
+                if (slot == null)
+                {
+                    continue;
+                }
+                try
+                {
+                    slot.Release();
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError(
+                        "Failed to release SpoutSenderSlot for displayIndex " + slot.DisplayIndex +
+                        " during best-effort cleanup: " + ex);
+                }
+            }
         }
 
         private void EnsureNotDisposed()

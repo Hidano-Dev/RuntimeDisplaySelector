@@ -149,7 +149,7 @@
   - 観測可能な完了状態: no-op ケースと通常解放ケースの両方を Red → 実装後 Green にできる状態
   - _Requirements: 5.3, 5.4_
 
-- [ ] 8.2 `Release` と `Dispose` の全件解放実装 (ベストエフォート)
+- [x] 8.2 `Release` と `Dispose` の全件解放実装 (ベストエフォート)
   - `Release(displayIndex)` はスロットの `Release()` を呼び、`Dictionary` からエントリ除去する
   - `Dispose()` はすべてのスロットに対し `Release()` を try/catch で個別包んで呼び、1 件の例外が他スロットの解放を止めないことを保証する (Req 5.6)
   - `Dispose` 完了後に辞書をクリアし、以降の操作は `ObjectDisposedException` を投げる
