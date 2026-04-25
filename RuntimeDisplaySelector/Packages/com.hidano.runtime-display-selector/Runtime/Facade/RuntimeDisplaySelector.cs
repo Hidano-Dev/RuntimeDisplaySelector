@@ -145,13 +145,53 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// Spout センダー名生成ポリシー (Req 7.1 / 7.2)。setter 経由で更新した場合、
-        /// 以降の <c>IDisplayAssigner</c> / <c>ISpoutSenderStore</c> 経由でのセンダー生成に反映される
-        /// (具体的な伝播ロジックはタスク 6.3 で実装)。
+        /// 新ポリシーは internal state (<see cref="_senderNamingPolicy"/>) に保存され、
+        /// 以降の <see cref="IDisplayAssigner"/> / <see cref="ISpoutSenderStore"/> 経由での
+        /// センダー生成 (新規アサインや再アサイン) に反映される
+        /// (<c>spout-sender-integration</c> Req 6.3 の「上書き済みポリシーを以降のセンダー生成に使用」契約と整合)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 下位層への伝播は次の経路で行われる:
+        /// </para>
+        /// <list type="bullet">
+        /// <item><description>
+        /// Awake 完了後の setter 呼び出しでは、構築済み <c>_assigner</c> / <c>_senderStore</c> 具象に
+        /// 公開メソッド <c>void UpdateNamingPolicy(<see cref="SenderNamingPolicy"/>)</c> が存在する場合、
+        /// リフレクション経由で本メソッドを呼び出して新ポリシーを伝達する (Req 7.2 の「以降のセンダー生成に
+        /// 反映」を担保するシーム; production 具象が当該メソッドを公開していない場合は no-op となるが、
+        /// その場合でも internal state は更新済みなので次回 Awake / 再構築経路で新ポリシーが採用される)。
+        /// </description></item>
+        /// <item><description>
+        /// Awake 未完了 (<c>_assigner</c> または <c>_senderStore</c> が <c>null</c>) の setter 呼び出しでは
+        /// 下位層伝播は行わず、internal state のみ更新する (Awake 経路の <see cref="CreateSenderStore"/> で
+        /// 新ポリシーが採用される、Req 3.2 / 16.2)。
+        /// </description></item>
+        /// </list>
+        /// <para>
+        /// Play Mode 中に Inspector フィールドを直接編集した場合 (<c>SerializedObject.Update()</c> 等) は本 setter を
+        /// バイパスするため下位層には伝播しない (Req 7.7 / D-12)。利用者が動的にポリシー変更を意図する場合は
+        /// 必ず本 public setter を経由すること。
+        /// </para>
+        /// </remarks>
         public SenderNamingPolicy SenderNamingPolicy
         {
             get => _senderNamingPolicy;
-            set => _senderNamingPolicy = value;
+            set
+            {
+                _senderNamingPolicy = value;
+                // Req 7.2: Awake 完了済み (下位層 4 具象が構築済み) のときのみ、IDisplayAssigner /
+                // ISpoutSenderStore 経路に新ポリシーを伝達するシームを起動する。下位層具象が未構築の段階
+                // (Awake 前 / 多重配置で破棄された側) では internal state のみ更新する。
+                if (_assigner != null)
+                {
+                    TryInvokeUpdateNamingPolicy(_assigner, value);
+                }
+                if (_senderStore != null)
+                {
+                    TryInvokeUpdateNamingPolicy(_senderStore, value);
+                }
+            }
         }
 
         /// <summary>
@@ -160,6 +200,20 @@ namespace Hidano.RuntimeDisplaySelector
         /// (<c>Application.streamingAssetsPath/runtime-display-selector.json</c>、
         /// <c>assignment-persistence</c> Req 3.2) が使用される。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// setter で値を更新すると internal state (<see cref="_assignmentFilePath"/>) に保存され、以降の
+        /// <see cref="SaveAssignments()"/> / <see cref="RestoreAssignments()"/> (引数なし版) と Awake / Start の
+        /// 自動復元経路で本値が下位層 <see cref="IAssignmentStore"/> に転送される (Req 7.3、
+        /// <c>assignment-persistence</c> D-4)。引数版 <see cref="SaveAssignments(string)"/> /
+        /// <see cref="RestoreAssignments(RestoreOptions)"/> は本プロパティ設定とは独立に保存先を上書きする。
+        /// </para>
+        /// <para>
+        /// Play Mode 中に Inspector フィールドを直接編集した場合 (<c>SerializedObject.Update()</c> 等) は本 setter を
+        /// バイパスするが、<c>_assignmentFilePath</c> 自体は <c>[SerializeField]</c> 経路でも更新されるため、
+        /// 以降の Save / Restore 呼び出しでは新値が使用される (Req 7.7 の XML doc 契約と整合)。
+        /// </para>
+        /// </remarks>
         public string AssignmentFilePath
         {
             get => _assignmentFilePath;
@@ -172,6 +226,20 @@ namespace Hidano.RuntimeDisplaySelector
         /// 既に実行された <c>Awake</c> / <c>Start</c> のタイミング判定を遡及せず、
         /// 次回シーンロード後から効果を持つ (Req 7.4)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// <strong>非遡及 (non-retroactive)</strong>: 本 setter は internal state (<see cref="_autoRestoreTiming"/>) を
+        /// 更新するのみであり、Awake / Start で既に発火 (または非発火) と判定された自動復元処理を再起動しない
+        /// (Req 7.4)。<see cref="AutoRestoreTiming.AfterStart"/> のもとで Start 通過後に <see cref="AutoRestoreTiming.AfterAwake"/> へ
+        /// 変更しても Awake は再呼出されず、また <see cref="AutoRestoreTiming.AfterAwake"/> のもとで Awake 通過後に
+        /// <see cref="AutoRestoreTiming.AfterStart"/> へ変更しても Restore は再起動されない。Awake / Start 完了済みの判定を
+        /// 遡及的に変更したい場合は、利用者が <see cref="RestoreAssignments()"/> (Req 7.6 / 11.5) を明示的に
+        /// 呼び出すこと。
+        /// </para>
+        /// <para>
+        /// 本値は次回シーンロード (新しい Facade インスタンスの Awake) から有効となる。
+        /// </para>
+        /// </remarks>
         public AutoRestoreTiming AutoRestoreTiming
         {
             get => _autoRestoreTiming;
@@ -184,6 +252,18 @@ namespace Hidano.RuntimeDisplaySelector
         /// setter での変更は次の Facade インスタンスが <c>Awake</c> されるまで効果が発生しない
         /// (判定は <c>Awake</c> でのみ実施、Req 7.5 / D-7)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// <strong>非遡及 (non-retroactive)</strong>: 本 setter は internal state (<see cref="_duplicateBehavior"/>) を
+        /// 更新するのみであり、既に Awake を完了した本 Facade に対する多重配置判定を再起動しない (Req 7.5)。
+        /// 既存 Facade が <see cref="Current"/> として有効な状態で本値を変更しても、本 Facade 自身が破棄されたり
+        /// <see cref="System.InvalidOperationException"/> を発生させたりすることはない。
+        /// </para>
+        /// <para>
+        /// 本値は次の Facade インスタンスの Awake (シーンロード後 / 動的 <c>AddComponent</c> 経路) で
+        /// 多重配置検知発火時にのみ参照される (Req 5.1〜5.4)。
+        /// </para>
+        /// </remarks>
         public DuplicateInstanceBehavior DuplicateBehavior
         {
             get => _duplicateBehavior;
@@ -523,6 +603,43 @@ namespace Hidano.RuntimeDisplaySelector
                         $"(displayIndex={displayIndex}, camera='{cameraName}') の適用で例外が発生しました: " +
                         $"{ex.GetType().Name}: {ex.Message}");
                 }
+            }
+        }
+
+        // Req 7.2 (タスク 6.3): SenderNamingPolicy setter から下位層 (IDisplayAssigner / ISpoutSenderStore) への
+        // 伝播を、抽象境界を破らずに「具象が UpdateNamingPolicy(SenderNamingPolicy) を公開している場合のみ呼ぶ」
+        // best-effort なシームとして実装する。具象型名 (KlakSpoutSenderStore / DisplayAssigner) を Facade に
+        // 露出させずに動的呼び出しを行うため、リフレクションで MethodInfo を解決して Invoke する。
+        // 解決失敗時 (具象が当該メソッドを公開していない場合) は no-op となるが、internal state (_senderNamingPolicy)
+        // は既に更新済みのため、次回 Awake / 再構築経路で CreateSenderStore() が新ポリシーを採用する経路は維持される
+        // (spout-sender-integration Req 12.3 と整合)。invoke 中の例外は伝播 (Req 7.2 の契約上、伝播失敗を Facade で
+        // catch する記述はない; テストが下位層実装の壊れたシームを早期発見できるようにする)。
+        private static void TryInvokeUpdateNamingPolicy(object target, SenderNamingPolicy policy)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            var method = target.GetType().GetMethod(
+                "UpdateNamingPolicy",
+                BindingFlags.Instance | BindingFlags.Public,
+                binder: null,
+                types: new[] { typeof(SenderNamingPolicy) },
+                modifiers: null);
+
+            if (method == null || method.ReturnType != typeof(void))
+            {
+                return;
+            }
+
+            try
+            {
+                method.Invoke(target, new object[] { policy });
+            }
+            catch (TargetInvocationException tie) when (tie.InnerException != null)
+            {
+                throw tie.InnerException;
             }
         }
 

@@ -81,6 +81,19 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks
             Recorder.Record(nameof(GetCurrentAssignments));
             return new ReadOnlyCollection<AssignmentRecord>(new List<AssignmentRecord>(_currentAssignments));
         }
+
+        /// <summary>
+        /// Facade <c>SenderNamingPolicy</c> setter (タスク 6.3 / Req 7.2) が Awake 完了後に下位層へ
+        /// ポリシー差し替えを伝播する経路を観測するための mock 固有 API。
+        /// <see cref="IDisplayAssigner"/> 抽象には含まれず、Facade 側がリフレクションで本メソッドを
+        /// 解決して呼び出す前提で公開する (production 具象 <c>DisplayAssigner</c> が同名メソッドを
+        /// 公開した場合は実体に伝播し、未公開の場合は no-op となる)。
+        /// </summary>
+        /// <param name="policy">新しいセンダー名ポリシー。<c>null</c> も観測対象として記録する。</param>
+        public void UpdateNamingPolicy(SenderNamingPolicy policy)
+        {
+            Recorder.Record(nameof(UpdateNamingPolicy), policy);
+        }
     }
 
     /// <summary>
