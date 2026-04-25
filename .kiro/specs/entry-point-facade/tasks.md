@@ -210,7 +210,7 @@
 - [ ] 8. Prefab アセットと既定値の整備
   - UPM パッケージ配布用の Prefab アセットを追加し、Inspector 既定値が Req 10 に一致する状態を確定させる。
 
-- [ ] 8.1 RuntimeDisplaySelector.prefab アセットの作成
+- [x] 8.1 RuntimeDisplaySelector.prefab アセットの作成
   - `Packages/com.hidano.runtime-display-selector/Runtime/Prefabs/RuntimeDisplaySelector.prefab` を新規作成し、Facade MonoBehaviour をルートにアタッチする。
   - Resources ロードに依存しないこと、サンプル Prefab を同梱しないことをレビュー観点で確認する。
   - Unity Project ウィンドウ上で `Packages/com.hidano.runtime-display-selector/Runtime/Prefabs/` 配下に Prefab が可視であることを手動確認する (観測可能な完了条件)。
