@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="22" result="Passed" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.0489535">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="152" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.048954" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1025" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.037569" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="41040" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1026" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.037043" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1027" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.036725" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1028" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.036305" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1029" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.035808" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="DisplayAssignerTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.015494" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="Constructor_WithInjectedAbstractions_CanBeInstantiated" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests.Constructor_WithInjectedAbstractions_CanBeInstantiated" methodname="Constructor_WithInjectedAbstractions_CanBeInstantiated" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerTests" runstate="Runnable" seed="1462307530" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.007160" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestSuite" id="1030" name="Support" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.019354" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1003" name="AssignmentMockSelfCheckTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.018549" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1019" name="FakeStore_AssignCamera_ExceptionFactory_IsThrown_AndCallIsStillRecorded" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_AssignCamera_ExceptionFactory_IsThrown_AndCallIsStillRecorded" methodname="FakeStore_AssignCamera_ExceptionFactory_IsThrown_AndCallIsStillRecorded" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1921629063" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.004862" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1013" name="FakeStore_AssignCamera_RecordsArgumentsAndUpdatesContains" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_AssignCamera_RecordsArgumentsAndUpdatesContains" methodname="FakeStore_AssignCamera_RecordsArgumentsAndUpdatesContains" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="731591351" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.001420" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1014" name="FakeStore_AssignRenderTexture_RecordsArgumentsAndUpdatesContains" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_AssignRenderTexture_RecordsArgumentsAndUpdatesContains" methodname="FakeStore_AssignRenderTexture_RecordsArgumentsAndUpdatesContains" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1220132361" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000287" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1017" name="FakeStore_Calls_ArePreservedInOrder" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_Calls_ArePreservedInOrder" methodname="FakeStore_Calls_ArePreservedInOrder" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1843860580" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.001189" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1024" name="FakeStore_IsAssignableToISpoutSenderStore" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_IsAssignableToISpoutSenderStore" methodname="FakeStore_IsAssignableToISpoutSenderStore" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="2023927970" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000145" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1015" name="FakeStore_Release_RecordsAndClearsContains" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_Release_RecordsAndClearsContains" methodname="FakeStore_Release_RecordsAndClearsContains" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="974178635" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000211" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1016" name="FakeStore_ReleaseAll_RecordsAndClearsAllContains" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_ReleaseAll_RecordsAndClearsAllContains" methodname="FakeStore_ReleaseAll_RecordsAndClearsAllContains" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1133971004" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000181" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1022" name="FakeStore_ReleaseExceptionFactory_IsThrown" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_ReleaseExceptionFactory_IsThrown" methodname="FakeStore_ReleaseExceptionFactory_IsThrown" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1575380877" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000298" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1023" name="FakeStore_ResetRecording_ClearsCallsButPreservesContains" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_ResetRecording_ClearsCallsButPreservesContains" methodname="FakeStore_ResetRecording_ClearsCallsButPreservesContains" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1572108810" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000236" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1018" name="FakeStore_SeedContains_TogglesContainsLookup" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_SeedContains_TogglesContainsLookup" methodname="FakeStore_SeedContains_TogglesContainsLookup" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1158213435" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000154" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1020" name="FakeStore_ThrowSpoutSenderCreationOnAssignCamera_ReproducesReqError" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_ThrowSpoutSenderCreationOnAssignCamera_ReproducesReqError" methodname="FakeStore_ThrowSpoutSenderCreationOnAssignCamera_ReproducesReqError" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1564912600" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000607" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1021" name="FakeStore_ThrowSpoutSenderCreationOnAssignRenderTexture_ReproducesReqError" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.FakeStore_ThrowSpoutSenderCreationOnAssignRenderTexture_ReproducesReqError" methodname="FakeStore_ThrowSpoutSenderCreationOnAssignRenderTexture_ReproducesReqError" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="135999885" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000279" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1010" name="InMemoryProvider_Configure_NullArgument_Throws" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_Configure_NullArgument_Throws" methodname="InMemoryProvider_Configure_NullArgument_Throws" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="2055612446" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000609" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1008" name="InMemoryProvider_Configure_ReplacesEnumeration_AndAffectsSubsequentCalls" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_Configure_ReplacesEnumeration_AndAffectsSubsequentCalls" methodname="InMemoryProvider_Configure_ReplacesEnumeration_AndAffectsSubsequentCalls" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="837850162" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.001110" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1009" name="InMemoryProvider_ConfigureWithDisplayInfos_AcceptsHeterogeneousResolutions" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_ConfigureWithDisplayInfos_AcceptsHeterogeneousResolutions" methodname="InMemoryProvider_ConfigureWithDisplayInfos_AcceptsHeterogeneousResolutions" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="499672211" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000429" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1004" name="InMemoryProvider_DefaultCtor_ReturnsEmptyList" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_DefaultCtor_ReturnsEmptyList" methodname="InMemoryProvider_DefaultCtor_ReturnsEmptyList" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="270866809" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000204" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1006" name="InMemoryProvider_DuplicateIndexes_AreDeduplicated" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_DuplicateIndexes_AreDeduplicated" methodname="InMemoryProvider_DuplicateIndexes_AreDeduplicated" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1480532518" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000270" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1007" name="InMemoryProvider_GetDisplays_RecordsCallHistory" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_GetDisplays_RecordsCallHistory" methodname="InMemoryProvider_GetDisplays_RecordsCallHistory" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="817050426" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000492" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1012" name="InMemoryProvider_IsAssignableToIDisplayInfoProvider" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_IsAssignableToIDisplayInfoProvider" methodname="InMemoryProvider_IsAssignableToIDisplayInfoProvider" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="1342493788" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000154" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1005" name="InMemoryProvider_LogicalIndexes_AreEnumeratedWithGivenWidthHeight" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_LogicalIndexes_AreEnumeratedWithGivenWidthHeight" methodname="InMemoryProvider_LogicalIndexes_AreEnumeratedWithGivenWidthHeight" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="232083608" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000250" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1011" name="InMemoryProvider_ResetRecording_ClearsHistory_KeepsConfiguration" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests.InMemoryProvider_ResetRecording_ClearsHistory_KeepsConfiguration" methodname="InMemoryProvider_ResetRecording_ClearsHistory_KeepsConfiguration" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.Support.AssignmentMockSelfCheckTests" runstate="Runnable" seed="2119862571" result="Passed" start-time="2026-04-25 08:32:28Z" end-time="2026-04-25 08:32:28Z" duration="0.000316" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
