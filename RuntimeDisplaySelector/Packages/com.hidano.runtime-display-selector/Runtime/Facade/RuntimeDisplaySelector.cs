@@ -11,12 +11,12 @@ namespace Hidano.RuntimeDisplaySelector
     /// </summary>
     /// <remarks>
     /// <para>
-    /// 本ファイルは entry-point-facade tasks.md タスク 3.1 の Red フェーズ雛形であり、
-    /// クラス宣言と Inspector 設定 6 項目 (Req 7.1) のフィールド・プロパティのみを保持する。
+    /// 本ファイルは entry-point-facade tasks.md タスク 3.1〜3.2 の段階的実装であり、
+    /// クラス宣言・Inspector 設定 6 項目 (Req 7.1)・<c>Current</c> static アクセサと
+    /// <c>Awake</c> / <c>OnDestroy</c> による単純なライフサイクル更新ロジック (Req 4) を保持する。
     /// 以下は後続タスクで段階的に追加される (本ファイルでは未実装):
     /// </para>
     /// <list type="bullet">
-    /// <item><description>タスク 3.2: <c>Current</c> static プロパティと <c>Awake</c> / <c>OnDestroy</c> での更新ロジック (Req 4)。</description></item>
     /// <item><description>タスク 3.3: 多重配置検知ロジック (Req 5)。</description></item>
     /// <item><description>タスク 3.4: <c>PersistAcrossScenes</c> / <c>DontDestroyOnLoad</c> の連動 (Req 14)。</description></item>
     /// <item><description>タスク 4.1〜4.4: 4 ファクトリと <c>Awake</c> 構築シーケンス、下位層アクセサ (Req 3 / 15)。</description></item>
@@ -32,6 +32,33 @@ namespace Hidano.RuntimeDisplaySelector
     /// </remarks>
     public sealed class RuntimeDisplaySelector : MonoBehaviour
     {
+        /// <summary>
+        /// 現在シーン上で有効化されている唯一の Facade インスタンスを返す static アクセサ
+        /// (Req 4.1 / FR-13)。未配置時は <c>null</c> を返す (Req 4.2)。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 値は <see cref="Awake"/> で <c>Current == null</c> のときのみ <c>this</c> に設定され
+        /// (Req 4.3)、<see cref="OnDestroy"/> で <c>Current == this</c> のときのみ <c>null</c> に
+        /// 戻る (Req 4.4 / Req 12.5)。<c>Current != this</c> の Facade が破棄されても
+        /// <c>Current</c> は変更されない (Req 4.4 / 多重配置時の不変条件)。
+        /// </para>
+        /// <para>
+        /// setter は private であり、外部コードから上書きできない (Req 4.5)。
+        /// シーン遷移を跨ぐ場合の挙動は <see cref="PersistAcrossScenes"/> および Req 14 を参照。
+        /// 既定 (<c>PersistAcrossScenes == false</c>) では新シーンの Facade が <see cref="Awake"/> で
+        /// <c>Current</c> を再設定するため、<c>Current</c> の値をシーン遷移を跨いでキャッシュしない
+        /// こと (Req 4.6)。
+        /// </para>
+        /// <para>
+        /// 多重配置検知 (Req 5) はタスク 3.3 で <see cref="Awake"/> に追加される。本実装段階では
+        /// 既存 <c>Current</c> を上書きしない単純ロジックのみであり、2 つ目以降の Facade は
+        /// 下位層を構築せず単に存在する (タスク 3.3 で <c>DestroyNewInstance</c> /
+        /// <c>ThrowException</c> 分岐が追加される)。
+        /// </para>
+        /// </remarks>
+        public static RuntimeDisplaySelector Current { get; private set; }
+
         [SerializeField]
         private List<InitialAssignmentEntry> _initialAssignments = new List<InitialAssignmentEntry>();
 
@@ -142,6 +169,27 @@ namespace Hidano.RuntimeDisplaySelector
         {
             get => _persistAcrossScenes;
             set => _persistAcrossScenes = value;
+        }
+
+        // タスク 3.2: Current static プロパティのライフサイクル管理 (Req 4.3 / 4.4 / 12.5)。
+        // 多重配置検知 (Req 5) / DontDestroyOnLoad 連動 (Req 14) / 4 ファクトリ呼び出し (Req 3) は
+        // 後続タスク (3.3 / 3.4 / 4.x) で同 Awake に追加される。
+        private void Awake()
+        {
+            if (Current == null)
+            {
+                Current = this;
+            }
+        }
+
+        // タスク 3.2: Current == this のときのみ null に戻す (Req 4.4 / 12.5)。
+        // Dispose チェーン (Req 12.1〜12.4) はタスク 7.1 で追加される。
+        private void OnDestroy()
+        {
+            if (Current == this)
+            {
+                Current = null;
+            }
         }
     }
 }
