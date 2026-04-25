@@ -277,3 +277,5 @@
     Result: OK
 >>> Running: 5.1 JsonAssignmentStore の公開メンバに XML ドキュメントコメントを付け、契約と運用ガイダンスを記述する at 15:36:08
     Result: OK
+    Result: OK
+>>> Running: 5.2 (P) RestoreResult と PersistedAssignmentDocument の XML ドキュメントコメントを整備する at 15:42:10
