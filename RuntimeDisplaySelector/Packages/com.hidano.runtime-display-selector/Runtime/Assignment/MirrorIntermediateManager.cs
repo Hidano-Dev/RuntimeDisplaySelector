@@ -76,6 +76,31 @@ namespace Hidano.RuntimeDisplaySelector
             var handle = new IntermediateTextureHandle(rt, width, height, originalTargetTexture);
             handle.IncrementRef();
             _handles[camera] = handle;
+
+#if UNITY_EDITOR
+            // タスク 9.4 / Req 7.3 / D-11 (warning gate):
+            // Editor (Play Mode 相当の Editor 実行下) でミラー送出が初回検知された時点で
+            // Debug.LogWarning を 1 回発火する。発火点を「中間 RT の新規確保時 (= 上記 else 経路)」
+            // に限定することで、以下の不変条件を自然に満たす:
+            //   - 1 Camera につき 1 回 (新規 RT 確保は 1 Camera あたり 1 回しか発生しない)
+            //   - 3 つ目以降の追加ミラーアサインでは重複しない (既存ハンドルの RefCount 加算経路は
+            //     上の TryGetValue early-return で本ブロックに到達しない)
+            //   - 同一 Camera の Unassign で RefCount=0 → 再ミラーが発生した場合は再度 1 回出る
+            //     (これは「新たなミラー検知」として意図された挙動)
+            // Standalone ビルドでは #if UNITY_EDITOR によりコード自体がコンパイルから除外され、
+            // 警告は出ない (Req 7.3 後段「Standalone ビルドでは警告を出さない」)。
+            // ランタイム条件として Application.isEditor / isPlaying を併用する案 (design line 492) は、
+            // EditMode テスト (本 spec の検証経路) で isPlaying=false により警告が観測不能になり
+            // タスク 9.4 のテスト前提と矛盾するため、本実装ではコンパイル時ガード (#if UNITY_EDITOR) のみで
+            // Standalone 除外を保証する方針とする (Tests asmdef は includePlatforms: Editor のみで
+            // 常に UNITY_EDITOR が定義されるため、テスト経路でも警告が観測できる)。
+            Debug.LogWarning(
+                "[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。" +
+                "同一 Camera が複数の論理ディスプレイ番号にアサインされたため、" +
+                "Camera.targetTexture を中間 RT に切替え、各論理番号は Texture モードで送出します。" +
+                $" (Camera: '{camera.name}', Width: {width}, Height: {height})");
+#endif
+
             return handle;
         }
 
