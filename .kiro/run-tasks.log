@@ -86,3 +86,4 @@
 >>> Running: 2.1 (P) SpoutSenderCreationException のテスト先行記述 at 04:19:53
     Result: OK
 >>> Running: 2.2 (P) SpoutSenderCreationException の実装 at 04:24:00
+    Result: OK
