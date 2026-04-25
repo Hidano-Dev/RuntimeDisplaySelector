@@ -87,3 +87,5 @@
     Result: OK
 >>> Running: 2.2 (P) SpoutSenderCreationException の実装 at 04:24:00
     Result: OK
+    Result: OK
+>>> Running: 3.1 KlakSpoutSenderHost 生成・DontDestroyOnLoad 移送・IsAlive 検出の PlayMode テスト先行記述 at 04:26:45
