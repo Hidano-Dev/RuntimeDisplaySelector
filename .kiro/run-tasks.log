@@ -229,3 +229,5 @@
     Result: OK
 >>> Running: 13.1 実 Camera / RenderTexture を使った EditMode 統合テストを追加する at 13:24:13
     Result: OK
+    Result: OK
+>>> Running: 13.2 下位層例外再伝播の統合検証とアサイン 100 件の軽量ベンチマーク at 13:37:50
