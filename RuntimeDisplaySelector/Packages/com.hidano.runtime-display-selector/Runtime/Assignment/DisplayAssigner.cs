@@ -20,6 +20,7 @@ namespace Hidano.RuntimeDisplaySelector
         private readonly ISpoutSenderStore _spoutSenderStore;
         private readonly SenderNamingPolicy _senderNamingPolicy;
         private readonly AssignmentSlotTable _slots = new AssignmentSlotTable();
+        private readonly MirrorIntermediateManager _mirrorManager = new MirrorIntermediateManager();
 
         /// <summary>
         /// <see cref="DisplayAssigner"/> の新しいインスタンスを生成する。
@@ -47,6 +48,14 @@ namespace Hidano.RuntimeDisplaySelector
         /// </summary>
         internal AssignmentSlotTable Slots => _slots;
 
+        /// <summary>
+        /// ミラー送出時の中間 RenderTexture / 参照カウント管理。Tests アセンブリ
+        /// (<c>InternalsVisibleTo</c>) から観測可能な形で公開し、ミラー検知後の
+        /// <see cref="Camera.targetTexture"/> 切替・参照カウント遷移・Dispose 解放を直接検証できるようにする。
+        /// Runtime 公開 API サーフェスには出現しない (Req 11.4)。
+        /// </summary>
+        internal MirrorIntermediateManager MirrorManager => _mirrorManager;
+
         /// <inheritdoc />
         public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect = null)
         {
@@ -54,7 +63,9 @@ namespace Hidano.RuntimeDisplaySelector
             // 検証順序は「null → Destroyed → 論理番号 → ViewportRect 範囲」で先行させ、
             // いずれかが失敗した時点で ISpoutSenderStore を一切呼ばない (Req 10.8)。
             AssignmentArgumentValidator.RequireAliveUnityObject(camera, "Camera", nameof(camera));
-            DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
+            // タスク 9.2 / Req 7.2 / R-C: 中間 RT 解像度決定のため、列挙結果を本呼び出し内で
+            // ローカル保持して再利用する (Req 5.5 / DisplayIndexValidator の戻り値契約)。
+            var displays = DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
             if (viewportRect.HasValue)
             {
                 AssignmentArgumentValidator.RequireNormalizedViewportRect(
@@ -96,6 +107,28 @@ namespace Hidano.RuntimeDisplaySelector
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             var cameraPath = CameraPathResolver.Resolve(camera);
 
+            // タスク 9.1 / 9.2 / Req 7.1 / 7.5: ミラー検知 (同一 Camera が 2 以上の論理番号に
+            // 並行アサインされる状態) は新規スロット upsert 前の AssignmentSlotTable に対して評価する。
+            // 検知は「ReferenceEquals による参照一致」で行い (Equals オーバーライドに依存しない、
+            // design line 228)、Camera → 論理番号集合の副次インデックス (O(1)) を用いる。
+            // 既存スロットの差し替え (別 Camera または RT) で副次インデックスが変動するため、
+            // 検知結果は「現スロット」「最初にミラー化された既存論理番号」と共に確定させてから
+            // 後続の Release / AssignCamera / 中間 RT 確保へ進める。
+            var wouldBeMirror = MirrorDetector.WouldBeMirror(_slots, camera, displayIndex);
+            int firstMirroredIndex = -1;
+            if (wouldBeMirror)
+            {
+                // 既存ミラー先のうち、新規 displayIndex 以外の論理番号 (= 最初にミラー化された A)。
+                foreach (var idx in _slots.GetCameraLogicalIndexes(camera))
+                {
+                    if (idx != displayIndex)
+                    {
+                        firstMirroredIndex = idx;
+                        break;
+                    }
+                }
+            }
+
             // タスク 5.3 / 6.2 / Req 4.4 / 6.4 / 3.7 (design line 230): 既存スロットの種別差分を
             // 検出し、新規 AssignCamera より先行して ISpoutSenderStore.Release(index) を発行する。
             //   - 既存が CameraSlot かつ別 Camera: Camera 差し替え (Req 4.4 / 6.4)
@@ -110,6 +143,44 @@ namespace Hidano.RuntimeDisplaySelector
             }
 
             _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
+
+            // タスク 9.2 / Req 7.1 / 7.2 / R-C: ミラー検知時に中間 RT を確保し、
+            // Camera.targetTexture を中間 RT へ差し替え、参照カウントを 1 つ目のミラー化から開始する。
+            // 解像度は「最初にミラー化された論理番号 (= 既存アサイン番号 A)」の DisplayInfo を採用し、
+            // 後続の異解像度アサインでもリサイズしない (R-C / design line 543)。
+            //
+            // 初回ミラー検知 (既存ハンドル無し) では、A と B の両端点が中間 RT を参照する状態に
+            // 遷移するため EnsureMirrorTexture を 2 回呼ぶ (RefCount: 0 → 1 → 2)。3 つ目以降の
+            // 追加ミラーアサインでは既存 RT を共有して RefCount を +1 する。
+            //
+            // ISpoutSenderStore 側のモード切替 (Camera→Texture / Release→AssignRenderTexture) は
+            // タスク 9.3 の責務であり、本タスクのスコープ外。
+            if (wouldBeMirror)
+            {
+                var firstWidth = 1;
+                var firstHeight = 1;
+                for (var i = 0; i < displays.Count; i++)
+                {
+                    if (displays[i].Index == firstMirroredIndex)
+                    {
+                        firstWidth = displays[i].Width > 0 ? displays[i].Width : 1;
+                        firstHeight = displays[i].Height > 0 ? displays[i].Height : 1;
+                        break;
+                    }
+                }
+
+                if (_mirrorManager.TryGetHandle(camera, out _))
+                {
+                    // 既にミラー状態 (3 つ目以降の追加先): 既存 RT を共有し RefCount を +1 のみ。
+                    _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
+                }
+                else
+                {
+                    // 初回ミラー検知: A と B の両端点ぶん RefCount を進める (0 → 1 → 2)。
+                    _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
+                    _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
+                }
+            }
 
             if (viewportRect.HasValue)
             {
