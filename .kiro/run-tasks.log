@@ -164,3 +164,5 @@
     Result: OK
     Result: OK
 >>> Running: 4.1 論理番号をキーとする内部アサインスロット (Camera / RenderTexture の排他表現) を実装する at 09:07:01
+    Result: OK
+>>> Running: 4.2 論理ディスプレイ番号の有効性検証ロジックを実装する at 09:12:59
