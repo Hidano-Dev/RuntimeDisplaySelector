@@ -137,5 +137,150 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
                 UnityEngine.Object.DestroyImmediate(goB);
             }
         }
+
+        // ======== タスク 8.2: 未アサイン論理番号への Unassign が no-op であることを保証する ========
+        // Req 6.3 / design line 274 「未アサイン番号への Unassign は no-op (Spout 依存なし)」:
+        //   - 例外を投げずに正常終了する。
+        //   - 設計契約に従い ISpoutSenderStore.Release は呼ばれない (Spout 列が空)。
+        //   - 内部スロット状態は呼び出し前後で変化しない。
+
+        [Test]
+        public void Unassign_OnEmptyTable_IsNoOpAndDoesNotThrow()
+        {
+            // Req 6.3: スロットテーブルが空の状態で Unassign を呼んでも例外を投げず、
+            // ISpoutSenderStore.Release も呼ばれない。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            Assert.That(assigner.Slots.Count, Is.EqualTo(0),
+                "前提: スロットテーブルは空である。");
+
+            Assert.DoesNotThrow(() => assigner.Unassign(0),
+                "Req 6.3: 未アサイン論理番号への Unassign は例外を投げない。");
+
+            // 設計契約 (design line 274): Release は呼ばれない (Spout 依存列が空)。
+            Assert.That(
+                store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                Is.EqualTo(0),
+                "Req 6.3 / design 274: 未アサインの場合 ISpoutSenderStore.Release は呼ばれない。");
+            Assert.That(store.Calls.Count, Is.EqualTo(0),
+                "Req 6.3: 未アサインの no-op 経路では ISpoutSenderStore に対する一切の呼び出しが発生しない。");
+
+            // 内部スロット状態は変化しない (空のまま)。
+            Assert.That(assigner.Slots.Count, Is.EqualTo(0),
+                "Req 6.3: 未アサインの no-op 経路では内部スロット状態が変化しない。");
+        }
+
+        [Test]
+        public void Unassign_OnUnassignedIndexWithOtherSlotsPresent_IsNoOpAndPreservesState()
+        {
+            // Req 6.3: 他の論理番号がアサイン済みの状態で、別の未アサイン論理番号を Unassign しても
+            // 例外を投げず、Release も呼ばれず、既存スロット状態 (種別・参照・件数) も不変であることを検証する。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraForUnassignNoop");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                assigner.AssignCamera(camera, 1, null);
+                Assert.That(assigner.Slots.TryGet(1, out _), Is.True,
+                    "前提: 論理番号 1 は AssignCamera 済みである。");
+                Assert.That(assigner.Slots.Count, Is.EqualTo(1));
+
+                store.ResetRecording();
+
+                // 未アサインの論理番号 0 に対する Unassign。
+                Assert.DoesNotThrow(() => assigner.Unassign(0),
+                    "Req 6.3: 未アサイン論理番号への Unassign は例外を投げない。");
+
+                // 設計契約 (design line 274): Release は呼ばれない。
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(0),
+                    "Req 6.3 / design 274: 未アサインの場合 Release は呼ばれない。");
+                Assert.That(store.Calls.Count, Is.EqualTo(0),
+                    "Req 6.3: ISpoutSenderStore に対する一切の呼び出しが発生しない。");
+
+                // 既存スロット (論理番号 1) の状態は完全に保持される。
+                Assert.That(assigner.Slots.Count, Is.EqualTo(1),
+                    "Req 6.3: 既存スロット件数は変化しない。");
+                Assert.That(assigner.Slots.TryGet(1, out var slotKept), Is.True);
+                Assert.That(slotKept, Is.InstanceOf<CameraSlot>());
+                Assert.That(((CameraSlot)slotKept).Camera, Is.SameAs(camera),
+                    "Req 6.3: 既存スロットの Camera 参照は維持される。");
+
+                // 未アサイン番号 0 のスロットは依然として存在しない。
+                Assert.That(assigner.Slots.TryGet(0, out _), Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Unassign_OnPreviouslyAssignedThenUnassignedIndex_IsNoOpOnSecondCall()
+        {
+            // Req 6.3: 一度アサインして Unassign 済みの論理番号に対して再度 Unassign を呼んでも
+            // 例外なく no-op として扱われ、Release が再度呼ばれない (冪等性) ことを検証する。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraForUnassignIdempotent");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                assigner.AssignCamera(camera, 2, null);
+                assigner.Unassign(2);
+                Assert.That(assigner.Slots.TryGet(2, out _), Is.False,
+                    "前提: 1 回目の Unassign 後はスロットが消去されている。");
+
+                store.ResetRecording();
+
+                Assert.DoesNotThrow(() => assigner.Unassign(2),
+                    "Req 6.3: 既に Unassign 済みの番号への再 Unassign は no-op (例外なし)。");
+
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(0),
+                    "Req 6.3 / design 274: 2 回目の Unassign では Release が呼ばれない (冪等)。");
+                Assert.That(store.Calls.Count, Is.EqualTo(0));
+                Assert.That(assigner.Slots.Count, Is.EqualTo(0));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void Unassign_OnNegativeIndexWhenUnassigned_IsNoOpAndDoesNotValidate()
+        {
+            // Req 6.3 / design line 388 「Unassign: logicalIndex の型が int であれば可
+            // (負値 / 未アサインは no-op、有効集合外でも no-op で掃除を許可する 6.7)」:
+            // 負値であってもスロットに存在しない以上は no-op として扱い、例外も投げない。
+            // また有効集合検証 (DisplayIndexValidator) も走らないため、IDisplayInfoProvider の
+            // 例外が誘発されないこと (= GetDisplays が呼ばれないこと) を観測可能にする。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            provider.ResetRecording();
+
+            Assert.DoesNotThrow(() => assigner.Unassign(-1),
+                "Req 6.3: 負値であっても未アサインなら no-op として扱う。");
+
+            Assert.That(
+                store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                Is.EqualTo(0),
+                "Req 6.3: 未アサインの no-op 経路では Release は呼ばれない。");
+            Assert.That(provider.GetDisplaysCallCount, Is.EqualTo(0),
+                "Req 6.3: 未アサインの no-op 経路では論理番号の有効性検証も発生しない (Provider 非依存)。");
+            Assert.That(assigner.Slots.Count, Is.EqualTo(0));
+        }
     }
 }

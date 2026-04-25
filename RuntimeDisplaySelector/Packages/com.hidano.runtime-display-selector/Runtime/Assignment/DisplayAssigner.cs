@@ -203,16 +203,28 @@ namespace Hidano.RuntimeDisplaySelector
         /// 下位層が例外を投げた場合は内部スロットは未変更のまま例外を再伝播させる契約 (Req 10.5〜10.8) と整合する。
         /// </para>
         /// <para>
-        /// 未アサイン論理番号 (スロット未登録) の取り扱い (タスク 8.2 / Req 6.3) と
+        /// 未アサイン論理番号の no-op 契約 (タスク 8.2 / Req 6.3 / design 6.3 row):
+        /// 内部スロットテーブルに <paramref name="displayIndex"/> のエントリが存在しない場合、
+        /// 本メソッドは即座に正常終了する (no-op)。例外は投げず、
+        /// <see cref="ISpoutSenderStore.Release(int)"/> も呼ばず、内部スロット状態を変更しない。
+        /// 設計の責務マトリクス (design.md, Req 6.3 行) で「Spout 依存なし」と pin されているため、
+        /// 下位層への副作用は一切発生しない。負値や有効集合外の番号であっても、スロット未登録であれば
+        /// 同様に no-op となるため、<see cref="DisplayIndexValidator"/> による
+        /// 論理番号の有効性検証も実施されない (Provider 非依存)。
+        /// 同じ番号に対する Unassign の連続呼び出し (冪等) も本契約の自然な帰結である。
+        /// </para>
+        /// <para>
         /// 有効集合外論理番号への許可 (タスク 8.3 / Req 6.7) は後続タスクで詳細化する。
-        /// 本タスクでは「スロットが存在しない場合は何もしない」最小実装に留めることで、
-        /// 上位 <see cref="IDisplayAssigner"/> 契約 (no-op / 例外を投げない) を満たす。
         /// </para>
         /// </remarks>
         public void Unassign(int displayIndex)
         {
             if (!_slots.TryGet(displayIndex, out _))
             {
+                // タスク 8.2 / Req 6.3 / design 6.3 row:
+                // 未アサイン論理番号 (スロット未登録) は no-op で正常終了する。
+                // ISpoutSenderStore.Release を呼ばず、論理番号の有効性検証 (DisplayIndexValidator) も
+                // 実施せず、内部スロット状態を変更せずに即座にリターンする。
                 return;
             }
 
