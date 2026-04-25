@@ -115,3 +115,5 @@
 >>> Running: 7.2 Texture モードアサインの実装と失敗時経路 at 06:37:40
     Result: OK
 >>> Running: 7.3 Camera ↔ Texture モード切替と同一ディスプレイ再アサインのテスト・実装 at 06:45:20
+    Result: OK
+>>> Running: 8.1 Release(displayIndex) の no-op 契約と通常解放のテスト先行記述 at 06:53:54
