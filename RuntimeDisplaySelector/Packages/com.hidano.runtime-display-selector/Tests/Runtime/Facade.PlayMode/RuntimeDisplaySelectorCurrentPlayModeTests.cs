@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -69,8 +70,9 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
         [UnityTest]
         public IEnumerator Current_WhenAlreadySet_DoesNotOverwriteOnSecondAwake()
         {
-            // Req 4.3 後段: Current != null の状態で 2 つ目の Facade が Awake しても、
-            // 既存の Current 値は維持される (多重配置の挙動制御は Req 5 / タスク 3.3 で追加)。
+            // Req 4.3 後段 / Req 5.3: Current != null の状態で 2 つ目の Facade が Awake すると、
+            // タスク 3.3 で追加された多重配置検知 (DuplicateBehavior 既定値 DestroyNewInstance) によって
+            // 新側 GameObject が Destroy(gameObject) され、警告ログが 1 件出る。既存 Current は維持される。
             Assume.That(RuntimeDisplaySelector.Current, Is.Null);
 
             var go1 = new GameObject("First");
@@ -78,17 +80,17 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
             yield return null;
             Assume.That(RuntimeDisplaySelector.Current, Is.SameAs(first));
 
+            // Req 5.3: 多重配置検知の警告ログを期待。
+            LogAssert.Expect(LogType.Warning, new Regex(".*多重配置.*"));
+
             var go2 = new GameObject("Second");
-            // 注意: タスク 3.3 で多重配置検知が追加されると 2 つ目は Destroy または例外となる。
-            // 本タスク (3.2) の段階では「Current の上書きが行われない」契約のみを直接検証する。
             go2.AddComponent<RuntimeDisplaySelector>();
             yield return null;
 
             Assert.That(RuntimeDisplaySelector.Current, Is.SameAs(first),
                 "Req 4.3: Current は最初に Awake した Facade を指し続ける。");
 
-            // 後始末
-            UnityEngine.Object.DestroyImmediate(go2);
+            // 後始末: go2 はすでに Destroy(gameObject) で破棄済み。
             UnityEngine.Object.DestroyImmediate(go1);
         }
 
@@ -96,6 +98,8 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
         public IEnumerator Current_WhenDestroyingNonCurrentInstance_LeavesCurrentUnchanged()
         {
             // Req 4.4 / 12.5: Current != this のときは Current を変更しない。
+            // タスク 3.3 以降は 2 つ目の Facade が Awake で自動破棄される (Req 5.3 既定経路) ため、
+            // 警告ログを LogAssert.Expect で許容しつつ、最終的に Current が first を指し続けることを検証する。
             Assume.That(RuntimeDisplaySelector.Current, Is.Null);
 
             var go1 = new GameObject("First");
@@ -103,12 +107,15 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
             yield return null;
             Assume.That(RuntimeDisplaySelector.Current, Is.SameAs(first));
 
+            // Req 5.3: 多重配置検知の警告ログを期待。
+            LogAssert.Expect(LogType.Warning, new Regex(".*多重配置.*"));
+
             var go2 = new GameObject("Second");
             go2.AddComponent<RuntimeDisplaySelector>();
             yield return null;
             Assume.That(RuntimeDisplaySelector.Current, Is.SameAs(first));
 
-            // 2 つ目を破棄 → 1 つ目は維持されるため Current は変わらない。
+            // 既に Awake の Destroy(gameObject) で破棄済みであるが、明示的な Destroy は no-op として安全。
             UnityEngine.Object.Destroy(go2);
             yield return null;
 

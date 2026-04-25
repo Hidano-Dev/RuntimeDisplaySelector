@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,13 +12,12 @@ namespace Hidano.RuntimeDisplaySelector
     /// </summary>
     /// <remarks>
     /// <para>
-    /// 本ファイルは entry-point-facade tasks.md タスク 3.1〜3.2 の段階的実装であり、
+    /// 本ファイルは entry-point-facade tasks.md タスク 3.1〜3.3 の段階的実装であり、
     /// クラス宣言・Inspector 設定 6 項目 (Req 7.1)・<c>Current</c> static アクセサと
-    /// <c>Awake</c> / <c>OnDestroy</c> による単純なライフサイクル更新ロジック (Req 4) を保持する。
-    /// 以下は後続タスクで段階的に追加される (本ファイルでは未実装):
+    /// <c>Awake</c> / <c>OnDestroy</c> による単純なライフサイクル更新ロジック (Req 4) と
+    /// 多重配置検知 (Req 5) を保持する。以下は後続タスクで段階的に追加される (本ファイルでは未実装):
     /// </para>
     /// <list type="bullet">
-    /// <item><description>タスク 3.3: 多重配置検知ロジック (Req 5)。</description></item>
     /// <item><description>タスク 3.4: <c>PersistAcrossScenes</c> / <c>DontDestroyOnLoad</c> の連動 (Req 14)。</description></item>
     /// <item><description>タスク 4.1〜4.4: 4 ファクトリと <c>Awake</c> 構築シーケンス、下位層アクセサ (Req 3 / 15)。</description></item>
     /// <item><description>タスク 5.1〜5.3: 自動復元と <c>InitialAssignments</c> 適用ロジック (Req 6 / 9 / 11)。</description></item>
@@ -27,7 +27,10 @@ namespace Hidano.RuntimeDisplaySelector
     /// <para>
     /// 多重配置検知 (Req 5) は本 Facade MonoBehaviour 自身にのみ適用され、
     /// <c>package-foundation</c> Req 10 のコアロジック (具象 <c>DisplayAssigner</c> 等)
-    /// には多重インスタンス化制約を課さない (Req 5.7)。
+    /// には多重インスタンス化制約を課さない (Req 5.7)。多重配置で破棄される側
+    /// (<see cref="IsDiscardedAsDuplicate"/> == <c>true</c>) は下位層具象構築 (Req 3) を
+    /// 一切行わず、その結果 <c>OnDestroy</c> 時の Dispose チェーン (Req 12.7、タスク 7.x) も
+    /// スキップされる契約とする (Req 5.5 / 12.7)。
     /// </para>
     /// </remarks>
     public sealed class RuntimeDisplaySelector : MonoBehaviour
@@ -51,13 +54,34 @@ namespace Hidano.RuntimeDisplaySelector
         /// こと (Req 4.6)。
         /// </para>
         /// <para>
-        /// 多重配置検知 (Req 5) はタスク 3.3 で <see cref="Awake"/> に追加される。本実装段階では
-        /// 既存 <c>Current</c> を上書きしない単純ロジックのみであり、2 つ目以降の Facade は
-        /// 下位層を構築せず単に存在する (タスク 3.3 で <c>DestroyNewInstance</c> /
-        /// <c>ThrowException</c> 分岐が追加される)。
+        /// 多重配置検知 (Req 5) は <see cref="Awake"/> 実行時に <c>Current != null &amp;&amp; Current != this</c>
+        /// の条件で発火し、<see cref="DuplicateBehavior"/> に従って新インスタンスを破棄するか例外を
+        /// 投げる (Req 5.1 / 5.3 / 5.4)。<c>Current</c> は破棄される側 / 例外を投げる側のいずれの
+        /// 経路でも変更されない (Req 5.3 後段)。
         /// </para>
         /// </remarks>
         public static RuntimeDisplaySelector Current { get; private set; }
+
+        /// <summary>
+        /// <para>
+        /// 多重配置検知 (Req 5) によって本インスタンスが破棄/例外側として処理されたかを示すフラグ
+        /// (Req 5.5 / 12.7)。<c>true</c> のとき、本 Facade は下位層 4 抽象 (Req 3) の具象構築を
+        /// 一切行っておらず、<c>OnDestroy</c> 時の Dispose チェーン (Req 12) もスキップしなければ
+        /// ならない (タスク 7.x で実装される Dispose ロジック側でも本フラグを参照する)。
+        /// </para>
+        /// <para>
+        /// 値は <see cref="Awake"/> でのみ更新される (Req 5.6)。<see cref="OnEnable"/> での
+        /// 再判定は行わない。<see cref="DuplicateInstanceBehavior.DestroyNewInstance"/> 経路では
+        /// <see cref="Object.Destroy(Object)"/> を呼ぶ前に <c>true</c> がセットされ、
+        /// <see cref="DuplicateInstanceBehavior.ThrowException"/> 経路では throw 直前に
+        /// <c>true</c> がセットされる。
+        /// </para>
+        /// </summary>
+        /// <remarks>
+        /// 本プロパティは Facade 内部状態の検査用 (Tests アセンブリからの観測用) であり、
+        /// 公開 API としては利用しない。タスク 7.3 で Dispose チェーン抑止条件として参照される。
+        /// </remarks>
+        internal bool IsDiscardedAsDuplicate { get; private set; }
 
         [SerializeField]
         private List<InitialAssignmentEntry> _initialAssignments = new List<InitialAssignmentEntry>();
@@ -171,11 +195,41 @@ namespace Hidano.RuntimeDisplaySelector
             set => _persistAcrossScenes = value;
         }
 
-        // タスク 3.2: Current static プロパティのライフサイクル管理 (Req 4.3 / 4.4 / 12.5)。
-        // 多重配置検知 (Req 5) / DontDestroyOnLoad 連動 (Req 14) / 4 ファクトリ呼び出し (Req 3) は
-        // 後続タスク (3.3 / 3.4 / 4.x) で同 Awake に追加される。
+        // タスク 3.2 / 3.3: Awake で多重配置を検知し (Req 5.1)、DuplicateBehavior に従って
+        // 新側を破棄 (Req 5.3) または例外送出 (Req 5.4) を行う。多重配置でない場合のみ
+        // Current を本インスタンスに設定する (Req 4.3)。検知は Awake のみで実施し
+        // OnEnable では再検知しない (Req 5.6)。多重配置で破棄/例外側になった Facade は
+        // IsDiscardedAsDuplicate == true となり、下位層構築 (Req 3) を一切行わない (Req 5.5)。
+        // DontDestroyOnLoad 連動 (Req 14) / 4 ファクトリ呼び出し (Req 3) はタスク 3.4 / 4.x で追加。
         private void Awake()
         {
+            if (Current != null && Current != this)
+            {
+                // Req 5.1: 多重配置検知。新側 (this) は下位層構築を行わない。
+                IsDiscardedAsDuplicate = true;
+
+                if (_duplicateBehavior == DuplicateInstanceBehavior.ThrowException)
+                {
+                    // Req 5.4: ThrowException 選択時は新側 Awake から InvalidOperationException を伝播させる。
+                    // 既存 Current は維持される (例外側は Current を上書きしない、Req 4.3 後段)。
+                    throw new InvalidOperationException(
+                        "RuntimeDisplaySelector の多重配置が検知されました。" +
+                        $"既存インスタンスは GameObject '{Current.gameObject.name}' に存在します " +
+                        "(Current は維持されます)。" +
+                        "DuplicateInstanceBehavior が ThrowException のため例外を発生させます。");
+                }
+
+                // Req 5.3: DestroyNewInstance 選択時は新側 GameObject を Destroy し、
+                // LogWarning を 1 件出力する。既存 Current は維持される旨を文言に含める。
+                Debug.LogWarning(
+                    "RuntimeDisplaySelector の多重配置が検知されました。" +
+                    $"新たに Awake された GameObject '{gameObject.name}' を破棄します。" +
+                    $"既存 Current は GameObject '{Current.gameObject.name}' で維持されます。");
+                Destroy(gameObject);
+                return;
+            }
+
+            // Req 4.3: 多重配置でない場合のみ Current を本インスタンスに設定する。
             if (Current == null)
             {
                 Current = this;
@@ -183,7 +237,10 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         // タスク 3.2: Current == this のときのみ null に戻す (Req 4.4 / 12.5)。
-        // Dispose チェーン (Req 12.1〜12.4) はタスク 7.1 で追加される。
+        // 多重配置で破棄される側 (IsDiscardedAsDuplicate == true) は Current != this のため、
+        // ここで Current を変更しない (Req 4.4 / 5.3 後段 / 12.7 と整合)。
+        // Dispose チェーン (Req 12.1〜12.4) はタスク 7.1 で追加される。タスク 7.3 で
+        // IsDiscardedAsDuplicate == true 時に Dispose チェーンをスキップする実装が追加される。
         private void OnDestroy()
         {
             if (Current == this)
