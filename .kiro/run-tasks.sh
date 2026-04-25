@@ -21,7 +21,7 @@ while [ $# -ge 2 ]; do
   PROMPT="Execute only this single task ($FULL) according to the instructions in CLAUDE.md and the spec documents in .kiro/specs/$FEATURE/ (requirements.md, design.md, tasks.md). Before starting, output the task name. After completing the task, run UnityTestRunner to verify the result. If any file changes exist, run git add -A and then commit. The commit title must be the task name '$FULL' as-is. Use a multi-line commit message with git commit -m 'title' -m 'body'. Finally, output only OK or FAIL. tasks.txt is a user-managed file and must not be modified. After outputting OK or FAIL, complete the session without waiting for user input."
 
   OUTFILE="/tmp/rtlog_$$_${TASK_ID//./_}.log"
-  unset CLAUDECODE && echo "" | claude -p "$PROMPT" --max-turns 120 --enable-auto-mode --verbose > "$OUTFILE" 2>&1
+  unset CLAUDECODE && echo "" | claude -p "$PROMPT" --max-turns 180 --enable-auto-mode --verbose > "$OUTFILE" 2>&1
 
   RESULT=$(grep -oE '^(OK|FAIL)$' "$OUTFILE" | tail -1)
   if [ -z "$RESULT" ]; then RESULT=$(grep -oE '(OK|FAIL)' "$OUTFILE" | tail -1); fi

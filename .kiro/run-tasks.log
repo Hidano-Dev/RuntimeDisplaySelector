@@ -347,3 +347,7 @@
     Result: OK
 >>> Running: 7.1 OnDestroy Dispose チェーン順序の実装 (TDD) at 19:37:12
     Result: OK
+    Result: UNKNOWN
+!!! Task failed. Stopping batch.
+=== Start: entry-point-facade at 2026-04-25T19:56:43Z ===
+>>> Running: 7.2 OnDisable で Dispose しない契約の固定 (TDD) at 19:56:43
