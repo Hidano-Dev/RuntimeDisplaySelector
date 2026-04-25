@@ -203,3 +203,5 @@
     Result: OK
 >>> Running: 9.3 ミラー検知時の ISpoutSenderStore 側モード切替 (Release → Texture 接続) を実装する at 12:15:11
     Result: OK
+    Result: OK
+>>> Running: 9.4 (P) Editor Play Mode におけるミラー送出警告ログ (1 回のみ) を実装する at 12:25:01
