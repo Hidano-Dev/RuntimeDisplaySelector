@@ -144,3 +144,5 @@
 >>> Running: 1.1 display-assignment 用 Runtime サブディレクトリとテストアセンブリの骨格を用意する at 08:18:16
     Result: OK
 === End: spout-sender-integration at 2026-04-25T08:18:22Z ===
+    Result: OK
+>>> Running: 1.2 注入用モック IDisplayInfoProvider / ISpoutSenderStore をテストアセンブリに用意する at 08:24:27
