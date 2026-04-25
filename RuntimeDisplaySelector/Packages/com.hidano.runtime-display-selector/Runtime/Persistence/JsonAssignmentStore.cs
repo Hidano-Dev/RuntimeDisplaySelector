@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Security;
 using System.Text;
 using Hidano.RuntimeDisplaySelector.Internal;
 using Newtonsoft.Json;
@@ -44,7 +45,7 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// アサイン情報を JSON ファイルへ保存する正常経路 (assignment-persistence Req 2.5 / 3.1〜3.5 / 4.1 / 4.4)。
+        /// アサイン情報を JSON ファイルへ保存する (assignment-persistence Req 2.5 / 3.1〜3.5 / 4.1〜4.7)。
         /// </summary>
         /// <param name="records">
         /// 保存対象のレコード列。<c>null</c> 不可 (契約違反は <see cref="ArgumentNullException"/> で fail-fast、Req 4.5)。
@@ -54,7 +55,15 @@ namespace Hidano.RuntimeDisplaySelector
         /// <see cref="DefaultFileName"/> を既定ターゲットとする (Req 3.1 / 3.2)。空文字は契約違反として
         /// <see cref="ArgumentException"/> を投げる。
         /// </param>
-        /// <returns>書き込み成功時 <c>true</c>。失敗経路は assignment-persistence タスク 2.5 で実装する。</returns>
+        /// <returns>
+        /// 書き込み成功時 <c>true</c>。<see cref="IOException"/> / <see cref="UnauthorizedAccessException"/>
+        /// / <see cref="SecurityException"/> / <see cref="PathTooLongException"/>
+        /// / <see cref="DirectoryNotFoundException"/> 等の I/O 系例外が発生した場合は
+        /// 例外を呼び出し元へ伝播させず、<see cref="Debug.LogError(object)"/> を 1 回出力した上で
+        /// <c>false</c> を返す (Req 4.2 / 4.3 / 4.7)。一時ファイル <c>{filePath}.tmp</c> は best-effort で
+        /// 削除し、既存ファイルがある状況で原子的リネームの直前に失敗しても既存ファイルは元の内容を保持する
+        /// (Req 4.6)。
+        /// </returns>
         public bool Save(IReadOnlyList<AssignmentRecord> records, string filePath = null)
         {
             if (records == null)
@@ -70,24 +79,46 @@ namespace Hidano.RuntimeDisplaySelector
             }
 
             var targetPath = ResolveTargetPath(filePath);
-            EnsureDirectoryExists(targetPath);
-
-            var document = BuildDocument(records);
-            var json = SerializeWithLfNewlines(document);
             var tempPath = targetPath + ".tmp";
 
-            File.WriteAllText(tempPath, json, Utf8NoBom);
-
-            if (File.Exists(targetPath))
+            try
             {
-                File.Replace(tempPath, targetPath, destinationBackupFileName: null);
-            }
-            else
-            {
-                File.Move(tempPath, targetPath);
-            }
+                EnsureDirectoryExists(targetPath);
 
-            return true;
+                var document = BuildDocument(records);
+                var json = SerializeWithLfNewlines(document);
+
+                File.WriteAllText(tempPath, json, Utf8NoBom);
+
+                if (File.Exists(targetPath))
+                {
+                    File.Replace(tempPath, targetPath, destinationBackupFileName: null);
+                }
+                else
+                {
+                    File.Move(tempPath, targetPath);
+                }
+
+                return true;
+            }
+            catch (IOException ex)
+            {
+                LogSaveFailure(ex, targetPath);
+                TryDeleteTempFile(tempPath);
+                return false;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                LogSaveFailure(ex, targetPath);
+                TryDeleteTempFile(tempPath);
+                return false;
+            }
+            catch (SecurityException ex)
+            {
+                LogSaveFailure(ex, targetPath);
+                TryDeleteTempFile(tempPath);
+                return false;
+            }
         }
 
         public IReadOnlyList<AssignmentRecord> Load(string filePath = null)
@@ -137,6 +168,30 @@ namespace Hidano.RuntimeDisplaySelector
         {
             var json = JsonConvert.SerializeObject(document, Formatting.Indented);
             return json.Replace("\r\n", "\n").Replace("\r", "\n");
+        }
+
+        private static void LogSaveFailure(Exception ex, string targetPath)
+        {
+            Debug.LogError(string.Format(
+                "[JsonAssignmentStore] Save failed for path '{0}'. {1}: {2}",
+                targetPath,
+                ex.GetType().Name,
+                ex.Message));
+        }
+
+        private static void TryDeleteTempFile(string tempPath)
+        {
+            try
+            {
+                if (File.Exists(tempPath))
+                {
+                    File.Delete(tempPath);
+                }
+            }
+            catch
+            {
+                // best-effort: 一時ファイル削除の失敗はログをさらに増やさない (Req 4.6)。
+            }
         }
     }
 }

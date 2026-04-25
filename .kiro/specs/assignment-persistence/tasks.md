@@ -50,7 +50,7 @@
   - _Requirements: 1.4, 1.5, 1.6_
   - _Boundary: JsonAssignmentStore_
 
-- [ ] 2.4 Save API の正常経路 (既定パス / オプションパス) を実装し、JSON ファイルが UTF-8 BOM なし + LF + 2 スペースインデント + `Version=1` で書き出されることを検証する
+- [x] 2.4 Save API の正常経路 (既定パス / オプションパス) を実装し、JSON ファイルが UTF-8 BOM なし + LF + 2 スペースインデント + `Version=1` で書き出されることを検証する
   - `records` が null の場合は `ArgumentNullException`、空文字の `filePath` は `ArgumentException` として即時 throw する (ログなし)
   - `filePath` が null の場合は `Application.streamingAssetsPath/runtime-display-selector.json` を既定ターゲットとする
   - 保存先ディレクトリが存在しない場合は `Directory.CreateDirectory` で作成する
@@ -60,7 +60,7 @@
   - _Boundary: JsonAssignmentStore_
   - _Depends: 2.1_
 
-- [ ] 2.5 Save 失敗経路 (I/O 例外 / 権限例外 / `PathTooLongException` 等) の非例外フォールバックを実装する
+- [x] 2.5 Save 失敗経路 (I/O 例外 / 権限例外 / `PathTooLongException` 等) の非例外フォールバックを実装する
   - `IOException`, `UnauthorizedAccessException`, `SecurityException`, `PathTooLongException`, `DirectoryNotFoundException` をまとめて catch し、`Debug.LogError` に例外型・メッセージ・対象パスを含めて出力する
   - 例外は呼び出し元に伝播させず、戻り値 `false` で通知する
   - 一時ファイルが残っている場合は best-effort で削除する (削除失敗はさらにログに追加しない)
