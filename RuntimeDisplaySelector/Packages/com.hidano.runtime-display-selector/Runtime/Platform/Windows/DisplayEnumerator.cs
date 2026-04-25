@@ -19,6 +19,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         private const string EnumDisplayMonitorsFunctionName = "EnumDisplayMonitorsW";
         private const string GetMonitorInfoFunctionName = "GetMonitorInfoW";
         private const string EnumDisplayDevicesFunctionName = "EnumDisplayDevicesW";
+        private const string EnumDisplaySettingsFunctionName = "EnumDisplaySettingsW";
 
         private static readonly IUser32Bridge DefaultBridge = new Win32User32Bridge();
 
@@ -67,7 +68,42 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
             }
 
             var name = ResolveDisplayName(mi.szDevice, logicalIndex, logger, user32);
-            return new DisplayInfo(logicalIndex, name, 0, 0);
+            var (width, height) = ResolveResolution(mi.szDevice, mi, logger, user32);
+            return new DisplayInfo(logicalIndex, name, width, height);
+        }
+
+        // 4.5: 解像度を EnumDisplaySettingsW (DEVMODEW) → MONITORINFOEXW.rcMonitor の順で解決する純関数。
+        // 一次経路 (EnumDisplaySettingsW) 成功時は dmPelsWidth/dmPelsHeight を採用する。
+        // 失敗時は rcMonitor.Right - Left / Bottom - Top を補助的に採用する (Req 4.3)。
+        // 補助も無効 (delta <= 0) な場合は Width = Height = 0 とし、
+        // EnumDisplaySettingsW のエラーログを 1 回出力する (Req 4.7, 7.7)。
+        // 戻り値の Width / Height は常に非負整数となるよう uint→int キャスト時にクランプする (Req 4.8)。
+        private static (int width, int height) ResolveResolution(
+            string szDevice,
+            MonitorInfoExW mi,
+            RateLimitedLogger logger,
+            IUser32Bridge user32)
+        {
+            var dm = new DevModeW { dmSize = (ushort)Marshal.SizeOf<DevModeW>() };
+            if (user32.EnumDisplaySettings(szDevice, User32.ENUM_CURRENT_SETTINGS, ref dm))
+            {
+                return (ClampNonNegative(dm.dmPelsWidth), ClampNonNegative(dm.dmPelsHeight));
+            }
+
+            var rcWidth = mi.rcMonitor.Right - mi.rcMonitor.Left;
+            var rcHeight = mi.rcMonitor.Bottom - mi.rcMonitor.Top;
+            if (rcWidth > 0 && rcHeight > 0)
+            {
+                return (rcWidth, rcHeight);
+            }
+
+            logger.LogErrorOnce(EnumDisplaySettingsFunctionName, user32.GetLastWin32Error());
+            return (0, 0);
+        }
+
+        private static int ClampNonNegative(uint value)
+        {
+            return value > int.MaxValue ? int.MaxValue : (int)value;
         }
 
         // 4.4: Friendly Name (EnumDisplayDevicesW.DeviceString) → Device Name (szDevice)

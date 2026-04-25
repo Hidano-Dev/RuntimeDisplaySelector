@@ -285,6 +285,104 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             LogAssert.NoUnexpectedReceived();
         }
 
+        [Test]
+        public void Enumerate_WhenEnumDisplaySettingsSucceeds_UsesDmPelsWidthAndHeight()
+        {
+            var bridge = new ResolutionBridge(
+                monitorCount: 1,
+                enumDisplaySettingsSucceeds: true,
+                dmPelsWidth: 3840,
+                dmPelsHeight: 2160,
+                rcMonitor: default);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(result[0].Width, Is.EqualTo(3840),
+                "On EnumDisplaySettingsW success, dmPelsWidth must be assigned to DisplayInfo.Width.");
+            Assert.That(result[0].Height, Is.EqualTo(2160),
+                "On EnumDisplaySettingsW success, dmPelsHeight must be assigned to DisplayInfo.Height.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WhenEnumDisplaySettingsFails_FallsBackToRcMonitorDelta()
+        {
+            var bridge = new ResolutionBridge(
+                monitorCount: 1,
+                enumDisplaySettingsSucceeds: false,
+                dmPelsWidth: 0,
+                dmPelsHeight: 0,
+                rcMonitor: new RectStruct { Left = 0, Top = 0, Right = 1920, Bottom = 1080 });
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(result[0].Width, Is.EqualTo(1920),
+                "On EnumDisplaySettingsW failure, rcMonitor.Right - rcMonitor.Left must be used.");
+            Assert.That(result[0].Height, Is.EqualTo(1080),
+                "On EnumDisplaySettingsW failure, rcMonitor.Bottom - rcMonitor.Top must be used.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WhenBothResolutionSourcesFail_UsesZeroAndLogsErrorOnce()
+        {
+            const int FakeLastError = 9999;
+            LogAssert.Expect(
+                LogType.Error,
+                new Regex(@"\[RuntimeDisplaySelector\] EnumDisplaySettingsW failed with GetLastError=" + FakeLastError));
+
+            var bridge = new ResolutionBridge(
+                monitorCount: 1,
+                enumDisplaySettingsSucceeds: false,
+                dmPelsWidth: 0,
+                dmPelsHeight: 0,
+                rcMonitor: default,
+                lastError: FakeLastError);
+            var logger = new RateLimitedLogger();
+
+            var result = DisplayEnumerator.Enumerate(logger, bridge);
+
+            Assert.That(result.Count, Is.EqualTo(1));
+            Assert.That(result[0].Width, Is.EqualTo(0),
+                "When both EnumDisplaySettingsW and rcMonitor yield no information, Width must be 0.");
+            Assert.That(result[0].Height, Is.EqualTo(0),
+                "When both EnumDisplaySettingsW and rcMonitor yield no information, Height must be 0.");
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Enumerate_WidthAndHeight_AreAlwaysNonNegative_AcrossRepresentativeCases()
+        {
+            var cases = new[]
+            {
+                new ResolutionBridge(1, enumDisplaySettingsSucceeds: true, dmPelsWidth: 1920, dmPelsHeight: 1080, rcMonitor: default),
+                new ResolutionBridge(1, enumDisplaySettingsSucceeds: false, dmPelsWidth: 0, dmPelsHeight: 0,
+                    rcMonitor: new RectStruct { Left = 0, Top = 0, Right = 2560, Bottom = 1440 }),
+                new ResolutionBridge(1, enumDisplaySettingsSucceeds: false, dmPelsWidth: 0, dmPelsHeight: 0,
+                    rcMonitor: new RectStruct { Left = 100, Top = 100, Right = 50, Bottom = 50 }, lastError: 7777),
+            };
+
+            // Third case will log EnumDisplaySettingsW error because rcMonitor delta is non-positive.
+            LogAssert.Expect(
+                LogType.Error,
+                new Regex(@"\[RuntimeDisplaySelector\] EnumDisplaySettingsW failed with GetLastError=7777"));
+
+            foreach (var bridge in cases)
+            {
+                var logger = new RateLimitedLogger();
+                var result = DisplayEnumerator.Enumerate(logger, bridge);
+                Assert.That(result.Count, Is.EqualTo(1));
+                Assert.That(result[0].Width, Is.GreaterThanOrEqualTo(0),
+                    "DisplayInfo.Width must always be a non-negative integer.");
+                Assert.That(result[0].Height, Is.GreaterThanOrEqualTo(0),
+                    "DisplayInfo.Height must always be a non-negative integer.");
+            }
+        }
+
         private sealed class FailingUser32Bridge : IUser32Bridge
         {
             private readonly int _lastError;
@@ -310,6 +408,13 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
             {
                 return false;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                lpDevMode.dmPelsWidth = 1920;
+                lpDevMode.dmPelsHeight = 1080;
+                return true;
             }
 
             public int GetLastWin32Error()
@@ -349,6 +454,13 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
             {
                 return false;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                lpDevMode.dmPelsWidth = 1920;
+                lpDevMode.dmPelsHeight = 1080;
+                return true;
             }
 
             public int GetLastWin32Error()
@@ -393,6 +505,13 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
             {
                 return false;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                lpDevMode.dmPelsWidth = 1920;
+                lpDevMode.dmPelsHeight = 1080;
+                return true;
             }
 
             public int GetLastWin32Error()
@@ -451,6 +570,13 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 return true;
             }
 
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                lpDevMode.dmPelsWidth = 1920;
+                lpDevMode.dmPelsHeight = 1080;
+                return true;
+            }
+
             public int GetLastWin32Error()
             {
                 return 0;
@@ -492,6 +618,13 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
                 return false;
             }
 
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                lpDevMode.dmPelsWidth = 1920;
+                lpDevMode.dmPelsHeight = 1080;
+                return true;
+            }
+
             public int GetLastWin32Error()
             {
                 return _lastError;
@@ -530,6 +663,79 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Platform.Windows
             public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
             {
                 return false;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                return false;
+            }
+
+            public int GetLastWin32Error()
+            {
+                return _lastError;
+            }
+        }
+
+        private sealed class ResolutionBridge : IUser32Bridge
+        {
+            private readonly int _monitorCount;
+            private readonly bool _enumDisplaySettingsSucceeds;
+            private readonly uint _dmPelsWidth;
+            private readonly uint _dmPelsHeight;
+            private readonly RectStruct _rcMonitor;
+            private readonly int _lastError;
+
+            public ResolutionBridge(
+                int monitorCount,
+                bool enumDisplaySettingsSucceeds,
+                uint dmPelsWidth,
+                uint dmPelsHeight,
+                RectStruct rcMonitor,
+                int lastError = 0)
+            {
+                _monitorCount = monitorCount;
+                _enumDisplaySettingsSucceeds = enumDisplaySettingsSucceeds;
+                _dmPelsWidth = dmPelsWidth;
+                _dmPelsHeight = dmPelsHeight;
+                _rcMonitor = rcMonitor;
+                _lastError = lastError;
+            }
+
+            public bool EnumDisplayMonitors(User32.MonitorEnumProc lpfnEnum)
+            {
+                var rect = default(RectStruct);
+                for (var i = 0; i < _monitorCount; i++)
+                {
+                    if (!lpfnEnum(new IntPtr(i + 1), IntPtr.Zero, ref rect, IntPtr.Zero))
+                    {
+                        return true;
+                    }
+                }
+                return true;
+            }
+
+            public bool GetMonitorInfo(IntPtr hMonitor, ref MonitorInfoExW lpmi)
+            {
+                lpmi.szDevice = @"\\.\DISPLAY" + hMonitor.ToInt64().ToString();
+                lpmi.rcMonitor = _rcMonitor;
+                return true;
+            }
+
+            public bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags)
+            {
+                lpDisplayDevice.DeviceString = "MockDevice";
+                return true;
+            }
+
+            public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+            {
+                if (!_enumDisplaySettingsSucceeds)
+                {
+                    return false;
+                }
+                lpDevMode.dmPelsWidth = _dmPelsWidth;
+                lpDevMode.dmPelsHeight = _dmPelsHeight;
+                return true;
             }
 
             public int GetLastWin32Error()

@@ -30,6 +30,13 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         bool EnumDisplayDevices(string lpDevice, uint iDevNum, ref DisplayDeviceW lpDisplayDevice, uint dwFlags);
 
         /// <summary>
+        /// <c>EnumDisplaySettingsW</c> を呼び出し、指定デバイスパスの現在モード (<see cref="DevModeW"/>) を取得する。
+        /// 呼び出し前に <c>dmSize</c> が <c>Marshal.SizeOf&lt;DevModeW&gt;()</c> で初期化された構造体を渡す前提で、
+        /// 戻り値は API の成否 (<c>BOOL</c>) を表す。
+        /// </summary>
+        bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode);
+
+        /// <summary>
         /// 直前の Win32 失敗に対する <c>Marshal.GetLastWin32Error()</c> を返す。
         /// </summary>
         int GetLastWin32Error();

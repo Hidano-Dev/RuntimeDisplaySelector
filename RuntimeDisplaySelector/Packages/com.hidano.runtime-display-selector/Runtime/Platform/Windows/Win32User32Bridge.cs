@@ -24,6 +24,11 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
             return User32.EnumDisplayDevices(lpDevice, iDevNum, ref lpDisplayDevice, dwFlags);
         }
 
+        public bool EnumDisplaySettings(string lpszDeviceName, int iModeNum, ref DevModeW lpDevMode)
+        {
+            return User32.EnumDisplaySettings(lpszDeviceName, iModeNum, ref lpDevMode);
+        }
+
         public int GetLastWin32Error()
         {
             return Marshal.GetLastWin32Error();
