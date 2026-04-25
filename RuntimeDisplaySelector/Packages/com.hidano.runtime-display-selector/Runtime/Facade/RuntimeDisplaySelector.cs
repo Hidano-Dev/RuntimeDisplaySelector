@@ -590,6 +590,84 @@ namespace Hidano.RuntimeDisplaySelector
             return InvokeAssignmentStoreRestoreAndApplyInitial(options.FilePath, options.ApplyInitialOnDefaultState);
         }
 
+        // ============ 公開操作 API: Camera / RenderTexture アサイン (タスク 6.1 / Req 7.6 / Req 9.3) ============
+        // 4 つの公開メソッドを下位層 IDisplayAssigner へそのまま委譲する。Facade は引数検証・例外変換を一切
+        // 行わず、下位層が伝播させる例外 (InvalidDisplayIndexException / DestroyedUnityObjectException /
+        // SpoutSenderCreationException / ArgumentNullException 等) はそのまま呼び出し元へ伝播させる
+        // (design.md L487 公開操作 API Preconditions / Req 9.5 で個別要素 catch するのは
+        // InitialAssignments 適用ループ内部のみという境界と整合)。
+        // AssignmentOptions.ViewportRect の写像契約は Req 9.3 / display-assignment Req 2.3 / 2.4 / D-8 と同一:
+        //   - ViewportRect が値あり ⇒ Rect? として下位層へ渡す
+        //   - ViewportRect == null  ⇒ Rect? null として下位層へ渡し、Camera.rect を変更しない
+
+        /// <summary>
+        /// <see cref="UnityEngine.Camera"/> を論理ディスプレイ番号にアサインする (Req 7.6)。
+        /// <see cref="AssignmentOptions.Default"/> 相当 (ViewportRect = <c>null</c>) で下位層
+        /// <see cref="IDisplayAssigner.AssignCamera"/> へ委譲する。
+        /// </summary>
+        /// <remarks>
+        /// 引数検証 (camera == null / 無効な displayIndex / Destroyed Camera) は下位層
+        /// <see cref="IDisplayAssigner"/> の責務。本 Facade は下位層が伝播させる例外
+        /// (<see cref="ArgumentNullException"/> / <see cref="InvalidDisplayIndexException"/> /
+        /// <see cref="DestroyedUnityObjectException"/> / <see cref="SpoutSenderCreationException"/>) を
+        /// catch せず呼び出し元へ伝播させる (Req 7.6, design.md L487)。
+        /// </remarks>
+        /// <param name="camera">送出対象の Camera。下位層契約により <c>null</c> 不可。</param>
+        /// <param name="displayIndex">0 始まりの論理ディスプレイ番号。</param>
+        public void AssignCameraToDisplay(Camera camera, int displayIndex)
+        {
+            // Req 7.6 / 9.3: AssignmentOptions 省略は ViewportRect = null に等価。下位層 IDisplayAssigner が
+            // Rect? = null を「Camera.rect を変更しない」と解釈する (display-assignment D-8)。
+            _assigner.AssignCamera(camera, displayIndex, null);
+        }
+
+        /// <summary>
+        /// <see cref="UnityEngine.Camera"/> を論理ディスプレイ番号にアサインする (Req 7.6 / 9.3)。
+        /// <paramref name="options"/> の <see cref="AssignmentOptions.ViewportRect"/> をそのまま
+        /// 下位層 <see cref="IDisplayAssigner.AssignCamera"/> の <c>Rect?</c> 引数へ転送する。
+        /// </summary>
+        /// <remarks>
+        /// <see cref="AssignmentOptions.ViewportRect"/> が <c>null</c> の場合は Camera の <c>rect</c> を
+        /// 変更しない (display-assignment D-8 と整合)。例外伝播契約は引数 2 個のオーバーロードと同一。
+        /// </remarks>
+        /// <param name="camera">送出対象の Camera。下位層契約により <c>null</c> 不可。</param>
+        /// <param name="displayIndex">0 始まりの論理ディスプレイ番号。</param>
+        /// <param name="options">追加パラメータ。<see cref="AssignmentOptions.Default"/> で既定挙動。</param>
+        public void AssignCameraToDisplay(Camera camera, int displayIndex, AssignmentOptions options)
+        {
+            _assigner.AssignCamera(camera, displayIndex, options.ViewportRect);
+        }
+
+        /// <summary>
+        /// <see cref="UnityEngine.RenderTexture"/> を論理ディスプレイ番号にアサインする (Req 7.6)。
+        /// 下位層 <see cref="IDisplayAssigner.AssignRenderTexture"/> へ委譲する。
+        /// </summary>
+        /// <remarks>
+        /// 本 API で追加されるアサインは <see cref="IAssignmentStore"/> による永続化の対象外であり、
+        /// ランタイム限定である (FR-07 / display-assignment 抽象境界)。例外伝播契約は他のアサイン API と同一。
+        /// </remarks>
+        /// <param name="texture">送出対象の RenderTexture。下位層契約により <c>null</c> 不可。</param>
+        /// <param name="displayIndex">0 始まりの論理ディスプレイ番号。</param>
+        public void AssignRenderTextureToDisplay(RenderTexture texture, int displayIndex)
+        {
+            _assigner.AssignRenderTexture(texture, displayIndex);
+        }
+
+        /// <summary>
+        /// 指定された論理ディスプレイ番号に対する現行アサインを解除する (Req 7.6)。下位層
+        /// <see cref="IDisplayAssigner.Unassign"/> へ委譲する。
+        /// </summary>
+        /// <remarks>
+        /// 該当アサインが存在しない番号に対しては no-op (下位層 spout-sender-integration Req 5.4 /
+        /// display-assignment Req 6.3、design.md L490 と整合)。下位層が例外を伝播させた場合は Facade で
+        /// catch せず呼び出し元へ伝播させる (Req 7.6)。
+        /// </remarks>
+        /// <param name="displayIndex">0 始まりの論理ディスプレイ番号。</param>
+        public void UnassignDisplay(int displayIndex)
+        {
+            _assigner.Unassign(displayIndex);
+        }
+
         // ============ 下位層具象保持フィールド (Req 15) ============
         // 4 ファクトリで構築した具象を保持する。多重配置で破棄される側 (IsDiscardedAsDuplicate == true)
         // ではこれらの代入は行われず null のままとなる (Req 5.5 / 12.7)。
