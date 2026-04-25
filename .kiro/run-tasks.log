@@ -239,3 +239,5 @@
 >>> Running: 1.1 Persistence サブ名前空間の骨格を準備し、本 spec で追加する public 型 3 種と internal 型 1 種のソースファイルを最小シグネチャで配置する at 13:50:06
     Result: OK
 >>> Running: 1.2 EditMode テストアセンブリ (Tests/Runtime/) を本 spec のテスト配置先として整備する at 13:55:22
+    Result: OK
+>>> Running: 2.1 PersistedAssignmentDocument の Newtonsoft.Json マッピングを確定し、Version / Records が固定名で直列化される契約をテストで pin する at 14:02:55
