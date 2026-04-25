@@ -281,3 +281,5 @@
 >>> Running: 5.2 (P) RestoreResult と PersistedAssignmentDocument の XML ドキュメントコメントを整備する at 15:42:10
     Result: OK
 >>> Running: 5.3 (P) スコープ境界 Req 11 に直接対応する「本 spec では提供しないもの」を保証する静的チェックまたはレビュー観点をまとめる at 15:44:45
+    Result: OK
+>>> Running: 6.1 EditMode でのシリアライズ / 非例外フォールバック総合テストを整備する at 15:49:58
