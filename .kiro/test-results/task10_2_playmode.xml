@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.271586">
+  <test-suite type="TestSuite" id="1143" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.271586" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1135" name="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.dll" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.264109" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="65524" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1136" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.262069" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1137" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.260304" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1138" name="SpoutSenderIntegration" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.258243" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1139" name="Tests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.256308" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1087" name="PerformanceObservationPlayModeTests" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.251702" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1088" name="FourSlotsSteadyState_ProfilerMonoUsedSizeDoesNotIncreaseAcrossFrames" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests.FourSlotsSteadyState_ProfilerMonoUsedSizeDoesNotIncreaseAcrossFrames" methodname="FourSlotsSteadyState_ProfilerMonoUsedSizeDoesNotIncreaseAcrossFrames" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" runstate="Runnable" seed="1407738555" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:13Z" duration="0.215110" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Task10_2 / Req 9.3] 4-slot steady-state GC observation over 60 frames. Profiler.GetMonoUsedSizeLong delta = 0 B (baseline=482164736, after=482164736). Profiler.GetTotalAllocatedMemoryLong delta = 0 B (baseline=157119211, after=157119211).
+]]></output>
+                </test-case>
+                <test-case id="1089" name="OneTwoFourSlots_FrameTimeStaysWithinLooseLinearScalingEnvelope" fullname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests.OneTwoFourSlots_FrameTimeStaysWithinLooseLinearScalingEnvelope" methodname="OneTwoFourSlots_FrameTimeStaysWithinLooseLinearScalingEnvelope" classname="Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.PerformanceObservationPlayModeTests" runstate="Runnable" seed="579434384" result="Passed" start-time="2026-04-25 07:53:13Z" end-time="2026-04-25 07:53:14Z" duration="0.028450" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[[Task10_2 / Req 9.4] Frame-time scaling observation. 1 slot avg = 0.2073 ms, 2 slot avg = 0.1848 ms, 4 slot avg = 0.1956 ms (over 30 frames each, after 10 warmup frames).
+Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
