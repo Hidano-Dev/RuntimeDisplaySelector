@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="34" result="Passed" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.094897">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="547" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.094897" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1331" name="Hidano.RuntimeDisplaySelector.Facade.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.Tests.dll" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.080362" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34544" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1332" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.079675" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1333" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.079313" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1334" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.078887" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1335" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.078406" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1292" name="AutoRestoreTimingTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.020193" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1295" name="AfterAwake_IsOne" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests.AfterAwake_IsOne" methodname="AfterAwake_IsOne" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" seed="270284385" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.008856" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1296" name="AfterStart_IsTwo" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests.AfterStart_IsTwo" methodname="AfterStart_IsTwo" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" seed="629094040" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000187" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1293" name="Default_IsNone" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests.Default_IsNone" methodname="Default_IsNone" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" seed="147542272" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000764" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1297" name="Enum_ContainsExactlyThreeValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests.Enum_ContainsExactlyThreeValues" methodname="Enum_ContainsExactlyThreeValues" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" seed="335182980" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000199" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1298" name="Enum_DefinedNames_AreNoneAndAfterAwakeAndAfterStart" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests.Enum_DefinedNames_AreNoneAndAfterAwakeAndAfterStart" methodname="Enum_DefinedNames_AreNoneAndAfterAwakeAndAfterStart" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" seed="1820518905" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000809" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1294" name="None_IsZero" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests.None_IsZero" methodname="None_IsZero" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.AutoRestoreTimingTests" runstate="Runnable" seed="1959387437" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000131" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1299" name="DuplicateInstanceBehaviorTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.002327" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1300" name="Default_IsDestroyNewInstance" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.Default_IsDestroyNewInstance" methodname="Default_IsDestroyNewInstance" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="1867317520" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000235" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1301" name="DestroyNewInstance_IsZero" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.DestroyNewInstance_IsZero" methodname="DestroyNewInstance_IsZero" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="1804378113" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000111" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1303" name="Enum_ContainsExactlyTwoValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.Enum_ContainsExactlyTwoValues" methodname="Enum_ContainsExactlyTwoValues" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="1746075100" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000190" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1304" name="Enum_DefinedNames_AreDestroyNewInstanceAndThrowException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.Enum_DefinedNames_AreDestroyNewInstanceAndThrowException" methodname="Enum_DefinedNames_AreDestroyNewInstanceAndThrowException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="276899717" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000135" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1302" name="ThrowException_IsOne" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests.ThrowException_IsOne" methodname="ThrowException_IsOne" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.DuplicateInstanceBehaviorTests" runstate="Runnable" seed="744842589" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000106" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1305" name="InitialAssignmentEntryTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.013881" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1306" name="Default_CameraIsNull" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Default_CameraIsNull" methodname="Default_CameraIsNull" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="619711457" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000430" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1307" name="Default_DisplayIndexIsZero" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Default_DisplayIndexIsZero" methodname="Default_DisplayIndexIsZero" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="2004920165" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000139" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1308" name="Default_UseViewportRectIsFalse" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Default_UseViewportRectIsFalse" methodname="Default_UseViewportRectIsFalse" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="1451631891" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000660" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1309" name="Default_ViewportRectIsZero" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Default_ViewportRectIsZero" methodname="Default_ViewportRectIsZero" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="375252273" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000951" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1312" name="Fields_HaveExactlyFourPublicInstanceFields" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Fields_HaveExactlyFourPublicInstanceFields" methodname="Fields_HaveExactlyFourPublicInstanceFields" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="471678980" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000703" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1313" name="Fields_HaveExpectedTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Fields_HaveExpectedTypes" methodname="Fields_HaveExpectedTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="1937444376" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000388" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1314" name="Fields_HaveSerializeFieldAttributeForInspectorVisibility" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.Fields_HaveSerializeFieldAttributeForInspectorVisibility" methodname="Fields_HaveSerializeFieldAttributeForInspectorVisibility" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="1047617541" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000483" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1310" name="IsSerializable_HasSystemSerializableAttribute" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.IsSerializable_HasSystemSerializableAttribute" methodname="IsSerializable_HasSystemSerializableAttribute" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="184712077" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000276" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1311" name="IsValueType_AsPublicStruct" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.IsValueType_AsPublicStruct" methodname="IsValueType_AsPublicStruct" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="354460396" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000374" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1315" name="UseViewportRectFalse_MapsToNullRectForAssignerContract" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.UseViewportRectFalse_MapsToNullRectForAssignerContract" methodname="UseViewportRectFalse_MapsToNullRectForAssignerContract" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="198579232" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000295" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1316" name="UseViewportRectTrue_MapsToViewportRectValueForAssignerContract" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests.UseViewportRectTrue_MapsToViewportRectValueForAssignerContract" methodname="UseViewportRectTrue_MapsToViewportRectValueForAssignerContract" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.InitialAssignmentEntryTests" runstate="Runnable" seed="1227240297" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000479" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestSuite" id="1336" name="Mocks" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.039759" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1317" name="CapturingLoggerSampleTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.020654" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1319" name="AsCallback_AssignableToLogCallback_AndForwardsCalls" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.AsCallback_AssignableToLogCallback_AndForwardsCalls" methodname="AsCallback_AssignableToLogCallback_AndForwardsCalls" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="415228323" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.001258" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1321" name="DequeueNext_OnEmpty_ThrowsInvalidOperationException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.DequeueNext_OnEmpty_ThrowsInvalidOperationException" methodname="DequeueNext_OnEmpty_ThrowsInvalidOperationException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="372703114" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.003673" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1324" name="Entries_IsSnapshot_OfChronologicalOrder" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.Entries_IsSnapshot_OfChronologicalOrder" methodname="Entries_IsSnapshot_OfChronologicalOrder" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="1144382429" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.001018" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1320" name="OnLog_AsMethodGroup_AssignableToLogCallback" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.OnLog_AsMethodGroup_AssignableToLogCallback" methodname="OnLog_AsMethodGroup_AssignableToLogCallback" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="521388365" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000450" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1318" name="OnLog_RecordsThreeEntries_InFifoOrder" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.OnLog_RecordsThreeEntries_InFifoOrder" methodname="OnLog_RecordsThreeEntries_InFifoOrder" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="50979882" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000779" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1322" name="Peek_DoesNotConsume_PendingEntry" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.Peek_DoesNotConsume_PendingEntry" methodname="Peek_DoesNotConsume_PendingEntry" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="1394715915" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.004014" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1323" name="Reset_ClearsHistoryAndQueue" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests.Reset_ClearsHistoryAndQueue" methodname="Reset_ClearsHistoryAndQueue" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.CapturingLoggerSampleTests" runstate="Runnable" seed="551215427" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.001691" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                </test-suite>
+                <test-suite type="TestFixture" id="1325" name="MockDownstreamSampleTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.015458" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1328" name="DisposableMocks_AreIDisposable_ForReq12_1DynamicCheck" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests.DisposableMocks_AreIDisposable_ForReq12_1DynamicCheck" methodname="DisposableMocks_AreIDisposable_ForReq12_1DynamicCheck" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" runstate="Runnable" seed="1859594174" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.002972" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1326" name="FourMocks_RecordDisposeOrder_OnSharedRecorder" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests.FourMocks_RecordDisposeOrder_OnSharedRecorder" methodname="FourMocks_RecordDisposeOrder_OnSharedRecorder" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" runstate="Runnable" seed="2090297236" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.002493" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1329" name="MockAssignmentStore_RestoreResult_IsSwappable" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests.MockAssignmentStore_RestoreResult_IsSwappable" methodname="MockAssignmentStore_RestoreResult_IsSwappable" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" runstate="Runnable" seed="1587822824" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.001135" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1330" name="Mocks_RecordCallHistory_WithMethodNamesAndArguments" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests.Mocks_RecordCallHistory_WithMethodNamesAndArguments" methodname="Mocks_RecordCallHistory_WithMethodNamesAndArguments" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" runstate="Runnable" seed="16908021" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.002419" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1327" name="NonDisposableMocks_AreNotIDisposable_ForReq12_1DynamicCheck" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests.NonDisposableMocks_AreNotIDisposable_ForReq12_1DynamicCheck" methodname="NonDisposableMocks_AreNotIDisposable_ForReq12_1DynamicCheck" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.Mocks.MockDownstreamSampleTests" runstate="Runnable" seed="1460477455" result="Passed" start-time="2026-04-25 16:59:12Z" end-time="2026-04-25 16:59:12Z" duration="0.000810" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
