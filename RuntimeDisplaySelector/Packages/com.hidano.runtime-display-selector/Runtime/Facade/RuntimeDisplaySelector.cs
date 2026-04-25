@@ -333,36 +333,116 @@ namespace Hidano.RuntimeDisplaySelector
         private IDisplayAssigner _assigner;
         private IAssignmentStore _assignmentStore;
 
-        // ============ 下位層アクセサ (Req 15) ============
+        // ============ 下位層アクセサ (Req 15 / タスク 4.4) ============
         // 4 つの抽象型を返す read-only public プロパティ。Awake 完了後から OnDestroy 完了前まで
-        // 同一インスタンスを返し続ける (Req 15)。多重配置検知で破棄される側 / Awake 未実行の場合は
-        // null を返す (タスク 4.4 で XML doc を最終整備、本タスクでは骨格のみ提供)。
+        // 同一インスタンスを返し続ける (Req 15.1〜15.4)。具象型 (Win32DisplayInfoProvider /
+        // KlakSpoutSenderStore / DisplayAssigner / JsonAssignmentStore) は戻り値型として露出させず
+        // 抽象型のみ返す (Req 15.5 / 16.1〜16.4)。多重配置検知で破棄される側 / Awake 未実行の場合は
+        // null を返す (Req 15.6)。利用者は本アクセサ経由で取得した抽象インスタンスを独自に
+        // IDisposable.Dispose してはならない — 解放は Facade の OnDestroy 責務 (Req 15.7 / Req 12)。
         /// <summary>
         /// <see cref="CreateDisplayInfoProvider"/> ファクトリで構築された <see cref="IDisplayInfoProvider"/>
-        /// 具象を抽象型として返す (Req 15.1 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
-        /// <c>null</c>。
+        /// 具象を抽象型として返す read-only public プロパティ (Req 15.1 / 15.5 / 15.6 / 15.7)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 戻り値型は抽象型 <see cref="IDisplayInfoProvider"/> に固定され、具象型
+        /// (<c>Win32DisplayInfoProvider</c>) は本プロパティ・他プロパティ・公開 API のいずれにも
+        /// 露出しない (Req 15.5 / 16.1、display-info-provider Req 1 の抽象境界維持)。
+        /// </para>
+        /// <para>
+        /// 値は <see cref="Awake"/> 内で <see cref="CreateDisplayInfoProvider"/> 経由で構築された具象に
+        /// セットされ、<see cref="OnDestroy"/> 完了時に <c>null</c> へ戻る。<see cref="Current"/> が
+        /// <c>null</c> である状況 (Facade 未配置 / Awake 未実行 / Destroy 済み) では本プロパティ自身も
+        /// <c>null</c> を返す可能性があるため、利用者は <see cref="Current"/> != <c>null</c> を確認した上で
+        /// さらに本プロパティの <c>null</c> チェックを行うこと (Req 15.6)。
+        /// </para>
+        /// <para>
+        /// <strong>本アクセサ経由で取得したインスタンスを利用者が独自に <see cref="IDisposable"/>.Dispose
+        /// してはならない</strong> (Req 15.7 / Req 12)。下位層 4 抽象の解放順序とエラーハンドリングは
+        /// <see cref="OnDestroy"/> の Dispose チェーン (タスク 7.x) に集約されており、利用者が個別に
+        /// Dispose を呼ぶと二重解放 / 解放順序の崩れ / SpoutSender のリークなどが発生する可能性がある。
+        /// </para>
+        /// </remarks>
         public IDisplayInfoProvider DisplayInfoProvider => _displayInfoProvider;
 
         /// <summary>
         /// <see cref="CreateSenderStore"/> ファクトリで構築された <see cref="ISpoutSenderStore"/>
-        /// 具象を抽象型として返す (Req 15.2 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
-        /// <c>null</c>。
+        /// 具象を抽象型として返す read-only public プロパティ (Req 15.2 / 15.5 / 15.6 / 15.7)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 戻り値型は抽象型 <see cref="ISpoutSenderStore"/> に固定され、具象型
+        /// (<c>KlakSpoutSenderStore</c>) は本プロパティ・他プロパティ・公開 API のいずれにも
+        /// 露出しない (Req 15.5 / 16.2、spout-sender-integration Req 2 の抽象境界維持)。
+        /// <c>Klak.Spout.*</c> 名前空間型も本プロパティの参照グラフ全体で露出しない (Req 13.5)。
+        /// </para>
+        /// <para>
+        /// 値は <see cref="Awake"/> 内で <see cref="CreateSenderStore"/> 経由で構築された具象に
+        /// セットされ、<see cref="OnDestroy"/> 完了時に <c>null</c> へ戻る。<see cref="Current"/> が
+        /// <c>null</c> である状況 (Facade 未配置 / Awake 未実行 / Destroy 済み) では本プロパティ自身も
+        /// <c>null</c> を返す可能性があるため、利用者は <see cref="Current"/> != <c>null</c> を確認した上で
+        /// さらに本プロパティの <c>null</c> チェックを行うこと (Req 15.6)。
+        /// </para>
+        /// <para>
+        /// <strong>本アクセサ経由で取得したインスタンスを利用者が独自に <see cref="IDisposable"/>.Dispose
+        /// してはならない</strong> (Req 15.7 / Req 12)。SpoutSender 管理 GameObject の破棄を含む解放処理は
+        /// <see cref="OnDestroy"/> の Dispose チェーンに集約される。
+        /// </para>
+        /// </remarks>
         public ISpoutSenderStore SenderStore => _senderStore;
 
         /// <summary>
         /// <see cref="CreateAssigner"/> ファクトリで構築された <see cref="IDisplayAssigner"/>
-        /// 具象を抽象型として返す (Req 15.3 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
-        /// <c>null</c>。
+        /// 具象を抽象型として返す read-only public プロパティ (Req 15.3 / 15.5 / 15.6 / 15.7)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 戻り値型は抽象型 <see cref="IDisplayAssigner"/> に固定され、具象型 (<c>DisplayAssigner</c>) は
+        /// 本プロパティ・他プロパティ・公開 API のいずれにも露出しない (Req 15.5 / 16.3、
+        /// display-assignment Req 11 / Req 12 の抽象境界維持)。
+        /// </para>
+        /// <para>
+        /// 値は <see cref="Awake"/> 内で <see cref="CreateAssigner"/> 経由で構築された具象に
+        /// セットされ、<see cref="OnDestroy"/> 完了時に <c>null</c> へ戻る。<see cref="Current"/> が
+        /// <c>null</c> である状況 (Facade 未配置 / Awake 未実行 / Destroy 済み) では本プロパティ自身も
+        /// <c>null</c> を返す可能性があるため、利用者は <see cref="Current"/> != <c>null</c> を確認した上で
+        /// さらに本プロパティの <c>null</c> チェックを行うこと (Req 15.6)。
+        /// </para>
+        /// <para>
+        /// <strong>本アクセサ経由で取得したインスタンスを利用者が独自に <see cref="IDisposable"/>.Dispose
+        /// してはならない</strong> (Req 15.7 / Req 12)。下位層具象が <see cref="IDisposable"/> を実装している
+        /// かは本パッケージ実装詳細であり (Req 12.1 の動的判定対象)、利用者は判定 / Dispose とも
+        /// Facade 側に委ねること。
+        /// </para>
+        /// </remarks>
         public IDisplayAssigner Assigner => _assigner;
 
         /// <summary>
         /// <see cref="CreateAssignmentStore"/> ファクトリで構築された <see cref="IAssignmentStore"/>
-        /// 具象を抽象型として返す (Req 15.4 / 15.6)。Awake 未実行 / 多重配置で破棄された Facade では
-        /// <c>null</c>。
+        /// 具象を抽象型として返す read-only public プロパティ (Req 15.4 / 15.5 / 15.6 / 15.7)。
         /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 戻り値型は抽象型 <see cref="IAssignmentStore"/> に固定され、具象型 (<c>JsonAssignmentStore</c>)
+        /// は本プロパティ・他プロパティ・公開 API のいずれにも露出しない (Req 15.5 / 16.4、
+        /// assignment-persistence Req 11 の抽象境界維持)。<c>Newtonsoft.Json</c> 名前空間型も
+        /// 本プロパティの参照グラフ全体で露出しない (Req 13.5)。
+        /// </para>
+        /// <para>
+        /// 値は <see cref="Awake"/> 内で <see cref="CreateAssignmentStore"/> 経由で構築された具象に
+        /// セットされ、<see cref="OnDestroy"/> 完了時に <c>null</c> へ戻る。<see cref="Current"/> が
+        /// <c>null</c> である状況 (Facade 未配置 / Awake 未実行 / Destroy 済み) では本プロパティ自身も
+        /// <c>null</c> を返す可能性があるため、利用者は <see cref="Current"/> != <c>null</c> を確認した上で
+        /// さらに本プロパティの <c>null</c> チェックを行うこと (Req 15.6)。
+        /// </para>
+        /// <para>
+        /// <strong>本アクセサ経由で取得したインスタンスを利用者が独自に <see cref="IDisposable"/>.Dispose
+        /// してはならない</strong> (Req 15.7 / Req 12)。JSON I/O ハンドル等の解放は <see cref="OnDestroy"/> の
+        /// Dispose チェーン (依存逆順 AssignmentStore → Assigner → SenderStore → InfoProvider、
+        /// Req 12.1〜12.4) に集約される。
+        /// </para>
+        /// </remarks>
         public IAssignmentStore AssignmentStore => _assignmentStore;
 
         // ============ 拡張ポイント: 4 ファクトリ (Req 3.1〜3.4 / 13.4 / 16.1〜16.4 / D-3 / D-4) ============
