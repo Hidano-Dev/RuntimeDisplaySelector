@@ -214,7 +214,7 @@
 ---
 
 - [ ] 11. 依存宣言とトレーサビリティの最終確認
-- [ ] 11.1 依存関係・配布形態の整合性確認
+- [x] 11.1 依存関係・配布形態の整合性確認
   - `package-foundation` の `package.json` に `jp.keijiro.klak.spout >= 2.0.6` が既に宣言されていることを確認し、本 spec が `package.json` の依存宣言を二重定義していないことを確かめる (Req 10.1 / 10.3)
   - Keijiro scoped registry の前提が README (foundation 側) から参照可能である旨を確認し、不足があれば本 spec 側 README 補足へのリンクを追記する (Req 10.2)
   - 観測可能な完了状態: 依存宣言が 1 箇所 (foundation) に集約されていること、scoped registry 案内の到達可能性が確認済み
