@@ -292,3 +292,7 @@
     Result: OK
 >>> Running: 6.5 (任意) 性能回帰テストを追加する at 16:18:55
     Result: OK
+    Result: OK
+=== End: assignment-persistence at 2026-04-25T16:23:20Z ===
+=== Start: entry-point-facade at 2026-04-25T16:23:51Z ===
+>>> Running: 1.1 Tests アセンブリ定義とディレクトリ構成の整備 at 16:23:51
