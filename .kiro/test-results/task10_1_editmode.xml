@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 12:55:13Z" end-time="2026-04-25 12:55:14Z" duration="0.0564907">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="353" result="Passed" start-time="2026-04-25 12:55:13Z" end-time="2026-04-25 12:55:14Z" duration="0.056491" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1248" name="Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Assignment.Tests.dll" runstate="Runnable" testcasecount="223" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.046709" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="43164" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1249" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="223" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.043934" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1250" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="223" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.041452" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1251" name="Assignment" fullname="Hidano.RuntimeDisplaySelector.Assignment" runstate="Runnable" testcasecount="223" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.039077" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1252" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests" runstate="Runnable" testcasecount="223" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.036548" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1100" name="DisplayAssignerGetCurrentAssignmentsTests" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.028539" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1102" name="GetCurrentAssignments_AfterAssignCameraWithoutViewportRect_ReturnsRecordWithNullViewportRect" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests.GetCurrentAssignments_AfterAssignCameraWithoutViewportRect_ReturnsRecordWithNullViewportRect" methodname="GetCurrentAssignments_AfterAssignCameraWithoutViewportRect_ReturnsRecordWithNullViewportRect" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" runstate="Runnable" seed="2054996160" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.014430" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1101" name="GetCurrentAssignments_AfterAssignCameraWithViewportRect_ReturnsRecordWithExpectedFields" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests.GetCurrentAssignments_AfterAssignCameraWithViewportRect_ReturnsRecordWithExpectedFields" methodname="GetCurrentAssignments_AfterAssignCameraWithViewportRect_ReturnsRecordWithExpectedFields" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" runstate="Runnable" seed="902246276" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.002125" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1105" name="GetCurrentAssignments_OrdersResultsByDisplayIndexAscending" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests.GetCurrentAssignments_OrdersResultsByDisplayIndexAscending" methodname="GetCurrentAssignments_OrdersResultsByDisplayIndexAscending" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" runstate="Runnable" seed="74624687" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.001346" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1104" name="GetCurrentAssignments_ReturnsImmutableSnapshot_NotAffectedByLaterMutations" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests.GetCurrentAssignments_ReturnsImmutableSnapshot_NotAffectedByLaterMutations" methodname="GetCurrentAssignments_ReturnsImmutableSnapshot_NotAffectedByLaterMutations" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" runstate="Runnable" seed="779335337" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.001150" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1103" name="GetCurrentAssignments_WithoutAnyAssignments_ReturnsEmptyCollectionWithoutException" fullname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests.GetCurrentAssignments_WithoutAnyAssignments_ReturnsEmptyCollectionWithoutException" methodname="GetCurrentAssignments_WithoutAnyAssignments_ReturnsEmptyCollectionWithoutException" classname="Hidano.RuntimeDisplaySelector.Assignment.Tests.DisplayAssignerGetCurrentAssignmentsTests" runstate="Runnable" seed="1420576635" result="Passed" start-time="2026-04-25 12:55:14Z" end-time="2026-04-25 12:55:14Z" duration="0.000657" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -223,7 +223,7 @@
   - _Depends: 9.3_
 
 - [ ] 10. 読み取り専用クエリ API の実装
-- [ ] 10.1 `GetAssignments` が `AssignmentRecord` の不変スナップショットを返す経路を実装する
+- [x] 10.1 `GetAssignments` が `AssignmentRecord` の不変スナップショットを返す経路を実装する
   - テストを先に書く: Camera アサイン後の戻り値が `AssignmentRecord` 要素を持ち、`CameraPath` / `DisplayIndex` / `ViewportRect` が期待値であることを検証する
   - アサインが 0 件のとき長さ 0 のコレクションを返し (null でない) 例外を投げないことを検証する
   - 戻り値取得後に内部状態を変更しても、既に返されたコレクションは影響を受けないことを検証する

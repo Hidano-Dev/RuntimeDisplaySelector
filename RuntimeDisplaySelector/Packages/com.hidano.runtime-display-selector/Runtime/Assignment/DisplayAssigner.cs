@@ -436,9 +436,61 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <inheritdoc />
+        /// <remarks>
+        /// <para>
+        /// タスク 10.1 / Req 8.1 / 8.3 / 8.4 / 8.5 / 8.6 / 9.8:
+        /// 本メソッドは <see cref="AssignmentSlotTable.Snapshot"/> の不変スナップショットを基に、
+        /// 各 <see cref="AssignmentSlot"/> を <see cref="AssignmentRecord"/> へ射影した新しい
+        /// <see cref="List{T}"/> を毎回構築して返す。戻り値取得後に <see cref="AssignCamera"/> /
+        /// <see cref="AssignRenderTexture"/> / <see cref="Unassign"/> 等で内部状態が変更されても、
+        /// 既に返されたコレクションおよび要素 (<see cref="AssignmentRecord"/> は不変) は影響を受けない (Req 8.4)。
+        /// </para>
+        /// <para>
+        /// 要素は <see cref="AssignmentRecord.DisplayIndex"/> 昇順に整列される (
+        /// <see cref="IDisplayAssigner.GetCurrentAssignments"/> 契約)。アサインが 1 件も存在しない場合は
+        /// 長さ 0 の <see cref="IReadOnlyList{T}"/> を返し、<c>null</c> および例外は返さない (Req 8.3)。
+        /// </para>
+        /// <para>
+        /// <see cref="CameraSlot"/> は <see cref="AssignmentRecord.CameraPath"/> に
+        /// <see cref="CameraPathResolver"/> 解決済み文字列 (Req 9.8) を、
+        /// <see cref="AssignmentRecord.ViewportRect"/> にスロット保持の
+        /// <see cref="UnityEngine.Rect"/>? を <see cref="ViewportRectValue"/>? へ射影した値を設定する。
+        /// <see cref="RenderTextureSlot"/> の表現規約はタスク 10.2 で確定するため、本実装ではプレースホルダとして
+        /// <see cref="AssignmentRecord.CameraPath"/> を <c>null</c> (コンストラクタで空文字に正規化される) として返す。
+        /// </para>
+        /// </remarks>
         public IReadOnlyList<AssignmentRecord> GetCurrentAssignments()
         {
-            throw new NotImplementedException();
+            var slots = _slots.Snapshot();
+            var records = new List<AssignmentRecord>(slots.Count);
+            foreach (var slot in slots)
+            {
+                if (slot is CameraSlot cameraSlot)
+                {
+                    ViewportRectValue? viewport = cameraSlot.ViewportRect.HasValue
+                        ? new ViewportRectValue(
+                            cameraSlot.ViewportRect.Value.x,
+                            cameraSlot.ViewportRect.Value.y,
+                            cameraSlot.ViewportRect.Value.width,
+                            cameraSlot.ViewportRect.Value.height)
+                        : (ViewportRectValue?)null;
+                    records.Add(new AssignmentRecord(
+                        cameraSlot.CameraPath,
+                        cameraSlot.LogicalIndex,
+                        viewport,
+                        null));
+                }
+                else
+                {
+                    records.Add(new AssignmentRecord(
+                        null,
+                        slot.LogicalIndex,
+                        null,
+                        null));
+                }
+            }
+            records.Sort((a, b) => a.DisplayIndex.CompareTo(b.DisplayIndex));
+            return records;
         }
 
         /// <inheritdoc />
