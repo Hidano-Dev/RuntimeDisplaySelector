@@ -48,3 +48,5 @@
 >>> Running: 4.1 モニタハンドル収集ステップを TDD で実装する at 02:33:42
     Result: OK
 >>> Running: 4.2 論理ディスプレイ番号の付与規則を TDD で実装する at 02:42:50
+    Result: OK
+>>> Running: 4.3 MONITORINFOEXW 取得と失敗時 fallback を TDD で実装する at 02:47:36
