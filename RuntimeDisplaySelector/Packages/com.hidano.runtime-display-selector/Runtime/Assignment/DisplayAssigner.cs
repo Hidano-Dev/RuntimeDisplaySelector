@@ -455,8 +455,32 @@ namespace Hidano.RuntimeDisplaySelector
         /// <see cref="CameraPathResolver"/> 解決済み文字列 (Req 9.8) を、
         /// <see cref="AssignmentRecord.ViewportRect"/> にスロット保持の
         /// <see cref="UnityEngine.Rect"/>? を <see cref="ViewportRectValue"/>? へ射影した値を設定する。
-        /// <see cref="RenderTextureSlot"/> の表現規約はタスク 10.2 で確定するため、本実装ではプレースホルダとして
-        /// <see cref="AssignmentRecord.CameraPath"/> を <c>null</c> (コンストラクタで空文字に正規化される) として返す。
+        /// </para>
+        /// <para>
+        /// <b>RenderTexture スロットの表現規約 (タスク 10.2 / Req 8.2 / 8.6 / D-10):</b>
+        /// <see cref="RenderTextureSlot"/> 由来のレコードは、<see cref="AssignmentRecord.CameraPath"/>
+        /// に <c>null</c> を渡して構築される。<see cref="AssignmentRecord"/> のコンストラクタは
+        /// <c>null</c> を <see cref="string.Empty"/> に正規化するため、最終的にクエリ結果の
+        /// <see cref="AssignmentRecord.CameraPath"/> は <see cref="string.Empty"/> (= <c>""</c>) となる。
+        /// 呼び出し側は「<see cref="AssignmentRecord.CameraPath"/> が <see cref="string.IsNullOrEmpty(string)"/>」
+        /// を満たすことを以て当該レコードが RenderTexture モード (= 入力種別が <see cref="RenderTexture"/>)
+        /// であると判別できる契約とする。<see cref="CameraSlot"/> は必ず非空の
+        /// <see cref="CameraPathResolver"/> 解決値を保持する (Req 9.5 / 9.6 / 9.8) ため、
+        /// 空文字を以て両モードを排他的に識別可能である。
+        /// </para>
+        /// <para>
+        /// <see cref="RenderTextureSlot"/> 由来レコードの <see cref="AssignmentRecord.ViewportRect"/>
+        /// は常に <c>null</c> となる (RenderTexture モードでは <see cref="UnityEngine.Camera.rect"/>
+        /// 概念が成立せず ViewportRect を保持しない、Req 3.3 / D-9)。
+        /// <see cref="AssignmentRecord.SenderName"/> も常に <c>null</c> として返却され、
+        /// 呼び出し側は <see cref="SenderNamingPolicy"/> 既定テンプレートでセンダー名を解決する
+        /// (本 spec ではセンダー名上書きをクエリ結果に露出しない、Req 8.6 / D-10)。
+        /// </para>
+        /// <para>
+        /// なお、<see cref="IDisplayAssigner.AssignRenderTexture"/> で追加されたアサインは
+        /// <c>IAssignmentStore</c> による永続化対象外である (FR-07 / 0.1.0 では Camera のみ永続化)。
+        /// 本クエリ結果に RenderTexture モードレコードが含まれていても、永続化層側が
+        /// <see cref="AssignmentRecord.CameraPath"/> の空判定で除外することを前提とする。
         /// </para>
         /// </remarks>
         public IReadOnlyList<AssignmentRecord> GetCurrentAssignments()
