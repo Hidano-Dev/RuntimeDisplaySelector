@@ -274,3 +274,5 @@
     Result: OK
 >>> Running: 4.3 Restore が IDisplayAssigner.AssignCamera を呼び出す際に、AssignmentRecord.ViewportRect の有無に応じた引数を渡すことを検証する at 15:31:16
     Result: OK
+    Result: OK
+>>> Running: 5.1 JsonAssignmentStore の公開メンバに XML ドキュメントコメントを付け、契約と運用ガイダンスを記述する at 15:36:08
