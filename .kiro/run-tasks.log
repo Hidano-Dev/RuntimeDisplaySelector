@@ -253,3 +253,5 @@
     Result: OK
 >>> Running: 2.5 Save 失敗経路 (I/O 例外 / 権限例外 / PathTooLongException 等) の非例外フォールバックを実装する at 14:24:33
     Result: OK
+    Result: OK
+>>> Running: 2.6 Save 時に CameraPath が空または null のレコードを除外し、除外件数が 1 件以上のときは 1 回の Debug.LogWarning を出す v0.1.0 のスコープ制約を実装する at 14:31:29
