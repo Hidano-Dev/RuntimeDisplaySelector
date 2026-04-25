@@ -46,3 +46,5 @@
 >>> Running: 3.2 P/Invoke 宣言を User32 集約クラスに集める at 02:30:16
     Result: OK
 >>> Running: 4.1 モニタハンドル収集ステップを TDD で実装する at 02:33:42
+    Result: OK
+>>> Running: 4.2 論理ディスプレイ番号の付与規則を TDD で実装する at 02:42:50
