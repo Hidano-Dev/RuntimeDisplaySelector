@@ -226,6 +226,19 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <inheritdoc />
+        /// <remarks>
+        /// <para>
+        /// タスク 9.5 / Req 7.4 (同一 RenderTexture の複数論理番号アサイン経路):
+        /// 同一の <see cref="RenderTexture"/> インスタンスが 2 以上の異なる論理ディスプレイ番号へ
+        /// アサインされる場合、本メソッドは各論理番号に対して独立に
+        /// <see cref="ISpoutSenderStore.AssignRenderTexture"/> を呼び出す。中間 RT 生成 /
+        /// <see cref="MirrorIntermediateManager"/> 経由は不要 (利用者が既に RenderTexture を
+        /// 保持しているため、Camera 入力経路で行うミラー検知 + Texture モード切替は適用しない)。
+        /// 各論理番号スロットは独立した <see cref="RenderTextureSlot"/> として保持され、
+        /// 同一 RT インスタンスを参照しても <see cref="AssignmentSlotTable"/> の
+        /// 主辞書はキー (論理番号) で一意化されるため両アサインは干渉しない (Req 7.5 / 8.4)。
+        /// </para>
+        /// </remarks>
         public void AssignRenderTexture(RenderTexture texture, int displayIndex)
         {
             // 引数検証共通パイプライン (Req 1.5 / 1.6 / 3.5 / 3.6 / 5.3 / 10.1 / 10.3 / 10.8)。
@@ -234,7 +247,7 @@ namespace Hidano.RuntimeDisplaySelector
             AssignmentArgumentValidator.RequireAliveUnityObject(texture, "RenderTexture", nameof(texture));
             DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
 
-            // 検証通過後の正常経路 (タスク 6.1 / 6.2)。センダー名解決は SenderNamingPolicy.Default に
+            // 検証通過後の正常経路 (タスク 6.1 / 6.2 / 9.5)。センダー名解決は SenderNamingPolicy.Default に
             // 委譲し (Req 3.2 / FR-04)、ISpoutSenderStore.AssignRenderTexture へ転送する
             // (spout-sender-integration Req 4)。内部スロットは RenderTextureSlot として登録され
             // (Req 3.4)、AssignmentSlotTable.Upsert によって既存 Camera スロットが存在した場合の
@@ -242,9 +255,14 @@ namespace Hidano.RuntimeDisplaySelector
             //
             // タスク 6.2 / Req 3.7 / 6.4 (design line 230): 既存スロットが Camera モードの場合は
             // Camera→RT モード切替に該当するため、新規 AssignRenderTexture より先行して
-            // ISpoutSenderStore.Release(index) を発行する。同一 RenderTexture インスタンスへの
-            // 重複アサイン抑止 / 別 RT への差し替え時の Release 先行は本タスクのスコープ外
-            // (本タスクは「Camera/RT モード切替」のみを扱う)。
+            // ISpoutSenderStore.Release(index) を発行する。
+            //
+            // タスク 9.5 / Req 7.4 (同一 RenderTexture の複数論理番号アサイン経路):
+            // 同一 RT インスタンスを 2 以上の異なる論理番号へ順次アサインしても、本メソッドは
+            // ミラー検知 (MirrorDetector) や中間 RT 確保 (MirrorIntermediateManager) を一切行わず、
+            // 各論理番号に対してそのまま ISpoutSenderStore.AssignRenderTexture(index, senderName, texture)
+            // を独立に呼び出す。Camera 入力経路で行う Texture モード切替 (Release → AssignRenderTexture
+            // の順序付け) は同一 RT の追加アサインには発生しない (利用者が既に RT を保持しているため)。
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             if (_slots.TryGet(displayIndex, out var existing) && existing is CameraSlot)
             {
