@@ -61,15 +61,20 @@ namespace Hidano.RuntimeDisplaySelector
                     viewportRect.Value, nameof(viewportRect));
             }
 
-            // 検証通過後の正常経路 (タスク 5.1: ViewportRect 未指定経路)。
+            // 検証通過後の正常経路 (タスク 5.1 / 5.2)。
             // センダー名の解決は SenderNamingPolicy.Default に委譲し (Req 2.2 / FR-04)、
             // CameraPath は CameraPathResolver で解決して内部スロットへ転写する (Req 9.8)。
-            // ViewportRect 未指定 (null) の場合は Camera.rect を変更しない (Req 2.4 / D-8)。
-            // ViewportRect 明示指定時の Camera.rect 反映はタスク 5.2 で実装される。
+            // ViewportRect 未指定 (null) の場合は Camera.rect を変更しない (Req 2.4 / D-8)、
+            // 明示指定時は Camera.rect へ代入し、同時にスロットにも保存する (Req 2.3 / 4.1 / 4.2)。
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             var cameraPath = CameraPathResolver.Resolve(camera);
 
             _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
+
+            if (viewportRect.HasValue)
+            {
+                camera.rect = viewportRect.Value;
+            }
 
             _slots.Upsert(new CameraSlot(displayIndex, camera, viewportRect, cameraPath));
         }

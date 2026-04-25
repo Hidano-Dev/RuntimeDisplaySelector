@@ -154,5 +154,108 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
                 UnityEngine.Object.DestroyImmediate(parent);
             }
         }
+
+        // ===== タスク 5.2: ViewportRect 明示指定経路 =====
+        // Req 2.3 / 4.1 / 4.2 を観測する。
+        // - 明示指定された Rect が Camera.rect に同値反映されること (Req 2.3 / 4.1)
+        // - スロットの ViewportRect が指定値を保持すること (Req 4.2)
+
+        [Test]
+        public void AssignCamera_WithExplicitViewportRect_AppliesToCameraRectAndStoresInSlot()
+        {
+            // Req 2.3 / 4.1: 明示 Rect は Camera.rect に同値反映される。
+            // Req 4.2: スロットの ViewportRect も指定値を保持する。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraWithRect");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                var rect = new Rect(0f, 0f, 0.5f, 1f);
+
+                assigner.AssignCamera(camera, 1, rect);
+
+                // Req 2.3 / 4.1: Camera.rect が指定 Rect と同値であること。
+                Assert.That(camera.rect, Is.EqualTo(rect));
+
+                // Req 4.2: スロットの ViewportRect が指定値を保持していること。
+                Assert.That(assigner.Slots.TryGet(1, out var slot), Is.True);
+                Assert.That(slot, Is.InstanceOf<CameraSlot>());
+                var cameraSlot = (CameraSlot)slot;
+                Assert.That(cameraSlot.ViewportRect, Is.Not.Null);
+                Assert.That(cameraSlot.ViewportRect.Value, Is.EqualTo(rect));
+
+                // ISpoutSenderStore.AssignCamera は依然 1 回だけ呼ばれる (Req 2.2)。
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.AssignCamera),
+                    Is.EqualTo(1));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void AssignCamera_WithRightHalfViewportRect_AppliesToCameraRect()
+        {
+            // 画面分割の右半分 Rect(0.5, 0, 0.5, 1) も Camera.rect に同値反映される。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraRightHalf");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                var rect = new Rect(0.5f, 0f, 0.5f, 1f);
+
+                assigner.AssignCamera(camera, 0, rect);
+
+                Assert.That(camera.rect, Is.EqualTo(rect));
+                Assert.That(assigner.Slots.TryGet(0, out var slot), Is.True);
+                Assert.That(((CameraSlot)slot).ViewportRect, Is.EqualTo((Rect?)rect));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
+
+        [Test]
+        public void AssignCamera_WithExplicitViewportRect_DoesNotAlterStoreCallSignature()
+        {
+            // ViewportRect 明示指定経路でも ISpoutSenderStore.AssignCamera への引数
+            // (displayIndex / senderName / camera) は変わらない。Rect は ISpoutSenderStore へ
+            // 渡されず、Camera.rect とスロットの双方にのみ反映される。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var go = new GameObject("CameraStoreSig");
+            try
+            {
+                var camera = go.AddComponent<Camera>();
+                var rect = new Rect(0f, 0f, 0.5f, 1f);
+
+                assigner.AssignCamera(camera, 2, rect);
+
+                Assert.That(store.Calls.Count, Is.EqualTo(1));
+                var call = store.Calls[0];
+                Assert.That(call.Kind, Is.EqualTo(FakeSpoutSenderStore.CallKind.AssignCamera));
+                Assert.That(call.DisplayIndex, Is.EqualTo(2));
+                Assert.That(
+                    call.SenderName,
+                    Is.EqualTo(SenderNamingPolicy.Default.Resolve(2)));
+                Assert.That(call.Camera, Is.SameAs(camera));
+                Assert.That(call.RenderTexture, Is.Null);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+            }
+        }
     }
 }
