@@ -335,3 +335,5 @@
     Result: OK
 >>> Running: 5.3 Restore ↔ InitialAssignments 適用条件の統合 (TDD) at 18:42:20
     Result: OK
+    Result: OK
+>>> Running: 6.1 (P) Camera / RenderTexture アサイン API の実装 (TDD) at 18:51:10
