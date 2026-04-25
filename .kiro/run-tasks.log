@@ -312,3 +312,5 @@
 >>> Running: 2.5 (P) LogCallback delegate と LogLevel enum の実装 at 17:05:39
     Result: OK
 >>> Running: 3.1 RuntimeDisplaySelector クラスの宣言と Inspector 設定フィールドの雛形 (Red フェーズ) at 17:09:48
+    Result: OK
+>>> Running: 3.2 Current static プロパティの仕様固定 (TDD) at 17:17:49
