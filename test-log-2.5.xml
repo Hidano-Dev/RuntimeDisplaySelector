@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.1483152">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="575" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.148315" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1362" name="Hidano.RuntimeDisplaySelector.Facade.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.Tests.dll" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.070811" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="41656" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1363" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.066435" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1364" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.062403" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1365" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.058359" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1366" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="62" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.053648" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1325" name="LogCallbackTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.044623" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1333" name="LogCallback_AcceptsNullMessageAndNullException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogCallback_AcceptsNullMessageAndNullException" methodname="LogCallback_AcceptsNullMessageAndNullException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="146962421" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.014666" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1332" name="LogCallback_AnonymousMethod_CanBeAssignedAndInvokedForAllThreeLevels" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogCallback_AnonymousMethod_CanBeAssignedAndInvokedForAllThreeLevels" methodname="LogCallback_AnonymousMethod_CanBeAssignedAndInvokedForAllThreeLevels" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="1310994557" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.001718" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1335" name="LogCallback_InvokeSignature_MatchesContract" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogCallback_InvokeSignature_MatchesContract" methodname="LogCallback_InvokeSignature_MatchesContract" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="684551295" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.002105" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1334" name="LogCallback_IsPublicDelegateType" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogCallback_IsPublicDelegateType" methodname="LogCallback_IsPublicDelegateType" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="1951290611" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000564" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1329" name="LogLevel_Default_IsInfo" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_Default_IsInfo" methodname="LogLevel_Default_IsInfo" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="1586813441" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000231" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1330" name="LogLevel_Enum_ContainsExactlyThreeValues" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_Enum_ContainsExactlyThreeValues" methodname="LogLevel_Enum_ContainsExactlyThreeValues" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="733765352" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000223" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1331" name="LogLevel_Enum_DefinedNames_AreInfoAndWarningAndError" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_Enum_DefinedNames_AreInfoAndWarningAndError" methodname="LogLevel_Enum_DefinedNames_AreInfoAndWarningAndError" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="919404071" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000975" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1328" name="LogLevel_Error_IsTwo" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_Error_IsTwo" methodname="LogLevel_Error_IsTwo" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="1961884313" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000194" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1326" name="LogLevel_Info_IsZero" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_Info_IsZero" methodname="LogLevel_Info_IsZero" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="2078728628" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000276" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1336" name="LogLevel_IsPublicEnum" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_IsPublicEnum" methodname="LogLevel_IsPublicEnum" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="1118790582" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000220" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1327" name="LogLevel_Warning_IsOne" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests.LogLevel_Warning_IsOne" methodname="LogLevel_Warning_IsOne" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.LogCallbackTests" runstate="Runnable" seed="449844930" result="Passed" start-time="2026-04-25 17:09:18Z" end-time="2026-04-25 17:09:18Z" duration="0.000214" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
