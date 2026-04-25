@@ -334,21 +334,28 @@ namespace Hidano.RuntimeDisplaySelector
             // (本タスク 5.1 段階では LogError は出さず、5.x で AssignmentStore 契約と整合させる)。
             _restoreInvoker = ResolveRestoreInvoker(_assignmentStore);
 
-            // Req 6.2: AutoRestoreTiming == AfterAwake のとき、4 ファクトリ構築完了直後に Restore を 1 度だけ
-            // 起動する (Awake 末尾フェーズ)。例外伝播時は InvokeAssignmentStoreRestore() 内で catch + LogError し
-            // Awake を継続させる (Req 6.6)。
+            // Req 6.2 / 11.1 / 11.2 / 11.3: AutoRestoreTiming == AfterAwake のとき、4 ファクトリ構築完了直後に
+            // Restore を 1 度だけ起動し (Awake 末尾フェーズ)、RestoreResult を判定して条件成立時に
+            // InitialAssignments を適用する (Restore → 判定 → 条件付き適用、design.md Awake-Start Seq)。
+            // 例外伝播時は InvokeAssignmentStoreRestoreAndApplyInitial() 内で catch + LogError し Awake を継続させる
+            // (Req 6.6)。例外時 (RestoreResult を取得できない) は「既定状態」と同等とみなして InitialAssignments を
+            // 適用する (FR-08 / Req 11.4 と同じく、復元値が存在しないため Inspector 初期値を起動時に有効化する)。
             if (_autoRestoreTiming == AutoRestoreTiming.AfterAwake)
             {
-                InvokeAssignmentStoreRestore();
+                InvokeAssignmentStoreRestoreAndApplyInitial(applyInitialOnDefaultState: true);
             }
         }
 
         /// <summary>
-        /// Req 6.3: <see cref="AutoRestoreTiming.AfterStart"/> のとき Unity の Start コールバックで
-        /// <c>IAssignmentStore.Restore</c> を 1 度だけ起動する。<see cref="AutoRestoreTiming.AfterAwake"/> /
-        /// <see cref="AutoRestoreTiming.None"/> では Start で Restore を呼ばない (Req 6.2 / 6.4)。
+        /// Req 6.3 / 11.1 / 11.4: <see cref="AutoRestoreTiming.AfterStart"/> のとき Unity の Start コールバックで
+        /// <c>IAssignmentStore.Restore</c> を 1 度だけ起動し、<see cref="RestoreResult"/> 判定に従って
+        /// <see cref="InitialAssignments"/> を条件付きで適用する (Req 11.2 / 11.3)。
+        /// <see cref="AutoRestoreTiming.None"/> では Restore を呼ばず、その代わりに Start で
+        /// <see cref="InitialAssignments"/> を必ず適用する (Req 11.4、手動モードでも Inspector 初期値は起動時に適用)。
+        /// <see cref="AutoRestoreTiming.AfterAwake"/> では Awake で既に Restore + 判定 + 適用が完了済みのため
+        /// Start では何も行わない (Req 6.2 / 11.1)。
         /// 多重配置検知で破棄される側 (<see cref="IsDiscardedAsDuplicate"/> == <c>true</c>) では下位層構築自体が
-        /// 行われていないため (Req 5.5)、Start でも Restore は呼ばない (no-op、Req 12.7 と整合)。
+        /// 行われていないため (Req 5.5)、Start でも Restore / 適用ともに行わない (no-op、Req 12.7 と整合)。
         /// </summary>
         private void Start()
         {
@@ -357,37 +364,91 @@ namespace Hidano.RuntimeDisplaySelector
                 return;
             }
 
-            if (_autoRestoreTiming == AutoRestoreTiming.AfterStart)
+            switch (_autoRestoreTiming)
             {
-                InvokeAssignmentStoreRestore();
+                case AutoRestoreTiming.AfterStart:
+                    // Req 6.3 / 11.1 / 11.2 / 11.3: Restore → 判定 → 条件付き InitialAssignments 適用。
+                    InvokeAssignmentStoreRestoreAndApplyInitial(applyInitialOnDefaultState: true);
+                    break;
+
+                case AutoRestoreTiming.None:
+                    // Req 11.4: 手動モードでも Inspector 初期値 (InitialAssignments) は起動時に適用する。
+                    // Restore は呼ばない (Req 6.4)。
+                    ApplyInitialAssignments();
+                    break;
+
+                case AutoRestoreTiming.AfterAwake:
+                default:
+                    // Req 6.2 / 11.1: Awake で既に処理済み。Start では何もしない。
+                    break;
             }
         }
 
-        // Req 6.5 / 6.6: AssignmentFilePath を Restore へ転送し、例外を catch + LogError で吸収する。
+        // Req 6.5 / 6.6 / 11.1: AssignmentFilePath を Restore へ転送し、例外を catch + LogError で吸収した上で
+        // RestoreResult を判定し、必要なら InitialAssignments を適用する (Req 11.2 / 11.3 の 4 パターン判定 +
+        // Req 11.5 の API 経路再利用)。
         // 設定が空文字 / null の場合は下位層既定パス使用のため null を渡す
         // (assignment-persistence Req 3.2 / D-4: JsonAssignmentStore.Restore は空文字に対し ArgumentException を
         // 投げる契約のため、Facade 側で null へ正規化することで「空 == 既定パス」を守る)。
         // Restore が例外を伝播させた場合は Facade で catch し UnityEngine.Debug.LogError を 1 件出力した上で
         // Awake / Start を中断させない (Req 6.6 / FR-08「既定状態で起動を継続」)。Logger プロパティ経路は
         // タスク 6.4 で導入される予定で、本タスク段階では Debug.LogError へ直接書き込む。
-        private void InvokeAssignmentStoreRestore()
+        private RestoreResult InvokeAssignmentStoreRestoreAndApplyInitial(bool applyInitialOnDefaultState)
         {
-            if (_restoreInvoker == null)
+            return InvokeAssignmentStoreRestoreAndApplyInitial(_assignmentFilePath, applyInitialOnDefaultState);
+        }
+
+        // Req 11.5: 公開 API (RestoreAssignments(RestoreOptions)) と Awake/Start 自動経路で
+        // 同一の判定ロジックを使うため、FilePath 引数を受ける版に集約する。
+        private RestoreResult InvokeAssignmentStoreRestoreAndApplyInitial(string filePath, bool applyInitialOnDefaultState)
+        {
+            var path = string.IsNullOrEmpty(filePath) ? null : filePath;
+
+            RestoreResult? result = null;
+            if (_restoreInvoker != null)
             {
-                return;
+                try
+                {
+                    result = _restoreInvoker(path);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogError(
+                        $"RuntimeDisplaySelector: IAssignmentStore.Restore で例外が発生したため復元処理を中断します。" +
+                        $"AutoRestoreTiming={_autoRestoreTiming}, FilePath={(path ?? "<default>")}, Exception={ex}");
+                }
             }
 
-            var path = string.IsNullOrEmpty(_assignmentFilePath) ? null : _assignmentFilePath;
-            try
+            // Req 11.2 / 11.3: 判定ロジック。RestoreResult が取得できなかった (例外 / invoker 未解決) ときは
+            // 「既定状態」と同等とみなし、ApplyInitialOnDefaultState フラグに従って InitialAssignments を適用する
+            // (FR-08 と Req 11.4 の趣旨に合致: 復元値が存在しないなら Inspector 初期値を起動時に有効化する)。
+            if (applyInitialOnDefaultState && ShouldApplyInitialAssignmentsAfterRestore(result))
             {
-                _restoreInvoker(path);
+                ApplyInitialAssignments();
             }
-            catch (Exception ex)
+
+            return result ?? default(RestoreResult);
+        }
+
+        // Req 11.2 / 11.3: RestoreResult から InitialAssignments の適用可否を判定する純粋関数。
+        // - LoadedFromDefaultState == true: ファイル不存在等で既定状態となった (Req 11.2) → 適用する。
+        // - AppliedCount == 0 && SkippedCount == 0: 復元対象 0 件 (Req 11.2) → 適用する。
+        // - AppliedCount > 0 OR SkippedCount > 0: 復元値が存在する (Req 11.3) → 適用しない (復元値優先)。
+        // result が null (Restore 例外発生 or invoker 未解決) のときは「既定状態」と同等とみなし true を返す。
+        private static bool ShouldApplyInitialAssignmentsAfterRestore(RestoreResult? result)
+        {
+            if (!result.HasValue)
             {
-                Debug.LogError(
-                    $"RuntimeDisplaySelector: IAssignmentStore.Restore で例外が発生したため復元処理を中断します。" +
-                    $"AutoRestoreTiming={_autoRestoreTiming}, FilePath={(path ?? "<default>")}, Exception={ex}");
+                return true;
             }
+
+            var r = result.Value;
+            if (r.LoadedFromDefaultState)
+            {
+                return true;
+            }
+
+            return r.AppliedCount == 0 && r.SkippedCount == 0;
         }
 
         // Req 9.3 / 9.4 / 9.5 / 9.7: InitialAssignments 適用エンジン (タスク 5.2)。
@@ -483,6 +544,50 @@ namespace Hidano.RuntimeDisplaySelector
                 typeof(Func<string, RestoreResult>),
                 store,
                 method);
+        }
+
+        /// <summary>
+        /// Req 11.5 / 6.5 / 7.6: 利用者が明示的に呼び出す手動復元 API。指定された
+        /// <paramref name="options"/> に従って <c>IAssignmentStore.Restore</c> を起動し、
+        /// その結果 (<see cref="RestoreResult"/>) を判定したうえで <see cref="InitialAssignments"/> を
+        /// 条件付きで適用する。判定ロジック (Req 11.2 / 11.3) は <c>AutoRestoreTiming</c> 自動経路と
+        /// 同一のものを再利用する。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// <see cref="RestoreOptions.FilePath"/> は <c>IAssignmentStore.Restore</c> へ転送される
+        /// (Req 6.5)。<c>null</c> または空文字列のときは下位層 (<c>JsonAssignmentStore</c>) の既定パス
+        /// (<c>Application.streamingAssetsPath/runtime-display-selector.json</c>、assignment-persistence
+        /// Req 3.2 / D-4) が使用される。
+        /// </para>
+        /// <para>
+        /// <see cref="RestoreOptions.ApplyInitialOnDefaultState"/> が <c>true</c> のとき、
+        /// <see cref="RestoreResult.LoadedFromDefaultState"/> == <c>true</c> または
+        /// (<see cref="RestoreResult.AppliedCount"/> == 0 かつ <see cref="RestoreResult.SkippedCount"/> == 0)
+        /// のいずれかの条件で <see cref="InitialAssignments"/> が適用される (Req 11.2 / 11.6)。
+        /// <c>false</c> のときは判定結果に関わらず <see cref="InitialAssignments"/> を適用しない。
+        /// </para>
+        /// <para>
+        /// Restore が例外を伝播させた場合は Facade が catch + <c>LogError</c> 1 件を出力し、本 API は
+        /// <c>default(RestoreResult)</c> を返す (Req 6.6 と整合)。例外時は「既定状態」と同等とみなし、
+        /// <see cref="RestoreOptions.ApplyInitialOnDefaultState"/> == <c>true</c> なら
+        /// <see cref="InitialAssignments"/> を適用する (FR-08 / Req 11.4 と同方針)。
+        /// </para>
+        /// <para>
+        /// 多重配置検知で破棄/例外側になった Facade (<see cref="IsDiscardedAsDuplicate"/> == <c>true</c>) では
+        /// 下位層が構築されていない (Req 5.5) ため、本 API も no-op として <c>default(RestoreResult)</c> を返す。
+        /// </para>
+        /// </remarks>
+        /// <param name="options">復元オプション。<see cref="RestoreOptions.Default"/> で既定挙動。</param>
+        /// <returns>下位層 <c>IAssignmentStore.Restore</c> の結果。例外発生時は <c>default(RestoreResult)</c>。</returns>
+        public RestoreResult RestoreAssignments(RestoreOptions options)
+        {
+            if (IsDiscardedAsDuplicate)
+            {
+                return default(RestoreResult);
+            }
+
+            return InvokeAssignmentStoreRestoreAndApplyInitial(options.FilePath, options.ApplyInitialOnDefaultState);
         }
 
         // ============ 下位層具象保持フィールド (Req 15) ============

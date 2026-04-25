@@ -145,7 +145,7 @@
   - _Requirements: 9.3, 9.4, 9.5, 9.6, 9.7_
   - _Depends: 1.2, 1.3, 2.3_
 
-- [ ] 5.3 Restore ↔ InitialAssignments 適用条件の統合 (TDD)
+- [x] 5.3 Restore ↔ InitialAssignments 適用条件の統合 (TDD)
   - `RestoreResult` を (`LoadedFromDefaultState=true`) / (`Applied=0 && Skipped=0`) / (`Applied>0`) / (`Skipped>0`) の 4 パターンに差し替え、Req 11.2 / 11.3 のとおり InitialAssignments が適用/非適用となることをテスト化する。
   - `AutoRestoreTiming == None` のときも Start で InitialAssignments を適用する経路 (Req 11.4) を実装する。
   - `RestoreAssignments(RestoreOptions)` 公開 API 呼び出し時も同じ判定ロジックを再利用することを検証する (観測可能な完了条件)。
