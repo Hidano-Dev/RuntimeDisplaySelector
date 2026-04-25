@@ -255,7 +255,7 @@
   - _Depends: 8.1, 9.6_
 
 - [ ] 12. スコープ境界とピュア C# 原則の最終レビュー
-- [ ] 12.1 スコープ境界遵守 (Win32 / KlakSpout / JSON / Facade への非依存) をレビューする
+- [x] 12.1 スコープ境界遵守 (Win32 / KlakSpout / JSON / Facade への非依存) をレビューする
   - `DisplayAssigner` / 内部ヘルパーのソースコードで、`Klak.Spout` 名前空間、`UnityEditor` 名前空間、Win32 P/Invoke、`Newtonsoft.Json`、Prefab / MonoBehaviour の直接参照がないことをコードレビューチェックリスト形式で確認する
   - 違反が見つかった場合は該当コードを是正する
   - 観測可能な完了条件: チェック項目全てが合格し、Runtime アセンブリのコンパイル結果に禁則名前空間への参照が含まれないこと (grep / dependency analyzer での確認)
