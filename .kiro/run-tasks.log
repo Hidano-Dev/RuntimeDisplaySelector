@@ -117,3 +117,5 @@
 >>> Running: 7.3 Camera ↔ Texture モード切替と同一ディスプレイ再アサインのテスト・実装 at 06:45:20
     Result: OK
 >>> Running: 8.1 Release(displayIndex) の no-op 契約と通常解放のテスト先行記述 at 06:53:54
+    Result: OK
+>>> Running: 8.2 Release と Dispose の全件解放実装 (ベストエフォート) at 06:59:41
