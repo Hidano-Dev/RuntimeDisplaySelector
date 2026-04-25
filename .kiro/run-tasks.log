@@ -328,3 +328,5 @@
     Result: OK
     Result: OK
 >>> Running: 4.4 下位層アクセサ (DisplayInfoProvider / SenderStore / Assigner / AssignmentStore) の公開 at 18:15:00
+    Result: OK
+>>> Running: 5.1 AutoRestoreTiming による Restore 呼び出し分岐 (TDD) at 18:21:52
