@@ -220,7 +220,7 @@
   - 観測可能な完了状態: 依存宣言が 1 箇所 (foundation) に集約されていること、scoped registry 案内の到達可能性が確認済み
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
 
-- [ ] 11.2 トレーサビリティマトリクスの最終反映
+- [x] 11.2 トレーサビリティマトリクスの最終反映
   - 本 spec の Requirement ID (1〜13) と 親要求定義書 FR-ID (FR-04 / FR-14 / FR-15 / FR-16 / 6.1 / 6.2 / 6.3 / 6.5) の対応を `requirements.md` の Traceability Matrix と齟齬がない状態に保つ
   - 他 spec 責務 (display-assignment / samples-and-docs / entry-point-facade) に踏み込む公開 API / テストが混入していないことをレビュー観点で確認する
   - 観測可能な完了状態: マトリクスと実装タスクの対応が監査可能、境界越境の指摘がゼロ
