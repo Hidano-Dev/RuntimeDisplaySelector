@@ -390,6 +390,72 @@ namespace Hidano.RuntimeDisplaySelector
             }
         }
 
+        // Req 9.3 / 9.4 / 9.5 / 9.7: InitialAssignments 適用エンジン (タスク 5.2)。
+        // 各要素について次の写像で IDisplayAssigner.AssignCamera を呼び出す:
+        //   - useViewportRect == true  ⇒ viewportRect を Rect? に wrap して渡す
+        //   - useViewportRect == false ⇒ Rect? null を渡す (display-assignment Req 2.3 / 2.4 / D-8 と整合)
+        // camera == null (実 null / Unity fake-null) の要素は LogWarning 1 件 (displayIndex 含む) を出して
+        // スキップする (Req 9.4)。AssignCamera 呼び出しが例外 (InvalidDisplayIndexException /
+        // DestroyedUnityObjectException / SpoutSenderCreationException / その他) を伝播させた場合は
+        // 要素単位で catch + LogError 1 件 (displayIndex / camera.name / 例外メッセージ) を出して
+        // 後続要素の処理を継続する (Req 9.5、fail-not-fast per 要素)。
+        // Awake からの直接呼び出しは行わない (Req 9.7)。タスク 5.3 で RestoreResult 判定に基づき
+        // 起動経路 (Awake/Start 自動 / RestoreAssignments(RestoreOptions) 公開 API) と統合される。
+        // Logger プロパティ経由でのログ差し替えはタスク 6.4 で導入予定で、本タスク段階では
+        // UnityEngine.Debug の LogWarning / LogError を直接呼ぶ。
+        private void ApplyInitialAssignments()
+        {
+            if (_assigner == null || _initialAssignments == null)
+            {
+                return;
+            }
+
+            for (var i = 0; i < _initialAssignments.Count; i++)
+            {
+                var entry = _initialAssignments[i];
+                var camera = entry.camera;
+                var displayIndex = entry.displayIndex;
+
+                if (camera == null)
+                {
+                    // Req 9.4: Unity の overloaded == は実 null と destroyed (fake-null) の両方を null として
+                    // 扱う。いずれの場合も適用不能のためスキップし、対象 displayIndex を含む Warning を
+                    // 1 件出す。
+                    Debug.LogWarning(
+                        $"RuntimeDisplaySelector.InitialAssignments[{i}] " +
+                        $"(displayIndex={displayIndex}) を camera が null のためスキップしました。");
+                    continue;
+                }
+
+                // Req 9.3: useViewportRect の値に従って Rect? を構築する。
+                Rect? viewportRect = entry.useViewportRect ? entry.viewportRect : (Rect?)null;
+
+                try
+                {
+                    _assigner.AssignCamera(camera, displayIndex, viewportRect);
+                }
+                catch (Exception ex)
+                {
+                    // Req 9.5: 個別要素の例外は伝播させず、LogError 1 件を出して次要素へ継続する。
+                    // camera.name アクセス自体が destroyed 由来例外を伝播し得るため防御的に扱う。
+                    string cameraName;
+                    try
+                    {
+                        cameraName = camera.name;
+                    }
+                    catch
+                    {
+                        cameraName = "<unavailable>";
+                    }
+
+                    Debug.LogError(
+                        $"RuntimeDisplaySelector.InitialAssignments[{i}] " +
+                        $"(displayIndex={displayIndex}, camera='{cameraName}') の適用で例外が発生しました: " +
+                        $"{ex.GetType().Name}: {ex.Message}");
+                }
+            }
+        }
+
         // Req 6.5 / Req 16.4: IAssignmentStore 抽象は Save / Load のみを規定するため、Restore メソッドは具象が
         // 命名規約 (RestoreResult Restore(string)) で公開する想定。具象型名を Facade 内部に露出させずに
         // 起動するため、リフレクションで MethodInfo を解決し Func<string, RestoreResult> へバインドする。
