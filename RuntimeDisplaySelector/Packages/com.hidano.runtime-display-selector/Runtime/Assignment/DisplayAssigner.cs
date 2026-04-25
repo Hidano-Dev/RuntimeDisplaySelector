@@ -69,18 +69,24 @@ namespace Hidano.RuntimeDisplaySelector
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             var cameraPath = CameraPathResolver.Resolve(camera);
 
-            // タスク 5.3 / Req 4.4 / 6.4 (design line 230): 既存スロットが Camera モードかつ
-            // 別の Camera インスタンスの場合は、新規 AssignCamera 呼び出しに先行して
-            // ISpoutSenderStore.Release(index) を発行する。これにより
-            // 「単一センダー名 (SenderNamingPolicy.Default) を維持しつつ、追跡対象の Camera を
-            // 直近のものへ差し替える」契約が成立する。各 Camera.rect は独立に保持され、
-            // 旧 Camera のスロット参照は AssignmentSlotTable.Upsert によって副次インデックス
-            // からも自動的に除外される (Req 4.4: 相互に干渉しない)。
-            if (_slots.TryGet(displayIndex, out var existing)
-                && existing is CameraSlot existingCameraSlot
-                && !ReferenceEquals(existingCameraSlot.Camera, camera))
+            // タスク 5.3 / 6.2 / Req 4.4 / 6.4 / 3.7 (design line 230): 既存スロットの種別差分を
+            // 検出し、新規 AssignCamera より先行して ISpoutSenderStore.Release(index) を発行する。
+            //   - 既存が CameraSlot かつ別 Camera: Camera 差し替え (Req 4.4 / 6.4)
+            //   - 既存が RenderTextureSlot:        RT→Camera モード切替 (Req 6.4 / design 230)
+            //   - 既存が CameraSlot かつ同 Camera: 重複アサインのため Release は発行しない
+            //                                      (タスク 8.4 で扱う ViewportRect のみ更新経路)
+            // 各 Camera.rect は独立に保持され、旧スロットの Camera 参照は
+            // AssignmentSlotTable.Upsert によって副次インデックスからも自動的に除外される。
+            if (_slots.TryGet(displayIndex, out var existing))
             {
-                _spoutSenderStore.Release(displayIndex);
+                var needsRelease =
+                    (existing is CameraSlot existingCameraSlot
+                        && !ReferenceEquals(existingCameraSlot.Camera, camera))
+                    || existing is RenderTextureSlot;
+                if (needsRelease)
+                {
+                    _spoutSenderStore.Release(displayIndex);
+                }
             }
 
             _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
@@ -102,13 +108,23 @@ namespace Hidano.RuntimeDisplaySelector
             AssignmentArgumentValidator.RequireAliveUnityObject(texture, "RenderTexture", nameof(texture));
             DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
 
-            // 検証通過後の正常経路 (タスク 6.1)。センダー名解決は SenderNamingPolicy.Default に
+            // 検証通過後の正常経路 (タスク 6.1 / 6.2)。センダー名解決は SenderNamingPolicy.Default に
             // 委譲し (Req 3.2 / FR-04)、ISpoutSenderStore.AssignRenderTexture へ転送する
             // (spout-sender-integration Req 4)。内部スロットは RenderTextureSlot として登録され
             // (Req 3.4)、AssignmentSlotTable.Upsert によって既存 Camera スロットが存在した場合の
             // Camera 副次インデックスの整合性 (排他性) も自動的に維持される (Req 7.5 / 8.4)。
-            // Camera↔RT モード切替時の Release 先行ロジック (Req 3.7 / 6.4) はタスク 6.2 で扱う。
+            //
+            // タスク 6.2 / Req 3.7 / 6.4 (design line 230): 既存スロットが Camera モードの場合は
+            // Camera→RT モード切替に該当するため、新規 AssignRenderTexture より先行して
+            // ISpoutSenderStore.Release(index) を発行する。同一 RenderTexture インスタンスへの
+            // 重複アサイン抑止 / 別 RT への差し替え時の Release 先行は本タスクのスコープ外
+            // (本タスクは「Camera/RT モード切替」のみを扱う)。
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
+            if (_slots.TryGet(displayIndex, out var existing) && existing is CameraSlot)
+            {
+                _spoutSenderStore.Release(displayIndex);
+            }
+
             _spoutSenderStore.AssignRenderTexture(displayIndex, senderName, texture);
             _slots.Upsert(new RenderTextureSlot(displayIndex, texture));
         }
