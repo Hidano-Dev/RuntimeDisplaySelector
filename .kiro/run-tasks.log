@@ -50,3 +50,5 @@
 >>> Running: 4.2 論理ディスプレイ番号の付与規則を TDD で実装する at 02:42:50
     Result: OK
 >>> Running: 4.3 MONITORINFOEXW 取得と失敗時 fallback を TDD で実装する at 02:47:36
+    Result: OK
+>>> Running: 4.4 Friendly Name → Device Name → 代替文字列フォールバックを TDD で実装する at 02:53:49
