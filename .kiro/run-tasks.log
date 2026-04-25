@@ -308,3 +308,5 @@
 >>> Running: 2.3 (P) InitialAssignmentEntry serializable struct の実装 at 16:54:07
     Result: OK
 >>> Running: 2.4 (P) AssignmentOptions / RestoreOptions readonly struct の実装 at 16:59:57
+    Result: OK
+>>> Running: 2.5 (P) LogCallback delegate と LogLevel enum の実装 at 17:05:39
