@@ -181,3 +181,5 @@
 >>> Running: 6.2 Camera/RT モード切替時の解放先行ロジックを実装する at 09:52:33
     Result: UNKNOWN
 !!! Task failed. Stopping batch.
+=== Start: display-assignment at 2026-04-25T11:27:10Z ===
+>>> Running: 6.2 Camera/RT モード切替時の解放先行ロジックを実装する at 11:27:10
