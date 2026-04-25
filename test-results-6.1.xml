@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.0802154">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="661" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.080215" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1457" name="Hidano.RuntimeDisplaySelector.Facade.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.Tests.dll" runstate="Runnable" testcasecount="148" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.057531" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="58816" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1458" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="148" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.054877" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1459" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="148" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.052656" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1460" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="148" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.050486" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1461" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="148" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.048223" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1354" name="RuntimeDisplaySelectorAssignmentApiTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.041403" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1363" name="AssignCameraToDisplay_PropagatesArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_PropagatesArgumentNullException" methodname="AssignCameraToDisplay_PropagatesArgumentNullException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="22143517" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.015998" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1361" name="AssignCameraToDisplay_PropagatesDestroyedUnityObjectException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_PropagatesDestroyedUnityObjectException" methodname="AssignCameraToDisplay_PropagatesDestroyedUnityObjectException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="1996741819" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000835" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1360" name="AssignCameraToDisplay_PropagatesInvalidDisplayIndexException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_PropagatesInvalidDisplayIndexException" methodname="AssignCameraToDisplay_PropagatesInvalidDisplayIndexException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="779768963" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000899" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1362" name="AssignCameraToDisplay_PropagatesSpoutSenderCreationException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_PropagatesSpoutSenderCreationException" methodname="AssignCameraToDisplay_PropagatesSpoutSenderCreationException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="2078100916" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000627" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1355" name="AssignCameraToDisplay_TwoArgs_DelegatesToAssigner_WithNullViewportRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_TwoArgs_DelegatesToAssigner_WithNullViewportRect" methodname="AssignCameraToDisplay_TwoArgs_DelegatesToAssigner_WithNullViewportRect" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="767778959" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.003214" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1357" name="AssignCameraToDisplay_WithDefaultOptions_PassesNullViewportRect" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_WithDefaultOptions_PassesNullViewportRect" methodname="AssignCameraToDisplay_WithDefaultOptions_PassesNullViewportRect" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="621255259" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000678" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1356" name="AssignCameraToDisplay_WithOptions_PassesViewportRect_AsNullable" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignCameraToDisplay_WithOptions_PassesViewportRect_AsNullable" methodname="AssignCameraToDisplay_WithOptions_PassesViewportRect_AsNullable" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="604946917" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.001853" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1358" name="AssignRenderTextureToDisplay_DelegatesToAssigner" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignRenderTextureToDisplay_DelegatesToAssigner" methodname="AssignRenderTextureToDisplay_DelegatesToAssigner" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="189212239" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.003154" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1365" name="AssignRenderTextureToDisplay_PropagatesArgumentNullException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignRenderTextureToDisplay_PropagatesArgumentNullException" methodname="AssignRenderTextureToDisplay_PropagatesArgumentNullException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="1599274951" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000534" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1364" name="AssignRenderTextureToDisplay_PropagatesInvalidDisplayIndexException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.AssignRenderTextureToDisplay_PropagatesInvalidDisplayIndexException" methodname="AssignRenderTextureToDisplay_PropagatesInvalidDisplayIndexException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="576847991" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000481" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1359" name="UnassignDisplay_DelegatesToAssigner" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.UnassignDisplay_DelegatesToAssigner" methodname="UnassignDisplay_DelegatesToAssigner" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="602802077" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000510" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1366" name="UnassignDisplay_PropagatesUnderlyingException" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests.UnassignDisplay_PropagatesUnderlyingException" methodname="UnassignDisplay_PropagatesUnderlyingException" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorAssignmentApiTests" runstate="Runnable" seed="2026033286" result="Passed" start-time="2026-04-25 18:55:19Z" end-time="2026-04-25 18:55:19Z" duration="0.000484" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
