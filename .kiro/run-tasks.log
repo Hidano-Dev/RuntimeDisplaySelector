@@ -82,3 +82,5 @@
     Result: OK
 >>> Running: 1.3 テスト用フェイク SenderNamingPolicy とログスパイのヘルパ整備 at 04:10:33
     Result: OK
+    Result: OK
+>>> Running: 2.1 (P) SpoutSenderCreationException のテスト先行記述 at 04:19:53
