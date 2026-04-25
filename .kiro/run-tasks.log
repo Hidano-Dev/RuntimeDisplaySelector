@@ -177,3 +177,5 @@
 >>> Running: 5.3 同一論理番号への複数 Camera アサイン (Rect 分割) 経路を実装する at 09:40:24
     Result: OK
 >>> Running: 6.1 (P) AssignRenderTexture の正常経路を実装する at 09:46:50
+    Result: OK
+>>> Running: 6.2 Camera/RT モード切替時の解放先行ロジックを実装する at 09:52:33
