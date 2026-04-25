@@ -35,7 +35,7 @@
   - _Requirements: 2.1, 2.2, 2.3, 2.5_
   - _Boundary: PersistedAssignmentDocument_
 
-- [ ] 2.2 (P) `AssignmentRecord` の JSON ラウンドトリップ (CameraPath / DisplayIndex / ViewportRect / SenderName) が `package-foundation` が定義したフィールドをそのまま保持することをテストで pin する
+- [x] 2.2 (P) `AssignmentRecord` の JSON ラウンドトリップ (CameraPath / DisplayIndex / ViewportRect / SenderName) が `package-foundation` が定義したフィールドをそのまま保持することをテストで pin する
   - `CameraPath`、`DisplayIndex`、`ViewportRect` (`X`/`Y`/`Width`/`Height`)、`SenderName` が null と非 null の双方で復元後に同一であることを検証する
   - 未知フィールドを含む JSON を `PersistedAssignmentDocument` として読み込んでも例外を投げず、既知フィールドが正しく取得されることを `MissingMemberHandling.Ignore` 設定のもとで検証する
   - 観測可能な完了条件: `AssignmentRecord` コレクションを Serialize → Deserialize した結果が元のコレクションと順序込みで一致する EditMode テストが通る

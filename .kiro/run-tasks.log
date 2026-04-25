@@ -244,3 +244,4 @@
     Result: OK
     Result: OK
 >>> Running: 2.2 (P) AssignmentRecord の JSON ラウンドトリップ (CameraPath / DisplayIndex / ViewportRect / SenderName) が package-foundation が定義したフィールドをそのまま保持することをテストで pin する at 14:08:23
+    Result: OK
