@@ -198,3 +198,5 @@
 >>> Running: 8.4 同一 Camera 同一番号の重複アサイン (差し替え抑止) 経路を実装する at 11:54:27
     Result: OK
 >>> Running: 9.1 ミラー検知 (同一 Camera が 2 以上の論理番号に使用されているか) ロジックを実装する at 11:58:29
+    Result: OK
+>>> Running: 9.2 中間 RenderTexture の確保と Camera.targetTexture 切替を実装する at 12:03:06
