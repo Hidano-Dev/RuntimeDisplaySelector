@@ -61,13 +61,27 @@ namespace Hidano.RuntimeDisplaySelector
                     viewportRect.Value, nameof(viewportRect));
             }
 
-            // 検証通過後の正常経路 (タスク 5.1 / 5.2)。
+            // 検証通過後の正常経路 (タスク 5.1 / 5.2 / 5.3)。
             // センダー名の解決は SenderNamingPolicy.Default に委譲し (Req 2.2 / FR-04)、
             // CameraPath は CameraPathResolver で解決して内部スロットへ転写する (Req 9.8)。
             // ViewportRect 未指定 (null) の場合は Camera.rect を変更しない (Req 2.4 / D-8)、
             // 明示指定時は Camera.rect へ代入し、同時にスロットにも保存する (Req 2.3 / 4.1 / 4.2)。
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             var cameraPath = CameraPathResolver.Resolve(camera);
+
+            // タスク 5.3 / Req 4.4 / 6.4 (design line 230): 既存スロットが Camera モードかつ
+            // 別の Camera インスタンスの場合は、新規 AssignCamera 呼び出しに先行して
+            // ISpoutSenderStore.Release(index) を発行する。これにより
+            // 「単一センダー名 (SenderNamingPolicy.Default) を維持しつつ、追跡対象の Camera を
+            // 直近のものへ差し替える」契約が成立する。各 Camera.rect は独立に保持され、
+            // 旧 Camera のスロット参照は AssignmentSlotTable.Upsert によって副次インデックス
+            // からも自動的に除外される (Req 4.4: 相互に干渉しない)。
+            if (_slots.TryGet(displayIndex, out var existing)
+                && existing is CameraSlot existingCameraSlot
+                && !ReferenceEquals(existingCameraSlot.Camera, camera))
+            {
+                _spoutSenderStore.Release(displayIndex);
+            }
 
             _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
 

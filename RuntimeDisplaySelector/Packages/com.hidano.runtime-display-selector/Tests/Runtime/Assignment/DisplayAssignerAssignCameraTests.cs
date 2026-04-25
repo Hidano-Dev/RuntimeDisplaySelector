@@ -257,5 +257,197 @@ namespace Hidano.RuntimeDisplaySelector.Assignment.Tests
                 UnityEngine.Object.DestroyImmediate(go);
             }
         }
+
+        // ===== タスク 5.3: 同一論理番号への複数 Camera アサイン (Rect 分割) 経路 =====
+        // Req 4.4 / design line 230 (異なる Camera 差し替え時は Release 先行) を観測する。
+        // - 異なる Camera を同じ論理番号に順次アサインしたとき、それぞれの Camera.rect
+        //   が独立に保持される (Req 4.4: 相互に干渉しない)
+        // - 内部スロットは「直近 Camera が主」モデルに従い、最後にアサインした Camera のみ追跡される
+        // - FakeSpoutSenderStore への呼び出しは設計通り (異なる Camera 差し替え時は Release 先行)
+
+        [Test]
+        public void AssignCamera_TwoDifferentCamerasOnSameIndex_PreservesEachCameraRectIndependently()
+        {
+            // Req 4.4: 異なる Camera を同一論理番号に異なる Rect でアサインしても、
+            // 各 Camera.rect は相互に干渉せず独立した値を保持する。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var goA = new GameObject("CameraSplitA");
+            var goB = new GameObject("CameraSplitB");
+            try
+            {
+                var cameraA = goA.AddComponent<Camera>();
+                var cameraB = goB.AddComponent<Camera>();
+                var rectA = new Rect(0f, 0f, 0.5f, 1f);
+                var rectB = new Rect(0.5f, 0f, 0.5f, 1f);
+
+                assigner.AssignCamera(cameraA, 1, rectA);
+                assigner.AssignCamera(cameraB, 1, rectB);
+
+                // Req 4.4: 各 Camera.rect は独立に保持される (相互に干渉しない)。
+                Assert.That(cameraA.rect, Is.EqualTo(rectA),
+                    "後続の cameraB アサインで cameraA.rect が変更されてはならない (Req 4.4)。");
+                Assert.That(cameraB.rect, Is.EqualTo(rectB),
+                    "cameraB は明示指定された rectB を保持する (Req 2.3 / 4.1)。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(goA);
+                UnityEngine.Object.DestroyImmediate(goB);
+            }
+        }
+
+        [Test]
+        public void AssignCamera_TwoDifferentCamerasOnSameIndex_LatestCameraIsTrackedInSlot()
+        {
+            // 設計モデル: 各論理番号は高々 1 つの AssignmentSlot を持つ (design line 393)。
+            // 「直近 Camera が主、他は補助 (=スロット非追跡)」モデルに沿って、最後にアサインされた
+            // Camera のみがスロットに追跡される。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var goA = new GameObject("CameraLatestA");
+            var goB = new GameObject("CameraLatestB");
+            try
+            {
+                var cameraA = goA.AddComponent<Camera>();
+                var cameraB = goB.AddComponent<Camera>();
+                var rectA = new Rect(0f, 0f, 0.5f, 1f);
+                var rectB = new Rect(0.5f, 0f, 0.5f, 1f);
+
+                assigner.AssignCamera(cameraA, 0, rectA);
+                assigner.AssignCamera(cameraB, 0, rectB);
+
+                // 直近 Camera (B) がスロットの主として追跡される。
+                Assert.That(assigner.Slots.TryGet(0, out var slot), Is.True);
+                Assert.That(slot, Is.InstanceOf<CameraSlot>());
+                var cameraSlot = (CameraSlot)slot;
+                Assert.That(cameraSlot.Camera, Is.SameAs(cameraB));
+                Assert.That(cameraSlot.ViewportRect, Is.EqualTo((Rect?)rectB));
+
+                // 副次インデックス (Camera → 論理番号集合) も B のみが残り、A は除外されている。
+                Assert.That(
+                    assigner.Slots.GetCameraLogicalIndexes(cameraB),
+                    Is.EquivalentTo(new[] { 0 }));
+                Assert.That(
+                    assigner.Slots.GetCameraLogicalIndexes(cameraA),
+                    Is.Empty,
+                    "差し替えられた cameraA は副次インデックスから除外されている。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(goA);
+                UnityEngine.Object.DestroyImmediate(goB);
+            }
+        }
+
+        [Test]
+        public void AssignCamera_TwoDifferentCamerasOnSameIndex_EmitsReleaseBeforeNewAssignCamera()
+        {
+            // design line 230: 既存スロットに対する差し替え (Camera→RT, RT→Camera, 異なる Camera)
+            // では先に ISpoutSenderStore.Release(index) を呼び、その後に新規接続を行う (Req 6.4)。
+            // 異なる Camera を同一論理番号にアサインする場合、呼び出し順序は
+            //   1) AssignCamera(idx, name, A)   -- 1 回目アサイン
+            //   2) Release(idx)                 -- 差し替え前の解放 (先行)
+            //   3) AssignCamera(idx, name, B)   -- 新規 Camera 接続
+            // となる。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1, 2 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var goA = new GameObject("CameraStoreSeqA");
+            var goB = new GameObject("CameraStoreSeqB");
+            try
+            {
+                var cameraA = goA.AddComponent<Camera>();
+                var cameraB = goB.AddComponent<Camera>();
+                var rectA = new Rect(0f, 0f, 0.5f, 1f);
+                var rectB = new Rect(0.5f, 0f, 0.5f, 1f);
+
+                assigner.AssignCamera(cameraA, 1, rectA);
+                assigner.AssignCamera(cameraB, 1, rectB);
+
+                // 計 3 回の呼び出し (AssignCamera A → Release → AssignCamera B)。
+                Assert.That(store.Calls.Count, Is.EqualTo(3),
+                    "異なる Camera 差し替え時は AssignCamera(A) → Release → AssignCamera(B) の 3 回。");
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.AssignCamera),
+                    Is.EqualTo(2));
+                Assert.That(
+                    store.CountOf(FakeSpoutSenderStore.CallKind.Release),
+                    Is.EqualTo(1));
+
+                // 順序: AssignCamera(A) → Release(1) → AssignCamera(B)
+                Assert.That(store.Calls[0].Kind, Is.EqualTo(FakeSpoutSenderStore.CallKind.AssignCamera));
+                Assert.That(store.Calls[0].DisplayIndex, Is.EqualTo(1));
+                Assert.That(store.Calls[0].Camera, Is.SameAs(cameraA));
+
+                Assert.That(store.Calls[1].Kind, Is.EqualTo(FakeSpoutSenderStore.CallKind.Release),
+                    "差し替え時は新規 AssignCamera より Release が先行する (design line 230)。");
+                Assert.That(store.Calls[1].DisplayIndex, Is.EqualTo(1));
+
+                Assert.That(store.Calls[2].Kind, Is.EqualTo(FakeSpoutSenderStore.CallKind.AssignCamera));
+                Assert.That(store.Calls[2].DisplayIndex, Is.EqualTo(1));
+                Assert.That(store.Calls[2].Camera, Is.SameAs(cameraB));
+                Assert.That(
+                    store.Calls[2].SenderName,
+                    Is.EqualTo(SenderNamingPolicy.Default.Resolve(1)),
+                    "差し替え後も同一センダー名 (SenderNamingPolicy.Default.Resolve) が用いられる。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(goA);
+                UnityEngine.Object.DestroyImmediate(goB);
+            }
+        }
+
+        [Test]
+        public void AssignCamera_TwoDifferentCamerasOnSameIndex_OtherIndexUntouched()
+        {
+            // 異なる Camera 差し替えは対象論理番号のみに作用し、他の論理番号スロットには影響しない
+            // (Req 7.5 のスロット独立性に整合)。
+            var provider = new InMemoryDisplayInfoProvider(new[] { 0, 1 });
+            var store = new FakeSpoutSenderStore();
+            var assigner = new DisplayAssigner(provider, store);
+
+            var goOther = new GameObject("CameraIsolatedIdx0");
+            var goA = new GameObject("CameraSwapA");
+            var goB = new GameObject("CameraSwapB");
+            try
+            {
+                var cameraOther = goOther.AddComponent<Camera>();
+                var cameraA = goA.AddComponent<Camera>();
+                var cameraB = goB.AddComponent<Camera>();
+
+                assigner.AssignCamera(cameraOther, 0, null);
+                assigner.AssignCamera(cameraA, 1, new Rect(0f, 0f, 0.5f, 1f));
+                assigner.AssignCamera(cameraB, 1, new Rect(0.5f, 0f, 0.5f, 1f));
+
+                // 論理番号 0 のスロットは cameraOther のまま、Release も発火していない。
+                Assert.That(assigner.Slots.TryGet(0, out var slot0), Is.True);
+                Assert.That(((CameraSlot)slot0).Camera, Is.SameAs(cameraOther));
+
+                // 1 番号への差し替えで Release が発生したのは index 1 のみ。
+                var releaseCalls = new System.Collections.Generic.List<int>();
+                foreach (var call in store.Calls)
+                {
+                    if (call.Kind == FakeSpoutSenderStore.CallKind.Release)
+                    {
+                        releaseCalls.Add(call.DisplayIndex);
+                    }
+                }
+                Assert.That(releaseCalls, Is.EquivalentTo(new[] { 1 }),
+                    "異なる Camera 差し替えは対象論理番号のみに作用する。");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(goOther);
+                UnityEngine.Object.DestroyImmediate(goA);
+                UnityEngine.Object.DestroyImmediate(goB);
+            }
+        }
     }
 }
