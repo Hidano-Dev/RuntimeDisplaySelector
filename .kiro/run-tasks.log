@@ -67,3 +67,5 @@
 >>> Running: 6.1 InMemoryDisplayInfoProvider を Tests アセンブリに配置して TDD で実装する at 03:29:49
     Result: OK
 >>> Running: 7.1 Windows Editor での統合 EditMode テストを追加する at 03:33:33
+    Result: OK
+>>> Running: 7.2 マニュアル検証シナリオを README / テストドキュメントに記録する (任意) at 03:38:22
