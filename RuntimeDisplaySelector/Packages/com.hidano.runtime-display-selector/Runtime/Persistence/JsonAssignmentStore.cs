@@ -229,7 +229,8 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// アサイン情報を JSON ファイルから読み込み、現行 Scene の <see cref="Camera"/> へ
-        /// 再アサインを試みる (assignment-persistence Req 6.1 / 6.3 / 6.4 / 6.5、タスク 4.1)。
+        /// 再アサインを試みる (assignment-persistence Req 6.1 / 6.3 / 6.4 / 6.5 / 6.6 / 7.6 / 7.8 /
+        /// 8.3 / 8.5 / 8.6 / 9.3、タスク 4.1 / 4.2)。
         /// </summary>
         /// <param name="filePath">
         /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
@@ -242,9 +243,44 @@ namespace Hidano.RuntimeDisplaySelector
         /// を即座に返す (Req 6.1 と整合する「ファイル不存在は既定状態として継続」方針)。
         /// 対象ファイルが存在した場合は (パース失敗 / Version 非互換 / I/O 例外で
         /// <see cref="Load(string)"/> が空リストを返すケースを含めて) <c>LoadedFromDefaultState=false</c>
-        /// とし、<c>AppliedCount</c> / <c>SkippedCount</c> をレコード走査結果に応じて返す
-        /// (走査ロジックの詳細はタスク 4.2 / 4.3 で実装される)。
+        /// とし、<c>AppliedCount</c> / <c>SkippedCount</c> をレコード走査結果に応じて返す。
         /// </returns>
+        /// <remarks>
+        /// <para>
+        /// レコード走査では以下の 4 種類のスキップ経路をハンドリングし、いずれの場合も
+        /// <c>SkippedCount</c> を加算した上で次のレコードへ継続する (Req 6.6 partial-failure):
+        /// <list type="number">
+        ///   <item>
+        ///     <description>
+        ///       <see cref="AssignmentRecord.CameraPath"/> が空または <c>null</c> →
+        ///       <see cref="Debug.LogWarning(object)"/> を 1 回出力 (Req 9.3 v0.1.0 スコープ外)。
+        ///     </description>
+        ///   </item>
+        ///   <item>
+        ///     <description>
+        ///       <see cref="AssignmentRecord.DisplayIndex"/> が現時点の有効論理番号集合に含まれない →
+        ///       <see cref="Debug.LogWarning(object)"/> を 1 回出力 (Req 8.3 / 8.6)。
+        ///     </description>
+        ///   </item>
+        ///   <item>
+        ///     <description>
+        ///       <see cref="AssignmentRecord.CameraPath"/> に対応する <see cref="Camera"/> が
+        ///       現行ロードシーンから見つからない → <see cref="Debug.LogWarning(object)"/> を 1 回出力 (Req 7.6 / 7.8)。
+        ///     </description>
+        ///   </item>
+        ///   <item>
+        ///     <description>
+        ///       <see cref="IDisplayAssigner.AssignCamera"/> が例外を投げた → catch して
+        ///       <see cref="Debug.LogError(object)"/> を 1 回出力 (Req 6.6 partial-failure)。
+        ///     </description>
+        ///   </item>
+        /// </list>
+        /// </para>
+        /// <para>
+        /// 例外的に <see cref="IDisplayInfoProvider.GetDisplays"/> が伝播させた例外は catch せず
+        /// 呼び出し元へ再 throw される (Req 8.5 下位層例外隠蔽の禁止)。
+        /// </para>
+        /// </remarks>
         public RestoreResult Restore(string filePath = null)
         {
             if (filePath != null && filePath.Length == 0)
@@ -267,13 +303,64 @@ namespace Hidano.RuntimeDisplaySelector
                     loadedFromDefaultState: true);
             }
 
+            if (records.Count == 0)
+            {
+                return new RestoreResult(
+                    appliedCount: 0,
+                    skippedCount: 0,
+                    loadedFromDefaultState: false);
+            }
+
+            // Req 8.1 / 8.4 / 8.5: GetDisplays() を Restore 1 回につき 1 度だけ呼び出し、
+            // 下位層例外は呼び出し元へ再伝播させる (catch しない)。
+            var validIndexSet = BuildValidLogicalIndexSet(_displayInfoProvider);
+
+            // Req 7.1 / design.md: Restore ループ内で 1 度だけ FindObjectsByType<Camera> を呼び、
+            // 同一スナップショットを各レコードの逆引きで再利用する。
+            var cameras = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None);
+
             var appliedCount = 0;
             var skippedCount = 0;
 
-            // タスク 4.2 / 4.3 で各レコードの CameraPath 逆引き / 論理番号検証 /
-            // IDisplayAssigner.AssignCamera 呼び出しループを実装する。
-            // 4.1 の段階ではカウンタの初期化と LoadedFromDefaultState=false の早期合成のみを行う。
-            _ = records;
+            for (var i = 0; i < records.Count; i++)
+            {
+                var record = records[i];
+
+                // (1) CameraPath empty / null (Req 9.3 v0.1.0 スコープ外)
+                if (record == null || string.IsNullOrEmpty(record.CameraPath))
+                {
+                    LogEmptyCameraPathSkip(record);
+                    skippedCount++;
+                    continue;
+                }
+
+                // (2) Invalid logical index (Req 8.3 / 8.6)
+                if (!TryValidateLogicalIndex(record.CameraPath, record.DisplayIndex, validIndexSet))
+                {
+                    skippedCount++;
+                    continue;
+                }
+
+                // (3) Camera unresolvable (Req 7.6 / 7.8)
+                var camera = ResolveCameraByPath(record.CameraPath, cameras);
+                if (camera == null)
+                {
+                    skippedCount++;
+                    continue;
+                }
+
+                // (4) IDisplayAssigner.AssignCamera が例外を投げた場合 (Req 6.6 partial-failure)
+                try
+                {
+                    _displayAssigner.AssignCamera(camera, record.DisplayIndex, null);
+                    appliedCount++;
+                }
+                catch (Exception ex)
+                {
+                    LogAssignerException(record.CameraPath, record.DisplayIndex, ex);
+                    skippedCount++;
+                }
+            }
 
             return new RestoreResult(
                 appliedCount: appliedCount,
@@ -404,6 +491,28 @@ namespace Hidano.RuntimeDisplaySelector
             {
                 // best-effort: 一時ファイル削除の失敗はログをさらに増やさない (Req 4.6)。
             }
+        }
+
+        private static void LogEmptyCameraPathSkip(AssignmentRecord record)
+        {
+            var displayIndex = record == null
+                ? "<null>"
+                : record.DisplayIndex.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            Debug.LogWarning(string.Format(
+                "[JsonAssignmentStore] Skipped restore for record with empty CameraPath (DisplayIndex={0}). " +
+                "RenderTexture アサインは v0.1.0 では復元対象外 (Req 9.3)。",
+                displayIndex));
+        }
+
+        private static void LogAssignerException(string cameraPath, int displayIndex, Exception ex)
+        {
+            Debug.LogError(string.Format(
+                "[JsonAssignmentStore] AssignCamera failed during restore for CameraPath '{0}' (DisplayIndex={1}). " +
+                "{2}: {3} (Req 6.6 partial-failure: continuing with remaining records).",
+                cameraPath ?? "<null>",
+                displayIndex.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                ex.GetType().Name,
+                ex.Message));
         }
 
         /// <summary>
