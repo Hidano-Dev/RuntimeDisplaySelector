@@ -321,3 +321,5 @@
     Result: OK
     Result: OK
 >>> Running: 4.1 4 ファクトリメソッドの protected virtual 宣言 (TDD) at 17:43:47
+    Result: OK
+>>> Running: 4.2 ファクトリ既定実装と具象参照の局在化 at 17:57:17
