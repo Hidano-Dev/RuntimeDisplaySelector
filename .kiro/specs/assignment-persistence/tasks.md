@@ -43,7 +43,7 @@
   - _Boundary: PersistedAssignmentDocument_
   - _Depends: 2.1_
 
-- [ ] 2.3 `JsonAssignmentStore` コンストラクタ注入と引数検証 (null 時 `ArgumentNullException`) を実装する
+- [x] 2.3 `JsonAssignmentStore` コンストラクタ注入と引数検証 (null 時 `ArgumentNullException`) を実装する
   - `IDisplayAssigner` / `IDisplayInfoProvider` をコンストラクタで受け取り、フィールドに保持する
   - いずれかが `null` の場合に `ArgumentNullException` を throw し、ログ出力は行わないこと (契約違反は fail-fast) を EditMode テストで検証する
   - 観測可能な完了条件: 正常注入時に `new JsonAssignmentStore(mockAssigner, mockProvider)` が成功し、null を渡したケースの 2 テストが期待通り `ArgumentNullException` を受け取る

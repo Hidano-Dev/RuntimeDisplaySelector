@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.0434196">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="402" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.043420" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1312" name="Hidano.RuntimeDisplaySelector.Persistence.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Persistence.Tests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.028999" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="51896" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1313" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.028023" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1314" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.027379" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1315" name="Persistence" fullname="Hidano.RuntimeDisplaySelector.Persistence" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.026704" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1316" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.026065" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1292" name="JsonAssignmentStoreConstructionTests" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.024687" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1293" name="Ctor_WithBothDependenciesNonNull_BuildsInstance_WithoutThrowingOrLogging" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithBothDependenciesNonNull_BuildsInstance_WithoutThrowingOrLogging" methodname="Ctor_WithBothDependenciesNonNull_BuildsInstance_WithoutThrowingOrLogging" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1622324766" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.010961" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1298" name="Ctor_WithBothDependenciesNull_ThrowsArgumentNullException_ForDisplayAssignerFirst" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithBothDependenciesNull_ThrowsArgumentNullException_ForDisplayAssignerFirst" methodname="Ctor_WithBothDependenciesNull_ThrowsArgumentNullException_ForDisplayAssignerFirst" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="32269476" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.002713" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1295" name="Ctor_WithNullDisplayAssigner_DoesNotEmitAnyLog" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayAssigner_DoesNotEmitAnyLog" methodname="Ctor_WithNullDisplayAssigner_DoesNotEmitAnyLog" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="884717067" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.000316" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1294" name="Ctor_WithNullDisplayAssigner_ThrowsArgumentNullException_WithExactParamName" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayAssigner_ThrowsArgumentNullException_WithExactParamName" methodname="Ctor_WithNullDisplayAssigner_ThrowsArgumentNullException_WithExactParamName" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1439114336" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.000281" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1297" name="Ctor_WithNullDisplayInfoProvider_DoesNotEmitAnyLog" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayInfoProvider_DoesNotEmitAnyLog" methodname="Ctor_WithNullDisplayInfoProvider_DoesNotEmitAnyLog" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1219348402" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.000214" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1296" name="Ctor_WithNullDisplayInfoProvider_ThrowsArgumentNullException_WithExactParamName" fullname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests.Ctor_WithNullDisplayInfoProvider_ThrowsArgumentNullException_WithExactParamName" methodname="Ctor_WithNullDisplayInfoProvider_ThrowsArgumentNullException_WithExactParamName" classname="Hidano.RuntimeDisplaySelector.Persistence.Tests.JsonAssignmentStoreConstructionTests" runstate="Runnable" seed="1070267715" result="Passed" start-time="2026-04-25 14:15:43Z" end-time="2026-04-25 14:15:43Z" duration="0.000220" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
