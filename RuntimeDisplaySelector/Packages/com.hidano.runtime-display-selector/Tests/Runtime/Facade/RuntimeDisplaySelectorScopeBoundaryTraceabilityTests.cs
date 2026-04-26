@@ -539,9 +539,10 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
         [Test]
         public void Package_DoesNotBundleSamplesDirectory()
         {
-            // Req 16.5: サンプル同梱はスコープ外 (samples-and-docs spec の責務)。
-            // パッケージルート (Packages/com.hidano.runtime-display-selector/) 直下に
-            // Samples / Samples~ 等のディレクトリが存在しないことを確認する。
+            // Req 16.5: 本 spec (entry-point-facade) はサンプル成果物を Runtime アセンブリ内に同梱しない。
+            // samples-and-docs spec が UPM 標準の `Samples~/` 隠蔽ディレクトリを所有して 3 サンプルを配布するため、
+            // ここでは Unity が自動 import してしまう非隠蔽サンプルディレクトリ (`Samples` / `SampleScenes`) のみを
+            // 禁止対象とする。`Samples~` (末尾チルダ) は samples-and-docs spec の正規配置先として許容する。
             var packageRoot = ResolvePackageRoot();
             Assert.That(packageRoot, Is.Not.Null,
                 "パッケージルート (Packages/com.hidano.runtime-display-selector/) を解決できなかった。");
@@ -549,7 +550,6 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
             string[] forbiddenSampleDirs =
             {
                 "Samples",
-                "Samples~",
                 "SampleScenes",
             };
 
@@ -564,8 +564,9 @@ namespace Hidano.RuntimeDisplaySelector.Tests.Facade
             }
 
             Assert.That(violations, Is.Empty,
-                "本 spec のパッケージは Samples / Samples~ ディレクトリを同梱しないこと " +
-                "(Req 16.5 / samples-and-docs spec の責務)。違反:\n" + string.Join("\n", violations));
+                "本 spec のパッケージは Unity 自動 import 対象のサンプルディレクトリ (Samples / SampleScenes) を " +
+                "同梱しないこと (Req 16.5 / samples-and-docs spec が Samples~ を所有)。違反:\n" +
+                string.Join("\n", violations));
         }
 
         [Test]
