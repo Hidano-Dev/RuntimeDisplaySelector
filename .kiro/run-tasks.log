@@ -381,3 +381,5 @@
 === End: entry-point-facade at 2026-04-26T02:06:41Z ===
 === Start: samples-and-docs at 2026-04-26T02:07:09Z ===
 >>> Running: 1.1 Samples~/ 隠蔽ディレクトリと 3 サンプル用サブディレクトリを作成する at 02:07:09
+    Result: OK
+>>> Running: 1.2 リリース前差し替えトークン規約と運用メモを確立する at 02:12:31
