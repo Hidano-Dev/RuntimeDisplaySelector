@@ -371,3 +371,5 @@
     Result: OK
 >>> Running: 10.1 Awake→Start→Restore→InitialAssignments 一連シーケンスの統合テスト at 01:34:48
     Result: OK
+    Result: OK
+>>> Running: 10.2 公開 API 経路と Inspector 直接編集経路の等価性検証 at 01:42:56
