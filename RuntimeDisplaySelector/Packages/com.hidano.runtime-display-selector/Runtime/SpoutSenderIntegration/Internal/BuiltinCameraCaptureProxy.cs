@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Hidano.RuntimeDisplaySelector.Internal
 {
@@ -17,17 +16,25 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     /// 流れない症状になる。
     /// </para>
     /// <para>
-    /// 本プロキシは Built-in Render Pipeline 専用の代替経路として、対象 <see cref="Camera"/> に
-    /// <see cref="CommandBuffer"/> を <see cref="CameraEvent.AfterImageEffects"/> で attach し、
-    /// <c>BuiltinRenderTextureType.CurrentActive</c> の最終描画結果を内部 <see cref="RenderTexture"/> に
-    /// blit する。<see cref="Camera.targetTexture"/> は変更しないため、対象 Camera の通常レンダリング
-    /// (Display への描画 / GameView 表示) は阻害されない。
+    /// 本プロキシは Built-in Render Pipeline 専用の代替経路として、対象 <see cref="Camera"/> の
+    /// <see cref="Camera.targetTexture"/> を内部 <see cref="RenderTexture"/> に差し替え、Camera が
+    /// 当該 RT に対して直接描画する経路を確立する (mirror 経路と同じ方式)。CommandBuffer 経由の
+    /// <c>BuiltinRenderTextureType.CurrentActive</c> 取り込み案も検討したが、scale/offset を伴う
+    /// V-flip が当該 source 種別に対しては反映されない Unity 内部仕様により OBS 側で映像が上下反転
+    /// する問題が発生したため、確実性を優先して <see cref="Camera.targetTexture"/> 方式を採用する。
+    /// </para>
+    /// <para>
+    /// <b>副作用:</b> 対象 <see cref="Camera"/> は本プロキシ生存中、<see cref="Camera.targetTexture"/>
+    /// が内部 RT に張り替えられるため Display (GameView 含む) には描画されなくなる。Mirror 経路と
+    /// 一貫した挙動。<see cref="Dispose"/> で元の <c>targetTexture</c> 値に復元する。ただし他のロジック
+    /// (例: Mirror Manager) が <see cref="Camera.targetTexture"/> を上書きしていた場合は復元しない
+    /// (= 上書き側の責務として尊重する)。
     /// </para>
     /// <para>
     /// 取り込み先 <see cref="RenderTexture"/> のフォーマットは <see cref="RenderTextureFormat.ARGB32"/>
     /// (= R8G8B8A8 UNorm 相当、KlakSpout 送信フォーマット制約と整合 / spout-sender-integration Req 8.1)。
-    /// 解像度は構築時の <see cref="Camera.pixelWidth"/> / <see cref="Camera.pixelHeight"/> を採用し、
-    /// 以降のリサイズは行わない (再アサインで作り直す)。
+    /// 解像度は構築時の <see cref="Camera.pixelWidth"/> / <see cref="Camera.pixelHeight"/> または
+    /// 明示指定値を採用し、以降のリサイズは行わない (再アサインで作り直す)。
     /// </para>
     /// <para>
     /// 本クラスは Unity メインスレッド専用。<see cref="Dispose"/> は複数回呼び出しても安全 (idempotent)。
@@ -35,15 +42,9 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     /// </remarks>
     internal sealed class BuiltinCameraCaptureProxy
     {
-        private const string CommandBufferName = "RuntimeDisplaySelector.BuiltinCameraCapture";
-        // AfterEverything は Built-in パイプラインで「Camera が描画した最終結果が render target に
-        // 確定している」ことが最も保証される段階。AfterImageEffects は Camera 上に
-        // image effect コンポーネントが無い場合に発火しないケースがあるため避ける。
-        private const CameraEvent AttachStage = CameraEvent.AfterEverything;
-
         private Camera _camera;
         private RenderTexture _texture;
-        private CommandBuffer _commandBuffer;
+        private RenderTexture _originalTargetTexture;
         private bool _disposed;
 
         /// <summary>
@@ -89,7 +90,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 height = 1;
             }
 
-            _texture = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32)
+            _texture = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32)
             {
                 name = "RuntimeDisplaySelector.BuiltinCameraCapture[" + camera.name + "]",
                 hideFlags = HideFlags.HideAndDontSave,
@@ -101,22 +102,17 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             };
             _texture.Create();
 
-            _commandBuffer = new CommandBuffer { name = CommandBufferName };
-            // V-flip during capture: BuiltinRenderTextureType.CurrentActive (D3D backbuffer/screen target は Y-down 慣例) を
-            // Unity の RenderTexture (Y-up 慣例) に取り込む際に、scale=(1,-1)/offset=(0,1) でテクスチャ座標を V 反転させる。
-            // この一段の反転と KlakSpout の Blitter (Texture モードのシェーダパス) が行う V-flip が打ち消し合い、
-            // 受信側 (OBS など) で正立方向に届く (シェーダパスは KlakSpout/Internal/Blit.shader の Vertex で 1-y を行う)。
-            _commandBuffer.Blit(
-                BuiltinRenderTextureType.CurrentActive,
-                _texture,
-                new Vector2(1f, -1f),
-                new Vector2(0f, 1f));
-
-            camera.AddCommandBuffer(AttachStage, _commandBuffer);
+            // ミラー経路と同じ方式で camera.targetTexture を内部 RT に切替える。
+            // Camera の自然な Y-up 描画結果が直接書き込まれるため、KlakSpout 側の V-flip シェーダパスと
+            // 組み合わせて OBS 側で正立方向 (上下反転無し) で受信される。
+            _originalTargetTexture = camera.targetTexture;
+            camera.targetTexture = _texture;
         }
 
         /// <summary>
-        /// CommandBuffer を Camera から detach し、取り込み用 <see cref="RenderTexture"/> を破棄する。
+        /// 取り込み用 <see cref="RenderTexture"/> を破棄し、Camera の <see cref="Camera.targetTexture"/> を
+        /// 構築時の値に復元する。ただし他のロジック (例: Mirror Manager) が
+        /// <see cref="Camera.targetTexture"/> を上書きしていた場合は復元せず、上書き側の責務として尊重する。
         /// </summary>
         internal void Dispose()
         {
@@ -126,23 +122,16 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             }
             _disposed = true;
 
-            if (_camera != null && _commandBuffer != null)
+            if (_camera != null && _texture != null)
             {
-                try
+                // 自分の RT が現在の targetTexture のままであれば復元する。
+                // 他者 (Mirror Manager 等) が上書き済みなら触れない。
+                if (_camera.targetTexture == _texture)
                 {
-                    _camera.RemoveCommandBuffer(AttachStage, _commandBuffer);
-                }
-                catch
-                {
-                    // Camera が破棄済み等で detach 失敗しても以後の RT 破棄は継続する。
+                    _camera.targetTexture = _originalTargetTexture;
                 }
             }
-
-            if (_commandBuffer != null)
-            {
-                _commandBuffer.Release();
-                _commandBuffer = null;
-            }
+            _originalTargetTexture = null;
 
             if (_texture != null)
             {
