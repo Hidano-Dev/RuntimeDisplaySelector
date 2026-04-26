@@ -31,10 +31,24 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         /// </summary>
         /// <param name="displayIndex">論理ディスプレイ番号 (Hierarchy 識別用に GameObject 名へ埋め込む)。</param>
         /// <remarks>
+        /// <para>
         /// 生成順序は <c>new GameObject(name)</c> → <see cref="Object.DontDestroyOnLoad(Object)"/>
-        /// → <see cref="GameObject.AddComponent{T}()"/> で固定する (Req 3.2 / 3.3 / 5.8)。
-        /// 途中で例外が発生した場合は生成済み GameObject を巻き戻し破棄してから例外を再スローする
-        /// (ゾンビ回避, design.md D-2)。
+        /// → <see cref="GameObject.AddComponent{T}()"/> →
+        /// <see cref="Klak.Spout.SpoutSender.SetResources(Klak.Spout.SpoutResources)"/> で固定する
+        /// (Req 3.2 / 3.3 / 5.8)。途中で例外が発生した場合は生成済み GameObject を巻き戻し破棄してから
+        /// 例外を再スローする (ゾンビ回避, design.md D-2)。
+        /// </para>
+        /// <para>
+        /// <see cref="Klak.Spout.SpoutSender"/> の <c>_resources</c> フィールドは KlakSpout の .meta による
+        /// default reference によって Inspector からの追加時にのみ自動設定される。
+        /// 本コードのように <see cref="GameObject.AddComponent{T}()"/> で生成した場合は default reference が
+        /// 適用されないため、
+        /// <see cref="SpoutResourceProvider"/> 経由で <see cref="Klak.Spout.SpoutResources"/> を解決し
+        /// <see cref="Klak.Spout.SpoutSender.SetResources(Klak.Spout.SpoutResources)"/> で明示的に注入する。
+        /// 注入が無いと KlakSpout 内部の <c>Blitter</c> が <c>resrc.blitShader</c> を NRE で参照失敗し、
+        /// OBS にはソース名のみ登録されて映像が流れない症状になる
+        /// (KlakSpout README "Scripting Interface" 節参照)。
+        /// </para>
         /// </remarks>
         internal KlakSpoutSenderHost(int displayIndex)
         {
@@ -49,6 +63,11 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 {
                     throw new System.InvalidOperationException(
                         "Failed to attach Klak.Spout.SpoutSender component to internal management GameObject.");
+                }
+                var resources = SpoutResourceProvider.Get();
+                if (resources != null)
+                {
+                    sender.SetResources(resources);
                 }
                 _gameObject = go;
                 _sender = sender;
