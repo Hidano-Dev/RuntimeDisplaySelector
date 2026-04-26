@@ -397,3 +397,5 @@
 >>> Running: 3.2 (P) SplitView サンプル専用 README を作成する at 02:44:29
     Result: OK
 >>> Running: 3.3 (P) RuntimeSwitching サンプル専用 README を作成する at 02:46:44
+    Result: OK
+>>> Running: 4.1 package.json に samples 配列を追加する at 02:50:20
