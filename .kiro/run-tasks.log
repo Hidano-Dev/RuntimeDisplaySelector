@@ -415,3 +415,5 @@
 >>> Running: 7.2 ドキュメント整合性とリリースマーカーを検証する at 03:18:35
     Result: OK
 >>> Running: 7.3 スコープ境界と外部配布制約の遵守を確認する at 03:25:24
+    Result: OK
+=== End: samples-and-docs at 2026-04-26T03:31:18Z ===
