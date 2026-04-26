@@ -401,6 +401,7 @@ GameObject:
   - component: {fileID: 3000030003}
   - component: {fileID: 3000030004}
   - component: {fileID: 3000030005}
+  - component: {fileID: 3000030006}
   m_Layer: 0
   m_Name: Scene Content
   m_TagString: Untagged
@@ -494,6 +495,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3000030006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3000030001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543ddbe12367a4899b011d43ef41f357, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  positionAmount: {x: 0.5, y: 0.5, z: 0.5}
+  rotationAmount: {x: 30, y: 30, z: 30}
+  frequency: 2
+  octaves: 2
+  seed: 0
 --- !u!1001 &4000040001
 PrefabInstance:
   m_ObjectHideFlags: 0
