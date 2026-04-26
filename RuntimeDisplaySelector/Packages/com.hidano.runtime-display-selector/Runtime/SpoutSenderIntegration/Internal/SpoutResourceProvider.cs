@@ -1,3 +1,4 @@
+using System.Reflection;
 using Klak.Spout;
 using UnityEngine;
 
@@ -75,7 +76,43 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             resources.blitShader = shader;
             resources.hideFlags = HideFlags.HideAndDontSave;
             _cached = resources;
+
+            // KlakSpout の Internal.Blitter は static Material _material を初回 GetMaterial 呼び出しで生成し
+            // 以降キャッシュし続ける (Klak.Spout/Internal/Utility.cs L39-49)。Editor PlayMode 終了/再開や
+            // assembly reload を跨いで static フィールドに古い (= V-flip 入りの KlakSpout 標準) Material
+            // が残ったままだと、本パッケージが SetResources で渡す自前 NoFlipBlit シェーダが効かず
+            // OBS 側で映像が上下反転して見える。ここで reflection 経由でキャッシュを破棄して、
+            // 次回 GetMaterial 呼び出しで自前シェーダから Material が再生成されるよう強制する。
+            InvalidateKlakSpoutBlitterMaterialCache();
+
             return _cached;
+        }
+
+        private static void InvalidateKlakSpoutBlitterMaterialCache()
+        {
+            var blitterType = typeof(SpoutResources).Assembly.GetType("Klak.Spout.Blitter");
+            if (blitterType == null)
+            {
+                return;
+            }
+            var materialField = blitterType.GetField("_material", BindingFlags.Static | BindingFlags.NonPublic);
+            if (materialField == null)
+            {
+                return;
+            }
+            var existing = materialField.GetValue(null) as Material;
+            if (existing != null)
+            {
+                if (Application.isPlaying)
+                {
+                    Object.Destroy(existing);
+                }
+                else
+                {
+                    Object.DestroyImmediate(existing);
+                }
+            }
+            materialField.SetValue(null, null);
         }
     }
 }
