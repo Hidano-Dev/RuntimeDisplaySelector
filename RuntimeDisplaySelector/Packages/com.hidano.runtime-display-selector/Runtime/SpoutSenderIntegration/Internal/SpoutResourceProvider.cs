@@ -38,7 +38,11 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     /// </remarks>
     internal static class SpoutResourceProvider
     {
-        private const string ResourceShaderName = "Hidden/Hidano/RuntimeDisplaySelector/NoFlipBlit";
+        // KlakSpout 標準シェーダを採用する。本パッケージの Built-in fallback / mirror 経路は
+        // camera.targetTexture 経由で内部 RT に直接書き込むため、内部 RT は Unity の Y-up 慣例で
+        // 格納される。KlakSpout 標準の V-flip シェーダはこれを Spout 送信用 (DX Y-down) に
+        // 変換する設計のため、そのまま採用すれば OBS 側で正立方向に届く。
+        // 自前 NoFlipBlit シェーダ (Internal/NoFlipBlit.shader) はフォールバック検証用に残す。
         private const string KlakSpoutBlitShaderName = "Hidden/Klak/Spout/Blit";
 
         private static SpoutResources _cached;
@@ -53,21 +57,11 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 return _cached;
             }
 
-            // 自前 NoFlipBlit シェーダを優先採用 (V-flip 無し)。
-            var shader = Shader.Find(ResourceShaderName);
-            if (shader == null)
-            {
-                // フォールバック: KlakSpout 標準シェーダ (V-flip あり)。OBS 側で上下反転して見える可能性あり。
-                Debug.LogWarning(
-                    "RuntimeDisplaySelector: Shader '" + ResourceShaderName + "' was not found. " +
-                    "Falling back to KlakSpout standard shader '" + KlakSpoutBlitShaderName + "'。" +
-                    "OBS 側で映像が上下反転して表示される可能性があります。");
-                shader = Shader.Find(KlakSpoutBlitShaderName);
-            }
+            var shader = Shader.Find(KlakSpoutBlitShaderName);
             if (shader == null)
             {
                 Debug.LogError(
-                    "RuntimeDisplaySelector: 必須 blit シェーダがいずれも見つかりません。" +
+                    "RuntimeDisplaySelector: KlakSpout Blit シェーダ '" + KlakSpoutBlitShaderName + "' が見つかりません。" +
                     "Spout 送信は OBS 側にソース名のみ表示され、映像が流れません。");
                 return null;
             }
@@ -93,14 +87,17 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             var blitterType = typeof(SpoutResources).Assembly.GetType("Klak.Spout.Blitter");
             if (blitterType == null)
             {
+                Debug.LogWarning("[RuntimeDisplaySelector] Klak.Spout.Blitter type not found; cannot invalidate material cache.");
                 return;
             }
             var materialField = blitterType.GetField("_material", BindingFlags.Static | BindingFlags.NonPublic);
             if (materialField == null)
             {
+                Debug.LogWarning("[RuntimeDisplaySelector] Klak.Spout.Blitter._material field not found; cannot invalidate cache.");
                 return;
             }
             var existing = materialField.GetValue(null) as Material;
+            string previousShader = existing != null && existing.shader != null ? existing.shader.name : "<null>";
             if (existing != null)
             {
                 if (Application.isPlaying)
@@ -113,6 +110,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 }
             }
             materialField.SetValue(null, null);
+            Debug.Log("[RuntimeDisplaySelector] Invalidated Klak.Spout.Blitter._material (was shader='" + previousShader + "'). Next GetMaterial call will use our SpoutResources shader.");
         }
     }
 }
