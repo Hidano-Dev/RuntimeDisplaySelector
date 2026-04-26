@@ -217,7 +217,7 @@ Req 13.5 に従い、リリース時の差し替え対象 **ではない** が�
   - `package.json` の `version` と CHANGELOG 最新エントリが `0.1.0` で一致していることを確認する
   - _Requirements: 5.5, 10.8, 10.9, 11.5, 13.1, 13.2, 13.3, 13.4_
 
-- [ ] 7.3 スコープ境界と外部配布制約の遵守を確認する
+- [x] 7.3 スコープ境界と外部配布制約の遵守を確認する
   - `Samples~/` 配下のすべての `.cs` ファイルが `using Klak.Spout;` / `using UnityEditor;` / Win32 P/Invoke (`[DllImport(...)]`) を含まず、`Hidano.RuntimeDisplaySelector` 公開 API のみを参照することを `grep` で確認する
   - 本 spec の変更が Runtime / Editor アセンブリ内のコードおよび `Runtime/Prefabs/RuntimeDisplaySelector.prefab` を一切変更していないこと、および `LICENSE` ファイルを新設していないことを `git diff` で確認する
   - OBS Studio / TouchDesigner / `obs-spout2-plugin` 本体バイナリ / インストーラ / ライセンス / OBS シーンコレクション (`.json`) / TouchDesigner `.toe` ファイル / 英語版完全ドキュメントが成果物に含まれていないことを確認する
