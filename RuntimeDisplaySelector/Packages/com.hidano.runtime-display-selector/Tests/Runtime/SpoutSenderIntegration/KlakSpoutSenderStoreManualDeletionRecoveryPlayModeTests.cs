@@ -155,13 +155,14 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
                 "Recovered internal management GameObject must reside in DontDestroyOnLoad (Req 5.8 / 5.9).");
 
             // (c) 内部レジストリに新しいスロットが登録され、入力 Camera を保持している
+            //     (SRP では sourceCamera == secondCamera、Built-in fallback では proxy の sourceTexture
+            //      に張り替わる: Amendment A1 / D-9)。
             Assert.That(SlotsContains(store, displayIndex), Is.True,
                 "After recovery, _slots must contain an entry for the displayIndex (Req 5.1 / 5.9).");
             var sender = ResolveSlotSender(store, displayIndex);
-            Assert.That(sender, Is.Not.Null);
-            var sourceCamera = GetMember<Camera>(sender, "sourceCamera");
-            Assert.That(sourceCamera, Is.SameAs(secondCamera),
-                "Recovered slot must reference the new Camera input (Req 5.9 normal flow regeneration).");
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                sender, secondCamera,
+                contextHint: "AssignCamera_AfterManualDestroy_LogsSingleWarningAndCreatesFreshGameObject (Req 5.9 + Amendment A1)");
 
             // 命名規則の GameObject がちょうど 1 個のみ存在する
             AssertExactlyOneInternalGameObject(displayIndex);
