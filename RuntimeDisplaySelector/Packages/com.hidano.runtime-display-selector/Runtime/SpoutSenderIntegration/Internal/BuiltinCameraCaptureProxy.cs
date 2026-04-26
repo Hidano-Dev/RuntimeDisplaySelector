@@ -36,7 +36,10 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     internal sealed class BuiltinCameraCaptureProxy
     {
         private const string CommandBufferName = "RuntimeDisplaySelector.BuiltinCameraCapture";
-        private const CameraEvent AttachStage = CameraEvent.AfterImageEffects;
+        // AfterEverything は Built-in パイプラインで「Camera が描画した最終結果が render target に
+        // 確定している」ことが最も保証される段階。AfterImageEffects は Camera 上に
+        // image effect コンポーネントが無い場合に発火しないケースがあるため避ける。
+        private const CameraEvent AttachStage = CameraEvent.AfterEverything;
 
         private Camera _camera;
         private RenderTexture _texture;
