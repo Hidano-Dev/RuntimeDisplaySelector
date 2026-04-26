@@ -253,7 +253,7 @@
   - _Requirements: 3.5, 6.2, 6.3, 6.4, 11.1, 11.2, 11.3, 11.4_
   - _Depends: 5.3, 7.1_
 
-- [ ] 10.2 公開 API 経路と Inspector 直接編集経路の等価性検証
+- [x] 10.2 公開 API 経路と Inspector 直接編集経路の等価性検証
   - Inspector プロパティ setter 経由 / Inspector 直接編集 (SerializedObject.Update 経由) で下位層反映の差異を検証し、Req 7.7 の XML doc 契約どおり「直接編集は setter をバイパスする」旨が再現されることを確認する。
   - `SenderNamingPolicy` / `AssignmentFilePath` 変更が API 経由では即時伝播、Inspector 直接編集では Awake 前のみ有効、となることを PlayMode テストで記録する (観測可能な完了条件)。
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_
