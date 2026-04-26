@@ -69,3 +69,9 @@ crashlytics-build.properties
 Recordings
 .claude/settings.local.json
 RuntimeDisplaySelector/UserSettings
+
+# samples-and-docs マニュアル検証で生成される一時成果物 (UPM Sample import / 既定 JSON 出力)
+RuntimeDisplaySelector/Assets/Samples/
+RuntimeDisplaySelector/Assets/Samples.meta
+RuntimeDisplaySelector/Assets/StreamingAssets/runtime-display-selector.json
+RuntimeDisplaySelector/Assets/StreamingAssets/runtime-display-selector.json.meta
