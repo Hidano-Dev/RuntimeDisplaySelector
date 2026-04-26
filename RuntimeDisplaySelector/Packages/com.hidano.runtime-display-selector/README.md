@@ -1,27 +1,19 @@
-# Runtime Display Selector
+# RuntimeDisplaySelector
 
-Unity URP 向け、実行時に Camera / RenderTexture を論理ディスプレイへアサインし、Spout センダーで送出するパッケージ。
+> This package is currently documented in Japanese only.
 
-## Overview
+## 概要
 
-Runtime Display Selector は、Unity 実行時に任意の Camera または RenderTexture を OS が認識する論理ディスプレイ番号へアサインし、その映像を Spout センダー経由で OBS Studio / TouchDesigner などの受信アプリに送出するための Unity パッケージです。本パッケージは Ports and Adapters アーキテクチャを採用し、コアロジックはピュア C# で実装されています。映像伝送・永続化・ディスプレイ列挙はすべて抽象インターフェース (`IDisplayInfoProvider` / `ISpoutSenderStore` / `IDisplayAssigner` / `IAssignmentStore`) の背後に隠蔽され、差し替え可能な構造となっています。
+- **パッケージ名**: `com.hidano.runtime-display-selector`
+- **目的**: Unity 実行時に任意の Camera または RenderTexture を OS が認識する論理ディスプレイ番号へアサインし、その映像を Spout センダー経由で受信側アプリ (OBS Studio / TouchDesigner 等) へ送出するための Unity パッケージ。
+- **対応 Unity バージョン**: Unity 6.3 (`6000.3`) 以上 / Universal Render Pipeline (URP)
+- **対応プラットフォーム**: Windows x86 / x64 Standalone および Unity Editor の Play Mode (Windows 上)
 
-本 `package-foundation` spec の時点では、パッケージ骨格とコア抽象層のみが提供され、具象実装・MonoBehaviour Facade・Inspector UI・サンプルシーンは後続 spec で追加されます。
+## インストール
 
-`spout-sender-integration` spec の追加により、`ISpoutSenderStore` の KlakSpout 具象実装 (`KlakSpoutSenderStore`) と公開例外型 `SpoutSenderCreationException` が Runtime アセンブリに導入されました。これらは KlakSpout (`jp.keijiro.klak.spout` 2.0.6 以上) を薄くラップし、`Klak.Spout.*` 名前空間の型を公開 API に一切漏出させずに Camera モード / Texture モードの Spout 送信を提供します。
+本パッケージは Keijiro scoped registry 経由で配布される `jp.keijiro.klak.spout` (KlakSpout) と、Unity 公式の `com.unity.nuget.newtonsoft-json` (Newtonsoft.Json for Unity) に依存します。下記 3 節の手順に従い、まず Keijiro scoped registry を Unity プロジェクトへ登録した上で、Git URL 方式または `Packages/manifest.json` への直接記述のいずれかで本パッケージを追加してください。
 
-## Requirements
-
-- **Unity**: 6.3 (`6000.3`) 以上
-- **Render Pipeline**: Universal Render Pipeline (URP)
-- **対応プラットフォーム**: Windows Standalone
-- **映像伝送方式**: Spout (Windows 専用)
-
-## Installation
-
-本パッケージは `jp.keijiro.klak.spout` に依存しており、Keijiro scoped registry を利用して取得する必要があります。以下の手順でインストールしてください。
-
-### 1. Keijiro Scoped Registry の追加
+### 1. Keijiro scoped registry の追加
 
 Unity プロジェクトの `Packages/manifest.json` の `scopedRegistries` セクションに以下のエントリを追加します。
 
@@ -39,27 +31,57 @@ Unity プロジェクトの `Packages/manifest.json` の `scopedRegistries` セ�
 }
 ```
 
-または、Unity Editor のメニューから `Edit > Project Settings > Package Manager > Scoped Registries` を開き、同等の設定を追加しても構いません。
+または、Unity Editor のメニューから `Edit > Project Settings > Package Manager > Scoped Registries` を開き、`Name = Keijiro` / `URL = https://registry.npmjs.com` / `Scope(s) = jp.keijiro` を設定して同等のエントリを追加することもできます。
 
-### 2. パッケージのインストール
+### 2. Git URL 方式 (Unity Package Manager の「Add package from git URL」)
 
-#### A. Git URL 経由で取得する場合
+Unity Editor で `Window > Package Manager` を開き、左上の `+` メニューから `Add package from git URL...` を選択し、以下の URL を入力してインストールします。
 
-`Packages/manifest.json` の `dependencies` セクションに以下を追加します。
-
-```json
-{
-  "dependencies": {
-    "com.hidano.runtime-display-selector": "https://github.com/Hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector"
-  }
-}
+```
+https://github.com/hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector
 ```
 
 > **注意**: 本リポジトリはリポジトリ直下ではなく `RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/` にパッケージ本体を配置しているため、Git URL 配布の際は `?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector` を末尾に付与する必要があります。
 
-#### B. ローカルパス参照 (embedded package) の場合
+特定のタグまたはコミットへ pin する場合は、URL の末尾に `#{tag}` または `#{commit}` を追加します。
 
-Unity プロジェクトの `Packages/` ディレクトリ配下にパッケージルート (`com.hidano.runtime-display-selector/`) を配置することで、Unity Package Manager が自動的に embedded package として認識します。
+```
+# タグでピン留めする例 (例: 0.1.0)
+https://github.com/hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector#0.1.0
+
+# コミットハッシュでピン留めする例 (短縮形ハッシュ)
+https://github.com/hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector#1a2b3c4
+```
+
+### 3. `Packages/manifest.json` への直接記述
+
+Git URL 方式の代替として、`Packages/manifest.json` の `dependencies` セクションに以下のエントリを直接記述することでも導入できます。
+
+```json
+{
+  "dependencies": {
+    "com.hidano.runtime-display-selector": "https://github.com/hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector"
+  }
+}
+```
+
+> **メンテナ向けメモ**: 上記 URL に含まれる `hidano/RuntimeDisplaySelector` はリリース前差し替え用のトークンです。公開リポジトリの所有者 / 名が確定次第、本パッケージ配下を `grep` で一括置換します。詳細は本 README 末尾の「リリース前差し替えチェックリスト (メンテナ向け)」章 (後続タスクで追加) を参照してください。
+
+## 依存関係
+
+本パッケージは以下の外部依存を持ちます。
+
+| 依存ライブラリ | 必須バージョン | 取得元 |
+|---|---|---|
+| `com.unity.render-pipelines.universal` (Universal Render Pipeline) | Unity 6.3 同梱版 (17.3.0 以上) | Unity 公式 (Unity Registry に同梱) |
+| `jp.keijiro.klak.spout` (KlakSpout) | 2.0.6 以上 | Keijiro scoped registry (`https://registry.npmjs.com`, scope `jp.keijiro`) |
+| `com.unity.nuget.newtonsoft-json` (Newtonsoft.Json for Unity) | 3.2.1 以上 | Unity 公式 (Unity Registry に同梱) |
+
+各依存ライブラリのライセンス全文および著作権表記は、それぞれの配布元を参照してください。
+
+## ライセンス
+
+本パッケージは MIT License の下で配布されます。詳細はパッケージルート同梱の [LICENSE](./LICENSE) ファイルを参照してください。
 
 ## Usage (Coming Soon)
 
@@ -101,21 +123,3 @@ Spout2 プラグインを導入することで、OBS Studio から Spout セン�
 ### TouchDesigner
 
 TouchDesigner は標準機能として Spout In TOP をサポートしており、追加プラグイン不要で Spout センダー映像を取り込むことができます。具体的なセットアップ手順は `samples-and-docs` spec に委譲します。
-
-## Dependencies and Licenses
-
-本パッケージは以下の外部依存を持ちます。
-
-| Dependency | Version | License | Notes |
-|---|---|---|---|
-| `com.unity.render-pipelines.universal` (URP) | Unity 6.3 同梱版 (17.3.0 以上) | Unity Companion License | Unity 公式パッケージ |
-| `jp.keijiro.klak.spout` (KlakSpout) | 2.0.6 以上 | [Unlicense](https://unlicense.org/) | Keijiro scoped registry 経由で取得 |
-| `com.unity.nuget.newtonsoft-json` (Newtonsoft.Json for Unity) | 3.2.1 以上 | MIT | Unity 公式配布の Newtonsoft.Json |
-
-各依存ライブラリのライセンス全文および著作権表記は、それぞれの配布元を参照してください。
-
-> **MIT × Unlicense の併用について**: 本パッケージは MIT License、依存ライブラリの KlakSpout (`jp.keijiro.klak.spout`) は Unlicense (パブリックドメイン同等) で配布されています。両ライセンスは互いに互換性があり、本パッケージを MIT のまま再配布する際に KlakSpout 側の追加義務 (帰属表示等) は発生しません (Unlicense は条件なし)。
-
-## License
-
-本パッケージは MIT License の下で配布されます。詳細は同梱の [LICENSE](./LICENSE) ファイルを参照してください。
