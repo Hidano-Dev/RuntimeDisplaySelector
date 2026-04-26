@@ -175,3 +175,69 @@ KlakSpout 仕様により、送信フォーマットは **R8G8B8A8 UNorm 固定*
 
 `AssignCamera` は入力 `Camera` の `allowHDR` / `targetTexture` / `cameraType` / `rect` 等のプロパティを副作用として書き換えません。利用側 Camera の構成は呼び出し前後で完全に保たれます。
 
+## FAQ / Troubleshooting
+
+本章は、上流仕様 (`assignment-persistence` / `display-info-provider` / `display-assignment` / `spout-sender-integration`) で「設計フェーズで補償」「運用ドキュメントで補償」とフラグ付けされた既知のリスク (R-* / D-*) を、現場運用者向けの対処ガイドとしてドキュメント側で引き受けるためのセクションです。各項目は **(a) 症状 / 状況**、**(b) 原因**、**(c) 対処手順**、**(d) 関連する上流 spec / 要件への参照** の 4 要素で統一して記述されています。
+
+### 1. StreamingAssets 配下への書き込みに失敗する
+
+- **症状 / 状況**: `RuntimeDisplaySelector.SaveAssignments(null)` を呼び出した、または Inspector の `AssignmentFilePath` を未設定のまま自動 Save が実行されたタイミングで、Unity Console に `Debug.LogError`「保存に失敗しました ...」が記録され JSON ファイルが生成されない。代表的な発生ケースは Windows の `C:\Program Files\` 配下や `C:\Program Files (x86)\` 配下に Standalone ビルドをインストールしている場合、または企業環境で `StreamingAssets` ディレクトリが書き込み禁止に設定されている場合です。
+- **原因**: 本パッケージの既定保存先は `StreamingAssets/runtime-display-selector.json` (`assignment-persistence` Req 3.2 / D-4) ですが、`StreamingAssets` は Unity 公式仕様上「読み取り専用と扱われるべきディレクトリ」として設計されており、書き込み可否はインストール先のファイルシステム権限に完全に依存します (親要求定義書 FR-09)。Program Files 配下では UAC によりユーザー領域への書き込みが制限されるため、この既定パスは破綻します。
+- **対処手順**: 保存先を `Application.persistentDataPath` 配下の書き込み可能ディレクトリ (例: `%LOCALAPPDATA%\<CompanyName>\<ProductName>\`) に切り替えてください。切り替え方法は次の 2 経路があります。
+  - **Inspector 経由**: シーンに配置した `RuntimeDisplaySelector` Prefab インスタンスを選択し、Inspector の `AssignmentFilePath` フィールドに `Application.persistentDataPath` 配下の絶対パス (例: `C:\Users\<user>\AppData\LocalLow\<Company>\<Product>\runtime-display-selector.json`) を設定する。
+  - **API 経由**: スクリプトから明示的に絶対パスを渡す。
+    ```csharp
+    var path = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "runtime-display-selector.json");
+    Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Current.SaveAssignments(path);
+    Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Current.RestoreAssignments(path);
+    ```
+- **関連する上流 spec / 要件**: `assignment-persistence` Req 3.2 (保存先パスの規約とオプション上書き) / D-4 (既定パスの設計判断) / R-A (StreamingAssets 書込失敗時の運用補償)、親要求定義書 FR-09。
+
+### 2. DPI 非 aware 環境で `DisplayInfo.Width/Height` が物理解像度と異なる
+
+- **症状 / 状況**: `IDisplayInfoProvider.GetDisplays()` が返す `DisplayInfo.Width` / `DisplayInfo.Height` の値が実機の物理解像度と乖離する。代表的な再現シナリオは、FHD (1920×1080) 物理パネルに対して NVIDIA DSR (Dynamic Super Resolution) で 4K (3840×2160) を出力解像度として設定している環境において、本パッケージから取得した `Width = 1920` / `Height = 1080` が返り、4K DSR 仮想解像度 (3840×2160) が反映されないというものです。
+- **原因**: 本パッケージの `Win32DisplayInfoProvider` は Win32 `EnumDisplayMonitors` / `GetMonitorInfo` API を直接呼び出しますが、これらの API は呼び出し元プロセスの DPI awareness レベルに応じて返す値を仮想化します (`display-info-provider` Req 4 / D-3 / D-4)。Unity プロセスが per-monitor DPI aware として宣言されていない場合、OS が DPI スケーリング後の論理座標値 (= 仮想化された値) を返すため、物理ディスプレイのネイティブ解像度や DSR 仮想解像度が直接得られません。本パッケージは Unity プロセスの DPI awareness を **変更しません** (副作用を避ける設計、`display-info-provider` D-3 / D-4)。DPI awareness の宣言は Unity プロジェクト側 / アプリマニフェスト側の責務として明示的に分離しています。
+- **対処手順**: Unity プロセスを per-monitor DPI aware として宣言してください。
+  - **Player Settings 経由**: `Edit > Project Settings > Player > Resolution and Presentation` を開き、`DPI Aware` 系のオプション (Unity バージョンにより `Allow Fullscreen Switch`、`DPI Awareness` 等の名称で提供される場合があります) を有効化します。
+  - **アプリマニフェスト経由 (Standalone Windows ビルド)**: ビルド出力先の `<AppName>.exe.manifest` (または `app.manifest`) に per-monitor DPI 宣言を追加します。
+    ```xml
+    <asmv3:windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/PM</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+    </asmv3:windowsSettings>
+    ```
+  上記いずれかの手段で per-monitor DPI aware 宣言を行ったあと再ビルド / 再起動すると、`DisplayInfo.Width` / `Height` が物理解像度 (または DSR 仮想解像度) と一致するようになります。なお、特定の Unity マイナーバージョン / 特定 GPU ドライバでの挙動差分は **検証未了** です。
+- **関連する上流 spec / 要件**: `display-info-provider` Req 4 (DPI awareness 前提) / D-3 (本パッケージは DPI awareness を変更しない方針) / D-4 (Win32 直接呼び出しの DPI 仮想化) / R-C (DPI 非 aware 環境での仮想化値返却警告)。
+
+### 3. 兄弟 Camera の動的増減で JSON 復元時に対象 Camera が見つからない
+
+- **症状 / 状況**: `RuntimeDisplaySelector.RestoreAssignments(null)` を呼び出したタイミングで、Unity Console に `Debug.LogWarning`「対応する Camera が見つからない CameraPath: <Hierarchy パス>」が 1 件以上記録され、該当アサインがスキップされて適用されない。代表的な発生ケースは、保存時に同名兄弟 Camera が `Cameras/Camera[0]` / `Cameras/Camera[1]` の 2 個並んでいた状態で JSON を出力したあと、復元時にそのうち 1 個が `Destroy` されたことで兄弟インデックスがずれた、または並び順が動的に並べ替えられたといった状況です。
+- **原因**: 本パッケージは `display-assignment` Req 9.4 で定義された `name[idx]` 形式 (0 始まりの兄弟インデックス) で Camera Hierarchy を識別文字列化します。同名兄弟の動的増減や並び順入れ替えにより、保存時のインデックスと復元時のインデックスが乖離した場合、`CameraPath` 文字列ベースの逆引きが失敗します (`assignment-persistence` R-C: 兄弟 Camera インデックス揺れ時の手編集ガイド)。これは「シーン構造のスナップショットと JSON のスナップショットの整合性」が利用側の Camera ライフサイクル管理の責務であるという設計判断に基づいています。
+- **対処手順**: 既定保存先 `StreamingAssets/runtime-display-selector.json` (または `AssignmentFilePath` で上書きしている場合はそのパス) の JSON ファイルをエディタで開き、`Records` 配列内の該当エントリの `CameraPath` フィールドを実シーン状態に合わせて手編集します。具体例として、`Cameras/Camera[1]` を指していたエントリを Camera 0 削除後の現状に合わせて `Cameras/Camera[0]` へ書き換える場合、次の 1 行を変更します。
+  ```jsonc
+  // 編集前
+  { "CameraPath": "Cameras/Camera[1]", "DisplayIndex": 1, "ViewportRect": null, "SenderName": null }
+  // 編集後
+  { "CameraPath": "Cameras/Camera[0]", "DisplayIndex": 1, "ViewportRect": null, "SenderName": null }
+  ```
+  保存後に再度 `RestoreAssignments(null)` を呼び出すと、当該 Camera が解決されアサインが適用されます。`DontDestroyOnLoad` 配下の Camera を指す場合は `[DontDestroyOnLoad]/<Hierarchy パス>`、加算ロードシーン配下の Camera を指す場合は `<sceneName>::<Hierarchy パス>` のプレフィックスを付与する点に注意してください (`display-assignment` Req 9 のプレフィックス規則)。
+- **関連する上流 spec / 要件**: `display-assignment` Req 9.4 (兄弟インデックス記法) / Req 9.7 (CameraPath エッジケース全般)、`assignment-persistence` R-C (兄弟 Camera インデックス揺れ時の手編集ガイド)。
+
+### 4. 他 Unity アプリ / 他プロセスとの Spout センダー名衝突が疑われる
+
+- **症状 / 状況**: 受信側アプリ (OBS Studio の `Spout2 Capture` ソース、または TouchDesigner の `Spout In TOP`) のセンダー候補一覧に、本パッケージから送出していないはずのセンダー名 `RuntimeDisplaySelector_Display_{index}` が表示される、または受信中の映像が突然別プロセスの出力に切り替わる / 重複したように見える。複数の Unity プロセス (例: Editor Play Mode と Standalone ビルドを同時起動) を同一 Windows ホスト上で動かしている場合に発生しやすい状況です。
+- **原因**: 本パッケージは `spout-sender-integration` D-7 において **「別プロセスとのセンダー名衝突を能動的に検知しない」** という方針を意図的に採用しています。Spout プロトコル自体がプロセス間の名前衝突を OS レベルで検知 / 排他する仕組みを持たず、プロセスごとに独立してセンダー名を登録する設計のため、複数プロセスから同名センダーを送出すると受信側からは「最後に登録されたもの」または「先に登録されたもの」が見える挙動となります (受信側アプリの実装に依存)。本パッケージはこの衝突を検知 / 警告 / 自動回避しません。
+- **対処手順**: 次の 2 段階で対処します。
+  1. **受信側アプリでセンダー名一覧を確認する**: OBS Studio では `Spout2 Capture` ソースのプロパティを開き `Spout Senders` ドロップダウンに表示される全センダー名を列挙します。TouchDesigner では `Spout In TOP` の `Sender Name` パラメータのドロップダウンに表示される一覧を列挙します。意図しないプロセスから同名センダーが登録されていないか確認します。
+  2. **`SenderNamingPolicy` のプリフィックスを上書きする**: 衝突が確認された場合、本パッケージ側のセンダー名プリフィックス (既定: `RuntimeDisplaySelector_Display_`) を一意な値に変更します。設定経路は次の 2 つで、いずれも等価です (`entry-point-facade` Req 7.2)。
+     - **Inspector 経由**: `RuntimeDisplaySelector` Prefab インスタンスの `SenderNamingPolicy` 関連フィールド (Inspector 上のプリフィックス文字列) を一意な値 (例: `MyApp_Display_`) に書き換える。
+     - **API 経由**:
+       ```csharp
+       var policy = new Hidano.RuntimeDisplaySelector.SenderNamingPolicy("MyApp_Display_");
+       Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector.Current.SenderNamingPolicy = policy;
+       ```
+  プリフィックス変更後は受信側アプリのセンダー名指定 (OBS の `Spout2 Capture` プロパティ / TouchDesigner の `Sender Name`) も新しい名前に追従して更新する必要があります。
+- **関連する上流 spec / 要件**: `spout-sender-integration` D-7 (センダー名衝突非検知方針)、`package-foundation` Req 8 (`SenderNamingPolicy` 型の定義)、`entry-point-facade` Req 7.2 (Inspector 設定と API の等価性、`SenderNamingPolicy` プロパティ設定経路)、親要求定義書 FR-04 (プリフィックス上書きによる衝突回避)。
+
+> **補足**: 上記 4 項目以外で運用上の問題が発生した場合は、まず関連する上流 spec の要件定義書を参照し、`Risks/Considerations` 節に記載されている R-* / D-* 項目に該当しないかを確認してください。本 FAQ で扱う範囲を超える事項 (例: OBS / TouchDesigner 自体のバグ、特定 GPU ドライバでの Spout 動作差分、特定 Unity マイナーバージョン固有の挙動) は **検証未了** または **将来要件** として扱われ、0.2.0 以降の派生 spec で個別に対応する方針です。
+
