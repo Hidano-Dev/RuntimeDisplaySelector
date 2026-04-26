@@ -411,3 +411,5 @@
 >>> Running: 6.1 CHANGELOG.md に 0.1.0 初版エントリを記述する at 03:10:02
     Result: OK
 >>> Running: 7.1 UPM Samples import 動作と受信側動作を手動検証する at 03:13:23
+    Result: OK
+>>> Running: 7.2 ドキュメント整合性とリリースマーカーを検証する at 03:18:35
