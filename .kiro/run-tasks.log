@@ -407,3 +407,5 @@
 >>> Running: 5.3 README の FAQ / Troubleshooting 章を執筆する at 03:02:03
     Result: OK
 >>> Running: 5.4 README 末尾にリリース前差し替えチェックリストを配置する at 03:07:00
+    Result: OK
+>>> Running: 6.1 CHANGELOG.md に 0.1.0 初版エントリを記述する at 03:10:02
