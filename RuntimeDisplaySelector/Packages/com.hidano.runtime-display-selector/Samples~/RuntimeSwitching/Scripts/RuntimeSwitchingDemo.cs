@@ -62,6 +62,46 @@ namespace Hidano.RuntimeDisplaySelector.Samples.RuntimeSwitching
         [SerializeField] private Camera cameraA;
         [SerializeField] private Camera cameraB;
 
+        /// <summary>
+        /// 起動直後に「OBS にソース名は出るが映像が流れない」ように見えるのを防ぐためのフォールバック。
+        /// Facade の Restore + InitialAssignments 適用が完了した時点で Assigner にアサインが 1 件も
+        /// 存在しなければ、<see cref="cameraA"/> を論理ディスプレイ 0 に自動アサインする (Camera A が
+        /// 未設定の場合は <see cref="cameraB"/> を試行し、それも未設定なら何もしない)。
+        /// 既存の Restore 復元値 / InitialAssignments 設定値があればそれを尊重し、フォールバックは
+        /// 起動しない。
+        /// </summary>
+        private System.Collections.IEnumerator Start()
+        {
+            // Facade の Awake/Start で Restore + InitialAssignments の適用が完了するのを 1 フレーム待つ。
+            // (AutoRestoreTiming.AfterStart の場合、Facade の Start() で適用されるため、本スクリプトの
+            //  Start() より後に発火する可能性がある。次フレームの Update 直前まで待てば確実に完了している。)
+            yield return null;
+
+            var facade = RuntimeDisplaySelector.Current;
+            if (facade == null)
+            {
+                yield break;
+            }
+            var assigner = facade.Assigner;
+            if (assigner == null)
+            {
+                yield break;
+            }
+            var current = assigner.GetCurrentAssignments();
+            if (current != null && current.Count > 0)
+            {
+                // 既に何か (Restore 復元値 / InitialAssignments) が適用済み → フォールバック不要。
+                yield break;
+            }
+
+            var fallbackCamera = cameraA != null ? cameraA : cameraB;
+            if (fallbackCamera == null)
+            {
+                yield break;
+            }
+            facade.AssignCameraToDisplay(fallbackCamera, 0);
+        }
+
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.Alpha1))

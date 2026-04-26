@@ -31,6 +31,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         private readonly int _displayIndex;
         private SpoutSenderMode _mode;
         private bool _released;
+        private BuiltinCameraCaptureProxy _builtinProxy;
 
         /// <summary>
         /// スロットを初期化する。<see cref="ApplyCamera"/> / <see cref="ApplyTexture"/> 呼び出し前は
@@ -66,6 +67,14 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         /// <see cref="Klak.Spout.CaptureMethod.Camera"/>、<c>sourceCamera</c> を引数 Camera、
         /// <c>spoutName</c> を引数 senderName に設定する (Req 3.1)。
         /// </summary>
+        /// <remarks>
+        /// SRP (URP / HDRP) が有効な場合は KlakSpout の <c>CameraCaptureBridge</c> 経由で
+        /// 通常通り Camera モードを使用する。
+        /// Built-in Render Pipeline 環境では <c>CameraCaptureBridge</c> のコールバックが発火しないため、
+        /// 内部的に <see cref="BuiltinCameraCaptureProxy"/> で <see cref="UnityEngine.Rendering.CommandBuffer"/>
+        /// による camera 出力取り込みを行い、SpoutSender 側は Texture モードで当該取り込み RT を送信する
+        /// (公開 API の見た目は変えず、結果として OBS に映像が届く)。
+        /// </remarks>
         internal void ApplyCamera(Camera camera, string senderName)
         {
             EnsureNotReleased();
@@ -75,8 +84,33 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 throw new System.InvalidOperationException(
                     "KlakSpoutSenderHost.Sender is null; the internal management GameObject may have been destroyed.");
             }
-            sender.captureMethod = CaptureMethod.Camera;
-            sender.sourceCamera = camera;
+
+            // SRP (URP / HDRP) 有効時は KlakSpout 標準経路をそのまま利用する。
+            if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null)
+            {
+                if (_builtinProxy != null)
+                {
+                    _builtinProxy.Dispose();
+                    _builtinProxy = null;
+                }
+                sender.captureMethod = CaptureMethod.Camera;
+                sender.sourceCamera = camera;
+                sender.spoutName = senderName;
+                _mode = SpoutSenderMode.Camera;
+                return;
+            }
+
+            // Built-in Render Pipeline フォールバック経路:
+            // CommandBuffer で camera 出力を内部 RT に取り込み、SpoutSender は Texture モードで送る。
+            if (_builtinProxy != null)
+            {
+                _builtinProxy.Dispose();
+                _builtinProxy = null;
+            }
+            _builtinProxy = new BuiltinCameraCaptureProxy(camera);
+            sender.captureMethod = CaptureMethod.Texture;
+            sender.sourceCamera = null;
+            sender.sourceTexture = _builtinProxy.Texture;
             sender.spoutName = senderName;
             _mode = SpoutSenderMode.Camera;
         }
@@ -95,6 +129,12 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 throw new System.InvalidOperationException(
                     "KlakSpoutSenderHost.Sender is null; the internal management GameObject may have been destroyed.");
             }
+            // 直前に Built-in フォールバックの Camera モードを使っていた場合は内部 proxy を解放する。
+            if (_builtinProxy != null)
+            {
+                _builtinProxy.Dispose();
+                _builtinProxy = null;
+            }
             sender.captureMethod = CaptureMethod.Texture;
             sender.sourceTexture = renderTexture;
             sender.spoutName = senderName;
@@ -112,6 +152,11 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 return;
             }
             _released = true;
+            if (_builtinProxy != null)
+            {
+                _builtinProxy.Dispose();
+                _builtinProxy = null;
+            }
             _host.DestroyHost();
         }
 
