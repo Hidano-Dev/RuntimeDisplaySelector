@@ -413,3 +413,5 @@
 >>> Running: 7.1 UPM Samples import 動作と受信側動作を手動検証する at 03:13:23
     Result: OK
 >>> Running: 7.2 ドキュメント整合性とリリースマーカーを検証する at 03:18:35
+    Result: OK
+>>> Running: 7.3 スコープ境界と外部配布制約の遵守を確認する at 03:25:24
