@@ -387,3 +387,5 @@
 >>> Running: 2.1 (P) Minimal サンプルシーンを作成する at 02:15:34
     Result: OK
 >>> Running: 2.2 (P) SplitView サンプルシーンを作成する at 02:22:21
+    Result: OK
+>>> Running: 2.3 RuntimeSwitching グルースクリプトの TDD ベース実装 at 02:28:52
