@@ -151,6 +151,28 @@ namespace Hidano.RuntimeDisplaySelector
             }
             EnsureNotDisposed();
 
+            // 既存スロット (alive かつ host も生きている) があれば再利用して in-place で再構成する。
+            // 旧実装では毎回 GameObject + SpoutSender + native Sender を破棄/再生成していたが、
+            // 連続的なアサイン切替で OBS 側の Spout source ハンドルが古いものに張り付いて
+            // 新フレームが届かない競合が発生していた。再利用に切り替えると spoutName / displayIndex は
+            // 不変なので KlakSpout 内部の native Sender はそのまま継続使用され、ハンドル張り付きは消滅する。
+            // (再利用条件を満たさない場合は従来通り再生成する。)
+            if (_slots.TryGetValue(displayIndex, out var existingSlot)
+                && existingSlot.IsHostAlive)
+            {
+                try
+                {
+                    existingSlot.ApplyCamera(camera, senderName, broadcastResolution);
+                }
+                catch (Exception inner)
+                {
+                    var creationException = new SpoutSenderCreationException(displayIndex, senderName, inner);
+                    Debug.LogError(creationException.Message);
+                    throw creationException;
+                }
+                return;
+            }
+
             DiscardExistingSlotForReassignment(displayIndex);
 
             KlakSpoutSenderHost host = null;
@@ -213,6 +235,24 @@ namespace Hidano.RuntimeDisplaySelector
                 throw new ArgumentNullException(nameof(texture));
             }
             EnsureNotDisposed();
+
+            // 既存スロットが alive なら再利用 (AssignCamera と同方針)。
+            // モード切替 (Camera → Texture) 時は SpoutSenderSlot.ApplyTexture が内部で旧 proxy を Dispose する。
+            if (_slots.TryGetValue(displayIndex, out var existingSlot)
+                && existingSlot.IsHostAlive)
+            {
+                try
+                {
+                    existingSlot.ApplyTexture(texture, senderName);
+                }
+                catch (Exception inner)
+                {
+                    var creationException = new SpoutSenderCreationException(displayIndex, senderName, inner);
+                    Debug.LogError(creationException.Message);
+                    throw creationException;
+                }
+                return;
+            }
 
             DiscardExistingSlotForReassignment(displayIndex);
 

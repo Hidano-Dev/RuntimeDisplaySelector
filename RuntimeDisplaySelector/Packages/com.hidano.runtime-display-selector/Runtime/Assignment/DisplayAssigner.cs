@@ -221,13 +221,11 @@ namespace Hidano.RuntimeDisplaySelector
                     firstHeight = camera.pixelHeight > 0 ? camera.pixelHeight : 1;
                 }
 
-                // 新規 displayIndex に既存スロット (別 Camera / RT) がある場合は差し替えの先行解放
-                // (Req 3.7 / 6.4 / design line 230)。同一 Camera 同一番号の重複は上記 early-return で
-                // 既に弾かれているためここには到達しない。
-                if (existing != null)
-                {
-                    _spoutSenderStore.Release(displayIndex);
-                }
+                // 旧仕様では displayIndex / firstMirroredIndex の既存スロットを Release してから
+                // AssignRenderTexture で再生成していたが、SpoutSender GameObject + 内部 native Sender の
+                // 破棄/再生成のたびに OBS の Spout source ハンドルが古い方に張り付いて新フレームが届かない
+                // 競合が発生するため、Release を取り除き AssignRenderTexture の in-place 再構成
+                // (KlakSpoutSenderStore 側の reuse 経路) に任せる。
 
                 IntermediateTextureHandle handle;
                 if (_mirrorManager.TryGetHandle(camera, out _))
@@ -237,9 +235,8 @@ namespace Hidano.RuntimeDisplaySelector
                 }
                 else
                 {
-                    // 初回ミラー検知: A の Camera モード解放 → 中間 RT 確保 → A を Texture 再接続。
+                    // 初回ミラー検知: 中間 RT 確保 → A 端点を Texture 再接続 → B 端点ぶん RefCount を進める。
                     var firstSenderName = _senderNamingPolicy.Resolve(firstMirroredIndex);
-                    _spoutSenderStore.Release(firstMirroredIndex);
                     handle = _mirrorManager.EnsureMirrorTexture(camera, firstWidth, firstHeight);
                     _spoutSenderStore.AssignRenderTexture(firstMirroredIndex, firstSenderName, handle.Rt);
                     // B 端点ぶん RefCount を進める (RefCount: 1 → 2)。
@@ -259,18 +256,12 @@ namespace Hidano.RuntimeDisplaySelector
             else
             {
                 // ===== 通常 Camera モード経路 =====
-                // タスク 5.3 / 6.2 / Req 4.4 / 6.4 / 3.7 (design line 230): 既存スロットの種別差分を
-                // 検出し、新規 AssignCamera より先行して ISpoutSenderStore.Release(index) を発行する。
-                //   - 既存が CameraSlot かつ別 Camera: Camera 差し替え (Req 4.4 / 6.4)
-                //   - 既存が RenderTextureSlot:        RT→Camera モード切替 (Req 6.4 / design 230)
-                //   - 既存が CameraSlot かつ同 Camera: 上記 8.4 経路で early return 済みのため
-                //                                      ここには到達しない
-                // 各 Camera.rect は独立に保持され、旧スロットの Camera 参照は
-                // AssignmentSlotTable.Upsert によって副次インデックスからも自動的に除外される。
-                if (existing != null)
-                {
-                    _spoutSenderStore.Release(displayIndex);
-                }
+                // 旧仕様では既存スロットを先行 Release してから AssignCamera で再生成していたが、
+                // SpoutSender GameObject の破棄/再生成サイクルが OBS 側の Spout ハンドル張り付きを誘発し
+                // 連続切替で新フレームが届かなくなる症状が観測されたため、Release を取り除き
+                // AssignCamera の in-place 再構成 (KlakSpoutSenderStore 側の reuse 経路) に任せる。
+                // 旧スロットの Camera 参照は AssignmentSlotTable.Upsert によって副次インデックスから
+                // 自動的に除外される。
 
                 // 解像度上書きは具象 KlakSpoutSenderStore のみが解釈する (ISpoutSenderStore 抽象には属さない)。
                 // 抽象境界は維持しつつ、具象が解釈可能ならそちらの拡張オーバーロードへ転送する。
@@ -332,22 +323,17 @@ namespace Hidano.RuntimeDisplaySelector
             // (Req 3.4)、AssignmentSlotTable.Upsert によって既存 Camera スロットが存在した場合の
             // Camera 副次インデックスの整合性 (排他性) も自動的に維持される (Req 7.5 / 8.4)。
             //
-            // タスク 6.2 / Req 3.7 / 6.4 (design line 230): 既存スロットが Camera モードの場合は
-            // Camera→RT モード切替に該当するため、新規 AssignRenderTexture より先行して
-            // ISpoutSenderStore.Release(index) を発行する。
+            // 旧仕様では既存スロットが Camera モードのとき先行 Release していたが、SpoutSender 破棄/再生成の
+            // 副作用 (OBS Spout ハンドル張り付き) を避けるため Release を取り除き、AssignRenderTexture の
+            // in-place 再構成 (KlakSpoutSenderStore 側の reuse 経路で proxy Dispose と Texture モード適用を
+            // 同時に行う) に任せる。
             //
             // タスク 9.5 / Req 7.4 (同一 RenderTexture の複数論理番号アサイン経路):
             // 同一 RT インスタンスを 2 以上の異なる論理番号へ順次アサインしても、本メソッドは
             // ミラー検知 (MirrorDetector) や中間 RT 確保 (MirrorIntermediateManager) を一切行わず、
             // 各論理番号に対してそのまま ISpoutSenderStore.AssignRenderTexture(index, senderName, texture)
-            // を独立に呼び出す。Camera 入力経路で行う Texture モード切替 (Release → AssignRenderTexture
-            // の順序付け) は同一 RT の追加アサインには発生しない (利用者が既に RT を保持しているため)。
+            // を独立に呼び出す (利用者が既に RT を保持しているため)。
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
-            if (_slots.TryGet(displayIndex, out var existing) && existing is CameraSlot)
-            {
-                _spoutSenderStore.Release(displayIndex);
-            }
-
             _spoutSenderStore.AssignRenderTexture(displayIndex, senderName, texture);
             _slots.Upsert(new RenderTextureSlot(displayIndex, texture));
         }
