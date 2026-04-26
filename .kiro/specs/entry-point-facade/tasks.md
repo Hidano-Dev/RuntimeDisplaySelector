@@ -247,7 +247,7 @@
 - [ ] 10. 統合テストと検証
   - Facade 全体の主要シナリオを end-to-end に近い形で検証し、スコープ境界 (Req 16) と Traceability (Req 17) を確認する。
 
-- [ ] 10.1 Awake→Start→Restore→InitialAssignments 一連シーケンスの統合テスト
+- [x] 10.1 Awake→Start→Restore→InitialAssignments 一連シーケンスの統合テスト
   - モック具象を差し替えた Facade で `AutoRestoreTiming` 3 値 × `RestoreResult` 4 パターン × `InitialAssignments` 有無を組み合わせ、シーケンスが期待通りとなることを検証する。
   - `Awake` 総処理時間が 100ms 未満 (モック計測) であること、`OnDestroy` の Dispose チェーン総時間が 100ms 未満であることを計測ログで記録する (観測可能な完了条件)。
   - _Requirements: 3.5, 6.2, 6.3, 6.4, 11.1, 11.2, 11.3, 11.4_
