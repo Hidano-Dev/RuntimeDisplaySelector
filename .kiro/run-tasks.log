@@ -368,3 +368,5 @@
 !!! Task failed. Stopping batch.
 === Start: entry-point-facade at 2026-04-26T01:30:35Z ===
 >>> Running: 9.3 CustomEditor 例外 catch と UI 表示 (TDD) at 01:30:35
+    Result: OK
+>>> Running: 10.1 Awake→Start→Restore→InitialAssignments 一連シーケンスの統合テスト at 01:34:48
