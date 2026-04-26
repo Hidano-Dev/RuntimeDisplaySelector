@@ -3,64 +3,83 @@ using UnityEngine;
 namespace Hidano.RuntimeDisplaySelector.Samples.RuntimeSwitching
 {
     /// <summary>
-    /// RuntimeSwitching サンプル用のキー入力グルー (samples-and-docs Req 4.3 / 4.4 / 4.5)。
-    /// <see cref="RuntimeDisplaySelector"/> Facade の <see cref="RuntimeDisplaySelector.Current"/>
-    /// 経由で公開 API を呼び出し、ランタイムでのアサイン変更 / 永続化のデモを提供する。
+    /// RuntimeSwitching サンプル用のキー入力グルー。<see cref="RuntimeDisplaySelector"/> Facade の
+    /// <see cref="RuntimeDisplaySelector.Current"/> 経由で公開 API を呼び出し、ランタイムでのアサイン変更 /
+    /// 永続化のデモを提供する。
     /// </summary>
     /// <remarks>
     /// <para>
     /// 本スクリプトは <c>Samples~/</c> 配下に配置されるため、UPM Samples として import されない限り
-    /// パッケージ消費側の Unity プロジェクトでアセンブリコンパイル対象にならない
-    /// (samples-and-docs Req 12.7)。新規 Runtime 公開 API / 抽象インターフェースは導入せず
-    /// (Req 4.4)、<c>Hidano.RuntimeDisplaySelector</c> の既存公開 API のみを参照する。
+    /// パッケージ消費側の Unity プロジェクトでアセンブリコンパイル対象にならない。
+    /// 新規 Runtime 公開 API / 抽象インターフェースは導入せず、<c>Hidano.RuntimeDisplaySelector</c> の
+    /// 既存公開 API のみを参照する。
     /// </para>
     /// <para>
     /// キー入力は旧 Input Manager (<see cref="Input.GetKeyDown(KeyCode)"/>) で取得する
-    /// (samples-and-docs design.md R-C pin / Req 4.5、Input System Package には依存しない)。
+    /// (Input System Package には依存しない)。
     /// </para>
     /// <para>
-    /// キー → API 対応表 (samples-and-docs design.md L376-380 / Req 4.3 / tasks.md 2.3 事前テーブル):
+    /// キー → API 対応表 (本サンプル独自の操作モデル):
     /// </para>
     /// <list type="table">
     ///   <listheader>
-    ///     <term>KeyCode</term><description>API 呼び出し</description>
+    ///     <term>KeyCode</term><description>動作</description>
     ///   </listheader>
     ///   <item>
-    ///     <term><see cref="KeyCode.Alpha1"/></term>
-    ///     <description><c>Current.AssignCameraToDisplay(cameraA, 1)</c> (ViewportRect 未指定 = 設計書の <c>AssignCamera(cameraA, 1, null)</c> 等価)</description>
+    ///     <term><see cref="KeyCode.Keypad1"/> (テンキー 1)</term>
+    ///     <description>選択中の送出先を Display 1 (論理ディスプレイ番号 0) に切替</description>
     ///   </item>
     ///   <item>
-    ///     <term><see cref="KeyCode.Alpha2"/></term>
-    ///     <description><c>Current.AssignCameraToDisplay(cameraB, 0)</c> (ViewportRect 未指定 = 設計書の <c>AssignCamera(cameraB, 0, null)</c> 等価)</description>
+    ///     <term><see cref="KeyCode.Keypad2"/> (テンキー 2)</term>
+    ///     <description>選択中の送出先を Display 2 (論理ディスプレイ番号 1) に切替</description>
     ///   </item>
     ///   <item>
-    ///     <term><see cref="KeyCode.Alpha3"/></term>
-    ///     <description><c>Current.UnassignDisplay(0); Current.UnassignDisplay(1);</c></description>
+    ///     <term><see cref="KeyCode.Alpha1"/> (数字キー 1)</term>
+    ///     <description>選択中の送出先に <see cref="cameraA"/> をアサイン
+    ///       (<c>Current.AssignCameraToDisplay(cameraA, selected)</c>)</description>
     ///   </item>
     ///   <item>
-    ///     <term><see cref="KeyCode.Alpha4"/></term>
-    ///     <description><c>Current.SaveAssignments(null)</c> (null は下位層既定パス使用、assignment-persistence Req 3.2 / D-4)</description>
+    ///     <term><see cref="KeyCode.Alpha2"/> (数字キー 2)</term>
+    ///     <description>選択中の送出先に <see cref="cameraB"/> をアサイン
+    ///       (<c>Current.AssignCameraToDisplay(cameraB, selected)</c>)</description>
     ///   </item>
     ///   <item>
-    ///     <term><see cref="KeyCode.Alpha5"/></term>
-    ///     <description><c>Current.RestoreAssignments()</c> (引数なし版 = <c>RestoreOptions.Default</c> 相当、entry-point-facade Req 7.6 / 11.5)</description>
+    ///     <term><see cref="KeyCode.Delete"/> または <see cref="KeyCode.Backspace"/></term>
+    ///     <description>選択中の送出先を解除 (<c>Current.UnassignDisplay(selected)</c>)</description>
+    ///   </item>
+    ///   <item>
+    ///     <term><see cref="KeyCode.S"/></term>
+    ///     <description><c>Current.SaveAssignments(null)</c> (null は下位層既定パス使用)</description>
+    ///   </item>
+    ///   <item>
+    ///     <term><see cref="KeyCode.R"/></term>
+    ///     <description><c>Current.RestoreAssignments()</c> (引数なし版 = <c>RestoreOptions.Default</c> 相当)</description>
     ///   </item>
     /// </list>
     /// <para>
-    /// <see cref="RuntimeDisplaySelector.Current"/> が <c>null</c> の場合 (Prefab 未配置 / 多重配置による
-    /// 破棄側など)、または <see cref="cameraA"/> / <see cref="cameraB"/> が Inspector で未設定の場合は、
-    /// <see cref="Debug.LogWarning(object)"/> を 1 件出して当該キーの処理をスキップする (samples-and-docs Req 4.3 末尾)。
+    /// 「選択中の送出先」は本コンポーネントが内部で保持する論理ディスプレイ番号で、起動時は <c>0</c>
+    /// (= Display 1) を選択している。テンキーで切り替えてから数字キーで Camera を割り当てるワークフロー。
     /// </para>
     /// <para>
-    /// Display 1 が存在しない環境で <see cref="KeyCode.Alpha1"/> を押下した場合、Facade 側で
-    /// <c>InvalidDisplayIndexException</c> が <see cref="Debug.LogError(object)"/> として記録され、
-    /// シーン継続される (entry-point-facade Req 9.5、本スクリプトでは例外を直接 catch しない)。
+    /// <see cref="RuntimeDisplaySelector.Current"/> が <c>null</c> の場合 (Prefab 未配置 / 多重配置による
+    /// 破棄側など)、または <see cref="cameraA"/> / <see cref="cameraB"/> が Inspector で未設定の場合は、
+    /// <see cref="Debug.LogWarning(object)"/> を 1 件出して当該キーの処理をスキップする。
+    /// </para>
+    /// <para>
+    /// 選択中の論理ディスプレイ番号が現環境に存在しない場合 (例: Display 2 が無い環境で Keypad2 後に
+    /// Camera をアサイン) は Facade 側で <c>InvalidDisplayIndexException</c> が
+    /// <see cref="Debug.LogError(object)"/> として記録され、シーン継続される
+    /// (本スクリプトでは例外を直接 catch しない)。
     /// </para>
     /// </remarks>
     public sealed class RuntimeSwitchingDemo : MonoBehaviour
     {
         [SerializeField] private Camera cameraA;
         [SerializeField] private Camera cameraB;
+
+        // 選択中の送出先 (論理ディスプレイ番号)。Display 1 = 0, Display 2 = 1。
+        // テンキー 1 / 2 で切り替え、数字キー 1 / 2 で当該番号に Camera をアサインする。
+        private int _selectedDisplayIndex;
 
         /// <summary>
         /// 起動直後に「OBS にソース名は出るが映像が流れない」ように見えるのを防ぐためのフォールバック。
@@ -104,70 +123,76 @@ namespace Hidano.RuntimeDisplaySelector.Samples.RuntimeSwitching
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1))
+            // テンキー 1 / 2: 選択中の送出先を切替。
+            if (Input.GetKeyDown(KeyCode.Keypad1))
             {
-                HandleAssignCameraAToDisplay1();
+                SelectDisplay(0);
+            }
+            else if (Input.GetKeyDown(KeyCode.Keypad2))
+            {
+                SelectDisplay(1);
+            }
+            // 数字キー 1 / 2: 選択中の送出先に Camera をアサイン。
+            else if (Input.GetKeyDown(KeyCode.Alpha1))
+            {
+                AssignCameraToSelected(cameraA, "cameraA");
             }
             else if (Input.GetKeyDown(KeyCode.Alpha2))
             {
-                HandleAssignCameraBToDisplay0();
+                AssignCameraToSelected(cameraB, "cameraB");
             }
-            else if (Input.GetKeyDown(KeyCode.Alpha3))
+            // Del / Backspace: 選択中の送出先を解除。
+            else if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace))
             {
-                HandleUnassignDisplays();
+                UnassignSelected();
             }
-            else if (Input.GetKeyDown(KeyCode.Alpha4))
+            // S / R: 保存 / 復元。
+            else if (Input.GetKeyDown(KeyCode.S))
             {
                 HandleSaveAssignments();
             }
-            else if (Input.GetKeyDown(KeyCode.Alpha5))
+            else if (Input.GetKeyDown(KeyCode.R))
             {
                 HandleRestoreAssignments();
             }
         }
 
-        private void HandleAssignCameraAToDisplay1()
+        private void SelectDisplay(int displayIndex)
         {
-            var facade = RuntimeDisplaySelector.Current;
-            if (facade == null)
-            {
-                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; Alpha1 (AssignCameraToDisplay(cameraA, 1)) skipped.");
-                return;
-            }
-            if (cameraA == null)
-            {
-                Debug.LogWarning("[RuntimeSwitchingDemo] cameraA is not assigned in the Inspector; Alpha1 (AssignCameraToDisplay(cameraA, 1)) skipped.");
-                return;
-            }
-            facade.AssignCameraToDisplay(cameraA, 1);
+            _selectedDisplayIndex = displayIndex;
+            Debug.Log("[RuntimeSwitchingDemo] Selected display = " + (displayIndex + 1) +
+                      " (論理ディスプレイ番号 " + displayIndex + ")");
         }
 
-        private void HandleAssignCameraBToDisplay0()
+        private void AssignCameraToSelected(Camera camera, string cameraLabel)
         {
             var facade = RuntimeDisplaySelector.Current;
             if (facade == null)
             {
-                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; Alpha2 (AssignCameraToDisplay(cameraB, 0)) skipped.");
+                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; AssignCameraToDisplay(" +
+                                 cameraLabel + ", " + _selectedDisplayIndex + ") skipped.");
                 return;
             }
-            if (cameraB == null)
+            if (camera == null)
             {
-                Debug.LogWarning("[RuntimeSwitchingDemo] cameraB is not assigned in the Inspector; Alpha2 (AssignCameraToDisplay(cameraB, 0)) skipped.");
+                Debug.LogWarning("[RuntimeSwitchingDemo] " + cameraLabel +
+                                 " is not assigned in the Inspector; AssignCameraToDisplay(" +
+                                 cameraLabel + ", " + _selectedDisplayIndex + ") skipped.");
                 return;
             }
-            facade.AssignCameraToDisplay(cameraB, 0);
+            facade.AssignCameraToDisplay(camera, _selectedDisplayIndex);
         }
 
-        private void HandleUnassignDisplays()
+        private void UnassignSelected()
         {
             var facade = RuntimeDisplaySelector.Current;
             if (facade == null)
             {
-                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; Alpha3 (UnassignDisplay(0)+UnassignDisplay(1)) skipped.");
+                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; UnassignDisplay(" +
+                                 _selectedDisplayIndex + ") skipped.");
                 return;
             }
-            facade.UnassignDisplay(0);
-            facade.UnassignDisplay(1);
+            facade.UnassignDisplay(_selectedDisplayIndex);
         }
 
         private void HandleSaveAssignments()
@@ -175,7 +200,7 @@ namespace Hidano.RuntimeDisplaySelector.Samples.RuntimeSwitching
             var facade = RuntimeDisplaySelector.Current;
             if (facade == null)
             {
-                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; Alpha4 (SaveAssignments(null)) skipped.");
+                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; SaveAssignments(null) skipped.");
                 return;
             }
             facade.SaveAssignments(null);
@@ -186,7 +211,7 @@ namespace Hidano.RuntimeDisplaySelector.Samples.RuntimeSwitching
             var facade = RuntimeDisplaySelector.Current;
             if (facade == null)
             {
-                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; Alpha5 (RestoreAssignments()) skipped.");
+                Debug.LogWarning("[RuntimeSwitchingDemo] RuntimeDisplaySelector.Current is null; RestoreAssignments() skipped.");
                 return;
             }
             facade.RestoreAssignments();
