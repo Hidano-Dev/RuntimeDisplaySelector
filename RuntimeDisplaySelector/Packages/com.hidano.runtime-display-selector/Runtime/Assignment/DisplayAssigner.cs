@@ -139,8 +139,8 @@ namespace Hidano.RuntimeDisplaySelector
             //                                   既存値を維持する (D-8 と整合)
             // CameraPath は同じ Camera で同じヒエラルキーのため再解決しても同一文字列となるため、
             // 既存値を維持して再解決を省略する (恒常呼び出し時の GC.Alloc を抑制)。
-            if (_slots.TryGet(displayIndex, out var existing)
-                && existing is CameraSlot existingSameSlot
+            _slots.TryGet(displayIndex, out var existingSlotForDisplaced);
+            if (existingSlotForDisplaced is CameraSlot existingSameSlot
                 && ReferenceEquals(existingSameSlot.Camera, camera))
             {
                 if (viewportRect.HasValue)
@@ -154,6 +154,15 @@ namespace Hidano.RuntimeDisplaySelector
                 }
                 return;
             }
+
+            // displacement 経路の MirrorIntermediateManager 整合 (Req 7.6 補完):
+            // 既存スロットが「別 Camera のミラー送出端点」だった場合、当該 Camera の
+            // RefCount を 1 減算する (= Unassign(displayIndex) と同等の後始末を行う)。
+            // 0 到達時は MirrorIntermediateManager 側で中間 RT 破棄と Camera.targetTexture 復元が走る。
+            // この処理を入れないと「ミラー → 非ミラーへ片側だけ切替」で displaced Camera の RefCount が
+            // 残り続け、最終的に DisplayAssigner.Dispose まで中間 RT と targetTexture が解放されないリーク
+            // 経路が成立する。
+            ReleaseMirrorRefForDisplacedSlot(existingSlotForDisplaced, camera);
 
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             var cameraPath = CameraPathResolver.Resolve(camera);
@@ -333,9 +342,70 @@ namespace Hidano.RuntimeDisplaySelector
             // ミラー検知 (MirrorDetector) や中間 RT 確保 (MirrorIntermediateManager) を一切行わず、
             // 各論理番号に対してそのまま ISpoutSenderStore.AssignRenderTexture(index, senderName, texture)
             // を独立に呼び出す (利用者が既に RT を保持しているため)。
+            //
+            // displacement 経路の MirrorIntermediateManager 整合 (Req 7.6 補完):
+            // 既存スロットが「ミラー送出端点となっている Camera の CameraSlot」だった場合、
+            // RT 経路への切替で当該 Camera の RefCount を 1 減算する (Unassign(displayIndex) と同等)。
+            // この処理が無いと、ミラー Camera スロットを RT に上書きしただけで RefCount が減らず、
+            // 中間 RT および Camera.targetTexture が DisplayAssigner.Dispose まで解放されない。
+            _slots.TryGet(displayIndex, out var existingSlotForDisplaced);
+            ReleaseMirrorRefForDisplacedSlot(existingSlotForDisplaced, incomingCamera: null);
+
             var senderName = _senderNamingPolicy.Resolve(displayIndex);
             _spoutSenderStore.AssignRenderTexture(displayIndex, senderName, texture);
             _slots.Upsert(new RenderTextureSlot(displayIndex, texture));
+        }
+
+        /// <summary>
+        /// 既存スロットが「別 Camera のミラー送出端点」だった場合に、当該 Camera の
+        /// <see cref="MirrorIntermediateManager"/> RefCount を 1 減算する displacement 経路の補完処理
+        /// (Req 7.6)。<see cref="Unassign"/> 経路では <see cref="DisplayAssigner.Unassign"/> 内で
+        /// 同等処理が直接書かれているため、本ヘルパーは
+        /// <see cref="AssignCamera(Camera, int, Rect?, UnityEngine.Vector2Int?)"/> と
+        /// <see cref="AssignRenderTexture(RenderTexture, int)"/> の displacement 経路でのみ呼ばれる。
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// 呼び出し条件 (短絡):
+        /// (a) <paramref name="existingSlot"/> が <c>null</c> または <see cref="CameraSlot"/> 以外: no-op
+        /// (b) <paramref name="incomingCamera"/> 非 <c>null</c> かつ displaced Camera と同一参照: no-op
+        ///     (= 同一 Camera 同一スロットのケース。呼び出し側の早期リターンで通常到達しないが
+        ///     防御として残す)
+        /// (c) displaced Camera が <see cref="MirrorIntermediateManager"/> にハンドル登録されていない: no-op
+        ///     (= ミラー状態でない Camera スロットの上書きでは中間 RT 後始末は不要)
+        /// </para>
+        /// <para>
+        /// RefCount 減算後 0 到達した場合は <see cref="MirrorIntermediateManager.OnCameraUnassigned"/> 内で
+        /// 中間 <see cref="RenderTexture"/> 破棄と <see cref="Camera.targetTexture"/> の退避値復元が走る
+        /// (= ミラー化前の値に戻る)。減算後 RefCount &gt; 0 の場合は中間 RT を保持したまま
+        /// 残りのミラー端点 (= displaced されなかった他の論理番号) を Texture モードで送出し続ける。
+        /// </para>
+        /// <para>
+        /// 本ヘルパーは <see cref="MirrorIntermediateManager"/> の RefCount のみを操作し、
+        /// <see cref="ISpoutSenderStore"/> 側のセンダー差し替えには関与しない (displacement 経路の
+        /// センダー切替は呼び出し側の <c>AssignCamera</c> / <c>AssignRenderTexture</c> 側で
+        /// in-place 再構成される)。
+        /// </para>
+        /// </remarks>
+        /// <param name="existingSlot">対象 <see cref="DisplayIndex"/> の displacement 前スロット。<c>null</c> 可。</param>
+        /// <param name="incomingCamera">新規アサイン対象の Camera (Camera 経路) または <c>null</c> (RT 経路)。</param>
+        private void ReleaseMirrorRefForDisplacedSlot(AssignmentSlot existingSlot, Camera incomingCamera)
+        {
+            if (!(existingSlot is CameraSlot existingCameraSlot))
+            {
+                return;
+            }
+
+            var displacedCamera = existingCameraSlot.Camera;
+            if (incomingCamera != null && ReferenceEquals(displacedCamera, incomingCamera))
+            {
+                return;
+            }
+
+            if (_mirrorManager.TryGetHandle(displacedCamera, out _))
+            {
+                _mirrorManager.OnCameraUnassigned(displacedCamera);
+            }
         }
 
         /// <summary>
