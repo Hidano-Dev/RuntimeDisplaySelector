@@ -47,6 +47,12 @@ namespace Hidano.RuntimeDisplaySelector.Editor
         internal const string DisplayListHeader = "ディスプレイ一覧 (読み取り専用)";
 
         /// <summary>
+        /// 下位層からの例外を <see cref="EditorGUILayout.HelpBox"/> に表示する際の固定プレフィクス
+        /// (Req 8.5、タスク 9.3)。整形は <see cref="FormatErrorMessage"/> に集約する。
+        /// </summary>
+        internal const string DisplayListErrorPrefix = "ディスプレイ一覧を取得できませんでした";
+
+        /// <summary>
         /// Edit Mode で一時 <see cref="IDisplayInfoProvider"/> を生成するファクトリ。
         /// 既定では <c>display-info-provider</c> spec の具象 (<c>Win32DisplayInfoProvider</c>) を
         /// 直接 <c>new</c> する (タスク 9.2 が許容する「具象の直接 <c>new</c>」経路、Req 8.2)。
@@ -70,23 +76,27 @@ namespace Hidano.RuntimeDisplaySelector.Editor
         }
 
         /// <summary>
-        /// Inspector に「ディスプレイ一覧 (読み取り専用)」セクションを描画する (Req 8.2 / 8.3 / 8.4)。
-        /// Edit Mode と Play Mode で取得元を切り替える本タスクの中核ルーチン。
+        /// Inspector に「ディスプレイ一覧 (読み取り専用)」セクションを描画する (Req 8.2 / 8.3 / 8.4 / 8.5)。
+        /// Edit Mode と Play Mode で取得元を切り替え、下位層例外は <see cref="TryFetchDisplaysFromEditMode"/> /
+        /// <see cref="TryFetchDisplaysFromCurrent"/> 経由で catch して <see cref="EditorGUILayout.HelpBox"/> に集約する。
         /// </summary>
-        /// <remarks>
-        /// 本実装では下位層からの例外を catch しない (タスク 9.3 のスコープ)。Editor UI スレッドへの
-        /// 例外伝播抑止と <see cref="EditorGUILayout.HelpBox"/> によるエラー表示は次タスクで追加する。
-        /// </remarks>
         private void DrawDisplayListSection()
         {
             EditorGUILayout.Space();
             EditorGUILayout.LabelField(DisplayListHeader, EditorStyles.boldLabel);
 
-            var displays = Application.isPlaying
-                ? FetchDisplaysFromCurrent(RuntimeDisplaySelector.Current)
-                : FetchDisplaysFromEditMode(EditModeProviderFactory);
+            var result = Application.isPlaying
+                ? TryFetchDisplaysFromCurrent(RuntimeDisplaySelector.Current)
+                : TryFetchDisplaysFromEditMode(EditModeProviderFactory);
 
-            RenderDisplayList(displays);
+            if (result.HasError)
+            {
+                // Req 8.5: 例外は HelpBox で控えめに通知し、Editor UI スレッドへ伝播させない。
+                EditorGUILayout.HelpBox(result.ErrorMessage, MessageType.Error);
+                return;
+            }
+
+            RenderDisplayList(result.Displays);
         }
 
         /// <summary>
@@ -158,6 +168,91 @@ namespace Hidano.RuntimeDisplaySelector.Editor
         internal static string FormatDisplayLine(DisplayInfo info)
         {
             return $"#{info.Index}  {info.Name}  ({info.Width} x {info.Height})";
+        }
+
+        /// <summary>
+        /// 下位層例外から HelpBox 表示文字列を生成する (Req 8.5、タスク 9.3)。
+        /// 形式: <c>"ディスプレイ一覧を取得できませんでした: {例外メッセージ}"</c>。
+        /// <paramref name="ex"/> が <c>null</c> の場合はプレフィクスのみを返し、UI 描画を中断させない。
+        /// </summary>
+        internal static string FormatErrorMessage(Exception ex)
+        {
+            if (ex == null)
+            {
+                return DisplayListErrorPrefix;
+            }
+            return $"{DisplayListErrorPrefix}: {ex.Message}";
+        }
+
+        /// <summary>
+        /// ディスプレイ列挙の取得結果 (成功時の <see cref="Displays"/> または失敗時の <see cref="ErrorMessage"/>) を
+        /// 集約する読み取り専用構造体 (Req 8.5、タスク 9.3)。<see cref="DrawDisplayListSection"/> は本構造体の
+        /// <see cref="HasError"/> をもとに描画分岐 (HelpBox エラー / 通常一覧 / 「ディスプレイ未検出」) を切り替える。
+        /// </summary>
+        internal readonly struct DisplayListFetchResult
+        {
+            public DisplayListFetchResult(IReadOnlyList<DisplayInfo> displays, string errorMessage)
+            {
+                Displays = displays;
+                ErrorMessage = errorMessage;
+            }
+
+            /// <summary>成功時の列挙結果。失敗時は <c>null</c>。</summary>
+            public IReadOnlyList<DisplayInfo> Displays { get; }
+
+            /// <summary>失敗時の HelpBox 表示用文言。成功時は <c>null</c>。</summary>
+            public string ErrorMessage { get; }
+
+            /// <summary><see cref="ErrorMessage"/> が設定されているか (= 例外が catch されたか)。</summary>
+            public bool HasError => ErrorMessage != null;
+
+            internal static DisplayListFetchResult Success(IReadOnlyList<DisplayInfo> displays)
+                => new DisplayListFetchResult(displays ?? Array.Empty<DisplayInfo>(), null);
+
+            internal static DisplayListFetchResult Failure(Exception ex)
+                => new DisplayListFetchResult(null, FormatErrorMessage(ex));
+        }
+
+        /// <summary>
+        /// Edit Mode 用 (Req 8.2 / 8.5、タスク 9.3): <see cref="FetchDisplaysFromEditMode"/> をラップし、
+        /// 下位層からの例外を catch して <see cref="DisplayListFetchResult"/> に集約する。Editor UI スレッドへ
+        /// 例外を伝播させないため、<paramref name="factory"/> が <c>null</c> のケースも例外化せず Failure として返す。
+        /// </summary>
+        /// <remarks>
+        /// 取得経路本体 (<see cref="FetchDisplaysFromEditMode"/>) の <c>try/finally</c> によって、
+        /// 一時 <see cref="IDisplayInfoProvider"/> は例外発生時にも確実に Dispose される (タスク 9.2 観測条件と整合)。
+        /// </remarks>
+        internal static DisplayListFetchResult TryFetchDisplaysFromEditMode(Func<IDisplayInfoProvider> factory)
+        {
+            try
+            {
+                if (factory == null)
+                {
+                    // factory == null は契約違反だが Editor UI 描画を中断させないため Failure として返す。
+                    return DisplayListFetchResult.Failure(new ArgumentNullException(nameof(factory)));
+                }
+                return DisplayListFetchResult.Success(FetchDisplaysFromEditMode(factory));
+            }
+            catch (Exception ex)
+            {
+                return DisplayListFetchResult.Failure(ex);
+            }
+        }
+
+        /// <summary>
+        /// Play Mode 用 (Req 8.3 / 8.5、タスク 9.3): <see cref="FetchDisplaysFromCurrent"/> をラップし、
+        /// 下位層からの例外を catch して <see cref="DisplayListFetchResult"/> に集約する。
+        /// </summary>
+        internal static DisplayListFetchResult TryFetchDisplaysFromCurrent(RuntimeDisplaySelector current)
+        {
+            try
+            {
+                return DisplayListFetchResult.Success(FetchDisplaysFromCurrent(current));
+            }
+            catch (Exception ex)
+            {
+                return DisplayListFetchResult.Failure(ex);
+            }
         }
 
         /// <summary>

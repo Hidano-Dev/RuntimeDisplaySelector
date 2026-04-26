@@ -364,3 +364,5 @@
     Result: OK
     Result: OK
 >>> Running: 9.3 CustomEditor 例外 catch と UI 表示 (TDD) at 20:44:45
+    Result: UNKNOWN
+!!! Task failed. Stopping batch.
