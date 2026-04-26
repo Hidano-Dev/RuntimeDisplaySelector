@@ -29,10 +29,14 @@
 ### This Spec Owns
 - `ISpoutSenderStore` の具象実装 `KlakSpoutSenderStore` (Runtime 公開型)。
 - 公開例外型 `SpoutSenderCreationException`。
-- 論理ディスプレイ番号ごとの内部管理 GameObject のライフサイクル (生成・`DontDestroyOnLoad` 移送・解放・手動削除 recovery)。
+- 論理ディスプレイ番号ごとの内部管理 GameObject のライフサイクル (生成・`DontDestroyOnLoad` 移送・解放・手動削除 recovery、および D-10 の slot reuse による in-place 再構成)。
 - `Klak.Spout.SpoutSender` コンポーネントへの Camera モード / Texture モード設定の適用。
 - `SenderNamingPolicy` 経由で解決したセンダー名の `spoutName` 反映。
 - KlakSpout 固有型 (`Klak.Spout.*`) の `internal` / `private` 限局。
+- **D-9 / Amendment A1**: Built-in Render Pipeline 環境での Camera 入力フォールバック (`BuiltinCameraCaptureProxy` 経由の `camera.targetTexture` 張替え + `CaptureMethod.Texture` 切替) と SRP / Built-in 検知 (`GraphicsSettings.currentRenderPipeline != null`)。Proxy 構築前の `targetTexture` 値の退避と復元責務を含む。
+- **D-12 / Amendment A4**: KlakSpout 既知制約の吸収 (`SpoutResources` runtime 合成 + `KlakSpoutSenderHost` ctor からの `SetResources` 注入、`Klak.Spout.Blitter._material` static キャッシュの reflection 破棄)。
+- **D-11 / Amendment A3**: 具象固有オーバーロード `KlakSpoutSenderStore.AssignCamera(int, string, Camera, Vector2Int?)` の公開と Facade 経由 cast 振り分け契約。
+- **D-13 / Amendment A5**: Camera 入力経路の取り込み RT 既定解像度 (`Camera.pixelWidth × Camera.pixelHeight`) と `BroadcastResolution` 上書き経路の解釈責務 (両成分 `> 0` のとき採用)。
 
 ### Out of Boundary
 - Facade MonoBehaviour 側の Inspector 連携 / 多重配置検知 (`entry-point-facade` spec)。
@@ -51,10 +55,12 @@
 ### Revalidation Triggers
 - `ISpoutSenderStore` の契約 (メソッドシグネチャ、エラー通知方式) が `package-foundation` 側で変更された場合。
 - `SenderNamingPolicy` の API が `package-foundation` 側で変更された場合。
-- `jp.keijiro.klak.spout` の major/minor バージョンアップに伴う公開 API (`SpoutSender` プロパティ名、`CaptureMethod` 値、`MonoBehaviour` 属性) の変更。
+- `jp.keijiro.klak.spout` の major/minor バージョンアップに伴う公開 API (`SpoutSender` プロパティ名、`CaptureMethod` 値、`MonoBehaviour` 属性) の変更。**特に `Klak.Spout.Blitter._material` private static フィールドの存在および可視性 (D-12 / Amendment A4 の reflection 経由破棄処理に直結)、および `SpoutSender.SetResources` API の存在は KlakSpout 更新時に必ず再検証する。**
 - 依存 Graphics API の拡張 (Direct3D 11/12 以外への対応を要求された場合)。
 - `SpoutSenderCreationException` の名前空間 / メンバを変更する決定。
 - 内部管理 GameObject の親子化・階層配置ルールを変更する場合 (`display-assignment` spec 側のテスト前提に影響)。
+- Unity の Render Pipeline 検知 API (`GraphicsSettings.currentRenderPipeline`) の挙動 / 戻り値仕様変更 (D-9 / Amendment A1 の SRP / Built-in 分岐に直結)。
+- Unity の `Camera.targetTexture` プロパティの副作用挙動が変更された場合 (D-9 / Amendment A1 の Proxy 経路に直結)。
 
 ## Architecture
 
@@ -83,6 +89,9 @@ graph TB
     subgraph SpoutSenderIntegration
         Store[KlakSpoutSenderStore]
         SenderSlot[SpoutSenderSlot]
+        Host[KlakSpoutSenderHost]
+        Resources[SpoutResourceProvider]
+        Proxy[BuiltinCameraCaptureProxy]
         Exception[SpoutSenderCreationException]
     end
 
@@ -101,8 +110,13 @@ graph TB
     Store -.implements.-> IStore
     Store --> Naming
     Store --> SenderSlot
-    SenderSlot --> KSender
+    SenderSlot --> Host
+    SenderSlot --> Proxy
+    Host --> Resources
+    Host --> KSender
+    Resources -.SetResources.-> KSender
     KSender --> KCapture
+    Proxy -.targetTexture redirect.-> KSender
     Store -.throws.-> Exception
 ```
 
@@ -111,8 +125,11 @@ graph TB
 - **Domain boundaries**: 公開境界は `ISpoutSenderStore` 契約と `SpoutSenderCreationException` のみ。KlakSpout 参照は `SpoutSenderSlot` (internal) 内に限局する。
 - **Existing patterns preserved**: `package-foundation` の「コアロジックはピュア C#、MonoBehaviour 境界は Facade」方針を維持。本 spec の `KlakSpoutSenderStore` は MonoBehaviour を継承しないピュア C# であり、MonoBehaviour (`SpoutSender`) は内部管理 GameObject に attach される副作用としてのみ扱う。
 - **New components rationale**:
-  - `KlakSpoutSenderStore` — `ISpoutSenderStore` 具象化のため必須。
-  - `SpoutSenderSlot` (internal) — 1 論理ディスプレイ番号 = 1 GameObject + 1 SpoutSender のペアをカプセル化し、KlakSpout 型の漏出防止・手動削除 recovery・ライフサイクル解放を単一責務として切り出す。
+  - `KlakSpoutSenderStore` — `ISpoutSenderStore` 具象化のため必須。`AssignCamera(int, string, Camera, Vector2Int?)` 具象固有オーバーロード (D-11 / Amendment A3) も保持する。
+  - `SpoutSenderSlot` (internal) — 1 論理ディスプレイ番号 = 1 GameObject + 1 SpoutSender のペアをカプセル化し、KlakSpout 型の漏出防止・手動削除 recovery・ライフサイクル解放を単一責務として切り出す。`ApplyCamera` / `ApplyTexture` で in-place 再構成 (D-10 / Amendment A2) を実施し、Built-in 環境では `BuiltinCameraCaptureProxy` を保有して Camera → 内部 RT 取り込み + Texture モード送出のフォールバック (D-9 / Amendment A1) を駆動する。
+  - `KlakSpoutSenderHost` (internal) — 内部管理 GameObject の生成・`DontDestroyOnLoad` 移送・破棄、`SpoutSender` の `SetResources` 注入 (D-12 / Amendment A4)、fake-null 検出を担う。
+  - `SpoutResourceProvider` (internal、新規 / D-12 / Amendment A4) — KlakSpout の `_resources` フィールドが `AddComponent` で `null` 残留する制約を吸収するための `Klak.Spout.SpoutResources` の runtime 合成を担う。同時に `Klak.Spout.Blitter._material` static キャッシュ (PlayMode 反復で残留しシェーダ差し替えが効かなくなる KlakSpout 既知制約) を reflection で破棄する。
+  - `BuiltinCameraCaptureProxy` (internal、新規 / D-9 / Amendment A1) — `GraphicsSettings.currentRenderPipeline == null` (Built-in pipeline 有効) のときに Camera 入力経路で構築される取り込み RT のラッパー。`camera.targetTexture` を内部 RT に張り替え、`Dispose` 時に退避値へ復元する。`SpoutSenderSlot` から所有される。
   - `SpoutSenderCreationException` — 例外型による fail-fast 伝播のため Req 12 で新規導入。
 - **Steering compliance**: `CLAUDE.md` の「コアロジックはピュア C#、Spout 連携は抽象経由で差し替え可能」方針を維持。`UnityEditor` 非依存、Runtime assembly 配置、KlakSpout 型の非漏出を遵守。
 
@@ -142,8 +159,11 @@ RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/
         ├── KlakSpoutSenderStore.cs       # ISpoutSenderStore 具象実装 (公開型)
         ├── SpoutSenderCreationException.cs  # 生成失敗時の公開例外型
         └── Internal/
-            ├── SpoutSenderSlot.cs        # 1 GO + 1 SpoutSender のライフサイクル単位 (internal)
-            └── KlakSpoutSenderHost.cs    # 内部管理 GameObject の生成・DontDestroyOnLoad 移送・手動削除検出 (internal)
+            ├── SpoutSenderSlot.cs        # 1 GO + 1 SpoutSender のライフサイクル単位 (internal、in-place 再構成 + Built-in fallback proxy 保有)
+            ├── KlakSpoutSenderHost.cs    # 内部管理 GameObject の生成・DontDestroyOnLoad 移送・手動削除検出 + SpoutResources 注入 (internal)
+            ├── SpoutResourceProvider.cs  # SpoutResources の runtime 合成 + Blitter._material reflection 破棄 (internal、D-12 / Amendment A4)
+            ├── BuiltinCameraCaptureProxy.cs # Built-in pipeline で Camera を内部 RT に取り込むフォールバック (internal、D-9 / Amendment A1)
+            └── NoFlipBlit.shader         # Built-in fallback の予備フォールバックシェーダ (現状は KlakSpout 標準 V-flip Blit が正解のため未使用、Provider が保持)
 ```
 
 **Namespace 割り当て**:
@@ -162,46 +182,96 @@ RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/
 
 ## System Flows
 
-### Camera / Texture モード生成フロー (Req 3 / Req 4)
+### Camera / Texture モード生成フロー (Req 3 / Req 4 / D-9 / D-10 / D-12)
 
 ```mermaid
 sequenceDiagram
     participant Caller as IDisplayAssigner 具象
     participant Store as KlakSpoutSenderStore
     participant Host as KlakSpoutSenderHost
+    participant Resources as SpoutResourceProvider
     participant Slot as SpoutSenderSlot
+    participant Proxy as BuiltinCameraCaptureProxy
     participant KSender as Klak.Spout.SpoutSender
 
-    Caller->>Store: AssignCamera(displayIndex, camera)
+    Caller->>Store: AssignCamera(displayIndex, camera, broadcastResolution?)
     Store->>Store: ValidateNotNull(camera)
     Store->>Store: Lookup slot by displayIndex
-    alt Slot exists
-        Store->>Slot: Release()
-        Slot->>KSender: Destroy SpoutSender + GameObject
+    alt Slot exists & host.IsAlive (D-10 / Amendment A2)
+        Store->>Slot: ApplyCamera(camera, senderName, broadcastResolution)
+        Note over Slot,KSender: in-place: GameObject + native SpoutSender 維持<br/>captureMethod / sourceCamera|sourceTexture / spoutName 書き換えのみ
+    else Slot exists & host.IsAlive == false (recovery)
+        Store->>Slot: Discard slot from dictionary
+        Note over Store: Req 5.9 recovery: 新規生成へ
     end
-    Store->>Host: CreateSenderHost(displayIndex)
-    Host->>Host: new GameObject + DontDestroyOnLoad
-    Host->>KSender: AddComponent<SpoutSender>()
-    Host-->>Store: GameObject + SpoutSender
-    Store->>Store: senderName = namingPolicy.Resolve(displayIndex)
-    Store->>KSender: captureMethod = Camera
-    Store->>KSender: sourceCamera = camera
-    Store->>KSender: spoutName = senderName
-    alt Initialization fails
-        KSender-->>Store: throws inner exception
-        Store->>Store: Destroy host resources
-        Store-->>Caller: throw SpoutSenderCreationException(inner)
-    else Success
-        Store->>Slot: new SpoutSenderSlot(host, kSender, mode=Camera)
-        Store-->>Caller: return
+    alt 新規生成 (slot 不在 or recovery)
+        Store->>Host: CreateSenderHost(displayIndex)
+        Host->>Host: new GameObject + DontDestroyOnLoad
+        Host->>KSender: AddComponent<SpoutSender>()
+        Host->>Resources: Get() (D-12 / Amendment A4)
+        Resources->>Resources: Compose SpoutResources at runtime
+        Resources->>Resources: Reflection drop Klak.Spout.Blitter._material static cache
+        Resources-->>Host: SpoutResources instance
+        Host->>KSender: SetResources(resources)
+        Host-->>Store: GameObject + SpoutSender
+        Store->>Store: senderName = namingPolicy.Resolve(displayIndex)
+        alt SRP 有効 (GraphicsSettings.currentRenderPipeline != null)
+            Store->>KSender: captureMethod = Camera
+            Store->>KSender: sourceCamera = camera
+        else Built-in 有効 (D-9 / Amendment A1)
+            Store->>Proxy: Construct(camera, broadcastResolution ?? Camera.pixelWidth × pixelHeight)
+            Proxy->>Proxy: 退避: original = camera.targetTexture
+            Proxy->>Proxy: Allocate intermediate RT
+            Proxy->>Proxy: camera.targetTexture = intermediate RT
+            Store->>KSender: captureMethod = Texture
+            Store->>KSender: sourceTexture = intermediate RT
+        end
+        Store->>KSender: spoutName = senderName
+        alt Initialization fails
+            KSender-->>Store: throws inner exception
+            Store->>Proxy: Dispose (Built-in fallback の場合、targetTexture 復元)
+            Store->>Host: DestroyHost
+            Store-->>Caller: throw SpoutSenderCreationException(inner)
+        else Success
+            Store->>Slot: new SpoutSenderSlot(host, kSender, proxy?, mode=Camera|Texture)
+            Store-->>Caller: return
+        end
     end
 ```
 
 **Key Decisions**:
-- 再アサイン時は「旧スロット完全解放 → 新スロット生成」の順を厳守する (Req 3.6 / Req 4.5 / Req 4.6)。モード切替 (Camera ↔ Texture) も同手順で扱い、モード間の中間状態を持たない。
-- 失敗時は内部生成した GameObject を巻き戻して破棄してから例外をスロー (ゾンビ回避、D-2)。
+- 既存スロットが alive なら **in-place 再構成** を優先する (D-10 / Amendment A2)。GameObject + native SpoutSender を破棄せずプロパティ書き換えのみで完了し、OBS 等受信側の Spout source ハンドル張り付きを回避する。fake-null 検出時のみ Req 5.9 recovery 経路で破棄 → 再生成する。
+- 旧仕様 (Req 3.6 / 4.5 / 4.6 / 5.2 の素直な「旧解放 → 新生成」) は in-place 経路では発火せず、観測等価性 (Contains 真、`captureMethod` / 入力ソース / `spoutName` の切替後値、内部 GO 数) のみで Req 充足を担保する。
+- **Built-in fallback 分岐** (D-9 / Amendment A1): `GraphicsSettings.currentRenderPipeline == null` のとき `BuiltinCameraCaptureProxy` を構築し、`camera.targetTexture` を内部 RT に張り替えて `CaptureMethod.Texture` で送出する。Proxy は SpoutSenderSlot に保有され、Slot `Release` / 異 Camera への再アサイン / Store `Dispose` 時に `Dispose` され、`camera.targetTexture` を退避値に復元する (Req 8.4 例外条項を満たす)。SRP 有効時は従来どおり `CaptureMethod.Camera` を直接利用する。
+- **SpoutResources 注入** (D-12 / Amendment A4): `KlakSpoutSenderHost` ctor 内で `SpoutResourceProvider.Get()` を呼び、`SpoutSender.SetResources(...)` で注入する。`AddComponent<SpoutSender>` では `_resources` フィールドの .meta 経由 default reference が継承されないため、注入なしでは `Klak.Spout.Blitter.Blit` 経路で NRE を起こす。Provider は同時に `Klak.Spout.Blitter._material` static フィールドを reflection で破棄し、PlayMode 反復時の旧シェーダ残留を解消する。
+- **取り込み RT 解像度** (D-13 / Amendment A5): `broadcastResolution` (各成分 `> 0` のとき有効) → なければ `Camera.pixelWidth × Camera.pixelHeight` の優先順で決定。
+- 失敗時は内部生成した GameObject および Proxy を巻き戻して破棄してから例外をスロー (ゾンビ回避、D-2)。
 - `Debug.LogError` は例外スロー直前に 1 回だけ実行する (Req 3.9 / Req 4.10)。二重ログ防止。
-- Texture モードは同フロー、ただし `AssignTexture(displayIndex, renderTexture)` から `captureMethod = Texture` / `sourceTexture = renderTexture` を設定する。
+- Texture モードは Camera 入力 (Built-in fallback 含む) に共通する後段で、`captureMethod = Texture` / `sourceTexture = (利用者 RT or 取り込み RT)` を設定する。利用者が直接 RenderTexture を渡すケースでは Proxy は構築せず、`sourceTexture = renderTexture` のみを設定する。
+
+### Built-in / SRP Render Pipeline 検知フロー (D-9 / Amendment A1)
+
+```mermaid
+flowchart LR
+    Start[AssignCamera 呼び出し] --> Detect{GraphicsSettings.currentRenderPipeline != null?}
+    Detect -- Yes (SRP) --> Direct[CaptureMethod.Camera 直接利用]
+    Detect -- No (Built-in) --> Proxy[BuiltinCameraCaptureProxy 構築]
+    Proxy --> Save[退避: original = camera.targetTexture]
+    Save --> Alloc[内部取り込み RT を確保<br/>サイズ = broadcastResolution ?? camera.pixelWidth × pixelHeight]
+    Alloc --> Redirect[camera.targetTexture = 取り込み RT]
+    Redirect --> Texture[CaptureMethod.Texture<br/>sourceTexture = 取り込み RT]
+    Direct --> Done[送出開始]
+    Texture --> Done
+    Done --> Release{Release / 異 Camera 再アサイン / Store Dispose?}
+    Release -- Yes & Built-in fallback --> Restore[Proxy.Dispose<br/>camera.targetTexture = 退避値]
+    Release -- Yes & SRP --> NoOp[副作用なし]
+```
+
+**Key Decisions**:
+- 検知は **AssignCamera 呼び出し時の 1 回のみ** で、Render Pipeline の動的切替には対応しない (本 spec の責務外)。Render Pipeline をプロセスライフサイクル内で切り替えた場合の振る舞いは未定義とし、利用者は静的に決定された Render Pipeline で実行する想定 (Unity の通常運用と整合)。
+- 取り込み RT のフォーマットは `RenderTextureFormat.ARGB32` (R8G8B8A8 UNorm 相当、Req 8.1 / 8.2 と整合)。
+- KlakSpout 標準 `Hidden/Klak/Spout/Blit` は V-flip Blit のため、`camera.targetTexture` で書き込んだ Y-up 慣例 RT に対して正しく作用する (OBS 受信時に正立になる、HANDOVER で確認済み)。`NoFlipBlit.shader` は予備フォールバックとして同梱するが現状未使用。
+- Proxy 復元は冪等とし、二重 Dispose されても `camera.targetTexture` の復元は 1 回のみ実施する。
 
 ### 手動削除 recovery フロー (Req 5.9 / R-A)
 
@@ -327,6 +397,11 @@ stateDiagram-v2
 | 13.3 | foundation の XML doc を正として整合 | 本ドキュメント | — | — |
 | 13.4 | 新規導入要件の根拠を記録 | 本ドキュメント + requirements.md | — | — |
 | 13.5 | Requirement↔FR-ID マッピング維持 | requirements.md | — | — |
+| Amendment A1 | Built-in pipeline での Camera 入力フォールバック (D-9) | KlakSpoutSenderStore, SpoutSenderSlot, BuiltinCameraCaptureProxy | UnityEngine.Rendering.GraphicsSettings | Built-in/SRP 検知 / Camera 生成 |
+| Amendment A2 | Slot reuse による in-place 再構成 (D-10) | KlakSpoutSenderStore, SpoutSenderSlot | ISpoutSenderStore (観測等価) | Camera 生成 (alt 分岐) |
+| Amendment A3 | `BroadcastResolution` 具象固有オーバーロード (D-11) | KlakSpoutSenderStore, (Facade 経由 cast 振り分け) | (具象固有 public) | Camera 生成 |
+| Amendment A4 | SpoutResources 合成 + Blitter._material 破棄 (D-12) | KlakSpoutSenderHost, SpoutResourceProvider | Klak.Spout.SpoutResources / Klak.Spout.Blitter (reflection) | Camera 生成 (Host 構築段) |
+| Amendment A5 | 取り込み RT 既定解像度 = `Camera.pixelWidth × pixelHeight` (D-13) | BuiltinCameraCaptureProxy | UnityEngine.Camera | Camera 生成 / Built-in fallback |
 
 ## Components and Interfaces
 
@@ -334,9 +409,11 @@ stateDiagram-v2
 
 | Component | Domain / Layer | Intent | Req Coverage | Key Dependencies (P0/P1) | Contracts |
 |-----------|----------------|--------|--------------|--------------------------|-----------|
-| KlakSpoutSenderStore | Runtime / Spout 管理 | `ISpoutSenderStore` 具象 | 1, 2, 3, 4, 5, 6, 7, 9, 12 | SenderNamingPolicy (P0), KlakSpoutSenderHost (P0), SpoutSenderSlot (P0) | Service, State |
-| SpoutSenderSlot | Runtime / Internal | 1 論理番号分のライフサイクル単位 | 3, 4, 5, 9 | Klak.Spout.SpoutSender (P0 external), KlakSpoutSenderHost (P0) | State |
-| KlakSpoutSenderHost | Runtime / Internal | 内部管理 GO の生成・DontDestroyOnLoad・手動削除検出 | 3.2, 3.3, 4.2, 5.7, 5.8, 5.9, 7.3 | UnityEngine.GameObject (P0), Klak.Spout.SpoutSender (P0 external) | Service |
+| KlakSpoutSenderStore | Runtime / Spout 管理 | `ISpoutSenderStore` 具象 + `BroadcastResolution` 具象固有オーバーロード (D-11 / Amendment A3) | 1, 2, 3, 4, 5, 6, 7, 9, 12 + Amendment A2/A3 | SenderNamingPolicy (P0), KlakSpoutSenderHost (P0), SpoutSenderSlot (P0) | Service, State |
+| SpoutSenderSlot | Runtime / Internal | 1 論理番号分のライフサイクル単位 + in-place 再構成 (D-10) + Built-in fallback proxy 保有 (D-9) | 3, 4, 5, 9 + Amendment A1/A2 | Klak.Spout.SpoutSender (P0 external), KlakSpoutSenderHost (P0), BuiltinCameraCaptureProxy (P0 if Built-in) | State |
+| KlakSpoutSenderHost | Runtime / Internal | 内部管理 GO の生成・DontDestroyOnLoad・手動削除検出 + `SetResources` 注入 (D-12) | 3.2, 3.3, 4.2, 5.7, 5.8, 5.9, 7.3 + Amendment A4 | UnityEngine.GameObject (P0), Klak.Spout.SpoutSender (P0 external), SpoutResourceProvider (P0) | Service |
+| SpoutResourceProvider | Runtime / Internal (新規 D-12 / Amendment A4) | KlakSpout `SpoutResources` の runtime 合成 + `Klak.Spout.Blitter._material` static キャッシュ reflection 破棄 | Amendment A4 (Req 1.3 / 2.2 補強) | Klak.Spout.SpoutResources (P0 external、reflection 含む), Klak.Spout.Blitter (P0 external、reflection で `_material` private static field を参照) | Service |
+| BuiltinCameraCaptureProxy | Runtime / Internal (新規 D-9 / Amendment A1) | Built-in pipeline で `camera.targetTexture` を内部 RT に張り替え、Texture モード送出を可能にするフォールバック | Amendment A1 (Req 3.1 / 4.1 / 8.4 / 9.1 / 9.2 補強) | UnityEngine.Camera (P0), UnityEngine.RenderTexture (P0), UnityEngine.Rendering.GraphicsSettings (P0、検知用) | State |
 | SpoutSenderCreationException | Runtime / Public Exception | 生成失敗の narrow catch 可能化 | 3.8, 4.9, 12.4, 12.5, 12.6, 12.7 | System.Exception (P0) | Service (型のみ) |
 
 ### Spout 管理レイヤ
@@ -376,14 +453,22 @@ namespace Hidano.RuntimeDisplaySelector
         public KlakSpoutSenderStore();
         public KlakSpoutSenderStore(SenderNamingPolicy namingPolicy);
 
-        // Camera モード (Req 3)
-        void ISpoutSenderStore.AssignCamera(int displayIndex, UnityEngine.Camera camera);
+        // ISpoutSenderStore 契約 (Req 3 / 4 / 5 / 6 共通)
+        // 実装フェーズで実シグネチャは「displayIndex, senderName, source」を取る形で確定済み
+        // (senderName は Facade / DisplayAssigner が SenderNamingPolicy.Resolve で先行解決して渡す)。
+        void AssignCamera(int displayIndex, string senderName, UnityEngine.Camera camera);
+        void AssignRenderTexture(int displayIndex, string senderName, UnityEngine.RenderTexture renderTexture);
+        void Release(int displayIndex);
+        void ReleaseAll();
+        bool Contains(int displayIndex);
 
-        // Texture モード (Req 4)
-        void ISpoutSenderStore.AssignTexture(int displayIndex, UnityEngine.RenderTexture renderTexture);
-
-        // 解放 (Req 5.3)
-        void ISpoutSenderStore.Release(int displayIndex);
+        // === 具象固有オーバーロード (D-11 / Amendment A3) ===
+        // ISpoutSenderStore 契約に存在しない、KlakSpout 具象専用の拡張ポイント。
+        // Facade (`Hidano.RuntimeDisplaySelector.RuntimeDisplaySelector` MonoBehaviour) からのみ
+        // `is KlakSpoutSenderStore` cast で振り分けて呼ばれる。
+        // broadcastResolution が両成分 > 0 のときに限り Built-in fallback 取り込み RT
+        // および mirror 中間 RT (display-assignment spec 側) の解像度上書きとして採用される。
+        public void AssignCamera(int displayIndex, string senderName, UnityEngine.Camera camera, UnityEngine.Vector2Int? broadcastResolution);
 
         // 全解放 (Req 5.5 / 7.4)
         void System.IDisposable.Dispose();
@@ -428,10 +513,11 @@ namespace Hidano.RuntimeDisplaySelector
 | Requirements | 3.1, 3.2, 3.4, 3.8, 4.1, 4.2, 4.3, 4.9, 5.2, 5.3, 5.6, 5.7, 9.1, 9.2 |
 
 **Responsibilities & Constraints**
-- 保持する参照: `KlakSpoutSenderHost` (GameObject ラッパー) と `Klak.Spout.SpoutSender`、現在のモード (`enum SpoutSenderMode { Camera, Texture }`)、直近に適用した `int displayIndex`。
-- `ApplyCamera(Camera camera, string senderName)` / `ApplyTexture(RenderTexture texture, string senderName)` を提供。`Klak.Spout.SpoutSender` の `captureMethod` / `sourceCamera` / `sourceTexture` / `spoutName` を直接設定する。
-- `Release()` で `SpoutSender` コンポーネントおよび `GameObject` を `UnityEngine.Object.Destroy` する (Req 5.3 / 5.7)。
-- CPU 読み戻し・ブリット等の追加処理を行わない (Req 9.1 / 9.2)。KlakSpout 標準の GPU 送信経路をそのまま利用する。
+- 保持する参照: `KlakSpoutSenderHost` (GameObject ラッパー) と `Klak.Spout.SpoutSender`、現在のモード (`enum SpoutSenderMode { Camera, Texture }`)、直近に適用した `int displayIndex`、Built-in fallback 時は `BuiltinCameraCaptureProxy?` (D-9 / Amendment A1)。
+- `ApplyCamera(Camera camera, string senderName, Vector2Int? broadcastResolution)` / `ApplyTexture(RenderTexture texture, string senderName)` を提供。`Klak.Spout.SpoutSender` の `captureMethod` / `sourceCamera` / `sourceTexture` / `spoutName` を直接設定する。**D-10 / Amendment A2**: 既存スロットへの再呼び出しでは GameObject + native SpoutSender を破棄せず、in-place でプロパティ書き換えのみで再構成する (Camera ↔ Texture / 同モード再アサイン共通)。
+- **D-9 / Amendment A1 (Built-in fallback)**: `ApplyCamera` 開始時に `GraphicsSettings.currentRenderPipeline == null` を検知した場合、`BuiltinCameraCaptureProxy` を構築して `camera.targetTexture` を内部 RT に張り替え、`captureMethod = Texture` / `sourceTexture = 取り込み RT` を設定する。SRP 有効時は `captureMethod = Camera` / `sourceCamera = camera` を直接設定する。Proxy 所有権は Slot が持ち、Camera 入力が外れる遷移 (`ApplyTexture` 切替 / `Release`) で `Proxy.Dispose` を呼んで `camera.targetTexture` を退避値に復元する。
+- `Release()` で `BuiltinCameraCaptureProxy?.Dispose` (`camera.targetTexture` 復元) を先行し、続けて `SpoutSender` コンポーネントおよび `GameObject` を `UnityEngine.Object.Destroy` する (Req 5.3 / 5.7)。
+- CPU 読み戻しを追加で行わない (Req 9.1)。SRP 経路は KlakSpout 標準の GPU 送信経路をそのまま利用する (Req 9.2 の 1 GPU コピー相当)。Built-in fallback 経路は「Camera → 取り込み RT」(Camera の通常描画) + 「取り込み RT → Spout 共有テクスチャ」(KlakSpout 標準 V-flip Blit) の 2 段構成を許容する (Req 9.2 例外条項 / Amendment A1)。
 
 **Dependencies**
 - Inbound: `KlakSpoutSenderStore` (P0)。
@@ -448,7 +534,8 @@ namespace Hidano.RuntimeDisplaySelector
 **Implementation Notes**
 - Integration: `SpoutSenderSlot` は `internal` とし、`KlakSpoutSenderStore` 以外からは生成・操作されない。
 - Validation: `ApplyCamera/ApplyTexture` は呼び出し元 (`KlakSpoutSenderStore`) で既に null チェック済み前提。スロット自身では `host.SenderOrNull` が null の場合のみ `InvalidOperationException` を内部で生起し、`KlakSpoutSenderStore` が recovery 分岐で受ける。
-- Risks: KlakSpout 側でモード切替時に内部リソースを開放しきれないバグがある場合、`Release` + 新スロット生成のフルサイクルで吸収する (Req 4.6)。
+- **In-place 再構成順序** (D-10 / Amendment A2): プロパティ書き換えは「`captureMethod` 切替 → 入力ソース反映 (`sourceCamera` / `sourceTexture`) → `spoutName` 反映」の固定順で行う。これは KlakSpout の `IssuePluginEvent` 経由で発生する render thread 側のフレーム遅延を跨いでも、受信側 (OBS 等) が古いソースで送出を継続しないようにするため (中間状態が露出しないことを観測等価性として担保する)。
+- Risks: KlakSpout 側でモード切替時に内部リソースを開放しきれないバグがある場合、`Release` + 新スロット生成のフルサイクルで吸収する (Req 4.6 / D-10 / Amendment A2 の recovery 経路で同経路に分岐できる設計とする)。
 
 #### KlakSpoutSenderHost (internal)
 
@@ -494,8 +581,60 @@ namespace Hidano.RuntimeDisplaySelector.Internal
 
 **Implementation Notes**
 - Integration: `SpoutSenderSlot` から唯一利用される。`Internal` 名前空間に配置し、`Klak.Spout` への `using` をここに閉じ込める (Req 2.2)。
+- **SpoutResources 注入** (D-12 / Amendment A4): `AddComponent<SpoutSender>()` 直後、`SpoutResourceProvider.Get()` を呼び戻り値の `Klak.Spout.SpoutResources` を `sender.SetResources(...)` に渡す。これは `AddComponent` 経路では `_resources` フィールドの .meta 経由 default reference が継承されないという KlakSpout 既知制約を吸収するためで、これを行わないと `Klak.Spout.Blitter.Blit` 経路で NRE が発生する。
 - Validation: `AddComponent<SpoutSender>` の null 戻り値は Unity 仕様上あり得ない想定だが、防御的に null チェックし例外を起こす。
 - Risks: Unity が将来 `DontDestroyOnLoad` を変更した場合、Runtime にも影響するため Unity 6.x LTS 範囲でのみ動作保証とする (Req 7.1 の Standalone Windows 前提)。
+
+#### SpoutResourceProvider (internal、D-12 / Amendment A4)
+
+| Field | Detail |
+|-------|--------|
+| Intent | KlakSpout `SpoutResources` の runtime 合成と `Klak.Spout.Blitter._material` static キャッシュの reflection 破棄を担う Internal ヘルパー。 |
+| Requirements | Amendment A4 (Req 1.3 / 2.2 補強) |
+
+**Responsibilities & Constraints**
+- `Get()` で `Klak.Spout.SpoutResources` インスタンスを返す。インスタンスはプロセスライフサイクルでキャッシュ可能 (再生成は副作用がないため任意)。
+- `Get()` 内で `Klak.Spout.Blitter` 型を reflection で取得し、`_material` private static フィールドを `null` に設定する。これは PlayMode 反復時に static フィールドが残留して旧シェーダ参照が居座り、`SetResources` 経由のシェーダ差し替えが効かなくなる KlakSpout 既知制約への対処である。
+- 公開メンバには `Klak.Spout.*` 型を露出しない (Req 2.2)。`Get()` の戻り値は `Klak.Spout.SpoutResources` だが、本クラス自体が `internal` であるため抽象境界 (Req 2.1) は維持される。
+- 反射失敗 (例: KlakSpout バージョン更新で `_material` が削除された場合) は `Debug.LogWarning` で通知し、本処理は no-op として続行する (fail-soft)。Provider 全体としてはセンダー生成を阻害しない。
+
+**Dependencies**
+- Inbound: `KlakSpoutSenderHost` (P0)。
+- Outbound: なし。
+- External: `Klak.Spout.SpoutResources` (P0)、`Klak.Spout.Blitter` (P0、reflection 経由で `_material` private static field を参照)。
+
+**Contracts**: Service [x] / API [ ] / Event [ ] / Batch [ ] / State [ ]
+
+**Implementation Notes**
+- Integration: `KlakSpoutSenderHost` ctor の `AddComponent<SpoutSender>` 直後で 1 回呼ぶ。Slot 作成のたびに呼ばれてよい (キャッシュは Provider 内部で保持)。
+- Risks: `Klak.Spout.Blitter._material` の private static フィールド名 / 可視性が KlakSpout のメジャー更新で変わると壊れる。Revalidation Triggers に追記済み。代替フォールバック (`NoFlipBlit.shader`) を Provider が保持し、再生成された `SpoutResources` で利用するシェーダを Provider が選択できる構造を維持する (現状は KlakSpout 標準 V-flip シェーダが正解のため未使用)。
+
+#### BuiltinCameraCaptureProxy (internal、D-9 / Amendment A1)
+
+| Field | Detail |
+|-------|--------|
+| Intent | Built-in Render Pipeline 環境下で Camera 入力を Spout 送出可能な Texture モードに橋渡しするフォールバック。`camera.targetTexture` を内部 RT に張り替え、`Dispose` 時に退避値へ復元する。 |
+| Requirements | Amendment A1 (Req 3.1 / 4.1 / 8.4 / 9.1 / 9.2 補強) |
+
+**Responsibilities & Constraints**
+- 構築時引数: `Camera camera`, `Vector2Int resolution` (= `BroadcastResolution` ?? `camera.pixelWidth × pixelHeight` で呼び出し側決定済み)。
+- 構築時動作: (a) 退避: `_originalTargetTexture = camera.targetTexture`, (b) 内部 RT を `RenderTextureFormat.ARGB32` で確保, (c) `camera.targetTexture = 内部 RT`。
+- 公開プロパティ: `RenderTexture Texture { get; }` (内部 RT を Slot から `sender.sourceTexture` に渡すため)。
+- `Dispose()`: `camera.targetTexture = _originalTargetTexture` で復元 (Camera が fake-null になっていた場合は復元をスキップ、Unity の `==` 演算子で判定)。続けて内部 RT を `Object.Destroy` する。冪等 (二重 Dispose で `targetTexture` 復元は 1 回のみ)。
+- 解像度の更新には対応しない (`broadcastResolution` 変更は Slot 側で `Proxy.Dispose` + 再構築で吸収する)。
+- 公開メンバは `RenderTexture` のみ。Klak.Spout 型を一切露出しない。
+
+**Dependencies**
+- Inbound: `SpoutSenderSlot` (P0)。
+- Outbound: `UnityEngine.Camera` (P0)、`UnityEngine.RenderTexture` (P0)。
+- External: なし。
+
+**Contracts**: Service [ ] / API [ ] / Event [ ] / Batch [ ] / State [x]
+
+**Implementation Notes**
+- Integration: `SpoutSenderSlot.ApplyCamera` で `GraphicsSettings.currentRenderPipeline == null` を検知した場合のみ構築。SRP 経路では構築されない。
+- 復元失敗の扱い: Camera が `Dispose` 時点で fake-null (= ユーザーが GameObject ごと破棄済み) の場合、`targetTexture` の復元はスキップし、内部 RT のみ破棄する。この経路では `Debug.LogWarning` で警告を出すか黙って no-op するかは実装判断とする (Hierarchy 残留は発生しないため Req 5.7 とは整合)。
+- Risks: Unity が `Camera.targetTexture` の動的書き換え意味論を将来変更した場合に影響する。Revalidation Triggers に追記済み。
 
 ### 公開例外型
 
@@ -549,11 +688,16 @@ namespace Hidano.RuntimeDisplaySelector
   - フィールド: `IDictionary<int, SpoutSenderSlot>`, `SenderNamingPolicy`, `bool disposed`。
   - 不変条件: 同一 `displayIndex` に対して Dictionary 内のスロットは常に 0 または 1 個。
 - **SpoutSenderSlot (entity)**
-  - フィールド: `int displayIndex`, `SpoutSenderMode mode`, `KlakSpoutSenderHost host`, `Klak.Spout.SpoutSender sender`。
-  - 不変条件: `mode == Camera` のとき `sender.sourceCamera != null`、`mode == Texture` のとき `sender.sourceTexture != null`。
+  - フィールド: `int displayIndex`, `SpoutSenderMode mode`, `KlakSpoutSenderHost host`, `Klak.Spout.SpoutSender sender`, `BuiltinCameraCaptureProxy? builtinProxy` (Built-in fallback 経路でのみ非 null、D-9 / Amendment A1)。
+  - 不変条件:
+    - SRP 経路: `mode == Camera` のとき `sender.sourceCamera != null` かつ `builtinProxy == null`、`mode == Texture` のとき `sender.sourceTexture != null` かつ `builtinProxy == null`。
+    - Built-in fallback 経路: `builtinProxy != null` のとき `mode == Texture` かつ `sender.sourceTexture == builtinProxy.Texture` (= 内部取り込み RT)。
 - **KlakSpoutSenderHost (value-like wrapper)**
   - フィールド: `GameObject gameObject`, `Klak.Spout.SpoutSender sender`。
-  - 不変条件: 生成直後は `DontDestroyOnLoad` 下、Hierarchy 上に親を持たないルート GameObject として配置。
+  - 不変条件: 生成直後は `DontDestroyOnLoad` 下、Hierarchy 上に親を持たないルート GameObject として配置。`SpoutResources` が `sender.SetResources(...)` で注入済み (D-12 / Amendment A4)。
+- **BuiltinCameraCaptureProxy (value-like wrapper、D-9 / Amendment A1)**
+  - フィールド: `Camera camera`, `RenderTexture intermediateRt`, `RenderTexture? originalTargetTexture` (退避値、ミラー化前の `camera.targetTexture`), `bool disposed`。
+  - 不変条件: 構築直後 `camera.targetTexture == intermediateRt`、`Dispose` 後は (Camera が alive な限り) `camera.targetTexture == originalTargetTexture`。`disposed == true` のとき以降の `Dispose` は no-op。
 
 ### Logical Data Model
 
@@ -602,11 +746,12 @@ namespace Hidano.RuntimeDisplaySelector
 
 ### Integration Tests (PlayMode)
 
-1. **Camera モード生成と DontDestroyOnLoad 配置** — テストシーンで `AssignCamera(0, testCamera)` を呼び、生成された内部管理 GameObject が `DontDestroyOnLoad` シーンに所属し、`Klak.Spout.SpoutSender` が attach されていることを確認 (Req 3.1 / 3.2 / 3.3 / 5.8)。
-2. **Camera → Texture モード切替** — 同一 `displayIndex` に `AssignCamera` → `AssignTexture` を続けて呼び、旧 GameObject が Destroy され、新 GameObject が 1 個存在し、モードが `CaptureMethod.Texture` になっていることを確認 (Req 4.6 / 5.2)。
+1. **Camera モード生成と DontDestroyOnLoad 配置** — テストシーンで `AssignCamera(0, testCamera)` を呼び、生成された内部管理 GameObject が `DontDestroyOnLoad` シーンに所属し、`Klak.Spout.SpoutSender` が attach されていることを確認 (Req 3.1 / 3.2 / 3.3 / 5.8)。SRP / Built-in の両環境を `GraphicsSettings.currentRenderPipeline != null` の分岐で判定し、SRP 経路では `captureMethod == Camera` / `sourceCamera == camera`、Built-in 経路では `captureMethod == Texture` / `sourceTexture is RenderTexture` を期待する (Amendment A1)。
+2. **Camera → Texture モード切替 (in-place 再構成、D-10 / Amendment A2)** — 同一 `displayIndex` に `AssignCamera` → `AssignRenderTexture` を続けて呼び、内部管理 GameObject が **同一インスタンスで維持** され (旧 GO 破棄なし)、モードが `CaptureMethod.Texture` に切替わり、`Contains(displayIndex)` が真であることを確認。`AssertExactlyOneInternalGameObject` で内部 GO 個数 1 を確認 (観測等価性、Req 4.6 / 5.2 / Amendment A2)。
 3. **ミラー送出** — 1 つの `Camera` を `displayIndex = 0` と `displayIndex = 1` の双方に割当て、内部管理 GameObject が独立に 2 個存在し、`SenderNamingPolicy` により異なる `spoutName` が設定されていることを確認 (Req 3.7)。
-4. **手動削除 recovery** — `AssignCamera` で生成した GameObject を `UnityEngine.Object.Destroy` でテスト側から手動破棄し、再度 `AssignCamera` を呼ぶと警告ログ 1 回 + 新 GameObject 生成を検証 (Req 5.9)。
-5. **Dispose 時の全件解放と残留なし** — 複数スロット作成後 `Dispose()` を呼ぶと、Hierarchy 上のすべての `RuntimeDisplaySelector.SpoutSender[*]` GameObject が消滅することを確認 (Req 5.5 / 5.7)。
+4. **手動削除 recovery** — `AssignCamera` で生成した GameObject を `UnityEngine.Object.Destroy` でテスト側から手動破棄し、再度 `AssignCamera` を呼ぶと警告ログ 1 回 + 新 GameObject 生成を検証 (Req 5.9 / Amendment A2 の recovery 経路、`host.IsAlive == false` 検出ぶん)。
+5. **Dispose 時の全件解放と残留なし** — 複数スロット作成後 `Dispose()` を呼ぶと、Hierarchy 上のすべての `RuntimeDisplaySelector.SpoutSender[*]` GameObject が消滅することを確認 (Req 5.5 / 5.7)。Built-in fallback 経路ではさらに `camera.targetTexture` が退避値に復元されていることを確認 (Amendment A1)。
+6. **`BroadcastResolution` 上書き (D-11 / Amendment A3)** — 具象 cast 経由 `KlakSpoutSenderStore.AssignCamera(displayIndex, name, camera, new Vector2Int(800, 600))` で、Built-in fallback 経路時に内部取り込み RT の `width / height` が `800 / 600` になることを確認。両成分 `> 0` 以外 (例: `Vector2Int.zero`) は既定値 (`Camera.pixelWidth × pixelHeight`) にフォールバックすることも別ケースで確認。
 
 ### Performance / Load
 
@@ -620,12 +765,14 @@ Req 7.3 の Editor Play Mode における Game View 阻害禁止、および Req
 
 ## Performance & Scalability
 
-- **Target metrics**: 1 センダーあたり GPU テクスチャコピー 1 回分、CPU 負荷ほぼゼロ (親要求定義書 6.2)。
+- **Target metrics**: 1 センダーあたり GPU テクスチャコピー 1 回分、CPU 負荷ほぼゼロ (親要求定義書 6.2)。Built-in fallback 経路ではこれが「Camera → 取り込み RT」+「取り込み RT → Spout 共有テクスチャ」の 2 段に増える (Amendment A1、Req 9.2 例外条項)。
 - **Scaling**: 論理ディスプレイ番号ごとに独立した `SpoutSenderSlot` が並列に動作するため、GPU / ネイティブ層のリソースが許す限り台数に対して線形スケール。本ラッパー層にロック / 排他制御を追加しない (Req 9.4)。
 - **Optimization trade-offs**:
   - フレームごとに辞書探索が発生するが、`Dictionary<int, T>` は平均 O(1) で Req 9.3 の GC アロケーション禁止と両立する (辞書は事前に確保、`foreach` ループはアロケートしない)。
   - 内部管理 GameObject 名に論理番号を含めるため、生成時に 1 度だけ `string.Concat` / 数値変換のアロケーションが発生するが、送信ループ外であり許容される (Req 9.3)。
   - KlakSpout 側の GPU テクスチャコピーは KlakSpout の実装に完全委譲する (Req 9.1 / 9.2 / 8.2)。
+  - **Built-in fallback** (D-9 / Amendment A1): 取り込み RT への描画は Camera の通常レンダリングパスをそのまま流用 (= Camera が `targetTexture` に書き込む 1 回分の GPU コスト)、加えて KlakSpout 標準 V-flip Blit の 1 段が乗る。SRP 経路よりも 1 段多い分のスループット低下を許容する代わりに、Built-in 環境でも本パッケージが動作する (URP 強制を避ける) トレードオフを採る。
+  - **Slot reuse** (D-10 / Amendment A2): 再アサイン時の GameObject + native SpoutSender の destroy/recreate オーバーヘッド (`IssuePluginEvent` 経由のフレーム遅延を含む) を回避し、再アサイン応答を 1 フレーム以内に収める。代償として in-place プロパティ書き換えの順序保証が必要 (`captureMethod` → 入力ソース → `spoutName` の固定順、Implementation Notes 参照)。
 
 ## Security Considerations
 
