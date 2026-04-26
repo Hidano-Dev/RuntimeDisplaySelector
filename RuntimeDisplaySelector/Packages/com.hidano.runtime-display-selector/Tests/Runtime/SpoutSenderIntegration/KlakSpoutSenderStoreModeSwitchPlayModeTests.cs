@@ -10,9 +10,8 @@ using UnityEngine.TestTools;
 namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
 {
     /// <summary>
-    /// タスク 7.3 で追加された <see cref="KlakSpoutSenderStore"/> の
-    /// Camera ↔ Texture モード切替および同モード再アサイン時の挙動検証群
-    /// (Req 3.6 / 4.5 / 4.6 / 5.2)。
+    /// <see cref="KlakSpoutSenderStore"/> の Camera ↔ Texture モード切替および同モード再アサイン時の
+    /// 観測等価性検証群 (Req 3.6 / 4.5 / 4.6 / 5.2 + Amendment A2 / D-10)。
     /// <para>
     /// 本ファイルは以下の不変条件を固定する:
     /// </para>
@@ -20,25 +19,35 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
     ///   <item>
     ///     同一 <c>displayIndex</c> に対して <see cref="KlakSpoutSenderStore.AssignCamera"/>
     ///     → <see cref="KlakSpoutSenderStore.AssignRenderTexture"/> を連続で呼ぶと、
-    ///     旧内部管理 <see cref="GameObject"/> が <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/>
-    ///     により破棄され、新 <see cref="GameObject"/> が 1 個のみ存在し、
-    ///     <c>captureMethod</c> が <c>CaptureMethod.Texture</c> に切り替わる (Req 4.6)。
+    ///     <c>captureMethod</c> が <c>CaptureMethod.Texture</c> に切り替わり、
+    ///     <c>sourceTexture</c> が新規 RenderTexture を指す (Req 4.6)。
     ///   </item>
     ///   <item>
     ///     <see cref="KlakSpoutSenderStore.AssignRenderTexture"/> →
     ///     <see cref="KlakSpoutSenderStore.AssignCamera"/> でも対称に
-    ///     <c>captureMethod</c> が <c>CaptureMethod.Camera</c> に切り替わり、旧 GO が破棄される (Req 4.6)。
+    ///     <c>captureMethod</c> が <c>CaptureMethod.Camera</c> に切り替わる (Req 4.6 / Amendment A1 で
+    ///     Built-in 経路は <c>Texture</c> モードへフォールバック)。
     ///   </item>
     ///   <item>
-    ///     同モード内での再アサイン (Camera → 別 Camera) でも旧スロットが解放され、新 GO が生成される (Req 3.6)。
+    ///     同モード内での再アサイン (Camera → 別 Camera) で <c>sourceCamera</c> /
+    ///     <c>sourceTexture</c> 観測値が新入力に切替わる (Req 3.6)。
     ///   </item>
     ///   <item>
-    ///     同モード内での再アサイン (RenderTexture → 別 RenderTexture) でも旧スロットが解放され、新 GO が生成される (Req 4.5)。
+    ///     同モード内での再アサイン (RenderTexture → 別 RenderTexture) で <c>sourceTexture</c>
+    ///     観測値が新入力に切替わる (Req 4.5)。
     ///   </item>
     ///   <item>
-    ///     モード切替 / 同モード再アサインのいずれにおいても、
-    ///     対象 <c>displayIndex</c> に対応する内部管理 GameObject の数は次フレーム時点で常に 1 個である
-    ///     (1 GO = 1 SpoutSender 原則, design.md D-5、Req 5.2 invariant)。
+    ///     モード切替 / 同モード再アサインのいずれにおいても、対象 <c>displayIndex</c> に対応する
+    ///     内部管理 GameObject の数は次フレーム時点で常に 1 個である
+    ///     (1 GO = 1 SpoutSender 原則 D-5 / Req 5.2 invariant)。
+    ///   </item>
+    ///   <item>
+    ///     <b>Amendment A2 (D-10) Slot reuse:</b> 既存スロットの GameObject + native SpoutSender が
+    ///     alive な場合、再アサインは GameObject を破棄せず in-place でプロパティ書き換えのみで
+    ///     再構成する。観測可能な挙動 (<c>Contains</c> 真、新入力ソース、内部 GO 数 1) は
+    ///     旧解放→新生成経路と同一。本テスト群は「<c>secondGo == firstGo</c>」(slot reuse) でも
+    ///     「<c>secondGo != firstGo</c>」(recovery 経路など) でも上記観測等価性を満たすことを
+    ///     アサートする。
     ///   </item>
     /// </list>
     /// </summary>
@@ -104,8 +113,10 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         // =================================================================
 
         [UnityTest]
-        public IEnumerator Reassign_CameraToTexture_DestroysOldGameObjectAndSwitchesCaptureMethodToTexture()
+        public IEnumerator Reassign_CameraToTexture_SwitchesCaptureMethodToTextureAndPointsToNewRenderTexture()
         {
+            // Amendment A2 (D-10): slot reuse により旧 GO は破棄されず in-place でプロパティ書き換え。
+            // 観測等価性: captureMethod = Texture / sourceTexture = 新 RT / GO 数 = 1。
             const int displayIndex = 70;
             var policy = new RecordingSenderNamingPolicy();
             var store = CreateStore(policy);
@@ -119,8 +130,6 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             var firstSender = ResolveSlotSender(store, displayIndex);
             Assert.That(firstSender, Is.Not.Null,
                 "Initial AssignCamera must register a slot for the displayIndex.");
-            var firstGo = ((Component)firstSender).gameObject;
-            Assert.That(firstGo, Is.Not.Null);
 
             api.AssignRenderTexture(displayIndex, policy.Resolve(displayIndex), renderTexture);
             yield return null;
@@ -130,12 +139,10 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
                 "After Camera → Texture switch, the slot for the displayIndex must remain registered (Req 4.6 / 5.1).");
             var secondGo = ((Component)secondSender).gameObject;
             Assert.That(secondGo, Is.Not.Null,
-                "Switched mode must produce a new internal management GameObject (Req 4.6).");
+                "Switched slot must keep an alive internal management GameObject (Req 4.6 + Amendment A2).");
 
-            Assert.That(firstGo == null, Is.True,
-                "Old internal management GameObject must be destroyed after Camera → Texture switch (Req 4.6 / 5.2).");
-            Assert.That(secondGo, Is.Not.SameAs(firstGo),
-                "Camera → Texture switch must use a fresh internal management GameObject (Req 4.6、1 GO = 1 SpoutSender 原則 D-5).");
+            // Amendment A2: 旧 GO の破棄をアサートしない (slot reuse では同一 GO が保持される)。
+            // 代わりに観測等価性 (captureMethod / sourceTexture / 内部 GO 数) を確認する。
 
             var captureMethod = GetMember<object>(secondSender, "captureMethod");
             var expectedTexture = ResolveCaptureMethodValue("Texture");
@@ -154,8 +161,10 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         // =================================================================
 
         [UnityTest]
-        public IEnumerator Reassign_TextureToCamera_DestroysOldGameObjectAndSwitchesCaptureMethodToCamera()
+        public IEnumerator Reassign_TextureToCamera_SwitchesCaptureMethodAndPointsToNewCameraInputPerRenderPipeline()
         {
+            // Amendment A2 (D-10): slot reuse により旧 GO は破棄されず in-place で書き換え。
+            // Amendment A1 (D-9): Built-in 経路では captureMethod は Camera ではなく Texture (proxy 経由)。
             const int displayIndex = 71;
             var policy = new RecordingSenderNamingPolicy();
             var store = CreateStore(policy);
@@ -168,8 +177,6 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
 
             var firstSender = ResolveSlotSender(store, displayIndex);
             Assert.That(firstSender, Is.Not.Null);
-            var firstGo = ((Component)firstSender).gameObject;
-            Assert.That(firstGo, Is.Not.Null);
 
             api.AssignCamera(displayIndex, policy.Resolve(displayIndex), camera);
             yield return null;
@@ -178,21 +185,15 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             Assert.That(secondSender, Is.Not.Null,
                 "After Texture → Camera switch, the slot for the displayIndex must remain registered (Req 4.6 / 5.1).");
             var secondGo = ((Component)secondSender).gameObject;
-            Assert.That(secondGo, Is.Not.Null);
+            Assert.That(secondGo, Is.Not.Null,
+                "Switched slot must keep an alive internal management GameObject (Req 4.6 + Amendment A2).");
 
-            Assert.That(firstGo == null, Is.True,
-                "Old internal management GameObject must be destroyed after Texture → Camera switch (Req 4.6 / 5.2).");
-            Assert.That(secondGo, Is.Not.SameAs(firstGo),
-                "Texture → Camera switch must use a fresh internal management GameObject (Req 4.6).");
-
-            var captureMethod = GetMember<object>(secondSender, "captureMethod");
-            var expectedCamera = ResolveCaptureMethodValue("Camera");
-            Assert.That(captureMethod, Is.EqualTo(expectedCamera),
-                "captureMethod must be switched to CaptureMethod.Camera after Texture → Camera (Req 4.6).");
-
-            var sourceCamera = GetMember<Camera>(secondSender, "sourceCamera");
-            Assert.That(sourceCamera, Is.SameAs(camera),
-                "Switched slot must reference the new Camera (Req 3.1 / 4.6).");
+            // Pipeline 別アサート (Amendment A1 / D-9):
+            //  SRP 経路 → captureMethod == Camera / sourceCamera == camera
+            //  Built-in 経路 → captureMethod == Texture / sourceTexture is RenderTexture (proxy 経由)
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                secondSender, camera,
+                contextHint: "Reassign_TextureToCamera (Req 3.1 / 4.6 + Amendment A1)");
 
             AssertExactlyOneInternalGameObject(displayIndex);
         }
@@ -202,8 +203,10 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         // =================================================================
 
         [UnityTest]
-        public IEnumerator Reassign_CameraToDifferentCamera_ReleasesOldAndCreatesNewGameObject()
+        public IEnumerator Reassign_CameraToDifferentCamera_PointsToNewCameraInputPerRenderPipeline()
         {
+            // Amendment A2 (D-10): slot reuse により旧 GO は破棄されず in-place で書き換え。
+            // Amendment A1 (D-9): Built-in 経路では sourceCamera ではなく proxy 経由の sourceTexture。
             const int displayIndex = 72;
             var policy = new RecordingSenderNamingPolicy();
             var store = CreateStore(policy);
@@ -216,8 +219,6 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
 
             var firstSender = ResolveSlotSender(store, displayIndex);
             Assert.That(firstSender, Is.Not.Null);
-            var firstGo = ((Component)firstSender).gameObject;
-            Assert.That(firstGo, Is.Not.Null);
 
             api.AssignCamera(displayIndex, policy.Resolve(displayIndex), secondCamera);
             yield return null;
@@ -225,22 +226,22 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             var secondSender = ResolveSlotSender(store, displayIndex);
             Assert.That(secondSender, Is.Not.Null);
             var secondGo = ((Component)secondSender).gameObject;
+            Assert.That(secondGo, Is.Not.Null,
+                "Reassigned slot must keep an alive internal management GameObject (Req 3.6 + Amendment A2).");
 
-            Assert.That(firstGo == null, Is.True,
-                "Old internal management GameObject must be destroyed when reassigning a different Camera (Req 3.6 / 5.2).");
-            Assert.That(secondGo, Is.Not.SameAs(firstGo),
-                "Same-mode reassignment must create a fresh internal management GameObject (Req 3.6).");
+            // SRP 経路: sourceCamera が secondCamera を指し、firstCamera を指さないことを確認
+            // Built-in 経路: sourceTexture が proxy intermediate RT (RenderTexture) を指す
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                secondSender, secondCamera,
+                contextHint: "Reassign_CameraToDifferentCamera (Req 3.6 + Amendment A1)");
 
-            var captureMethod = GetMember<object>(secondSender, "captureMethod");
-            var expectedCamera = ResolveCaptureMethodValue("Camera");
-            Assert.That(captureMethod, Is.EqualTo(expectedCamera),
-                "Same-mode reassignment must keep captureMethod == CaptureMethod.Camera (Req 3.6).");
-
-            var sourceCamera = GetMember<Camera>(secondSender, "sourceCamera");
-            Assert.That(sourceCamera, Is.SameAs(secondCamera),
-                "Reassigned slot must reference the new Camera (Req 3.6).");
-            Assert.That(sourceCamera, Is.Not.SameAs(firstCamera),
-                "Old Camera reference must not survive the reassignment (Req 3.6 / 5.2).");
+            // SRP 経路でのみ追加で「旧 Camera 参照は残らない」を確認 (Built-in は sourceCamera を使わないためスキップ)。
+            if (!RenderPipelineTestHelper.IsBuiltinPipeline)
+            {
+                var sourceCamera = RenderPipelineTestHelper.GetMember<Camera>(secondSender, "sourceCamera");
+                Assert.That(sourceCamera, Is.Not.SameAs(firstCamera),
+                    "Old Camera reference must not survive reassignment (Req 3.6, SRP 経路)。");
+            }
 
             AssertExactlyOneInternalGameObject(displayIndex);
         }
@@ -250,8 +251,10 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         // =================================================================
 
         [UnityTest]
-        public IEnumerator Reassign_RenderTextureToDifferentRenderTexture_ReleasesOldAndCreatesNewGameObject()
+        public IEnumerator Reassign_RenderTextureToDifferentRenderTexture_PointsToNewRenderTextureInput()
         {
+            // Amendment A2 (D-10): slot reuse により旧 GO は破棄されず in-place で書き換え。
+            // RT モード再アサインは Pipeline 別分岐なし (常に Texture モード)。
             const int displayIndex = 73;
             var policy = new RecordingSenderNamingPolicy();
             var store = CreateStore(policy);
@@ -264,8 +267,6 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
 
             var firstSender = ResolveSlotSender(store, displayIndex);
             Assert.That(firstSender, Is.Not.Null);
-            var firstGo = ((Component)firstSender).gameObject;
-            Assert.That(firstGo, Is.Not.Null);
 
             api.AssignRenderTexture(displayIndex, policy.Resolve(displayIndex), secondRenderTexture);
             yield return null;
@@ -273,11 +274,8 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             var secondSender = ResolveSlotSender(store, displayIndex);
             Assert.That(secondSender, Is.Not.Null);
             var secondGo = ((Component)secondSender).gameObject;
-
-            Assert.That(firstGo == null, Is.True,
-                "Old internal management GameObject must be destroyed when reassigning a different RenderTexture (Req 4.5 / 5.2).");
-            Assert.That(secondGo, Is.Not.SameAs(firstGo),
-                "Same-mode reassignment must create a fresh internal management GameObject (Req 4.5).");
+            Assert.That(secondGo, Is.Not.Null,
+                "Reassigned slot must keep an alive internal management GameObject (Req 4.5 + Amendment A2).");
 
             var captureMethod = GetMember<object>(secondSender, "captureMethod");
             var expectedTexture = ResolveCaptureMethodValue("Texture");
@@ -288,7 +286,7 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             Assert.That(sourceTexture, Is.SameAs(secondRenderTexture),
                 "Reassigned slot must reference the new RenderTexture (Req 4.5).");
             Assert.That(sourceTexture, Is.Not.SameAs(firstRenderTexture),
-                "Old RenderTexture reference must not survive the reassignment (Req 4.5 / 5.2).");
+                "Old RenderTexture reference must not survive the reassignment (Req 4.5)。");
 
             AssertExactlyOneInternalGameObject(displayIndex);
         }

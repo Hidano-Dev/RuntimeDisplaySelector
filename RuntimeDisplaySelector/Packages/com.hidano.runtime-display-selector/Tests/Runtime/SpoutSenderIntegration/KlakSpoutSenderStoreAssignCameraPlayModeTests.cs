@@ -155,14 +155,12 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             var sender = ResolveSlotSender(store, displayIndex);
             Assert.That(sender, Is.Not.Null);
 
-            var captureMethod = GetMember<object>(sender, "captureMethod");
-            var expected = ResolveCaptureMethodValue("Camera");
-            Assert.That(captureMethod, Is.EqualTo(expected),
-                "AssignCamera must set Klak.Spout.SpoutSender.captureMethod to CaptureMethod.Camera (Req 3.1).");
-
-            var sourceCamera = GetMember<Camera>(sender, "sourceCamera");
-            Assert.That(sourceCamera, Is.SameAs(camera),
-                "AssignCamera must wire SpoutSender.sourceCamera to the input Camera reference (Req 3.1).");
+            // Pipeline 別のアサート (Amendment A1 / D-9):
+            // SRP 経路 → captureMethod == Camera / sourceCamera == camera
+            // Built-in 経路 → captureMethod == Texture / sourceTexture is RenderTexture (proxy 経由)
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                sender, camera,
+                contextHint: "AssignCamera_Success_SetsCaptureMethodCameraAndSourceCamera");
         }
 
         // =================================================================
@@ -226,12 +224,16 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
                 "Each mirrored GO must reside in DontDestroyOnLoad (Req 5.8).");
 
             // 同一 Camera を共有していることを確認する (D-3 ミラー送出)。
-            var sourceCamera0 = GetMember<Camera>(sender0, "sourceCamera");
-            var sourceCamera1 = GetMember<Camera>(sender1, "sourceCamera");
-            Assert.That(sourceCamera0, Is.SameAs(camera),
-                "Mirrored slot 0 must keep the same source Camera reference.");
-            Assert.That(sourceCamera1, Is.SameAs(camera),
-                "Mirrored slot 1 must keep the same source Camera reference.");
+            // Pipeline 別のアサート (Amendment A1 / D-9):
+            // SRP 経路 → 各 slot の sourceCamera が同一 camera を指す
+            // Built-in 経路 → 各 slot は独立した proxy intermediate RT を sourceTexture として持ち、
+            //                 入力 camera は両 slot 共通 (Camera 自身は 1 回だけ targetTexture 張替え)
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                sender0, camera,
+                contextHint: "Mirror slot 0 (displayIndex=0)");
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                sender1, camera,
+                contextHint: "Mirror slot 1 (displayIndex=1)");
 
             var spoutName0 = GetMember<string>(sender0, "spoutName");
             var spoutName1 = GetMember<string>(sender1, "spoutName");

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests.Support;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -82,38 +83,23 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         // =================================================================
 
         [UnityTest]
-        public IEnumerator ApplyCamera_SetsCaptureMethodToCamera()
+        public IEnumerator ApplyCamera_SetsCaptureMethodAndInputSource_PerRenderPipeline()
         {
+            // Pipeline 別のアサート (Amendment A1 / D-9):
+            // SRP 経路 → captureMethod == Camera / sourceCamera == camera
+            // Built-in 経路 → captureMethod == Texture / sourceTexture is RenderTexture (proxy 経由)
             const int displayIndex = 0;
             const string senderName = "TestSender_DisplayIndex_0_Camera";
 
             var fixture = CreateSlotFixture(displayIndex);
-            var camera = CreateTrackedCamera("ApplyCamera_CaptureMethod_Camera_TestCamera");
+            var camera = CreateTrackedCamera("ApplyCamera_CaptureMethod_TestCamera");
 
             InvokeApplyCamera(fixture.Slot, camera, senderName);
             yield return null;
 
-            var actual = GetMember<object>(fixture.Sender, "captureMethod");
-            var expected = ResolveCaptureMethodValue("Camera");
-            Assert.That(actual, Is.EqualTo(expected),
-                "ApplyCamera must set Klak.Spout.SpoutSender.captureMethod to CaptureMethod.Camera (Req 3.1).");
-        }
-
-        [UnityTest]
-        public IEnumerator ApplyCamera_SetsSourceCameraToInputCamera()
-        {
-            const int displayIndex = 1;
-            const string senderName = "TestSender_DisplayIndex_1_Camera";
-
-            var fixture = CreateSlotFixture(displayIndex);
-            var camera = CreateTrackedCamera("ApplyCamera_SourceCamera_TestCamera");
-
-            InvokeApplyCamera(fixture.Slot, camera, senderName);
-            yield return null;
-
-            var actualSourceCamera = GetMember<Camera>(fixture.Sender, "sourceCamera");
-            Assert.That(actualSourceCamera, Is.SameAs(camera),
-                "ApplyCamera must wire SpoutSender.sourceCamera to the input Camera reference (Req 3.1).");
+            RenderPipelineTestHelper.AssertCameraInputApplied(
+                fixture.Sender, camera,
+                contextHint: "ApplyCamera_SetsCaptureMethodAndInputSource_PerRenderPipeline (Req 3.1 + Amendment A1)");
         }
 
         [UnityTest]
@@ -196,6 +182,8 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         [UnityTest]
         public IEnumerator ApplyCamera_DoesNotSelectCaptureMethodGameView()
         {
+            // Req 4.7: SRP 経路でも Built-in fallback 経路でも CaptureMethod.GameView は決して選ばれない。
+            // (Built-in 経路でも採用されるのは Texture モード、GameView ではない)
             const int displayIndex = 6;
             const string senderName = "Negative_NoGameView_AfterApplyCamera";
 
@@ -208,7 +196,7 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             var actual = GetMember<object>(fixture.Sender, "captureMethod");
             var gameView = ResolveCaptureMethodValue("GameView");
             Assert.That(actual, Is.Not.EqualTo(gameView),
-                "ApplyCamera must never select CaptureMethod.GameView (Req 4.7、design.md データ契約)。");
+                "ApplyCamera must never select CaptureMethod.GameView (Req 4.7、SRP / Built-in fallback 共通)。");
         }
 
         [UnityTest]
@@ -237,6 +225,10 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
         [UnityTest]
         public IEnumerator ApplyCamera_DoesNotMutateInputCameraProperties()
         {
+            // Req 8.4 + Amendment A1 (D-9):
+            // - SRP 経路: targetTexture を含む全プロパティを変更しない (従前どおり)
+            // - Built-in fallback 経路: targetTexture のみ proxy 構築で変更されるが、
+            //   allowHDR / cameraType / rect は変更しない
             const int displayIndex = 12;
             const string senderName = "TestSender_NoCameraMutation";
 
@@ -254,13 +246,18 @@ namespace Hidano.RuntimeDisplaySelector.SpoutSenderIntegration.Tests
             yield return null;
 
             Assert.That(camera.allowHDR, Is.False,
-                "ApplyCamera must not modify Camera.allowHDR (Req 8.4).");
-            Assert.That(camera.targetTexture, Is.Null,
-                "ApplyCamera must not modify Camera.targetTexture (Req 8.4).");
+                "ApplyCamera must not modify Camera.allowHDR (Req 8.4 / SRP・Built-in 共通)。");
             Assert.That(camera.cameraType, Is.EqualTo(CameraType.Game),
-                "ApplyCamera must not modify Camera.cameraType (Req 8.4).");
+                "ApplyCamera must not modify Camera.cameraType (Req 8.4 / SRP・Built-in 共通)。");
             Assert.That(camera.rect, Is.EqualTo(originalRect),
-                "ApplyCamera must not modify Camera.rect (Req 8.4).");
+                "ApplyCamera must not modify Camera.rect (Req 8.4 / SRP・Built-in 共通)。");
+
+            // targetTexture は Pipeline 別に分岐 (Amendment A1 / D-9):
+            //  SRP 経路 → null (= 退避値) のまま不変
+            //  Built-in 経路 → proxy が intermediate RT に張り替えるため非 null
+            RenderPipelineTestHelper.AssertCameraTargetTextureAfterAssign(
+                camera, originalTargetTexture: null,
+                contextHint: "ApplyCamera_DoesNotMutateInputCameraProperties (Req 8.4 + Amendment A1)");
         }
 
         // =================================================================
