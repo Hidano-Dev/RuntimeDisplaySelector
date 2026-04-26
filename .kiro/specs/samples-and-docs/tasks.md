@@ -2,6 +2,50 @@
 
 本タスク計画は、先行 6 spec (`package-foundation` / `display-info-provider` / `spout-sender-integration` / `display-assignment` / `assignment-persistence` / `entry-point-facade`) の実装完了を前提として、`samples-and-docs` 設計書を実行可能な作業単位へ分解したものである。Runtime / Editor コードの変更は一切行わず、`Samples~/` 配下の新規成果物、`package.json` の `samples` 配列追加、`README.md` / `CHANGELOG.md` の本文拡張のみで完結する。依存順に沿って番号付けし、境界が重ならず安全に並列化可能な作業には `(P)` を付した。
 
+## 0. Conventions: リリース前差し替えトークン規約と運用メモ (Task 1.2 で確立)
+
+以降の全タスク (特に 5.1 / 5.2 / 5.3 / 5.4 / 6.1 / 7.2) が参照する差し替えトークンと命名規約をここに明文化する。Requirements 13.1 / 13.4 / 13.5 および design.md `ReleasePlaceholders` (D-12 / D-14) と整合する。
+
+### 差し替え必須トークン (2 種、grep 可能で固定)
+
+| トークン | 用途 | 出現想定箇所 | リリース時の置換先 | 関連要件 |
+|---|---|---|---|---|
+| `hidano/RuntimeDisplaySelector` | Git URL のリポジトリ所有者 / 名 | `README.md` (Installation 章 / リリース前チェックリスト章)、`CHANGELOG.md` 等で Git URL を引用する場合 | 実 GitHub リポジトリの `<owner>/<repo>` (例: `acme-org/RuntimeDisplaySelector`) | Req 6.5 / 6.8 / 13.1 / 13.4, design.md L489 / L648 / L655 |
+| `YYYY-MM-DD` | CHANGELOG 0.1.0 エントリの日付 | `CHANGELOG.md` の `## [0.1.0] - YYYY-MM-DD` 見出し 1 箇所のみ | 実リリース日の ISO 8601 文字列 (例: `2026-05-15`) | Req 10.2 / 13.1 / 13.4, design.md L600 / L625 / L649 / L656 |
+
+両トークンは英数字とハイフンのみで構成し、本 spec が生成する一切の Markdown / JSON / コードコメントにおいて、上記用途以外の文脈 (通常文中、固有名詞、コード例の値、サンプル日付等) で出現させてはならない。これにより `grep -rn "hidano/RuntimeDisplaySelector" ./RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/` および `grep -rn "YYYY-MM-DD" ./RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/CHANGELOG.md` でリリース前差し替え項目を漏れなく機械的に列挙できることを保証する (Req 13.1, design.md L666)。
+
+### 命名規約
+
+- Git URL のリポジトリ所有者は **小文字** で `hidano/RuntimeDisplaySelector` と表記する。本 spec の README 既存スケルトン (`package-foundation` Req 9 由来) で `Hidano/RuntimeDisplaySelector` (大文字 H) が残存している場合、Task 5.1 の README 拡張時に `hidano/RuntimeDisplaySelector` へ統一する。
+- `YYYY-MM-DD` は ISO 8601 形式の **そのままの大文字リテラル** とし、`yyyy-mm-dd` / `YYYY/MM/DD` / `YYYY-MM-DDTHH:MM:SS` 等の派生形は使用しない。CHANGELOG 0.1.0 エントリ以外の日付表現 (例: 設計上の参考日) は `YYYY-MM-DD` 形式 **以外** の表記 (例: 「2026 年 5 月予定」「Q2 リリース」) を用いて衝突を避ける。
+
+### 禁止される曖昧プレースホルダ
+
+差し替え必須項目には次の汎用プレースホルダを **使用しない** (Req 13.4):
+
+- `TBD` / `TBA` / `TODO`
+- `XXX` / `FIXME` / `HACK`
+- `<owner>/<repo>` のような山括弧抽象表記 (D-14 で実名 `hidano/RuntimeDisplaySelector` 採用に変更済み)
+
+これらは差し替え必須かどうかを `grep` で機械判別できないため、本 spec のリリース前チェックリスト経路に乗らず置換漏れリスクを生む。
+
+### 未確定項目 (差し替え必須ではないが内容が確定していない事項) の表記規約
+
+Req 13.5 に従い、リリース時の差し替え対象 **ではない** が内容が暫定 / 流動的な項目は次の日本語表記で明示し、上記 2 トークンとは明確に区別する:
+
+- **「将来要件」** — v0.1.0 スコープ外で 0.2.0 以降の派生 spec で扱う事項 (例: 英語版 README、OBS シーンコレクション同梱、スクリーンショット素材)。出現想定箇所: README 末尾の関連リンク章、CHANGELOG `Notes` 等。
+- **「検証未了」** — 設計上の方針は確定しているが本 spec 完了時点で実機検証が完了していない事項 (例: 特定 Unity マイナーバージョンでの Spout 動作差分、特定 GPU での DPI 仮想化挙動)。出現想定箇所: README FAQ の補足、CHANGELOG `Notes`。
+
+これら 2 表記はリリース時の grep 置換対象から除外され、リリース後のドキュメント追補 / 派生 spec で個別解消する運用とする。
+
+### 後続タスク参照規約
+
+- Task 5.1 (README 概要・インストール章) は Git URL 内に `hidano/RuntimeDisplaySelector` をそのまま埋め込む (本セクション「差し替え必須トークン」表に従う)。
+- Task 5.4 (リリース前差し替えチェックリスト章) は本セクションを README 内に移植する形で `## リリース前差し替えチェックリスト (メンテナ向け)` 章を構築し、grep コマンド例を併記する。
+- Task 6.1 (CHANGELOG 0.1.0 エントリ) は見出しを `## [0.1.0] - YYYY-MM-DD` とし、`YYYY-MM-DD` をリテラルのまま残す。CHANGELOG 内で `YYYY-MM-DD` が他箇所に出現してはならない。
+- Task 7.2 (ドキュメント整合性検証) は本セクションのトークン定義を基準に grep 件数照合を行う。
+
 ## 1. Foundation: Samples ディレクトリとリリースマーカー規約の整備
 
 - [ ] 1.1 `Samples~/` 隠蔽ディレクトリと 3 サンプル用サブディレクトリを作成する
