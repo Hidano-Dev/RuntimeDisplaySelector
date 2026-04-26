@@ -1,8 +1,5 @@
 using Klak.Spout;
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 namespace Hidano.RuntimeDisplaySelector.Internal
 {
@@ -22,23 +19,26 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     /// (KlakSpout README "Scripting Interface" 節も runtime 生成時の <c>SetResources</c> 呼び出しを必須としている)。
     /// </para>
     /// <para>
-    /// 解決順序:
-    /// (1) <see cref="Resources.Load{T}(string)"/> で <c>SpoutResources</c> を検索 (将来パッケージ Resources/ に
-    /// 同梱する場合の経路)、
-    /// (2) Editor では <c>UnityEditor.AssetDatabase</c> 経由で KlakSpout 同梱アセットを検索、
-    /// (3) いずれも失敗した場合は <see cref="ScriptableObject.CreateInstance{T}"/> +
-    /// <see cref="Shader.Find(string)"/>(<c>"Hidden/Klak/Spout/Blit"</c>) でランタイム合成。
+    /// <b>シェーダ選択方針:</b>
+    /// 本パッケージは <c>Hidden/Hidano/RuntimeDisplaySelector/NoFlipBlit</c> (= V-flip 無し) を採用する。
+    /// 標準 KlakSpout の <c>Hidden/Klak/Spout/Blit</c> はパス 0/1 で V-flip するが、本パッケージの
+    /// Built-in Render Pipeline フォールバック / mirror 経路では <see cref="Camera.targetTexture"/> 経由で
+    /// 内部 RT に直接書き込む構成のため、Unity 内部 GPU memory レイアウト都合で実際の pixel(0,0) は既に
+    /// DX 慣例 (top-left) になっており、KlakSpout 標準シェーダの V-flip を適用すると OBS 側で上下反転して
+    /// 見える。同じ blit パス API (<see cref="Klak.Spout.SpoutSender"/> 内部の <c>Blitter.Blit</c>) を使い
+    /// つつ V-flip だけを打ち消した自前シェーダ (<see cref="ResourceShaderName"/>) を <c>SpoutResources</c>
+    /// にバインドして渡すことで、OBS 側で正立方向に届く。
     /// </para>
     /// <para>
     /// 取得した <see cref="SpoutResources"/> は静的にキャッシュする。Unity のオーバーロード <c>!=</c>
     /// (fake-null 判定) によって PlayMode 終了時等に破棄された場合は次回 <see cref="Get"/> 呼び出しで
-    /// 再取得される。
+    /// 再合成される。
     /// </para>
     /// </remarks>
     internal static class SpoutResourceProvider
     {
-        private const string BlitShaderName = "Hidden/Klak/Spout/Blit";
-        private const string ResourcesLoadPath = "SpoutResources";
+        private const string ResourceShaderName = "Hidden/Hidano/RuntimeDisplaySelector/NoFlipBlit";
+        private const string KlakSpoutBlitShaderName = "Hidden/Klak/Spout/Blit";
 
         private static SpoutResources _cached;
 
@@ -52,68 +52,30 @@ namespace Hidano.RuntimeDisplaySelector.Internal
                 return _cached;
             }
 
-            var resources = LoadFromResources();
-            if (resources == null)
+            // 自前 NoFlipBlit シェーダを優先採用 (V-flip 無し)。
+            var shader = Shader.Find(ResourceShaderName);
+            if (shader == null)
             {
-                resources = LoadFromEditorAssetDatabase();
+                // フォールバック: KlakSpout 標準シェーダ (V-flip あり)。OBS 側で上下反転して見える可能性あり。
+                Debug.LogWarning(
+                    "RuntimeDisplaySelector: Shader '" + ResourceShaderName + "' was not found. " +
+                    "Falling back to KlakSpout standard shader '" + KlakSpoutBlitShaderName + "'。" +
+                    "OBS 側で映像が上下反転して表示される可能性があります。");
+                shader = Shader.Find(KlakSpoutBlitShaderName);
             }
-            if (resources == null)
-            {
-                resources = CreateRuntimeFallback();
-            }
-
-            _cached = resources;
-            return _cached;
-        }
-
-        private static SpoutResources LoadFromResources()
-        {
-            return Resources.Load<SpoutResources>(ResourcesLoadPath);
-        }
-
-        private static SpoutResources LoadFromEditorAssetDatabase()
-        {
-#if UNITY_EDITOR
-            var guids = AssetDatabase.FindAssets("t:" + nameof(SpoutResources));
-            if (guids == null)
-            {
-                return null;
-            }
-            for (var i = 0; i < guids.Length; i++)
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guids[i]);
-                if (string.IsNullOrEmpty(path))
-                {
-                    continue;
-                }
-                var asset = AssetDatabase.LoadAssetAtPath<SpoutResources>(path);
-                if (asset != null)
-                {
-                    return asset;
-                }
-            }
-#endif
-            return null;
-        }
-
-        private static SpoutResources CreateRuntimeFallback()
-        {
-            var shader = Shader.Find(BlitShaderName);
             if (shader == null)
             {
                 Debug.LogError(
-                    "RuntimeDisplaySelector: Shader '" + BlitShaderName + "' was not found. " +
-                    "KlakSpout の Blit シェーダがビルドに含まれていない可能性があります " +
-                    "(Project Settings > Graphics > Always Included Shaders に追加するか、" +
-                    "シーン内で参照されるアセットから到達可能な状態にしてください)。" +
-                    "解決できないため Spout 送信は OBS 側にソース名のみが表示され、映像が流れない状態になります。");
+                    "RuntimeDisplaySelector: 必須 blit シェーダがいずれも見つかりません。" +
+                    "Spout 送信は OBS 側にソース名のみ表示され、映像が流れません。");
                 return null;
             }
 
             var resources = ScriptableObject.CreateInstance<SpoutResources>();
             resources.blitShader = shader;
             resources.hideFlags = HideFlags.HideAndDontSave;
-            return resources;
+            _cached = resources;
+            return _cached;
         }
     }
 }
