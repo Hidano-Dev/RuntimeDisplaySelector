@@ -385,3 +385,5 @@
 >>> Running: 1.2 リリース前差し替えトークン規約と運用メモを確立する at 02:12:31
     Result: OK
 >>> Running: 2.1 (P) Minimal サンプルシーンを作成する at 02:15:34
+    Result: OK
+>>> Running: 2.2 (P) SplitView サンプルシーンを作成する at 02:22:21
