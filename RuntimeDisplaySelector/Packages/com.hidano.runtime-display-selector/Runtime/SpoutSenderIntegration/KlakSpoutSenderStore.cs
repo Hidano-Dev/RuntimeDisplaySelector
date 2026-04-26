@@ -132,6 +132,19 @@ namespace Hidano.RuntimeDisplaySelector
         /// </remarks>
         public void AssignCamera(int displayIndex, string senderName, Camera camera)
         {
+            AssignCamera(displayIndex, senderName, camera, null);
+        }
+
+        /// <summary>
+        /// <see cref="AssignCamera(int, string, Camera)"/> の解像度上書き対応版。
+        /// <paramref name="broadcastResolution"/> が値あり (各成分 &gt; 0) のとき、Built-in Render Pipeline
+        /// 経路では内部取り込み RT を当該解像度で確保する。SRP (URP/HDRP) 経路では KlakSpout 内部 buffer の
+        /// 自動サイズ決定に従うため、本値は無視される (将来拡張余地)。
+        /// 本オーバーロードは <see cref="ISpoutSenderStore"/> 抽象には属さない具象固有メソッドであり、
+        /// Facade からの直接呼び出し経路でのみ使用する。
+        /// </summary>
+        public void AssignCamera(int displayIndex, string senderName, Camera camera, UnityEngine.Vector2Int? broadcastResolution)
+        {
             if (camera == null)
             {
                 throw new ArgumentNullException(nameof(camera));
@@ -146,7 +159,7 @@ namespace Hidano.RuntimeDisplaySelector
             {
                 host = _hostFactory(displayIndex);
                 slot = new SpoutSenderSlot(host, displayIndex);
-                slot.ApplyCamera(camera, senderName);
+                slot.ApplyCamera(camera, senderName, broadcastResolution);
             }
             catch (Exception inner)
             {

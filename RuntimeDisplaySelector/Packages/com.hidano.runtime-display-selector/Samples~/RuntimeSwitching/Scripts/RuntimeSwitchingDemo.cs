@@ -123,35 +123,39 @@ namespace Hidano.RuntimeDisplaySelector.Samples.RuntimeSwitching
 
         private void Update()
         {
+            // 各キーは独立した if で評価する。else-if 連鎖だと「テンキーで選択 → 数字キーでアサイン」を
+            // 同フレームで叩いた場合に後続の判定がスキップされ、稀に出力切替が反映されない問題が発生する。
+            // 1 フレーム内で複数キー入力があった場合もすべて処理する。
+
             // テンキー 1 / 2: 選択中の送出先を切替。
             if (Input.GetKeyDown(KeyCode.Keypad1))
             {
                 SelectDisplay(0);
             }
-            else if (Input.GetKeyDown(KeyCode.Keypad2))
+            if (Input.GetKeyDown(KeyCode.Keypad2))
             {
                 SelectDisplay(1);
             }
             // 数字キー 1 / 2: 選択中の送出先に Camera をアサイン。
-            else if (Input.GetKeyDown(KeyCode.Alpha1))
+            if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 AssignCameraToSelected(cameraA, "cameraA");
             }
-            else if (Input.GetKeyDown(KeyCode.Alpha2))
+            if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 AssignCameraToSelected(cameraB, "cameraB");
             }
             // Del / Backspace: 選択中の送出先を解除。
-            else if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace))
+            if (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace))
             {
                 UnassignSelected();
             }
             // S / R: 保存 / 復元。
-            else if (Input.GetKeyDown(KeyCode.S))
+            if (Input.GetKeyDown(KeyCode.S))
             {
                 HandleSaveAssignments();
             }
-            else if (Input.GetKeyDown(KeyCode.R))
+            if (Input.GetKeyDown(KeyCode.R))
             {
                 HandleRestoreAssignments();
             }

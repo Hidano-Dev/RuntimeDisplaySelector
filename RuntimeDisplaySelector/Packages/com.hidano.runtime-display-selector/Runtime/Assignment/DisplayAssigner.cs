@@ -96,13 +96,27 @@ namespace Hidano.RuntimeDisplaySelector
         /// </remarks>
         public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect = null)
         {
+            AssignCamera(camera, displayIndex, viewportRect, null);
+        }
+
+        /// <summary>
+        /// <see cref="AssignCamera(Camera, int, Rect?)"/> の解像度上書き対応版。
+        /// <paramref name="broadcastResolution"/> が値あり (各成分 &gt; 0) のとき、
+        /// 通常 Camera 経路 (Built-in pipeline) では内部取り込み RT を当該解像度で確保し、
+        /// ミラー経路では中間 RT を当該解像度で確保する。<c>null</c> の場合は <see cref="Camera.pixelWidth"/>
+        /// / <see cref="Camera.pixelHeight"/> を採用する。
+        /// 本オーバーロードは <see cref="IDisplayAssigner"/> 抽象には属さない具象固有メソッドであり、
+        /// Facade からの直接呼び出し経路でのみ使用する。
+        /// </summary>
+        public void AssignCamera(Camera camera, int displayIndex, Rect? viewportRect, UnityEngine.Vector2Int? broadcastResolution)
+        {
             // 引数検証共通パイプライン (Req 1.5 / 1.6 / 2.6 / 2.7 / 4.3 / 5.3 / 10.1 / 10.3 / 10.8)。
             // 検証順序は「null → Destroyed → 論理番号 → ViewportRect 範囲」で先行させ、
             // いずれかが失敗した時点で ISpoutSenderStore を一切呼ばない (Req 10.8)。
             AssignmentArgumentValidator.RequireAliveUnityObject(camera, "Camera", nameof(camera));
-            // タスク 9.2 / Req 7.2 / R-C: 中間 RT 解像度決定のため、列挙結果を本呼び出し内で
-            // ローカル保持して再利用する (Req 5.5 / DisplayIndexValidator の戻り値契約)。
-            var displays = DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
+            // 論理番号の有効性を検証する (mirror 経路は DisplayInfo を参照しなくなったが、
+            // 検証目的で列挙結果を取得する。Req 5.5 / DisplayIndexValidator の戻り値契約に従う)。
+            DisplayIndexValidator.Validate(_displayInfoProvider, displayIndex, nameof(displayIndex));
             if (viewportRect.HasValue)
             {
                 AssignmentArgumentValidator.RequireNormalizedViewportRect(
@@ -186,18 +200,25 @@ namespace Hidano.RuntimeDisplaySelector
                 //   2) 既存 RT を共有し RefCount を +1 (リサイズしない / R-C / design line 543)
                 //   3) AssignRenderTexture(displayIndex, sender, RT) で Texture モード接続
                 //
-                // 解像度は「最初にミラー化された論理番号 (= 既存アサイン番号 A)」の DisplayInfo を採用し、
-                // 後続の異解像度アサインでもリサイズしない (R-C / design line 543)。
-                var firstWidth = 1;
-                var firstHeight = 1;
-                for (var i = 0; i < displays.Count; i++)
+                // 中間 RT 解像度の決定:
+                //   1) broadcastResolution が指定 (両成分 > 0) → 当該値を採用
+                //   2) 未指定 → Camera.pixelWidth × Camera.pixelHeight (= 通常 Camera 経路と同一の解像度)
+                // 旧仕様では「最初にミラー化された論理番号の DisplayInfo」を採用していたが、ユーザー要望により
+                // 通常 Camera 経路と挙動を統一した。後続の異解像度アサインでもリサイズしない不変は維持する
+                // (R-C / design line 543)。
+                int firstWidth;
+                int firstHeight;
+                if (broadcastResolution.HasValue
+                    && broadcastResolution.Value.x > 0
+                    && broadcastResolution.Value.y > 0)
                 {
-                    if (displays[i].Index == firstMirroredIndex)
-                    {
-                        firstWidth = displays[i].Width > 0 ? displays[i].Width : 1;
-                        firstHeight = displays[i].Height > 0 ? displays[i].Height : 1;
-                        break;
-                    }
+                    firstWidth = broadcastResolution.Value.x;
+                    firstHeight = broadcastResolution.Value.y;
+                }
+                else
+                {
+                    firstWidth = camera.pixelWidth > 0 ? camera.pixelWidth : 1;
+                    firstHeight = camera.pixelHeight > 0 ? camera.pixelHeight : 1;
                 }
 
                 // 新規 displayIndex に既存スロット (別 Camera / RT) がある場合は差し替えの先行解放
@@ -251,7 +272,17 @@ namespace Hidano.RuntimeDisplaySelector
                     _spoutSenderStore.Release(displayIndex);
                 }
 
-                _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
+                // 解像度上書きは具象 KlakSpoutSenderStore のみが解釈する (ISpoutSenderStore 抽象には属さない)。
+                // 抽象境界は維持しつつ、具象が解釈可能ならそちらの拡張オーバーロードへ転送する。
+                if (broadcastResolution.HasValue
+                    && _spoutSenderStore is KlakSpoutSenderStore concreteStore)
+                {
+                    concreteStore.AssignCamera(displayIndex, senderName, camera, broadcastResolution);
+                }
+                else
+                {
+                    _spoutSenderStore.AssignCamera(displayIndex, senderName, camera);
+                }
 
                 if (viewportRect.HasValue)
                 {

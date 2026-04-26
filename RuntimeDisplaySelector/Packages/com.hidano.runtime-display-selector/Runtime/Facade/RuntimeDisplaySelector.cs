@@ -831,6 +831,15 @@ namespace Hidano.RuntimeDisplaySelector
         /// <param name="options">追加パラメータ。<see cref="AssignmentOptions.Default"/> で既定挙動。</param>
         public void AssignCameraToDisplay(Camera camera, int displayIndex, AssignmentOptions options)
         {
+            // 解像度上書き (BroadcastResolution) は IDisplayAssigner 抽象には属さない具象拡張のため、
+            // 指定がある場合のみ具象 DisplayAssigner の拡張オーバーロードへ直接転送する。
+            // 抽象境界 (Req 16.x) は維持しつつ、利用者向けの解像度制御を Facade で集約する。
+            if (options.BroadcastResolution.HasValue
+                && _assigner is DisplayAssigner concreteAssigner)
+            {
+                concreteAssigner.AssignCamera(camera, displayIndex, options.ViewportRect, options.BroadcastResolution);
+                return;
+            }
             _assigner.AssignCamera(camera, displayIndex, options.ViewportRect);
         }
 

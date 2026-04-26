@@ -53,6 +53,11 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         internal RenderTexture Texture => _texture;
 
         internal BuiltinCameraCaptureProxy(Camera camera)
+            : this(camera, null)
+        {
+        }
+
+        internal BuiltinCameraCaptureProxy(Camera camera, Vector2Int? broadcastResolution)
         {
             if (camera == null)
             {
@@ -61,8 +66,20 @@ namespace Hidano.RuntimeDisplaySelector.Internal
 
             _camera = camera;
 
-            var width = camera.pixelWidth > 0 ? camera.pixelWidth : Screen.width;
-            var height = camera.pixelHeight > 0 ? camera.pixelHeight : Screen.height;
+            int width;
+            int height;
+            if (broadcastResolution.HasValue
+                && broadcastResolution.Value.x > 0
+                && broadcastResolution.Value.y > 0)
+            {
+                width = broadcastResolution.Value.x;
+                height = broadcastResolution.Value.y;
+            }
+            else
+            {
+                width = camera.pixelWidth > 0 ? camera.pixelWidth : Screen.width;
+                height = camera.pixelHeight > 0 ? camera.pixelHeight : Screen.height;
+            }
             if (width <= 0)
             {
                 width = 1;

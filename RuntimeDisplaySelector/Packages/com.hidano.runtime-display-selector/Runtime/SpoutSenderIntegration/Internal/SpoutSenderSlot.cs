@@ -77,6 +77,17 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         /// </remarks>
         internal void ApplyCamera(Camera camera, string senderName)
         {
+            ApplyCamera(camera, senderName, null);
+        }
+
+        /// <summary>
+        /// <see cref="ApplyCamera(Camera, string)"/> の解像度上書き対応版。
+        /// <paramref name="broadcastResolution"/> が値あり (各成分 &gt; 0) のとき、Built-in 経路では
+        /// その解像度で内部取り込み RT を確保する。SRP 経路では本値は無視される (KlakSpout 内部 buffer の
+        /// 自動サイズ決定に従う)。
+        /// </summary>
+        internal void ApplyCamera(Camera camera, string senderName, Vector2Int? broadcastResolution)
+        {
             EnsureNotReleased();
             var sender = _host.Sender;
             if (sender == null)
@@ -86,6 +97,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             }
 
             // SRP (URP / HDRP) 有効時は KlakSpout 標準経路をそのまま利用する。
+            // (broadcastResolution は KlakSpout 側 buffer の自動サイズ決定に委ねるため、本経路では無視)
             if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null)
             {
                 if (_builtinProxy != null)
@@ -102,12 +114,13 @@ namespace Hidano.RuntimeDisplaySelector.Internal
 
             // Built-in Render Pipeline フォールバック経路:
             // CommandBuffer で camera 出力を内部 RT に取り込み、SpoutSender は Texture モードで送る。
+            // broadcastResolution が指定されていればその解像度で取り込み RT を確保する。
             if (_builtinProxy != null)
             {
                 _builtinProxy.Dispose();
                 _builtinProxy = null;
             }
-            _builtinProxy = new BuiltinCameraCaptureProxy(camera);
+            _builtinProxy = new BuiltinCameraCaptureProxy(camera, broadcastResolution);
             sender.captureMethod = CaptureMethod.Texture;
             sender.sourceCamera = null;
             sender.sourceTexture = _builtinProxy.Texture;
