@@ -266,7 +266,7 @@ grep -rn "hidano/RuntimeDisplaySelector" ./RuntimeDisplaySelector/Packages/com.h
 grep -rn "YYYY-MM-DD" ./RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/CHANGELOG.md
 ```
 
-`hidano/RuntimeDisplaySelector` の出現箇所は本 README のインストール章 (Git URL 方式の URL 文字列、`Packages/manifest.json` への直接記述例、メンテナ向けメモ) および本「リリース前差し替えチェックリスト」章のみを想定しています。`YYYY-MM-DD` は `CHANGELOG.md` の `## [0.1.0] - YYYY-MM-DD` 見出し 1 箇所のみがヒットする想定であり、他箇所でヒットした場合は誤入と見なし修正してください。
+`hidano/RuntimeDisplaySelector` の出現箇所は本 README のインストール章 (Git URL 方式の URL 文字列、`Packages/manifest.json` への直接記述例、メンテナ向けメモ) および本「リリース前差し替えチェックリスト」章を主対象とし、加えて `CHANGELOG.md` 0.1.0 エントリ内で本トークン規約の確立を `Added` として記述する箇所 (`samples-and-docs` Req 13 由来) でも引用します。これら以外の箇所でヒットした場合は誤入と見なし修正してください。`YYYY-MM-DD` は `CHANGELOG.md` の `## [0.1.0] - YYYY-MM-DD` 見出し 1 箇所のみがヒットする想定であり、他箇所でヒットした場合は誤入と見なし修正してください。
 
 ### 一括置換の実施手順
 

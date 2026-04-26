@@ -208,7 +208,7 @@ Req 13.5 に従い、リリース時の差し替え対象 **ではない** が�
   - RuntimeSwitching を Play Mode で実行し、キー 1 / 2 / 3 / 4 / 5 に対応する Facade API 呼び出しが Unity Console に反映され、Display アサインが動的に切替わることを確認する
   - _Requirements: 1.4, 1.7, 2.4, 3.4, 4.2, 4.7_
 
-- [ ] 7.2 ドキュメント整合性とリリースマーカーを検証する
+- [x] 7.2 ドキュメント整合性とリリースマーカーを検証する
   - README 冒頭のインストール手順のみで別環境のクリーン Unity プロジェクトに本パッケージを追加できることを実機で確認する
   - FAQ 4 項目が `assignment-persistence` R-A / `display-info-provider` R-C / `display-assignment` Req 9.4 / `spout-sender-integration` D-7 を 1:1 でカバーしていることを各 spec へのリンクで照合する
   - CHANGELOG 0.1.0 エントリが親要求定義書 8 節 (初版提供範囲表 FR-01 〜 FR-18) を網羅していることを照合する
