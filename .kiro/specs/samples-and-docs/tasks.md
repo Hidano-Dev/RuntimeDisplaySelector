@@ -200,7 +200,7 @@ Req 13.5 に従い、リリース時の差し替え対象 **ではない** が�
 
 ## 7. Validation: パッケージ全体の手動検証と境界遵守確認
 
-- [ ] 7.1 UPM Samples import 動作と受信側動作を手動検証する
+- [x] 7.1 UPM Samples import 動作と受信側動作を手動検証する
   - クリーンな Unity 6.3 プロジェクトに本パッケージを Git URL で追加し、Package Manager UI の Samples タブに Minimal / SplitView / RuntimeSwitching が宣言順で表示され可読名になっていることを確認する
   - 3 サンプルを順に「Import into Project」し、`Assets/Samples/com.hidano.runtime-display-selector/0.1.0/{SampleDir}/` に展開されることを確認する
   - Minimal を Play Mode で実行し受信側アプリ (OBS または TouchDesigner) で `RuntimeDisplaySelector_Display_0` を受信できることを確認する
