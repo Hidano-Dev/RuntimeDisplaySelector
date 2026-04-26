@@ -102,7 +102,15 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             _texture.Create();
 
             _commandBuffer = new CommandBuffer { name = CommandBufferName };
-            _commandBuffer.Blit(BuiltinRenderTextureType.CurrentActive, _texture);
+            // V-flip during capture: BuiltinRenderTextureType.CurrentActive (D3D backbuffer/screen target は Y-down 慣例) を
+            // Unity の RenderTexture (Y-up 慣例) に取り込む際に、scale=(1,-1)/offset=(0,1) でテクスチャ座標を V 反転させる。
+            // この一段の反転と KlakSpout の Blitter (Texture モードのシェーダパス) が行う V-flip が打ち消し合い、
+            // 受信側 (OBS など) で正立方向に届く (シェーダパスは KlakSpout/Internal/Blit.shader の Vertex で 1-y を行う)。
+            _commandBuffer.Blit(
+                BuiltinRenderTextureType.CurrentActive,
+                _texture,
+                new Vector2(1f, -1f),
+                new Vector2(0f, 1f));
 
             camera.AddCommandBuffer(AttachStage, _commandBuffer);
         }
