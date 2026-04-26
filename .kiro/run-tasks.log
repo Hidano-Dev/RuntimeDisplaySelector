@@ -391,3 +391,5 @@
 >>> Running: 2.3 RuntimeSwitching グルースクリプトの TDD ベース実装 at 02:28:52
     Result: OK
 >>> Running: 2.4 RuntimeSwitching サンプルシーンを作成し、グルースクリプトを結線する at 02:36:10
+    Result: OK
+>>> Running: 3.1 (P) Minimal サンプル専用 README を作成する at 02:41:43
