@@ -21,5 +21,22 @@
     "com.unity.render-pipelines.universal": "17.3.0",
     "jp.keijiro.klak.spout": "2.0.6",
     "com.unity.nuget.newtonsoft-json": "3.2.1"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "Minimal Display Assignment",
+      "description": "Camera を論理ディスプレイ 0 にアサインする最小サンプル。",
+      "path": "Samples~/Minimal"
+    },
+    {
+      "displayName": "Split View (Multiple Cameras)",
+      "description": "複数 Camera を同一論理ディスプレイに ViewportRect 分割でアサインする FR-06 デモ。",
+      "path": "Samples~/SplitView"
+    },
+    {
+      "displayName": "Runtime Switching (API)",
+      "description": "RuntimeDisplaySelector.Current 経由のキー入力による API 呼び出しデモ。",
+      "path": "Samples~/RuntimeSwitching"
+    }
+  ]
 }
