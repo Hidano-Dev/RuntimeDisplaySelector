@@ -259,7 +259,7 @@
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7_
   - _Depends: 6.1, 6.2, 6.3_
 
-- [ ] 10.3 スコープ境界 / Traceability レビューと受入確認
+- [x] 10.3 スコープ境界 / Traceability レビューと受入確認
   - `Klak.Spout` / `Newtonsoft.Json` / `UnityEditor` 名前空間型が Runtime アセンブリ公開 API に露出していないことをアセンブリリフレクションで検証する。
   - Requirement 16 / 17 を満たすことを `requirements.md` Traceability Matrix と突き合わせ、全 17 Requirement がタスクでカバーされていることをチェックリストで確認する (観測可能な完了条件: レビュー結果がマージ可能な状態)。
   - 非同期 API / 複数 Facade / GUI 設定画面 / サンプル同梱がスコープ外のままである旨を最終確認する。

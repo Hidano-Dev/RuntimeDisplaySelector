@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Passed" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.1247089">
+  <test-suite type="TestSuite" id="1000" name="RuntimeDisplaySelector" fullname="RuntimeDisplaySelector" runstate="Runnable" testcasecount="787" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.124709" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1595" name="Hidano.RuntimeDisplaySelector.Facade.Tests.dll" fullname="D:/Personal/Repositries/RuntimeDisplaySelector/RuntimeDisplaySelector/Library/ScriptAssemblies/Hidano.RuntimeDisplaySelector.Facade.Tests.dll" runstate="Runnable" testcasecount="274" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.080725" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24980" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1596" name="Hidano" fullname="Hidano" runstate="Runnable" testcasecount="274" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.063046" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1597" name="RuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector" runstate="Runnable" testcasecount="274" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.057697" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1598" name="Tests" fullname="Hidano.RuntimeDisplaySelector.Tests" runstate="Runnable" testcasecount="274" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.052810" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1599" name="Facade" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade" runstate="Runnable" testcasecount="274" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.047848" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1562" name="RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.039494" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1579" name="Package_DoesNotBundleSamplesDirectory" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.Package_DoesNotBundleSamplesDirectory" methodname="Package_DoesNotBundleSamplesDirectory" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="771949144" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.008066" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1575" name="RequirementsMd_HasIndividualSectionsForAllSeventeenRequirements" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RequirementsMd_HasIndividualSectionsForAllSeventeenRequirements" methodname="RequirementsMd_HasIndividualSectionsForAllSeventeenRequirements" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="18697719" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.005160" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1574" name="RequirementsMd_TraceabilityMatrix_ListsAllSeventeenRequirements" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RequirementsMd_TraceabilityMatrix_ListsAllSeventeenRequirements" methodname="RequirementsMd_TraceabilityMatrix_ListsAllSeventeenRequirements" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1666528846" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.003672" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1580" name="RequirementsMd_TraceabilityRow_Req17_DoesNotClaim_OtherSpecOwnedFrIds" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RequirementsMd_TraceabilityRow_Req17_DoesNotClaim_OtherSpecOwnedFrIds" methodname="RequirementsMd_TraceabilityRow_Req17_DoesNotClaim_OtherSpecOwnedFrIds" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1196657206" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.001828" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1571" name="RuntimeAssembly_BaseTypeChainAndInterfaces_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_BaseTypeChainAndInterfaces_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_BaseTypeChainAndInterfaces_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1522599518" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000828" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1578" name="RuntimeAssembly_DoesNotExpose_GuiSettingsScreenTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_DoesNotExpose_GuiSettingsScreenTypes" methodname="RuntimeAssembly_DoesNotExpose_GuiSettingsScreenTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="781668995" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000346" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1577" name="RuntimeAssembly_DoesNotIntroduceMultipleFacadeMonoBehaviourTypes" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_DoesNotIntroduceMultipleFacadeMonoBehaviourTypes" methodname="RuntimeAssembly_DoesNotIntroduceMultipleFacadeMonoBehaviourTypes" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="834023224" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000434" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1572" name="RuntimeAssembly_DoesNotReferenceUnityEditorAssembly_AtAll" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_DoesNotReferenceUnityEditorAssembly_AtAll" methodname="RuntimeAssembly_DoesNotReferenceUnityEditorAssembly_AtAll" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="599673843" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000435" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1564" name="RuntimeAssembly_ExportedTypes_DoNotExposeForbiddenNamespaces_OnTheirIdentity" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_ExportedTypes_DoNotExposeForbiddenNamespaces_OnTheirIdentity" methodname="RuntimeAssembly_ExportedTypes_DoNotExposeForbiddenNamespaces_OnTheirIdentity" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="417639475" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000275" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1563" name="RuntimeAssembly_ExportedTypes_NamespacesAreUnderHidanoRuntimeDisplaySelector" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_ExportedTypes_NamespacesAreUnderHidanoRuntimeDisplaySelector" methodname="RuntimeAssembly_ExportedTypes_NamespacesAreUnderHidanoRuntimeDisplaySelector" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1899344323" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000258" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1565" name="RuntimeAssembly_PublicConstructors_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicConstructors_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_PublicConstructors_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="548474627" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000516" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1569" name="RuntimeAssembly_PublicEvents_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicEvents_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_PublicEvents_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="758239670" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000812" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1568" name="RuntimeAssembly_PublicFields_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicFields_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_PublicFields_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="2038948527" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000332" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1566" name="RuntimeAssembly_PublicMethods_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicMethods_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_PublicMethods_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1380155802" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.001129" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1576" name="RuntimeAssembly_PublicMethods_DoNotReturn_TaskOrValueTask" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicMethods_DoNotReturn_TaskOrValueTask" methodname="RuntimeAssembly_PublicMethods_DoNotReturn_TaskOrValueTask" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1415528727" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000530" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1570" name="RuntimeAssembly_PublicNestedTypes_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicNestedTypes_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_PublicNestedTypes_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="324065849" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000239" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1567" name="RuntimeAssembly_PublicProperties_DoNotReferenceForbiddenNamespaces" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.RuntimeAssembly_PublicProperties_DoNotReferenceForbiddenNamespaces" methodname="RuntimeAssembly_PublicProperties_DoNotReferenceForbiddenNamespaces" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1944399494" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.000635" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1573" name="TasksMd_RequirementsCoverageSummary_ListsAllSeventeenRequirements" fullname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests.TasksMd_RequirementsCoverageSummary_ListsAllSeventeenRequirements" methodname="TasksMd_RequirementsCoverageSummary_ListsAllSeventeenRequirements" classname="Hidano.RuntimeDisplaySelector.Tests.Facade.RuntimeDisplaySelectorScopeBoundaryTraceabilityTests" runstate="Runnable" seed="1002293202" result="Passed" start-time="2026-04-26 02:03:27Z" end-time="2026-04-26 02:03:27Z" duration="0.001858" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/Hidano/AppData/LocalLow/DefaultCompany/RuntimeDisplaySelector\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
