@@ -16,7 +16,7 @@
    ```csharp
    var provider = new Hidano.RuntimeDisplaySelector.Platform.Windows.Win32DisplayInfoProvider();
    foreach (var d in provider.GetDisplays())
-       UnityEngine.Debug.Log($"#{d.LogicalIndex} {d.Name} {d.Width}x{d.Height}");
+       UnityEngine.Debug.Log($"#{d.Index} {d.Name} {d.Width}x{d.Height}");
    ```
 4. 各シナリオの前後で Unity Editor を再起動しないこと (構成変化への追従を確認するため)
 5. 各シナリオの結果欄に以下を記録する: 実施日、実施者、Windows / Unity / GPU ドライバのバージョン、観測値 (Pass / Fail / N/A)
@@ -38,7 +38,7 @@
 ### 期待結果
 - M == N - 1 (抜去後は 1 件減)
 - P == N (再接続で復帰)
-- 各呼び出しで `LogicalIndex` は 0 始まり連番、`Name` は非空、`Width` / `Height` は 0 以上
+- 各呼び出しで `Index` は 0 始まり連番、`Name` は非空、`Width` / `Height` は 0 以上
 - 例外が伝播せず、Editor コンソールにエラーログが連続して出続けない
 
 ### 結果記録欄
@@ -53,7 +53,7 @@ Windows 設定画面でプライマリディスプレイの解像度を変更し
 
 ### 手順
 1. プライマリディスプレイの現在解像度をメモする (例: 3840x2160)
-2. `GetDisplays()` を呼び出し、`LogicalIndex == 0` の要素の `Width`/`Height` をメモする (記録: ベースライン)
+2. `GetDisplays()` を呼び出し、`Index == 0` の要素の `Width`/`Height` をメモする (記録: ベースライン)
 3. `Windows 設定 → システム → ディスプレイ → ディスプレイの解像度` を別の値 (例: 1920x1080) に変更する
 4. 解像度変更ダイアログで「変更の維持」を押す
 5. 同一 Editor セッション内で再度 `GetDisplays()` を呼び出す (記録: 変更後の値)
@@ -62,7 +62,7 @@ Windows 設定画面でプライマリディスプレイの解像度を変更し
 ### 期待結果
 - 手順 5 の `Width`/`Height` が 1920x1080 (または手順 3 で設定した値) に等しい
 - 手順 6 の `Width`/`Height` が 3840x2160 (または手順 1 のベースライン) に等しい
-- 解像度変更の前後で `LogicalIndex` の連番性が保たれる
+- 解像度変更の前後で `Index` の連番性が保たれる
 
 ### 結果記録欄
 | 実施日 | 実施者 | ベースライン | 変更後 | 復帰後 | 判定 | 備考 |
@@ -103,24 +103,24 @@ FHD パネル (1920x1080) に対し DSR (Dynamic Super Resolution) または Win
 ## シナリオ S-4: 同名モニタ構成 (Req 3.5 / R-B)
 
 ### 目的
-同一型番のモニタを 2 台以上接続したとき、`Name` が衝突しても `LogicalIndex` で区別可能であることを確認する。設計判断 D-5 のとおり Friendly Name に CCD / EDID 解析を適用しないため、Friendly Name 単独では区別不能であることを許容する。
+同一型番のモニタを 2 台以上接続したとき、`Name` が衝突しても `Index` で区別可能であることを確認する。設計判断 D-5 のとおり Friendly Name に CCD / EDID 解析を適用しないため、Friendly Name 単独では区別不能であることを許容する。
 
 ### 前提条件
 - 同一型番のモニタを 2 台 (例: 「Dell U2720Q」x2)、または同一の Friendly Name を返す環境
 
 ### 手順
 1. 同一型番モニタ 2 台を接続する
-2. `GetDisplays()` を呼び出し、結果配列の各要素の `LogicalIndex` と `Name` をメモする
+2. `GetDisplays()` を呼び出し、結果配列の各要素の `Index` と `Name` をメモする
 3. `Name` が一致する 2 件 (または全件) があることを確認する
-4. `LogicalIndex` で 0, 1 (および以降の連番) が一意に付与されていることを確認する
+4. `Index` で 0, 1 (および以降の連番) が一意に付与されていることを確認する
 
 ### 期待結果
-- 同一 `Name` を持つ要素が複数存在しても、`LogicalIndex` の重複はない
-- `LogicalIndex` で物理ディスプレイを一意に識別できる
+- 同一 `Name` を持つ要素が複数存在しても、`Index` の重複はない
+- `Index` で物理ディスプレイを一意に識別できる
 - Win32 列挙順に従って 0 始まり連番が付与される
 
 ### 結果記録欄
-| 実施日 | 実施者 | モニタ型番 | 件数 | LogicalIndex 重複 | 判定 | 備考 |
+| 実施日 | 実施者 | モニタ型番 | 件数 | Index 重複 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-04-25 | _未実施_ | - | - | - | _未実施_ | 同一型番 2 台が無い環境では N/A 判定可。R-B の確認シナリオ |
 
@@ -136,3 +136,4 @@ FHD パネル (1920x1080) に対し DSR (Dynamic Super Resolution) または Win
 | 日付 | 変更 | 担当 |
 | --- | --- | --- |
 | 2026-04-25 | 初版。タスク 7.2 によりシナリオ S-1 〜 S-4 の手順と結果欄テンプレートを作成 | 自動化セッション |
+| 2026-04-26 | `DisplayInfo` の公開プロパティ名と整合させるため `LogicalIndex` を `Index` に統一 (validate-impl Warning 対応) | 自動化セッション |
