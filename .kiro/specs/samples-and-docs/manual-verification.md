@@ -46,6 +46,7 @@
 | 実施日 | 実施者 | Unity | Windows | 表示エントリ数 | 順序一致 | 可読名一致 | ボタン活性 | 自動 import 抑止 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-04-26 | _未実施_ | - | - | - | - | - | - | - | _未実施_ | 自動化セッションでは Unity Editor / Package Manager UI の操作不可。実機オペレータによる初回実行待ち |
+| 2026-04-26 | 自動化セッション (Unity MCP) | 6000.3.10f1 | Windows 11 Pro 26200 | 3 | Pass (Minimal→SplitView→RuntimeSwitching) | Pass (`"Minimal Display Assignment"` / `"Split View (Multiple Cameras)"` / `"Runtime Switching (API)"`) | 推定 Pass (`Imported=false` を Package Manager API で確認、UI ボタン物理活性は未検証) | Pass (`Assets/Samples/` 未生成) | Partial Pass | 共通準備の「クリーン Unity URP プロジェクト + Git URL 追加」は本セッション対象外 (開発本体プロジェクトの embedded package で検証)。`UnityEditor.PackageManager.UI.Sample.FindByPackage` 戻り値で表示エントリ・displayName・description・順序・未 import を確認。1 行 description プレビューの UI レンダリング結果は本セッション未検証。詳細は補遺セクションを参照 |
 
 ## シナリオ V-2: 各サンプルの Import into Project (Req 1.4)
 
@@ -69,6 +70,7 @@
 | 実施日 | 実施者 | Unity | Minimal 展開 | SplitView 展開 | RuntimeSwitching 展開 | 不要混入 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-04-26 | _未実施_ | - | - | - | - | - | _未実施_ | Import into Project の物理操作およびファイル展開検査が必須。自動化セッションで代替不可 |
+| 2026-04-26 | 自動化セッション (Unity MCP) | 6000.3.10f1 | Pass (`Scenes/Minimal.unity` + `README.md` 展開) | Pass (`Scenes/SplitView.unity` + `Scenes/SCENE_NOTES.md` + `README.md` 展開、ただし `Scenes/.gitkeep` も展開) | Pass (`Scenes/RuntimeSwitching.unity` + `Scripts/RuntimeSwitchingDemo.cs(.meta)` + `README.md` 展開) | Pass (各サンプルディレクトリに自分以外の成果物混入なし) | Conditional Pass | `Sample.Import(Sample.ImportOptions.OverridePreviousImports)` で 3 サンプルを順次展開し、すべて戻り値 `True` で Console エラーなし。**期待パスとの差異 1: 実展開先は Unity UPM 標準形 `Assets/Samples/{packageDisplayName}/{version}/{sampleDisplayName}/` (`Runtime Display Selector/0.1.0/Minimal Display Assignment/` ほか) で、本書 V-2 期待パス `Assets/Samples/com.hidano.runtime-display-selector/0.1.0/{Minimal\|SplitView\|RuntimeSwitching}/` (packageId + Samples~ ディレクトリ名) とは合致しない。** これは Unity UPM の `Sample.importPath` 仕様に従う実装側が正であり、本書側の表記が Unity 標準と乖離している。**期待差異 2: `SplitView/Scenes/.gitkeep` も展開先にコピーされた**。Unity の Sample import は基本的に Samples~ 配下を全コピーするため、空ディレクトリ用の `.gitkeep` は通常残る。本書 V-2 「.gitkeep が展開先には現れない」は期待が過剰。詳細は補遺セクション参照 |
 
 ## シナリオ V-3: Minimal サンプル Play Mode と受信側確認 (Req 2.4)
 
@@ -94,6 +96,7 @@ Minimal シーンを Play Mode で実行したとき、追加操作なしに既�
 | 実施日 | 実施者 | 受信アプリ | 受信アプリバージョン | センダー列挙 | 映像取得 | Play 停止後解放 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-04-26 | _未実施_ | - | - | - | - | - | _未実施_ | 受信側アプリ操作 + Play Mode 動作確認は実機オペレータ必須 |
+| 2026-04-26 | 自動化セッション (Unity MCP) | N/A (受信側未起動) | N/A | _未実施_ (受信側未起動のため検証不能) | _未実施_ (同上) | Pass (`Stop` で `IsPlaying=false`、エラーなし) | Partial Pass (Editor 内範囲のみ) | InitialAssignments を Inspector 経由で確認 = 1 entry (`Main Camera` / `displayIndex=0` / `useViewportRect=false`) と本書期待値完全一致。Play Mode 開始後にシーン内 `Klak.Spout.SpoutSender` コンポーネントを 1 件のみ確認 (GameObject 名 `RuntimeDisplaySelector.SpoutSender[0]`、Display 0 用)。Console は `[JsonAssignmentStore] Load target file not found ... (Req 5.1)` の defensive Warning 1 件のみで、`RuntimeDisplaySelector` 起因の Error なし。Spout 公開センダー名 `RuntimeDisplaySelector_Display_0` 自体の文字列値は Klak.Spout.SpoutSender 内部 string field のリフレクション読出が MCP 環境で NRE を出すため未取得。受信側アプリの実映像到達は本セッション対象外 |
 
 ## シナリオ V-4: SplitView サンプル Play Mode と分割合成確認 (Req 3.4)
 
@@ -117,6 +120,7 @@ SplitView シーンが単一センダー `RuntimeDisplaySelector_Display_0` に�
 | 実施日 | 実施者 | 受信アプリ | センダー列挙 | 分割映像確認 | 色境界一致 | Play 停止後復元 | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-04-26 | _未実施_ | - | - | - | - | - | _未実施_ | 視覚確認 (色境界) を伴うため実機オペレータ必須 |
+| 2026-04-26 | 自動化セッション (Unity MCP) | N/A (受信側未起動) | Pass (Play Mode 中 `Klak.Spout.SpoutSender` がシーン内に 1 件のみ = `RuntimeDisplaySelector.SpoutSender[0]`、Display 1 系センダーは生成されず) | _未実施_ (受信側未起動) | _未実施_ (同上) | Pass (Stop 後 `Camera A.rect=(0,0,1,1)` / `Camera B.rect=(0,0,1,1)` で復元) | Partial Pass (Editor 内範囲のみ) | InitialAssignments 検証完全一致 (Camera A: `displayIndex=0` / `useViewportRect=true` / `viewportRect=(0,0,0.5,1)`、Camera B: `displayIndex=0` / `useViewportRect=true` / `viewportRect=(0.5,0,0.5,1)`)。Play Mode 中に `Camera A.rect=(0,0,0.5,1)` / `Camera B.rect=(0.5,0,0.5,1)`、両者 `targetDisplay=0` を確認 = ViewportRect 協調分割が Camera.rect レベルで成立 (FR-06)。Console は `[JsonAssignmentStore] Load target file not found ... (Req 5.1)` defensive Warning のみ、Req 4.7 / 7.7 ミラー / 分割禁止違反警告は出力されず |
 
 ## シナリオ V-5: RuntimeSwitching サンプル Play Mode と API 切替動作 (Req 4.2 / 4.7)
 
@@ -146,6 +150,7 @@ RuntimeSwitching シーンの `RuntimeSwitchingDemo` グルースクリプトが
 | 実施日 | 実施者 | Unity | Display 数 | Alpha1 | Alpha2 | Alpha3 | Alpha4 (JSON 出力) | Alpha5 (復元) | 判定 | 備考 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-04-26 | _未実施_ | - | - | - | - | - | - | - | _未実施_ | キー入力 / Console 観測 / JSON ファイル確認を伴うため実機オペレータ必須 |
+| 2026-04-26 | 自動化セッション (Unity MCP) | 6000.3.10f1 | `Display.displays.Length=1` (Display 0 のみ active) | 観察事項あり: `AssignCameraToDisplay(camA, 1)` は例外なし返却。直後に `[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。... (Camera: 'Camera A', Width: 1920, Height: 1080)` の LogWarning。Camera A は Display 0 を保持したまま Display 1 にも送出される構成 (`Camera.targetDisplay=0` のまま、内部で Texture モードへ自動切替)。**README V-5 の期待挙動「Display 0 の Camera A 出力は解除され、Display 1 へ移動」とは異なる**。`InvalidDisplayIndexException` の LogError は本環境では発生せず | Pass (例外なし返却) | Pass (例外なし返却) | Pass (`Assets/StreamingAssets/runtime-display-selector.json` が `{"Version":1,"Records":[]}` で生成。Alpha3 後にすべてのアサインを解除した状態を保存したため Records は空配列) | Pass (例外なし返却) | Partial Pass + 観察事項あり (Editor 内範囲のみ) | キー入力 (Input.GetKeyDown) のシミュレーションは MCP 経由不能のため、Facade API を `Unity_RunCommand` 上のリフレクション (`MethodInfo.Invoke`) で直接呼出して代替検証。RuntimeSwitchingDemo グルー Inspector 結線は Pass (cameraA / cameraB が Camera A / Camera B に紐付き)。受信側センダー出現 / 消失の視覚確認、および Display 1 物理非存在環境での `InvalidDisplayIndexException` 経路の確認は本セッション対象外 |
 
 ## 実施記録ガイドライン
 
@@ -155,8 +160,52 @@ RuntimeSwitching シーンの `RuntimeSwitchingDemo` グルースクリプトが
 - Fail 判定が出た場合は `.kiro/specs/samples-and-docs/` に課題を起票し、必要に応じて requirements.md / design.md / tasks.md を更新する (Req 11.5 整合)
 - 受信側アプリの詳細セットアップ手順は本ドキュメントでは重複記述せず、パッケージルート `README.md` の「受信側アプリケーションのセットアップ」章を参照する
 
+## 補遺: 自動化セッション (Unity MCP) による Editor 内部分検証 (2026-04-26)
+
+Unity MCP (Unity Editor 接続) が利用可能となった環境で、本書 V-1 〜 V-5 のうち「Editor 内で観測可能な範囲」に限って自動化セッションが補完検証を実施した。共通準備の「クリーン Unity 6.3 URP プロジェクトの新規作成」「Add package from git URL」「受信側アプリ (OBS / TouchDesigner) 起動」は本セッション対象外であり、これらに依存する受信映像到達 / 分割合成 / 色境界 / センダー消滅などの視覚確認は依然として実機オペレータ必須である。本補遺では、Editor 内で確認できた事項と、本書記載の期待値とのドキュメント差異を整理する。
+
+### 実施環境
+- Unity Editor: 6000.3.10f1
+- OS: Windows 11 Pro 26200
+- 対象パッケージ参照形態: 開発本体プロジェクト (`RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector/`) を **embedded** で参照 (Git URL 経由ではない)
+- 検証手段: `mcp__unity-mcp__Unity_*` ツール群 (`PackageManager_GetData` / `ManageScene` / `ManageGameObject(get_components)` / `ManageEditor(Play|Stop)` / `RunCommand` / `ReadConsole`)
+
+### 主要観察結果
+- V-1 (Samples 列挙データ): 3 sample が `package.json` 記載順かつ `displayName` / `description` が完全一致して Package Manager API から取得可能。`Imported=false` 状態で `Assets/Samples/` 配下未生成も確認。
+- V-2 (Sample import 展開): `UnityEditor.PackageManager.UI.Sample.Import(OverridePreviousImports)` で 3 sample すべて成功。各サンプルの主要成果物 (シーン / スクリプト / README) 漏れなし、相互混入なし、Console エラーなし。
+- V-3 / V-4 (Play Mode 構造観察): InitialAssignments の Inspector 値が本書期待値と完全一致。Play Mode 開始で `Klak.Spout.SpoutSender` が Minimal=1 件 (Display 0)、SplitView=1 件 (Display 0 のみ、ViewportRect 協調分割) として正しく作成。SplitView の Stop 後 `Camera.rect` 復元も Pass。`RuntimeDisplaySelector` 起因 Error なし。
+- V-5 (Facade API 直接呼出): `AssignCameraToDisplay(Camera, int)` / `UnassignDisplay(int)` / `SaveAssignments(string)` / `RestoreAssignments()` の 5 ステップを `Unity_RunCommand` 上のリフレクションで順次呼出、すべて例外なし返却。`SaveAssignments(null)` で `Assets/StreamingAssets/runtime-display-selector.json` が `{"Version":1,"Records":[]}` で正しく生成。
+
+### 本書記載との差異 (ドキュメント側の修正候補)
+
+1. **V-2 期待パスが Unity UPM 標準と乖離**
+   - 本書 V-2 期待: `Assets/Samples/com.hidano.runtime-display-selector/0.1.0/{Minimal|SplitView|RuntimeSwitching}/` (packageId + Samples~ ディレクトリ名)
+   - 実 import 展開先 (Unity UPM 標準): `Assets/Samples/{package.displayName}/{version}/{sample.displayName}/`
+     - `Assets/Samples/Runtime Display Selector/0.1.0/Minimal Display Assignment/`
+     - `Assets/Samples/Runtime Display Selector/0.1.0/Split View (Multiple Cameras)/`
+     - `Assets/Samples/Runtime Display Selector/0.1.0/Runtime Switching (API)/`
+   - Unity の `Sample.importPath` は `Application.dataPath/Samples/{package.displayName}/{version}/{sample.displayName}` で固定であり、これは実装側 (Unity 仕様) が正。本書 V-2 「期待結果」第一項目の表記をこの標準形に合わせて修正することを推奨。
+2. **V-2 「.gitkeep が展開先には現れない」期待が過剰**
+   - 実観測: `Assets/Samples/Runtime Display Selector/0.1.0/Split View (Multiple Cameras)/Scenes/.gitkeep` が展開された。
+   - Unity の Sample import は基本的に `Samples~/` 配下のファイルツリーをそのままコピーするため、空ディレクトリ用の `.gitkeep` は通常残る (Sample import に gitignore 相当の自動除外は組み込まれていない)。本書の期待文言は「.gitkeep が展開先に残ることは許容する」または「Samples~/ 内に `.gitkeep` を配置しない運用に切り替える」のいずれかへ整理することを推奨。
+3. **V-5 Alpha1 の挙動が RuntimeSwitching/README.md・本書記載と差異**
+   - 本書 / `Samples~/RuntimeSwitching/README.md` 期待: 「Camera A を Display 1 へ移動 (FR-02)。Display 0 の Camera A 出力は解除され、Display 1 に Camera A の映像が出る」
+   - 実観測: `RuntimeDisplaySelector.AssignCameraToDisplay(camA, 1)` 呼出後、Camera A は Display 0 を保持したまま Display 1 にも送出される構成へ移行 (`[RuntimeDisplaySelector] ミラー送出検知のため中間 RenderTexture を生成しました。... (Camera: 'Camera A', Width: 1920, Height: 1080)` の LogWarning が `MirrorIntermediateManager.EnsureMirrorTexture` (`Runtime/Assignment/MirrorIntermediateManager.cs:108`) → `DisplayAssigner.AssignCamera` (`Runtime/Assignment/DisplayAssigner.cs:222`) → `RuntimeDisplaySelector.AssignCameraToDisplay` (`Runtime/Facade/RuntimeDisplaySelector.cs:817`) のスタックで発火)。
+   - これは Facade の `AssignCameraToDisplay` が「Camera を新しい Display に追加するセマンティクス (前 Display アサインを保持)」で実装されているのに対し、サンプル README / 本書が「移動セマンティクス (前 Display アサインを解除)」を期待していることに起因する。**実装側を「移動セマンティクス」に変更するか、サンプル README / 本書 V-5 の期待文言を「ミラー送出 + 中間 RT 生成によりテクスチャモード化される」挙動へ修正するか、いずれかの方向で `entry-point-facade` Req 7.6 / `display-assignment` Req 4.7 / 7.7 と整合させる必要がある**。
+4. **V-5 「Display 1 未存在環境での `InvalidDisplayIndexException` 検出」は本セッション環境で発生せず**
+   - 本書 V-5 / RuntimeSwitching/README.md は「Display 1 が存在しない環境で Alpha1 押下時に `InvalidDisplayIndexException` が `LogError` として表面化、シーン継続 (entry-point-facade Req 9.5)」を期待。
+   - 本セッション環境 (`Display.displays.Length=1`、Display 0 のみ active) でも、初期状態の InitialAssignments で Camera B を `displayIndex=1` にアサインした際および Alpha1 で Camera A を `displayIndex=1` にアサインした際のいずれも `InvalidDisplayIndexException` LogError は発生しなかった。
+   - 解釈候補: `display-info-provider` の `MaxDisplayCount` が物理 `Display.displays` ではなく上限値 (例: 8) を返しているため、Facade 側の検証では `displayIndex=1` が valid と扱われ、例外経路に入らない。`Req 9.5` で意図された LogError 経路を再現するには、Facade の displayIndex 検証実装を見直すか、本書 V-5 の「未存在環境」の定義 (例: `Display.displays.Length` ではなく特定の API 拒否条件) を明確化する必要がある。
+
+### 本セッションで未実施 (実機オペレータ必須)
+- Package Manager UI の Samples タブ表示・「Import into Project」ボタン物理活性確認 (V-1)
+- 受信側アプリ (OBS / TouchDesigner) のセンダー列挙、`RuntimeDisplaySelector_Display_0` / `_Display_1` 映像到達 (V-3 / V-4 / V-5)
+- SplitView の左右分割色境界 (青/赤) の視覚確認 (V-4)
+- 物理ディスプレイが本当に 1 台のみの環境での `InvalidDisplayIndexException` LogError 経路確認 (V-5)
+
 ## 変更履歴
 
 | 日付 | 変更 | 担当 |
 | --- | --- | --- |
 | 2026-04-26 | 初版。タスク 7.1 によりシナリオ V-1 〜 V-5 の手順と結果欄テンプレートを作成 (Req 1.4 / 1.7 / 2.4 / 3.4 / 4.2 / 4.7) | 自動化セッション |
+| 2026-04-26 | 自動化セッション (Unity MCP / Unity 6000.3.10f1) による Editor 内部分検証結果を V-1〜V-5 結果欄に追記。本書記載と Unity 実装挙動の差異 (V-2 期待パス・gitkeep 期待・V-5 Alpha1 ミラー挙動・V-5 InvalidDisplayIndexException 経路) を補遺セクションに整理 | 自動化セッション |
