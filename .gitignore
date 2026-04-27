@@ -68,6 +68,7 @@ crashlytics-build.properties
 .vsconfig
 Recordings
 .claude/settings.local.json
+HANDOVER.md
 RuntimeDisplaySelector/UserSettings
 
 # samples-and-docs マニュアル検証で生成される一時成果物 (UPM Sample import / 既定 JSON 出力)
