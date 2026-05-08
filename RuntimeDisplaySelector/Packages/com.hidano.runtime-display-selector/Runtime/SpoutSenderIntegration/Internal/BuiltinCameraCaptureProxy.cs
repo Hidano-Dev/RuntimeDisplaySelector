@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector.Internal
 {
@@ -32,7 +32,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     /// </para>
     /// <para>
     /// 取り込み先 <see cref="RenderTexture"/> のフォーマットは <see cref="RenderTextureFormat.ARGB32"/>
-    /// (= R8G8B8A8 UNorm 相当、KlakSpout 送信フォーマット制約と整合 / spout-sender-integration Req 8.1)。
+    ///
     /// 解像度は構築時の <see cref="Camera.pixelWidth"/> / <see cref="Camera.pixelHeight"/> または
     /// 明示指定値を採用し、以降のリサイズは行わない (再アサインで作り直す)。
     /// </para>

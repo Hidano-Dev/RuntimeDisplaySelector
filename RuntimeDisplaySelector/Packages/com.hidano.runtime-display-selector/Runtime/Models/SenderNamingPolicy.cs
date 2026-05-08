@@ -1,9 +1,9 @@
-namespace Hidano.RuntimeDisplaySelector
+﻿namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// Spout センダー名の生成規約 (プリフィックス + テンプレート) を表す不変値オブジェクト。
     /// 複数 Unity アプリケーションを同時起動した際のセンダー名衝突を、
-    /// プリフィックスやテンプレートの上書きによって回避することを目的とする (FR-04)。
+    /// プリフィックスやテンプレートの上書きによって回避することを目的とする。
     /// <para>
     /// 不変性 (immutability) は内部状態を <c>readonly</c> とすることで担保され、
     /// プリフィックスおよびテンプレートの変更は <see cref="WithPrefix(string)"/> /
@@ -12,14 +12,14 @@ namespace Hidano.RuntimeDisplaySelector
     /// </para>
     /// <para>
     /// <see cref="Resolve(int)"/> が対応するプレースホルダは <c>{Prefix}</c> および <c>{Index}</c> の 2 種類のみである。
-    /// それ以外のプレースホルダは本 spec では未サポートであり、将来拡張で追加される可能性がある。
+    /// それ以外のプレースホルダはでは未サポートであり、将来拡張で追加される可能性がある。
     /// <c>{Index}</c> の数値フォーマットは地域設定に依存しないよう <see cref="System.Globalization.CultureInfo.InvariantCulture"/>
     /// を用いて整形される。
     /// </para>
     /// <para>
     /// 本クラスは <see langword="virtual"/> な <see cref="Resolve(int)"/> を持ち、テストダブル
     /// (例: <c>RecordingSenderNamingPolicy</c>) からのオーバーライドによる呼び出し記録 (spy)
-    /// を許容する (R-D / 設計フェーズの注入可能性)。本番コードでは <see cref="Default"/>
+    /// を許容する。本番コードでは <see cref="Default"/>
     /// もしくは <see cref="WithPrefix(string)"/> / <see cref="WithTemplate(string)"/> 経由で
     /// 構築した不変インスタンスのみを利用する想定である。
     /// </para>

@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Klak.Spout;
 using UnityEngine;
 
@@ -13,7 +13,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
     /// <para>
     /// KlakSpout の <c>SpoutSender._resources</c> は Inspector 経由で <c>AddComponent</c> された場合に
     /// .meta の default reference によって自動的に設定されるが、
-    /// <c>GameObject.AddComponent&lt;SpoutSender&gt;()</c> をスクリプトから呼び出した場合は適用されない。
+    /// <c>GameObject.AddComponent&lt;SpoutSender&gt;</c> をスクリプトから呼び出した場合は適用されない。
     /// この状態のまま <c>SpoutSender</c> を起動すると、ネイティブ側のセンダー登録 (OBS のソース名表示) は
     /// 行われるものの、内部の <c>Blitter.Blit</c> が <c>resrc.blitShader</c> を null 参照して NRE を吐き、
     /// 結果として OBS にはソース名だけが現れて映像が流れない症状になる

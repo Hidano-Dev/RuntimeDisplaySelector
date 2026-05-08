@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
 

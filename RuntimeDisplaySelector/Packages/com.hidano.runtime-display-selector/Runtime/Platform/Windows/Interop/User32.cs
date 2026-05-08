@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 
 namespace Hidano.RuntimeDisplaySelector.Platform.Windows.Interop
@@ -8,7 +8,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows.Interop
     /// </summary>
     /// <remarks>
     /// 全エントリポイントは Unicode (<c>*W</c>) でピン留めし、<c>SetLastError = true</c> を指定する。
-    /// 失敗時は <c>Marshal.GetLastWin32Error()</c> でエラーコードを取得できる。
+    /// 失敗時は <c>Marshal.GetLastWin32Error</c> でエラーコードを取得できる。
     /// </remarks>
     internal static class User32
     {

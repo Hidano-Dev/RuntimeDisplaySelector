@@ -1,15 +1,15 @@
-namespace Hidano.RuntimeDisplaySelector
+﻿namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// OS が認識しているディスプレイの不変スナップショット値型。
-    /// <see cref="IDisplayInfoProvider"/>.<c>GetDisplays()</c> の要素として用いられ、
+    /// <see cref="IDisplayInfoProvider"/>.<c>GetDisplays</c> の要素として用いられ、
     /// 呼び出し完了後にプロパティが書き換えられないことを <c>readonly struct</c> で保証する。
     /// </summary>
     public readonly struct DisplayInfo
     {
         /// <summary>
         /// 0 始まりの論理ディスプレイ番号。
-        /// <see cref="IDisplayInfoProvider"/>.<c>GetDisplays()</c> が返すコレクションにおいて、
+        /// <see cref="IDisplayInfoProvider"/>.<c>GetDisplays</c> が返すコレクションにおいて、
         /// 要素インデックス <c>i</c> と本プロパティの値は常に一致する (契約)。
         /// </summary>
         public int Index { get; }

@@ -1,14 +1,18 @@
-{
+﻿{
   "name": "com.hidano.runtime-display-selector",
   "version": "0.1.0",
   "displayName": "Runtime Display Selector",
   "description": "Unity URP 向け、実行時に Camera / RenderTexture を論理ディスプレイへアサインして Spout センダーで送出するパッケージ。",
   "unity": "6000.3",
   "author": {
-    "name": "Hidano",
-    "url": "https://github.com/Hidano"
+    "name": "NHidano",
+    "url": "https://github.com/NHidano"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hidano-Dev/RuntimeDisplaySelector.git"
+  },
   "keywords": [
     "spout",
     "display",
@@ -29,7 +33,7 @@
     },
     {
       "displayName": "Split View (Multiple Cameras)",
-      "description": "複数 Camera を同一論理ディスプレイに ViewportRect 分割でアサインする FR-06 デモ。",
+      "description": "複数 Camera を同一論理ディスプレイに ViewportRect 分割でアサインするデモ。",
       "path": "Samples~/SplitView"
     },
     {

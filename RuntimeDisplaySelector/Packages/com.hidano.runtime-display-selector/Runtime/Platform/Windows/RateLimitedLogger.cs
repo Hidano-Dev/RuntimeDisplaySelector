@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector.Platform.Windows
@@ -23,7 +23,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// キーは <c>functionName:lastError</c> で、既出キーはスキップする。
         /// </summary>
         /// <param name="functionName">失敗した Win32 関数名 (例: <c>EnumDisplayMonitors</c>)。</param>
-        /// <param name="lastError"><c>Marshal.GetLastWin32Error()</c> の値。</param>
+        /// <param name="lastError"><c>Marshal.GetLastWin32Error</c> の値。</param>
         /// <param name="context">任意のコンテキスト情報 (HMONITOR や szDevice など)。</param>
         internal void LogErrorOnce(string functionName, int lastError, string context = null)
         {

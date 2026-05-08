@@ -1,25 +1,25 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// 論理ディスプレイ番号の有効性を <see cref="IDisplayInfoProvider"/> の現時点列挙結果に
-    /// 照らして検証する内部ヘルパー (タスク 4.2)。
+    /// 照らして検証する内部ヘルパー。
     /// </summary>
     /// <remarks>
     /// <para>
     /// アサイン API 呼び出し毎に <see cref="IDisplayInfoProvider.GetDisplays"/> を呼び、
-    /// 戻り値の <see cref="DisplayInfo.Index"/> 集合に基づき検査する (Req 5.1 / 5.2 / 5.5)。
+    /// 戻り値の <see cref="DisplayInfo.Index"/> 集合に基づき検査する。
     /// 呼び出し間でのキャッシュは行わず、単一呼び出し内部でのみ列挙結果をローカル保持して
-    /// 後続の中間 RT 解像度決定 (Req 7.2) 等に再利用することを想定する。
+    /// 後続の中間 RT 解像度決定 等に再利用することを想定する。
     /// </para>
     /// <para>
     /// <see cref="IDisplayInfoProvider.GetDisplays"/> が例外を投げた場合は呼び出し元へ
-    /// そのまま再伝播され、本ヘルパー側では内部状態を変更しない (Req 5.6 / 10.6 / 10.7)。
+    /// そのまま再伝播され、本ヘルパー側では内部状態を変更しない。
     /// 検証失敗時は <see cref="InvalidDisplayIndexException"/> が投げられ、
     /// 上位 (<see cref="DisplayAssigner"/>) は <see cref="ISpoutSenderStore"/> 呼び出しを
-    /// 行わずに失敗を呼び出し元へ返す (Req 5.3 / 10.2 / 10.8)。
+    /// 行わずに失敗を呼び出し元へ返す。
     /// </para>
     /// </remarks>
     internal static class DisplayIndexValidator
@@ -37,15 +37,15 @@ namespace Hidano.RuntimeDisplaySelector
         /// <returns>
         /// 検証時点での列挙結果スナップショット。アサイン API 内部で
         /// <see cref="DisplayInfo.Width"/> / <see cref="DisplayInfo.Height"/> 等の後続再利用を
-        /// 可能にするため、検証成功時は同一呼び出し内でローカル保持する目的で公開する (Req 5.5)。
+        /// 可能にするため、検証成功時は同一呼び出し内でローカル保持する目的で公開する。
         /// </returns>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="displayInfoProvider"/> が <c>null</c> の場合。
         /// </exception>
         /// <exception cref="InvalidDisplayIndexException">
         /// <paramref name="displayIndex"/> が列挙結果のいずれの <see cref="DisplayInfo.Index"/>
-        /// にも一致しない場合 (Req 5.3 / 10.2)。<see cref="Exception.Message"/> には指定値と
-        /// 検証時点の有効集合 (例: <c>"[0, 1, 2]"</c>) が含まれる (Req 5.4)。
+        /// にも一致しない場合。<see cref="Exception.Message"/> には指定値と
+        /// 検証時点の有効集合 (例: <c>"[0, 1, 2]"</c>) が含まれる。
         /// </exception>
         internal static IReadOnlyList<DisplayInfo> Validate(
             IDisplayInfoProvider displayInfoProvider,
@@ -57,8 +57,8 @@ namespace Hidano.RuntimeDisplaySelector
                 throw new ArgumentNullException(nameof(displayInfoProvider));
             }
 
-            // GetDisplays が例外を投げた場合は呼び出し元へそのまま再伝播する (Req 5.6 / 10.6 / 10.7)。
-            var displays = displayInfoProvider.GetDisplays() ?? Array.Empty<DisplayInfo>();
+            // GetDisplays が例外を投げた場合は呼び出し元へそのまま再伝播する。
+            var displays = displayInfoProvider.GetDisplays ?? Array.Empty<DisplayInfo>;
 
             for (var i = 0; i < displays.Count; i++)
             {

@@ -1,14 +1,14 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// Facade (<c>RuntimeDisplaySelector</c>) の <c>AssignCameraToDisplay</c> 公開 API に
-    /// 渡す追加パラメータを束ねる不変値型 (Req 7.6 / 9.3 / D-12)。
+    /// 渡す追加パラメータを束ねる不変値型。
     /// </summary>
     /// <remarks>
     /// <para>
-    /// 写像契約 (Req 9.3 / display-assignment Req 2.3 / Req 2.4 / D-8 と整合):
+    /// 写像契約:
     /// <list type="bullet">
     /// <item><description><see cref="ViewportRect"/> が <c>null</c> ⇒ 下位層 <c>IDisplayAssigner</c> へ <c>Rect?</c> として <c>null</c> を渡し、Camera の <c>rect</c> を変更しない。</description></item>
     /// <item><description><see cref="ViewportRect"/> が値あり ⇒ 当該 <see cref="UnityEngine.Rect"/> 値を <c>Rect?</c> として渡す。</description></item>
@@ -24,7 +24,7 @@ namespace Hidano.RuntimeDisplaySelector
     {
         /// <summary>
         /// アサイン時に Camera へ適用する ViewportRect。
-        /// <c>null</c> の場合は Camera の <c>rect</c> を変更しない (display-assignment D-8)。
+        /// <c>null</c> の場合は Camera の <c>rect</c> を変更しない。
         /// </summary>
         public Rect? ViewportRect { get; }
 
@@ -56,7 +56,7 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// 全フィールド未指定を表す既定インスタンス (オプション未指定時の慣用形、Req 7.6)。
+        /// 全フィールド未指定を表す既定インスタンス。
         /// </summary>
         public static AssignmentOptions Default => new AssignmentOptions(null, null);
     }

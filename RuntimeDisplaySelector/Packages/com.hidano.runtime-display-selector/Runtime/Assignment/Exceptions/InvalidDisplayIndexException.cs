@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -16,12 +16,12 @@ namespace Hidano.RuntimeDisplaySelector
     /// 本例外は <see cref="ArgumentException"/> を基底とし、呼び出し側が
     /// <c>catch (InvalidDisplayIndexException)</c> による narrow catch、もしくは既存の
     /// <c>catch (ArgumentException)</c> による広い捕捉のいずれでも扱えるよう設計されている
-    /// (D-2 / Req 10.2)。
+    ///
     /// </para>
     /// <para>
     /// <see cref="Exception.Message"/> には指定番号 (<see cref="SpecifiedIndex"/>) と
     /// 検証時点の有効集合 (<see cref="ValidIndexes"/>) の整形済み文字列を含める。
-    /// メッセージ例: <c>"Display index 3 is not valid. Valid indexes: [0, 1, 2]."</c> (Req 5.4)。
+    /// メッセージ例: <c>"Display index 3 is not valid. Valid indexes: [0, 1, 2]."</c>。
     /// </para>
     /// </remarks>
     [Serializable]

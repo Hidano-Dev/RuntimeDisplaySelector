@@ -1,10 +1,10 @@
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 
 namespace Hidano.RuntimeDisplaySelector.Platform.Windows.Interop
 {
     /// <summary>
     /// Win32 <c>DEVMODEW</c> 構造体 (Unicode 版)。
-    /// <c>EnumDisplaySettingsW</c> に渡す前に <c>dmSize</c> を <c>Marshal.SizeOf&lt;DevModeW&gt;()</c> で初期化する必要がある。
+    /// <c>EnumDisplaySettingsW</c> に渡す前に <c>dmSize</c> を <c>Marshal.SizeOf&lt;DevModeW&gt;</c> で初期化する必要がある。
     /// </summary>
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     internal struct DevModeW

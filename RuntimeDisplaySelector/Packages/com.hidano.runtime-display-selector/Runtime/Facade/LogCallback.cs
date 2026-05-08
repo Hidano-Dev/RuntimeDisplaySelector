@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Hidano.RuntimeDisplaySelector
 {
@@ -7,7 +7,7 @@ namespace Hidano.RuntimeDisplaySelector
     /// </summary>
     /// <remarks>
     /// 値は <c>UnityEngine.Debug.Log</c> / <c>LogWarning</c> / <c>LogError</c> の 3 系統に
-    /// 1 対 1 対応する。値の追加 / 削除は破壊的変更として扱う (Req 17 Traceability)。
+    /// 1 対 1 対応する。値の追加 / 削除は破壊的変更として扱う。
     /// </remarks>
     public enum LogLevel
     {
@@ -31,12 +31,12 @@ namespace Hidano.RuntimeDisplaySelector
     /// <para>
     /// Facade の <c>Logger</c> プロパティが <c>null</c> のとき、Facade 実装は
     /// <c>UnityEngine.Debug.Log</c> / <c>LogWarning</c> / <c>LogError</c> の 3 系統へフォールバックする
-    /// (Req 6.6 / 9.5 / 12.3)。詳細な契約とフォールバック実装はタスク 2.5 / 6.4 で確定する。
+    ///。詳細な契約とフォールバック実装はで確定する。
     /// </para>
     /// <para>
     /// 本デリゲートは EditMode テストで Unity ライフサイクル依存を回避しつつ、
     /// Awake / Restore / InitialAssignments / Dispose チェーンの各ログを観測するための
-    /// 唯一の薄い差し替え経路である (R-A 対策, design.md Logging 行)。
+    /// 唯一の薄い差し替え経路である。
     /// </para>
     /// </remarks>
     public delegate void LogCallback(LogLevel level, string message, Exception exception);

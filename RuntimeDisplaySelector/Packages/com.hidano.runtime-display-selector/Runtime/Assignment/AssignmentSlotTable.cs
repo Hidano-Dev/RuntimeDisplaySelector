@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,16 +6,16 @@ namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// 論理ディスプレイ番号 → <see cref="AssignmentSlot"/> の主辞書と、
-    /// Camera インスタンス → 論理番号集合の副次インデックスを併せ持つ内部状態テーブル (タスク 4.1)。
+    /// Camera インスタンス → 論理番号集合の副次インデックスを併せ持つ内部状態テーブル。
     /// </summary>
     /// <remarks>
     /// <para>
     /// Camera スロットと RenderTexture スロットは同一論理番号に対して排他的に保持される
-    /// (Req 7.5 / 8.4)。<see cref="Upsert"/> で別種別が上書きされた場合、副次インデックス
+    ///。<see cref="Upsert"/> で別種別が上書きされた場合、副次インデックス
     /// (Camera → 論理番号集合) からも当該番号が確実に外され、整合性が保たれる。
     /// </para>
     /// <para>
-    /// 副次インデックスは「同一 Camera が複数論理番号にアサインされているか」のミラー検知 (Req 7.1)
+    /// 副次インデックスは「同一 Camera が複数論理番号にアサインされているか」のミラー検知
     /// を O(1) で判定するために維持される。
     /// </para>
     /// <para>
@@ -97,7 +97,7 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// 指定 Camera が現在アサインされている論理ディスプレイ番号集合を返す。
-        /// 同一 Camera が複数論理番号にアサインされているか (ミラー検知) の判定に用いる (Req 7.1)。
+        /// 同一 Camera が複数論理番号にアサインされているか (ミラー検知) の判定に用いる。
         /// </summary>
         /// <param name="camera">対象 Camera。<c>null</c> 不可。</param>
         /// <returns>論理番号集合。未アサインの場合は空コレクション。</returns>
@@ -119,7 +119,7 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// 現在のスロット集合の不変スナップショットを新規 <see cref="List{T}"/> として返す。
-        /// 戻り値取得後に内部状態が変更されても、返されたコレクションは影響を受けない (Req 8.4)。
+        /// 戻り値取得後に内部状態が変更されても、返されたコレクションは影響を受けない。
         /// </summary>
         /// <returns>スナップショット時点の全 <see cref="AssignmentSlot"/>。順序は保証しない。</returns>
         public IReadOnlyList<AssignmentSlot> Snapshot()

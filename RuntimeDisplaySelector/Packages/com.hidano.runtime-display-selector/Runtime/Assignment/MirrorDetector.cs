@@ -1,16 +1,16 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// 同一 <see cref="Camera"/> インスタンスが 2 以上の論理ディスプレイ番号にアサインされる
-    /// 状況 (= ミラー送出) の検知ロジック (タスク 9.1)。
+    /// 状況 (= ミラー送出) の検知ロジック。
     /// </summary>
     /// <remarks>
     /// <para>
     /// 検知は <see cref="AssignmentSlotTable"/> の副次インデックス
     /// (<see cref="AssignmentSlotTable.GetCameraLogicalIndexes"/>: Camera → 論理番号集合) に基づき
-    /// O(1) で判定する (Req 7.1 / 7.5 / D-6 / design line 228)。
+    /// O(1) で判定する。
     /// </para>
     /// <para>
     /// 「ミラー送出」とは、同一 Camera インスタンスが 2 以上の異なる論理ディスプレイ番号に
@@ -27,15 +27,15 @@ namespace Hidano.RuntimeDisplaySelector
     /// (= 同じ Camera が <c>newLogicalIndex</c> 以外の論理番号にもアサインされていれば true)。
     /// </para>
     /// <para>
-    /// 本クラスは状態を持たない純関数の集合であり、Unity ライフサイクルに依存しない (Req 11.1 / 11.2)。
+    /// 本クラスは状態を持たない純関数の集合であり、Unity ライフサイクルに依存しない。
     /// Tests アセンブリ (<c>InternalsVisibleTo</c>) からのみ参照可能な internal 型として配置し、
-    /// Runtime 公開 API サーフェスには出現しない (Req 11.4)。
+    /// Runtime 公開 API サーフェスには出現しない。
     /// </para>
     /// </remarks>
     internal static class MirrorDetector
     {
         /// <summary>
-        /// 新規 <c>(camera, newLogicalIndex)</c> アサインがミラー送出を構成するか判定する (Req 7.1 / 7.5)。
+        /// 新規 <c>(camera, newLogicalIndex)</c> アサインがミラー送出を構成するか判定する。
         /// </summary>
         /// <param name="slots">現在のアサイン状態テーブル。<c>null</c> 不可。</param>
         /// <param name="camera">アサイン対象 Camera。<c>null</c> 不可 (呼び出し側で検証済み前提)。</param>

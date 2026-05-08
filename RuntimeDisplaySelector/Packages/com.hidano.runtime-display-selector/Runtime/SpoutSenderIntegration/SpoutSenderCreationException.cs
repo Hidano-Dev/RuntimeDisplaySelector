@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Hidano.RuntimeDisplaySelector
 {
@@ -8,11 +8,11 @@ namespace Hidano.RuntimeDisplaySelector
     /// <remarks>
     /// 本例外は KlakSpout / Win32 / .NET 由来の原因例外を <see cref="Exception.InnerException"/> に
     /// 保持し、呼び出し側で <c>catch (SpoutSenderCreationException)</c> による narrow catch を可能にする
-    /// (Req 12.4 / 12.5)。public メンバには <c>Klak.Spout.*</c> 名前空間の型を一切露出させない
-    /// (Req 12.6)。
-    /// .NET 例外型の標準コンストラクタパターン (<c>()</c> / <c>(message)</c> /
+    ///。public メンバには <c>Klak.Spout.*</c> 名前空間の型を一切露出させない。
+    ///
+    /// .NET 例外型の標準コンストラクタパターン (/ <c>(message)</c> /
     /// <c>(message, innerException)</c>) を提供することで、再ラップ・再スローおよびシリアライズ経路の
-    /// 一般的な利用を妨げない (Req 12.7)。
+    /// 一般的な利用を妨げない。
     /// </remarks>
     [Serializable]
     public sealed class SpoutSenderCreationException : Exception

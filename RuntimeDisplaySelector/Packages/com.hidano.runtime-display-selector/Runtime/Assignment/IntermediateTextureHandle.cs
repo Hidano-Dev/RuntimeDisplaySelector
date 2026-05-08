@@ -1,24 +1,24 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// ミラー送出時に確保される中間 <see cref="RenderTexture"/> と参照カウントの組
-    /// (タスク 9.2 / Req 7.1 / 7.2 / 7.6)。
+    ///
     /// </summary>
     /// <remarks>
     /// <para>
     /// <see cref="MirrorIntermediateManager"/> 内部で 1 Camera あたり高々 1 つ保持される。
     /// 解像度およびフォーマットは <see cref="MirrorIntermediateManager.EnsureMirrorTexture"/>
-    /// 初回呼び出し時に決定し、以降の異解像度アサインでもリサイズしない (R-C / design line 543)。
+    /// 初回呼び出し時に決定し、以降の異解像度アサインでもリサイズしない。
     /// </para>
     /// <para>
     /// <see cref="OriginalTargetTexture"/> はミラー化前の <see cref="Camera.targetTexture"/> 値を
-    /// 退避し、参照カウントが 0 に戻った時点 (タスク 9.6 / Req 7.6) で復元するために用いる。
+    /// 退避し、参照カウントが 0 に戻った時点 で復元するために用いる。
     /// </para>
     /// <para>
     /// 本クラスは Tests アセンブリ (<c>InternalsVisibleTo</c>) からのみ参照可能な internal 型として
-    /// 配置し、Runtime 公開 API サーフェスには出現しない (Req 11.4)。
+    /// 配置し、Runtime 公開 API サーフェスには出現しない。
     /// </para>
     /// </remarks>
     internal sealed class IntermediateTextureHandle
@@ -34,8 +34,8 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// ミラー化前の <see cref="Camera.targetTexture"/> 値の退避先。
-        /// 参照カウントが 0 に戻った時点で <see cref="Camera.targetTexture"/> をこの値に復元する
-        /// (タスク 9.6 の責務)。
+        /// 参照カウントが 0 に戻った時点で <see cref="Camera.targetTexture"/> をこの値に復元する。
+        ///
         /// </summary>
         public RenderTexture OriginalTargetTexture { get; }
 

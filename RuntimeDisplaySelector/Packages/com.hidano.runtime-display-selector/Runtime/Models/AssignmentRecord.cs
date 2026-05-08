@@ -1,13 +1,13 @@
-namespace Hidano.RuntimeDisplaySelector
+﻿namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// アサイン情報の永続化対象レコード。
     /// <see cref="IAssignmentStore"/> により Newtonsoft.Json でシリアライズ / デシリアライズ可能であることを前提とし、
-    /// 不変性は「新インスタンス生成パターン (With-style)」で担保される (D-6)。
+    /// 不変性は「新インスタンス生成パターン (With-style)」で担保される。
     /// <para>
-    /// <see cref="CameraPath"/> はシーンルートから <c>'/'</c> 区切りのヒエラルキーパスとして Camera を識別する (D-3)。
-    /// 重複パス / <c>DontDestroyOnLoad</c> / 加算シーン時の解決規則は本 spec のスコープ外であり、
-    /// <c>display-assignment</c> spec に委譲される (D-7)。
+    /// <see cref="CameraPath"/> はシーンルートから <c>'/'</c> 区切りのヒエラルキーパスとして Camera を識別する。
+    /// 重複パス / <c>DontDestroyOnLoad</c> / 加算シーン時の解決規則はスコープ外であり、
+    /// に委譲される。
     /// </para>
     /// <para>
     /// <see cref="SenderName"/> が <c>null</c> の場合、呼び出し側は <see cref="SenderNamingPolicy"/> の既定テンプレート
@@ -20,7 +20,7 @@ namespace Hidano.RuntimeDisplaySelector
         /// <summary>
         /// シーンルートから <c>'/'</c> 区切りのヒエラルキーパス (Camera 識別子)。
         /// コンストラクタは <c>null</c> を <see cref="string.Empty"/> に正規化するのみで、
-        /// 空文字や重複の解釈は <c>display-assignment</c> spec の責務である。
+        /// 空文字や重複の解釈はの責務である。
         /// </summary>
         public string CameraPath { get; }
 
@@ -29,13 +29,13 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// ViewportRect (<c>Camera.rect</c> 相当)。
-        /// <c>null</c> の場合は「既存の <c>Camera.rect</c> を変更しない」意図を示す (FR-06 / Req 6.3)。
+        /// <c>null</c> の場合は「既存の <c>Camera.rect</c> を変更しない」意図を示す。
         /// </summary>
         public ViewportRectValue? ViewportRect { get; }
 
         /// <summary>
         /// センダー名のカスタマイズ値。<c>null</c> の場合は呼び出し側で
-        /// <see cref="SenderNamingPolicy"/> の既定テンプレートに従ってセンダー名が解決される (FR-04)。
+        /// <see cref="SenderNamingPolicy"/> の既定テンプレートに従ってセンダー名が解決される。
         /// </summary>
         public string SenderName { get; }
 

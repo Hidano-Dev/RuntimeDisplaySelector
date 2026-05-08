@@ -1,27 +1,27 @@
-using Klak.Spout;
+﻿using Klak.Spout;
 using UnityEngine;
 
 namespace Hidano.RuntimeDisplaySelector.Internal
 {
     /// <summary>
     /// 1 論理ディスプレイ番号 = 1 GameObject + 1 <see cref="Klak.Spout.SpoutSender"/> のペアを
-    /// カプセル化するスロット (Req 3.1 / 3.4 / 4.1 / 4.3 / 5.3 / 5.7、design.md SpoutSenderSlot)。
+    /// カプセル化するスロット。
     /// </summary>
     /// <remarks>
     /// <para>
     /// <c>Klak.Spout</c> 名前空間への <c>using</c> は本ファイル (および
-    /// <see cref="KlakSpoutSenderHost"/>) に閉じ込め、公開型への型漏出を発生させない (Req 2.2)。
+    /// <see cref="KlakSpoutSenderHost"/>) に閉じ込め、公開型への型漏出を発生させない。
     /// </para>
     /// <para>
     /// 入力 <see cref="UnityEngine.Camera"/> の <c>allowHDR</c> / <c>targetTexture</c> /
-    /// <c>cameraType</c> / <c>rect</c> 等のプロパティはラッパー層で書き換えない (Req 8.4)。
-    /// CPU 読み戻しや追加ブリットも行わず、KlakSpout 標準の GPU 送信経路に委譲する
-    /// (Req 9.1 / 9.2)。
+    /// <c>cameraType</c> / <c>rect</c> 等のプロパティはラッパー層で書き換えない。
+    /// CPU 読み戻しや追加ブリットも行わず、KlakSpout 標準の GPU 送信経路に委譲する。
+    ///
     /// </para>
     /// <para>
     /// <see cref="Release"/> 呼び出し後の <see cref="ApplyCamera"/> /
     /// <see cref="ApplyTexture"/> 再利用は <see cref="System.ObjectDisposedException"/> で
-    /// 拒否する (再利用不可、design.md SpoutSenderSlot)。<see cref="Release"/> 自体は
+    /// 拒否する。<see cref="Release"/> 自体は
     /// 複数回呼び出しても安全 (idempotent) である。
     /// </para>
     /// </remarks>
@@ -57,7 +57,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
 
         /// <summary>
         /// 内部管理 GameObject (本スロットが保有する <see cref="KlakSpoutSenderHost"/> 配下) が
-        /// 現存するかを Unity の fake-null 判定で返す (Req 5.9 手動削除検出の主観測点)。
+        /// 現存するかを Unity の fake-null 判定で返す。
         /// 解放済み (<see cref="Release"/> 後) または初期化前は <c>false</c> を返す。
         /// </summary>
         internal bool IsHostAlive => !_released && _host != null && _host.IsAlive;
@@ -65,7 +65,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         /// <summary>
         /// Camera モードを適用する。<see cref="Klak.Spout.SpoutSender.captureMethod"/> を
         /// <see cref="Klak.Spout.CaptureMethod.Camera"/>、<c>sourceCamera</c> を引数 Camera、
-        /// <c>spoutName</c> を引数 senderName に設定する (Req 3.1)。
+        /// <c>spoutName</c> を引数 senderName に設定する。
         /// </summary>
         /// <remarks>
         /// SRP (URP / HDRP) が有効な場合は KlakSpout の <c>CameraCaptureBridge</c> 経由で
@@ -131,7 +131,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
         /// <summary>
         /// Texture モードを適用する。<see cref="Klak.Spout.SpoutSender.captureMethod"/> を
         /// <see cref="Klak.Spout.CaptureMethod.Texture"/>、<c>sourceTexture</c> を引数
-        /// RenderTexture、<c>spoutName</c> を引数 senderName に設定する (Req 4.1)。
+        /// RenderTexture、<c>spoutName</c> を引数 senderName に設定する。
         /// </summary>
         internal void ApplyTexture(RenderTexture renderTexture, string senderName)
         {
@@ -156,7 +156,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
 
         /// <summary>
         /// 関連リソース (内部管理 GameObject + <see cref="Klak.Spout.SpoutSender"/>) を解放する
-        /// (Req 5.3 / 5.7)。複数回呼び出しても安全 (idempotent)。
+        ///。複数回呼び出しても安全 (idempotent)。
         /// </summary>
         internal void Release()
         {
@@ -179,7 +179,7 @@ namespace Hidano.RuntimeDisplaySelector.Internal
             {
                 throw new System.ObjectDisposedException(
                     nameof(SpoutSenderSlot),
-                    "Cannot reuse a released SpoutSenderSlot (Req 5.3 / 5.7).");
+                    "Cannot reuse a released SpoutSenderSlot.");
             }
         }
     }

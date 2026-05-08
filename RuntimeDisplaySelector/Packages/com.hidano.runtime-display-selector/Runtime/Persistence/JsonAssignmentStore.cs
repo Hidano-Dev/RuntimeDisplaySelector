@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Security;
@@ -11,36 +11,36 @@ using UnityEngine;
 namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
-    /// Newtonsoft.Json をバックエンドとする <see cref="IAssignmentStore"/> 具象実装 (assignment-persistence Req 1.1)。
+    /// Newtonsoft.Json をバックエンドとする <see cref="IAssignmentStore"/> 具象実装。
     /// Save / Load / Restore の 3 つの API を一箇所にカプセル化する。
     /// </summary>
     /// <remarks>
     /// <para>
     /// 既定保存先 <see cref="Application.streamingAssetsPath"/> 配下の <see cref="DefaultFileName"/>
-    /// は親要求定義書 FR-09 / 7 節で警告されている通り、インストール先 (例: Windows の
+    /// はで警告されている通り、インストール先 (例: Windows の
     /// <c>Program Files</c> 配下にインストールされたスタンドアロンビルド) によっては
-    /// 書き込み不可となる場合がある (assignment-persistence Req 3.6)。書き込み不可環境では
+    /// 書き込み不可となる場合がある。書き込み不可環境では
     /// Save / Load / Restore の <c>filePath</c> 引数に <see cref="Application.persistentDataPath"/>
     /// 配下の絶対パスを指定して切り替えることを推奨する。
     /// </para>
     /// <para>
     /// v0.1.0 では Camera アサインのみを保存・復元の対象とし、RenderTexture アサインは
-    /// 親要求定義書 FR-07 ノートおよび 8 節 (初版 0.1.0 提供範囲) に従い out of scope である
-    /// (assignment-persistence Req 9.1 / 9.4)。RenderTexture の永続化は将来のマイナーバージョン
+    /// ノートおよび 8 節 (初版 0.1.0 提供範囲) に従い out of scope である
+    ///。RenderTexture の永続化は将来のマイナーバージョン
     /// (v0.2.x 以降) で対応予定であり、本クラスの API シグネチャは将来的に互換を維持したまま
     /// 拡張される計画である。
     /// </para>
     /// <para>
-    /// 自動復元 / 手動復元のモード切替や起動タイミング制御は <c>entry-point-facade</c> spec の
+    /// 自動復元 / 手動復元のモード切替や起動タイミング制御はの
     /// 責務であり、本クラスは Restore / Load の同期 API を提供するのみの責務分離となっている
-    /// (assignment-persistence Req 6.2 / 6.7 / 11.3)。
+    ///
     /// </para>
     /// </remarks>
     public sealed class JsonAssignmentStore : IAssignmentStore
     {
         /// <summary>
         /// 既定保存先ファイル名 (<see cref="Application.streamingAssetsPath"/> 配下に配置される)
-        /// (assignment-persistence Req 3.1)。Save / Load / Restore の <c>filePath</c> 引数に
+        ///。Save / Load / Restore の <c>filePath</c> 引数に
         /// <c>null</c> を渡した場合に <see cref="Application.streamingAssetsPath"/> と結合して
         /// 既定ターゲットを構築する。
         /// </summary>
@@ -50,7 +50,7 @@ namespace Hidano.RuntimeDisplaySelector
         /// 本実装が対応する JSON スキーマのバージョン番号 (現行は <c>1</c> 固定)。
         /// Save 時はこの値を <c>Version</c> フィールドに書き出し、Load 時は <c>Version != 1</c>
         /// のドキュメントをスキーマ非互換ガードとして拒否し空コレクションを返す
-        /// (assignment-persistence Req 2.6 / 11.7)。マイグレーション機構は本 spec の対象外であり、
+        ///。マイグレーション機構は対象外であり、
         /// 将来要件として別 spec で扱う。
         /// </summary>
         public const int CurrentSchemaVersion = 1;
@@ -70,13 +70,13 @@ namespace Hidano.RuntimeDisplaySelector
         private readonly IDisplayInfoProvider _displayInfoProvider;
 
         /// <summary>
-        /// <see cref="JsonAssignmentStore"/> の新しいインスタンスを生成する (assignment-persistence Req 1.4 / 1.5 / 1.6 / D-17)。
+        /// <see cref="JsonAssignmentStore"/> の新しいインスタンスを生成する。
         /// </summary>
-        /// <param name="displayAssigner">復元時のアサイン再適用に用いる Port。<c>null</c> 不可 (Req 1.5)。</param>
-        /// <param name="displayInfoProvider">復元時の論理ディスプレイ番号有効性検証に用いる Port。<c>null</c> 不可 (Req 1.6)。</param>
+        /// <param name="displayAssigner">復元時のアサイン再適用に用いる Port。<c>null</c> 不可。</param>
+        /// <param name="displayInfoProvider">復元時の論理ディスプレイ番号有効性検証に用いる Port。<c>null</c> 不可。</param>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="displayAssigner"/> または <paramref name="displayInfoProvider"/> が <c>null</c> の場合。
-        /// 契約違反は fail-fast として通知し、ログは出力しない (Req 4.5 / 5.5 / D-17)。
+        /// 契約違反は fail-fast として通知し、ログは出力しない。
         /// </exception>
         public JsonAssignmentStore(
             IDisplayAssigner displayAssigner,
@@ -89,38 +89,38 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// アサイン情報を JSON ファイルへ保存する (assignment-persistence Req 2.5 / 3.1〜3.5 / 4.1〜4.7 / 9.1 / 9.2)。
+        /// アサイン情報を JSON ファイルへ保存する。
         /// </summary>
         /// <param name="records">
-        /// 保存対象のレコード列。<c>null</c> 不可 (契約違反は <see cref="ArgumentNullException"/> で fail-fast、Req 4.5)。
+        /// 保存対象のレコード列。<c>null</c> 不可。
         /// </param>
         /// <param name="filePath">
         /// 保存先ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/> 配下の
-        /// <see cref="DefaultFileName"/> を既定ターゲットとする (Req 3.1 / 3.2)。空文字は契約違反として
+        /// <see cref="DefaultFileName"/> を既定ターゲットとする。空文字は契約違反として
         /// <see cref="ArgumentException"/> を投げる。
         /// 既定ターゲット (<see cref="Application.streamingAssetsPath"/> 配下) はインストール先によって
-        /// 書き込み不可となる場合があるため (親要求定義書 FR-09 / 7 節、Req 3.6)、書き込み不可環境では
+        /// 書き込み不可となる場合があるため、書き込み不可環境では
         /// 本引数に <see cref="Application.persistentDataPath"/> 配下の絶対パスを指定して切り替える運用を
-        /// 推奨する。本実装は path override に追加のディレクトリ制限を課さない (Req 3.4)。
+        /// 推奨する。本実装は path override に追加のディレクトリ制限を課さない。
         /// </param>
         /// <returns>
         /// 書き込み成功時 <c>true</c>。<see cref="IOException"/> / <see cref="UnauthorizedAccessException"/>
-        /// / <see cref="SecurityException"/> / <see cref="PathTooLongException"/>
-        /// / <see cref="DirectoryNotFoundException"/> 等の I/O 系例外が発生した場合は
+        /// <see cref="SecurityException"/> / <see cref="PathTooLongException"/>
+        /// <see cref="DirectoryNotFoundException"/> 等の I/O 系例外が発生した場合は
         /// 例外を呼び出し元へ伝播させず、<see cref="Debug.LogError(object)"/> を 1 回出力した上で
-        /// <c>false</c> を返す (Req 4.2 / 4.3 / 4.7)。失敗通知は戻り値 <c>false</c> + <c>LogError</c> の
+        /// <c>false</c> を返す。失敗通知は戻り値 <c>false</c> + <c>LogError</c> の
         /// 組み合わせのみで行い、契約違反 (<see cref="ArgumentNullException"/> / <see cref="ArgumentException"/>)
         /// 以外の例外を呼び出し元へ伝播させない。一時ファイル <c>{filePath}.tmp</c> は best-effort で
-        /// 削除し、既存ファイルがある状況で原子的リネームの直前に失敗しても既存ファイルは元の内容を保持する
-        /// (Req 4.6)。
+        /// 削除し、既存ファイルがある状況で原子的リネームの直前に失敗しても既存ファイルは元の内容を保持する。
+        ///
         /// </returns>
         /// <remarks>
         /// v0.1.0 のスコープ制約として、<see cref="AssignmentRecord.CameraPath"/> が空または
         /// <c>null</c> のレコード (RenderTexture アサイン相当) は JSON 出力から除外され、
         /// 除外件数が 1 件以上のときは <see cref="Debug.LogWarning(object)"/> を 1 回だけ出力する
-        /// (Req 9.1 / 9.2)。除外 0 件のときは警告を出さない。
+        ///。除外 0 件のときは警告を出さない。
         /// RenderTexture アサインの永続化は v0.1.0 では out of scope であり、将来のマイナー
-        /// バージョン (v0.2.x 以降) で対応予定である (Req 9.4)。
+        /// バージョン (v0.2.x 以降) で対応予定である。
         /// </remarks>
         public bool Save(IReadOnlyList<AssignmentRecord> records, string filePath = null)
         {
@@ -186,28 +186,27 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// アサイン情報を JSON ファイルから読み込む (assignment-persistence Req 2.6 / 2.7 / 3.1 / 3.2 / 3.3 /
-        /// 5.1〜5.7)。
+        /// アサイン情報を JSON ファイルから読み込む。
         /// </summary>
         /// <param name="filePath">
         /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
-        /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする (Req 3.1 / 3.2)。空文字は契約違反として
-        /// <see cref="ArgumentException"/> を投げる (Req 5.5 と整合する fail-fast)。
+        /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする。空文字は契約違反として
+        /// <see cref="ArgumentException"/> を投げる。
         /// 既定ターゲット (<see cref="Application.streamingAssetsPath"/> 配下) はインストール先によって
-        /// 読み取り不可となる場合があるため (親要求定義書 FR-09 / 7 節、Req 3.6)、Save と対になる形で
+        /// 読み取り不可となる場合があるため、Save と対になる形で
         /// 本引数に <see cref="Application.persistentDataPath"/> 配下の絶対パスを指定して切り替える運用を
         /// 推奨する。
         /// </param>
         /// <returns>
-        /// 正常経路では JSON の <c>Records</c> 配列を <see cref="IReadOnlyList{T}"/> として返す (Req 5.6)。
-        /// ファイル不存在は <see cref="Debug.LogWarning(object)"/> を 1 回出力した上で空リストを返す (Req 5.1)。
+        /// 正常経路では JSON の <c>Records</c> 配列を <see cref="IReadOnlyList{T}"/> として返す。
+        /// ファイル不存在は <see cref="Debug.LogWarning(object)"/> を 1 回出力した上で空リストを返す。
         /// JSON パース失敗 / 型不整合 (<see cref="JsonException"/>) は <see cref="Debug.LogError(object)"/>
-        /// + 空リスト (Req 2.7 / 5.2)、<see cref="IOException"/> /
+        /// + 空リスト、<see cref="IOException"/> /
         /// <see cref="UnauthorizedAccessException"/> / <see cref="SecurityException"/> は
-        /// <see cref="Debug.LogError(object)"/> + 空リスト (Req 5.3) を返し、いずれの非例外経路でも
-        /// 例外は呼び出し元へ伝播させない (Req 5.4)。<c>Version</c> 欠落または <c>Version != 1</c> の場合は
-        /// スキーマ非互換ガードとして <see cref="Debug.LogWarning(object)"/> + 空リストを返す (Req 2.6)。
-        /// 失敗時の戻り値は常に非 <c>null</c> の空コレクションであり (Req 5.7)、呼び出し側は
+        /// <see cref="Debug.LogError(object)"/> + 空リスト を返し、いずれの非例外経路でも
+        /// 例外は呼び出し元へ伝播させない。<c>Version</c> 欠落または <c>Version != 1</c> の場合は
+        /// スキーマ非互換ガードとして <see cref="Debug.LogWarning(object)"/> + 空リストを返す。
+        /// 失敗時の戻り値は常に非 <c>null</c> の空コレクションであり、呼び出し側は
         /// <c>null</c> ハンドリングを行う必要がない。
         /// </returns>
         public IReadOnlyList<AssignmentRecord> Load(string filePath = null)
@@ -277,22 +276,21 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// アサイン情報を JSON ファイルから読み込み、現行 Scene の <see cref="Camera"/> へ
-        /// 再アサインを試みる (assignment-persistence Req 6.1 / 6.3 / 6.4 / 6.5 / 6.6 / 7.6 / 7.8 /
-        /// 8.3 / 8.5 / 8.6 / 9.3、タスク 4.1 / 4.2)。
+        /// 再アサインを試みる。
         /// </summary>
         /// <param name="filePath">
         /// 読み込み元ファイルの絶対パス。<c>null</c> の場合は <see cref="Application.streamingAssetsPath"/>
         /// 配下の <see cref="DefaultFileName"/> を既定ターゲットとする。空文字は契約違反として
-        /// <see cref="ArgumentException"/> を投げる (Req 5.5 と整合する fail-fast)。
+        /// <see cref="ArgumentException"/> を投げる。
         /// 既定ターゲット (<see cref="Application.streamingAssetsPath"/> 配下) はインストール先によって
-        /// 読み取り不可となる場合があるため (親要求定義書 FR-09 / 7 節、Req 3.6)、Save と対になる形で
+        /// 読み取り不可となる場合があるため、Save と対になる形で
         /// 本引数に <see cref="Application.persistentDataPath"/> 配下の絶対パスを指定して切り替える運用を
         /// 推奨する。
         /// </param>
         /// <returns>
-        /// 復元結果のサマリ <see cref="RestoreResult"/> (Req 6.5)。
+        /// 復元結果のサマリ <see cref="RestoreResult"/>。
         /// 対象ファイルが存在しなかった場合は <c>RestoreResult(0, 0, LoadedFromDefaultState: true)</c>
-        /// を即座に返す (Req 6.1 と整合する「ファイル不存在は既定状態として継続」方針)。
+        /// を即座に返す。
         /// 対象ファイルが存在した場合は (パース失敗 / Version 非互換 / I/O 例外で
         /// <see cref="Load(string)"/> が空リストを返すケースを含めて) <c>LoadedFromDefaultState=false</c>
         /// とし、<c>AppliedCount</c> / <c>SkippedCount</c> をレコード走査結果に応じて返す。
@@ -300,50 +298,49 @@ namespace Hidano.RuntimeDisplaySelector
         /// <remarks>
         /// <para>
         /// レコード走査では以下の 4 種類のスキップ経路をハンドリングし、いずれの場合も
-        /// <c>SkippedCount</c> を加算した上で次のレコードへ継続する (Req 6.6 partial-failure):
+        /// <c>SkippedCount</c> を加算した上で次のレコードへ継続する:
         /// <list type="number">
-        ///   <item>
-        ///     <description>
-        ///       <see cref="AssignmentRecord.CameraPath"/> が空または <c>null</c> →
-        ///       <see cref="Debug.LogWarning(object)"/> を 1 回出力 (Req 9.3 v0.1.0 スコープ外)。
-        ///     </description>
-        ///   </item>
-        ///   <item>
-        ///     <description>
-        ///       <see cref="AssignmentRecord.DisplayIndex"/> が現時点の有効論理番号集合に含まれない →
-        ///       <see cref="Debug.LogWarning(object)"/> を 1 回出力 (Req 8.3 / 8.6)。
-        ///     </description>
-        ///   </item>
-        ///   <item>
-        ///     <description>
-        ///       <see cref="AssignmentRecord.CameraPath"/> に対応する <see cref="Camera"/> が
-        ///       現行ロードシーンから見つからない → <see cref="Debug.LogWarning(object)"/> を 1 回出力 (Req 7.6 / 7.8)。
-        ///     </description>
-        ///   </item>
-        ///   <item>
-        ///     <description>
-        ///       <see cref="IDisplayAssigner.AssignCamera"/> が例外を投げた → catch して
-        ///       <see cref="Debug.LogError(object)"/> を 1 回出力 (Req 6.6 partial-failure)。
-        ///     </description>
-        ///   </item>
+        /// <item>
+        /// <description>
+        /// <see cref="AssignmentRecord.CameraPath"/> が空または <c>null</c> →
+        /// <see cref="Debug.LogWarning(object)"/> を 1 回出力。
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// <see cref="AssignmentRecord.DisplayIndex"/> が現時点の有効論理番号集合に含まれない →
+        /// <see cref="Debug.LogWarning(object)"/> を 1 回出力。
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// <see cref="AssignmentRecord.CameraPath"/> に対応する <see cref="Camera"/> が
+        /// 現行ロードシーンから見つからない → <see cref="Debug.LogWarning(object)"/> を 1 回出力。
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// <see cref="IDisplayAssigner.AssignCamera"/> が例外を投げた → catch して
+        /// <see cref="Debug.LogError(object)"/> を 1 回出力。
+        /// </description>
+        /// </item>
         /// </list>
         /// </para>
         /// <para>
         /// 例外的に <see cref="IDisplayInfoProvider.GetDisplays"/> が伝播させた例外は catch せず
-        /// 呼び出し元へ再 throw される (Req 8.5 下位層例外隠蔽の禁止)。
+        /// 呼び出し元へ再 throw される。
         /// </para>
         /// <para>
         /// 自動復元 / 手動復元 のモード切替および起動タイミング制御 (シーンロード後に発火する等の
-        /// Unity ライフサイクル統合) は本クラスの責務ではなく、<c>entry-point-facade</c> spec が設計する
-        /// 起動フラグおよび Facade MonoBehaviour 側で制御される (assignment-persistence Req 6.2 / 6.7 /
-        /// 11.2 / 11.3)。本クラスは Restore の同期 API を提供する責務のみを持ち、フラグの所有 / 評価や
+        /// Unity ライフサイクル統合) は本クラスの責務ではなく、 が設計する
+        /// 起動フラグおよび Facade MonoBehaviour 側で制御される。本クラスは Restore の同期 API を提供する責務のみを持ち、フラグの所有 / 評価や
         /// 起動順序の決定は行わない。
         /// </para>
         /// <para>
         /// v0.1.0 では Camera アサインのみが復元対象であり、<see cref="AssignmentRecord.CameraPath"/>
         /// が空 / <c>null</c> のレコード (RenderTexture アサイン相当) はスキップされる
-        /// (Req 9.1 / 9.3)。RenderTexture アサインの復元は将来のマイナーバージョン (v0.2.x 以降)
-        /// で対応予定である (Req 9.4)。
+        ///。RenderTexture アサインの復元は将来のマイナーバージョン (v0.2.x 以降)
+        /// で対応予定である。
         /// </para>
         /// </remarks>
         public RestoreResult Restore(string filePath = null)
@@ -376,11 +373,11 @@ namespace Hidano.RuntimeDisplaySelector
                     loadedFromDefaultState: false);
             }
 
-            // Req 8.1 / 8.4 / 8.5: GetDisplays() を Restore 1 回につき 1 度だけ呼び出し、
+            // : GetDisplays を Restore 1 回につき 1 度だけ呼び出し、
             // 下位層例外は呼び出し元へ再伝播させる (catch しない)。
             var validIndexSet = BuildValidLogicalIndexSet(_displayInfoProvider);
 
-            // Req 7.1 / design.md: Restore ループ内で 1 度だけ FindObjectsByType<Camera> を呼び、
+            //  / : Restore ループ内で 1 度だけ FindObjectsByType<Camera> を呼び、
             // 同一スナップショットを各レコードの逆引きで再利用する。
             var cameras = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None);
 
@@ -391,7 +388,7 @@ namespace Hidano.RuntimeDisplaySelector
             {
                 var record = records[i];
 
-                // (1) CameraPath empty / null (Req 9.3 v0.1.0 スコープ外)
+                // (1) CameraPath empty / null
                 if (record == null || string.IsNullOrEmpty(record.CameraPath))
                 {
                     LogEmptyCameraPathSkip(record);
@@ -399,14 +396,14 @@ namespace Hidano.RuntimeDisplaySelector
                     continue;
                 }
 
-                // (2) Invalid logical index (Req 8.3 / 8.6)
+                // (2) Invalid logical index
                 if (!TryValidateLogicalIndex(record.CameraPath, record.DisplayIndex, validIndexSet))
                 {
                     skippedCount++;
                     continue;
                 }
 
-                // (3) Camera unresolvable (Req 7.6 / 7.8)
+                // (3) Camera unresolvable
                 var camera = ResolveCameraByPath(record.CameraPath, cameras);
                 if (camera == null)
                 {
@@ -414,7 +411,7 @@ namespace Hidano.RuntimeDisplaySelector
                     continue;
                 }
 
-                // (4) IDisplayAssigner.AssignCamera が例外を投げた場合 (Req 6.6 partial-failure)
+                // (4) IDisplayAssigner.AssignCamera が例外を投げた場合
                 var viewportRect = ToRect(record.ViewportRect);
                 try
                 {
@@ -497,7 +494,7 @@ namespace Hidano.RuntimeDisplaySelector
         {
             Debug.LogWarning(string.Format(
                 "[JsonAssignmentStore] {0} 件のレコードに CameraPath が無いため Save 対象から除外しました。" +
-                " RenderTexture アサインは v0.1.0 では永続化されません (Req 9.1 / 9.2)。",
+                " RenderTexture アサインは v0.1.0 では永続化されません。",
                 excludedCount));
         }
 
@@ -519,7 +516,7 @@ namespace Hidano.RuntimeDisplaySelector
         private static void LogLoadFileMissing(string targetPath)
         {
             Debug.LogWarning(string.Format(
-                "[JsonAssignmentStore] Load target file not found at '{0}'. Returning default empty assignments (Req 5.1).",
+                "[JsonAssignmentStore] Load target file not found at '{0}'. Returning default empty assignments.",
                 targetPath));
         }
 
@@ -538,7 +535,7 @@ namespace Hidano.RuntimeDisplaySelector
                 ? version.ToString(System.Globalization.CultureInfo.InvariantCulture)
                 : "<missing>";
             Debug.LogWarning(string.Format(
-                "[JsonAssignmentStore] Unsupported schema version '{0}' at '{1}'. Expected Version={2}. Returning default empty assignments (Req 2.6).",
+                "[JsonAssignmentStore] Unsupported schema version '{0}' at '{1}'. Expected Version={2}. Returning default empty assignments.",
                 versionDescription,
                 targetPath,
                 CurrentSchemaVersion));
@@ -555,15 +552,15 @@ namespace Hidano.RuntimeDisplaySelector
             }
             catch
             {
-                // best-effort: 一時ファイル削除の失敗はログをさらに増やさない (Req 4.6)。
+                // best-effort: 一時ファイル削除の失敗はログをさらに増やさない。
             }
         }
 
         /// <summary>
         /// <see cref="AssignmentRecord.ViewportRect"/> を <see cref="IDisplayAssigner.AssignCamera"/>
-        /// 第 3 引数 <see cref="Rect"/>? へ変換する (assignment-persistence Req 6.4 / タスク 4.3)。
-        /// <c>null</c> の場合は <c>null</c> をそのまま伝播し、既存 <see cref="Camera.rect"/> を変更しない意図を保持する
-        /// (display-assignment Req 6.3 / FR-06)。
+        /// 第 3 引数 <see cref="Rect"/>? へ変換する。
+        /// <c>null</c> の場合は <c>null</c> をそのまま伝播し、既存 <see cref="Camera.rect"/> を変更しない意図を保持する。
+        ///
         /// </summary>
         private static Rect? ToRect(ViewportRectValue? value)
         {
@@ -583,7 +580,7 @@ namespace Hidano.RuntimeDisplaySelector
                 : record.DisplayIndex.ToString(System.Globalization.CultureInfo.InvariantCulture);
             Debug.LogWarning(string.Format(
                 "[JsonAssignmentStore] Skipped restore for record with empty CameraPath (DisplayIndex={0}). " +
-                "RenderTexture アサインは v0.1.0 では復元対象外 (Req 9.3)。",
+                "RenderTexture アサインは v0.1.0 では復元対象外。",
                 displayIndex));
         }
 
@@ -591,7 +588,7 @@ namespace Hidano.RuntimeDisplaySelector
         {
             Debug.LogError(string.Format(
                 "[JsonAssignmentStore] AssignCamera failed during restore for CameraPath '{0}' (DisplayIndex={1}). " +
-                "{2}: {3} (Req 6.6 partial-failure: continuing with remaining records).",
+                "{2}: {3}.",
                 cameraPath ?? "<null>",
                 displayIndex.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 ex.GetType().Name,
@@ -600,10 +597,10 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// Restore 中に <see cref="IDisplayInfoProvider.GetDisplays"/> を 1 回だけ呼び出し、
-        /// 戻り値から <see cref="DisplayInfo.Index"/> 集合を O(1) で引ける <see cref="HashSet{T}"/> を構築する
-        /// (assignment-persistence Req 8.1 / 8.4)。
+        /// 戻り値から <see cref="DisplayInfo.Index"/> 集合を O(1) で引ける <see cref="HashSet{T}"/> を構築する。
+        ///
         /// 下位層例外 (<paramref name="displayInfoProvider"/> からの例外) は意図的に伝播させ、
-        /// 呼び出し元 (Restore) へ再 throw される (Req 8.5)。
+        /// 呼び出し元 (Restore) へ再 throw される。
         /// </summary>
         internal static HashSet<int> BuildValidLogicalIndexSet(IDisplayInfoProvider displayInfoProvider)
         {
@@ -623,8 +620,8 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// レコードの論理ディスプレイ番号 <paramref name="displayIndex"/> が
-        /// <paramref name="validIndexSet"/> に含まれるかを検証する
-        /// (assignment-persistence Req 8.2 / 8.3)。
+        /// <paramref name="validIndexSet"/> に含まれるかを検証する。
+        ///
         /// 含まれる場合は <c>true</c> を返し副作用を持たない。含まれない場合は
         /// <see cref="Debug.LogWarning(object)"/> 1 回 (CameraPath / 無効番号 / 検証時点で有効な番号範囲) を
         /// 出力した上で <c>false</c> を返す。
@@ -649,7 +646,7 @@ namespace Hidano.RuntimeDisplaySelector
             HashSet<int> validIndexSet)
         {
             Debug.LogWarning(string.Format(
-                "[JsonAssignmentStore] Skipped restore for CameraPath '{0}'. Logical display index {1} is not currently valid. Valid indexes at this moment: {2} (Req 8.3).",
+                "[JsonAssignmentStore] Skipped restore for CameraPath '{0}'. Logical display index {1} is not currently valid. Valid indexes at this moment: {2}.",
                 cameraPath ?? "<null>",
                 invalidIndex.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 FormatValidIndexRange(validIndexSet)));
@@ -694,17 +691,17 @@ namespace Hidano.RuntimeDisplaySelector
         /// <summary>
         /// CameraPath 文字列から DontDestroyOnLoad プレフィックスの有無、加算シーン名、
         /// ヒエラルキートークン列 (各トークンは名前と兄弟インデックス) を抽出する内部パーサ
-        /// (assignment-persistence Req 7.2 / 7.3 / 7.4 / 7.5)。
+        ///
         /// </summary>
         /// <remarks>
         /// <para>
-        /// 受理する書式は <c>display-assignment</c> spec Req 9 で pin された規則に従う:
+        /// 受理する書式はで pin された規則に従う:
         /// <list type="bullet">
-        ///   <item><c>Root/Camera</c> (基本パス)</item>
-        ///   <item><c>[DontDestroyOnLoad]/Root/Camera</c> (DontDestroyOnLoad プレフィックス)</item>
-        ///   <item><c>SceneName::Root/Camera</c> (加算シーン名プレフィックス)</item>
-        ///   <item><c>[DontDestroyOnLoad]/SceneName::Root/Camera</c> (両方併用)</item>
-        ///   <item><c>Root/Group/Camera[1]</c> (兄弟インデックス、0 始まり)</item>
+        /// <item><c>Root/Camera</c> (基本パス)</item>
+        /// <item><c>[DontDestroyOnLoad]/Root/Camera</c> (DontDestroyOnLoad プレフィックス)</item>
+        /// <item><c>SceneName::Root/Camera</c> (加算シーン名プレフィックス)</item>
+        /// <item><c>[DontDestroyOnLoad]/SceneName::Root/Camera</c> (両方併用)</item>
+        /// <item><c>Root/Group/Camera[1]</c> (兄弟インデックス、0 始まり)</item>
         /// </list>
         /// </para>
         /// <para>
@@ -714,7 +711,7 @@ namespace Hidano.RuntimeDisplaySelector
         /// より手前に出現する場合のみ加算シーン名プレフィックスとして扱い、
         /// それ以降に現れる <c>::</c> はトークン名の一部として残す。
         /// パーサは副作用を持たず、<see cref="UnityEngine.SceneManagement.Scene"/> 等の
-        /// Unity API を参照しない (Req 7.7 / 10.1)。
+        /// Unity API を参照しない。
         /// </para>
         /// </remarks>
         /// <param name="cameraPath">解析対象の CameraPath 文字列。<c>null</c> や空文字も許容され、空のトークン列を返す。</param>
@@ -781,8 +778,8 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// CameraPath 解析結果の 1 ノード (名前 + 兄弟インデックス)。
-        /// 兄弟インデックスは 0 始まりで、<c>name[idx]</c> 記法が無いトークンは <c>0</c> とする
-        /// (assignment-persistence Req 7.5)。
+        /// 兄弟インデックスは 0 始まりで、<c>name[idx]</c> 記法が無いトークンは <c>0</c> とする。
+        ///
         /// </summary>
         internal readonly struct CameraPathToken : IEquatable<CameraPathToken>
         {
@@ -821,12 +818,12 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// CameraPath 文字列のパース結果 (assignment-persistence Req 7.2 / 7.3 / 7.4 / 7.5)。
+        /// CameraPath 文字列のパース結果。
         /// </summary>
         /// <remarks>
         /// <para>
         /// <see cref="HasDontDestroyOnLoadPrefix"/> と <see cref="SceneName"/> は探索範囲の絞り込みに用いる
-        /// (Req 7.3 / 7.4)。<see cref="Tokens"/> は <c>/</c> 区切りで分割されたヒエラルキートークン列で、
+        ///。<see cref="Tokens"/> は <c>/</c> 区切りで分割されたヒエラルキートークン列で、
         /// 入力が空または DontDestroyOnLoad プレフィックスのみ / シーン名プレフィックスのみで終わる場合は空配列となる。
         /// </para>
         /// </remarks>
@@ -854,25 +851,25 @@ namespace Hidano.RuntimeDisplaySelector
         /// <summary>
         /// パース済み <see cref="ParsedCameraPath"/> と Restore ループでキャッシュされた
         /// <see cref="Camera"/> 列を入力として、現行ロードシーン + DontDestroyOnLoad シーンから
-        /// 一致する <see cref="Camera"/> を逆引きする (assignment-persistence Req 7.1〜7.7)。
+        /// 一致する <see cref="Camera"/> を逆引きする。
         /// </summary>
         /// <remarks>
         /// <para>
         /// 探索範囲はパース結果のプレフィックスに応じて以下のように決定論的に絞り込まれる
-        /// (display-assignment spec Req 9 規則の逆引き適用):
+        ///:
         /// <list type="bullet">
-        ///   <item><c>[DontDestroyOnLoad]/</c> プレフィックスあり → DontDestroyOnLoad シーンのみ (Req 7.3)</item>
-        ///   <item><c>{sceneName}::</c> プレフィックスあり → 該当名のロード済みシーンのみ (Req 7.4)</item>
-        ///   <item>プレフィックスなし → 現在ロードされている全シーン (DontDestroyOnLoad を含む)</item>
+        /// <item><c>[DontDestroyOnLoad]/</c> プレフィックスあり → DontDestroyOnLoad シーンのみ</item>
+        /// <item><c>{sceneName}::</c> プレフィックスあり → 該当名のロード済みシーンのみ</item>
+        /// <item>プレフィックスなし → 現在ロードされている全シーン (DontDestroyOnLoad を含む)</item>
         /// </list>
         /// 絞り込まれたシーンに属する各 <see cref="Camera"/> について、その <see cref="Transform"/> を
         /// ルートに向かって遡りながらトークン列を末尾から順に照合し、すべてのトークン (名前 + 兄弟インデックス)
-        /// が一致した場合のみ成功とみなす (Req 7.5)。マッチした最初の <see cref="Camera"/> を返却する。
+        /// が一致した場合のみ成功とみなす。マッチした最初の <see cref="Camera"/> を返却する。
         /// </para>
         /// <para>
         /// 一致が見つからない場合は <c>null</c> を返し、CameraPath 文字列を含めた
-        /// <see cref="Debug.LogWarning(object)"/> を 1 回出力する (Req 7.6)。
-        /// 探索は副作用を持たず、GameObject ヒエラルキーや Camera コンポーネントを変更しない (Req 7.7)。
+        /// <see cref="Debug.LogWarning(object)"/> を 1 回出力する。
+        /// 探索は副作用を持たず、GameObject ヒエラルキーや Camera コンポーネントを変更しない。
         /// </para>
         /// </remarks>
         /// <param name="cameraPath">逆引き対象の元 CameraPath 文字列 (ログ出力用)。</param>
@@ -1039,7 +1036,7 @@ namespace Hidano.RuntimeDisplaySelector
         {
             Debug.LogWarning(string.Format(
                 "[JsonAssignmentStore] Skipped restore for CameraPath '{0}'. " +
-                "No matching Camera was found in the currently loaded scenes (Req 7.6).",
+                "No matching Camera was found in the currently loaded scenes.",
                 cameraPath ?? "<null>"));
         }
     }

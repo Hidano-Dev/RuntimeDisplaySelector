@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,25 +7,24 @@ namespace Hidano.RuntimeDisplaySelector
     /// <summary>
     /// ミラー送出 (同一 <see cref="Camera"/> が 2 以上の論理ディスプレイ番号にアサインされた状態) で
     /// 経由する中間 <see cref="RenderTexture"/> を確保し、<see cref="Camera.targetTexture"/> を
-    /// 中間 RT に差し替えると共に参照カウントを管理する (タスク 9.2 / Req 7.1 / 7.2 / 7.6 / D-11)。
+    /// 中間 RT に差し替えると共に参照カウントを管理する。
     /// </summary>
     /// <remarks>
     /// <para>
-    /// 1 つの Camera に対して中間 RT は高々 1 つを保持する (Req 7.1 invariants)。
+    /// 1 つの Camera に対して中間 RT は高々 1 つを保持する。
     /// <see cref="EnsureMirrorTexture"/> の初回呼び出しで指定された Width / Height および
-    /// <see cref="RenderTextureFormat.ARGB32"/> (= R8G8B8A8 UNorm 相当、KlakSpout 制約と整合 /
-    /// spout-sender-integration Req 8.1) で <see cref="RenderTexture"/> を生成し、
+    /// <see cref="RenderTextureFormat.ARGB32"/> で <see cref="RenderTexture"/> を生成し、
     /// <see cref="Camera.targetTexture"/> を当該 RT に差し替える。差し替え前の値は
     /// <see cref="IntermediateTextureHandle.OriginalTargetTexture"/> に退避され、
-    /// 参照カウントが 0 に戻った時点 (タスク 9.6) で復元される。
+    /// 参照カウントが 0 に戻った時点 で復元される。
     /// </para>
     /// <para>
-    /// 解像度方針 (R-C / design line 543): 最初にミラー化された論理番号の
+    /// 解像度方針: 最初にミラー化された論理番号の
     /// <see cref="DisplayInfo.Width"/> / <see cref="DisplayInfo.Height"/> を一意採用し、
     /// 後続の異解像度アサインでもリサイズしない。
     /// </para>
     /// <para>
-    /// ViewportRect (<see cref="Camera.rect"/>) との関係 (タスク 9.7 / Req 4.7 / Req 7.7 / D-11):
+    /// ViewportRect (<see cref="Camera.rect"/>) との関係:
     /// 本マネージャは <see cref="Camera.targetTexture"/> を中間 RT に差し替えるのみで、
     /// 中間 RT への描画は Camera 1 回ぶんに集約される。そのため <see cref="Camera.rect"/> は
     /// 中間 RT への描画に 1 回のみ適用され、ミラー先論理番号ごとに異なる Rect を意味あるように
@@ -36,9 +35,9 @@ namespace Hidano.RuntimeDisplaySelector
     /// <see cref="DisplayAssigner.SetViewportRect"/> の XML ドキュメントコメント参照)。
     /// </para>
     /// <para>
-    /// 本クラスは Unity メインスレッド専用で、ロックを持たない (Req 11.1 / 11.2 ピュア C# 原則)。
+    /// 本クラスは Unity メインスレッド専用で、ロックを持たない。
     /// Tests アセンブリ (<c>InternalsVisibleTo</c>) からのみ参照可能な internal 型として配置し、
-    /// Runtime 公開 API サーフェスには出現しない (Req 11.4 / 12.4)。
+    /// Runtime 公開 API サーフェスには出現しない。
     /// </para>
     /// </remarks>
     internal sealed class MirrorIntermediateManager : IDisposable
@@ -51,10 +50,10 @@ namespace Hidano.RuntimeDisplaySelector
         /// </summary>
         /// <param name="camera">対象 Camera。<c>null</c> 不可。</param>
         /// <param name="width">
-        /// 初回確保時に採用する Width。後続呼び出しでは無視される (R-C / design line 543)。
+        /// 初回確保時に採用する Width。後続呼び出しでは無視される。
         /// </param>
         /// <param name="height">
-        /// 初回確保時に採用する Height。後続呼び出しでは無視される (R-C / design line 543)。
+        /// 初回確保時に採用する Height。後続呼び出しでは無視される。
         /// </param>
         /// <returns>確保された (または既存の) 中間 RT ハンドル。<see cref="IntermediateTextureHandle.RefCount"/> は加算済み。</returns>
         /// <exception cref="ArgumentNullException"><paramref name="camera"/> が <c>null</c> の場合。</exception>
@@ -89,7 +88,7 @@ namespace Hidano.RuntimeDisplaySelector
             _handles[camera] = handle;
 
 #if UNITY_EDITOR
-            // タスク 9.4 / Req 7.3 / D-11 (warning gate):
+            //  /  /  (warning gate):
             // Editor (Play Mode 相当の Editor 実行下) でミラー送出が初回検知された時点で
             // Debug.LogWarning を 1 回発火する。発火点を「中間 RT の新規確保時 (= 上記 else 経路)」
             // に限定することで、以下の不変条件を自然に満たす:
@@ -99,10 +98,10 @@ namespace Hidano.RuntimeDisplaySelector
             //   - 同一 Camera の Unassign で RefCount=0 → 再ミラーが発生した場合は再度 1 回出る
             //     (これは「新たなミラー検知」として意図された挙動)
             // Standalone ビルドでは #if UNITY_EDITOR によりコード自体がコンパイルから除外され、
-            // 警告は出ない (Req 7.3 後段「Standalone ビルドでは警告を出さない」)。
+            // 警告は出ない。
             // ランタイム条件として Application.isEditor / isPlaying を併用する案 (design line 492) は、
-            // EditMode テスト (本 spec の検証経路) で isPlaying=false により警告が観測不能になり
-            // タスク 9.4 のテスト前提と矛盾するため、本実装ではコンパイル時ガード (#if UNITY_EDITOR) のみで
+            // EditMode テスト で isPlaying=false により警告が観測不能になり
+            //  のテスト前提と矛盾するため、本実装ではコンパイル時ガード (#if UNITY_EDITOR) のみで
             // Standalone 除外を保証する方針とする (Tests asmdef は includePlatforms: Editor のみで
             // 常に UNITY_EDITOR が定義されるため、テスト経路でも警告が観測できる)。
             Debug.LogWarning(
@@ -133,7 +132,7 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// 指定 Camera のミラー送出が 1 つ解除された旨を通知し、参照カウントを 1 減らす
-        /// (タスク 9.6 / Req 7.6)。減算後 <see cref="IntermediateTextureHandle.RefCount"/> が
+        ///。減算後 <see cref="IntermediateTextureHandle.RefCount"/> が
         /// 0 に到達した場合、中間 <see cref="RenderTexture"/> を破棄し
         /// <see cref="Camera.targetTexture"/> を <see cref="IntermediateTextureHandle.OriginalTargetTexture"/>
         /// に復元したうえで内部辞書からハンドルを除外する。
@@ -147,7 +146,7 @@ namespace Hidano.RuntimeDisplaySelector
         /// RT の破棄は <see cref="UnityEngine.Application.isPlaying"/> に応じて
         /// <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/> または
         /// <see cref="UnityEngine.Object.DestroyImmediate(UnityEngine.Object)"/> を選択する
-        /// (タスク 9.6 / design line 494)。Camera が既に Destroyed 状態 (Unity の <c>==</c> で
+        ///。Camera が既に Destroyed 状態 (Unity の <c>==</c> で
         /// fake-null 判定) の場合は <see cref="Camera.targetTexture"/> 復元をスキップし、
         /// RT 破棄のみ実施する。
         /// </para>
@@ -182,8 +181,8 @@ namespace Hidano.RuntimeDisplaySelector
         }
 
         /// <summary>
-        /// 全中間 RT を破棄し、各 Camera の <see cref="Camera.targetTexture"/> を退避値に復元する
-        /// (Req 7.6 / 11.5 の Dispose 連動)。
+        /// 全中間 RT を破棄し、各 Camera の <see cref="Camera.targetTexture"/> を退避値に復元する。
+        ///
         /// </summary>
         /// <remarks>
         /// 解放処理はベストエフォートで実施し、個別の <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/> /

@@ -23,66 +23,54 @@ Unity 上の `Camera` または `RenderTexture` を Spout センダーとして�
 
 ## インストール
 
-本パッケージは [npmjs.com](https://www.npmjs.com/) にて配布される予定です。Unity Package Manager の Scoped Registry 経由で導入してください。
+### 1. KlakSpout を先に導入する
 
-### 1. Scoped Registry を登録
+本パッケージは [KlakSpout](https://github.com/keijiro/KlakSpout) (`jp.keijiro.klak.spout` 2.0.6 以上) に依存しますが、社内ホスティング環境などとのレジストリ衝突を避けるため `package.json` には依存宣言していません。先にプロジェクト側で導入しておいてください。
 
-`Edit > Project Settings > Package Manager > Scoped Registries` から追加するか、`Packages/manifest.json` に以下を直接記述します。
+公開レジストリ ([npmjs.com](https://registry.npmjs.com)) から取得する場合は `Packages/manifest.json` に次を追記します。
 
 ```json
 {
   "scopedRegistries": [
     {
-      "name": "Hidano",
-      "url": "https://registry.npmjs.com",
-      "scopes": [
-        "com.hidano"
-      ]
-    },
-    {
       "name": "Keijiro",
       "url": "https://registry.npmjs.com",
-      "scopes": [
-        "jp.keijiro"
-      ]
+      "scopes": ["jp.keijiro"]
     }
-  ]
-}
-```
-
-> Keijiro レジストリは依存パッケージ `jp.keijiro.klak.spout` (KlakSpout) の取得に必要です。
-
-### 2. パッケージを追加
-
-`Window > Package Manager` を開き、左上の `Packages:` を `My Registries` に切り替えて **Runtime Display Selector** を選び Install します。
-
-`Packages/manifest.json` に直接書く場合は次のとおり。
-
-```json
-{
+  ],
   "dependencies": {
-    "com.hidano.runtime-display-selector": "0.1.0"
+    "jp.keijiro.klak.spout": "2.0.6"
   }
 }
 ```
 
-### Git URL からのインストール (副次的)
+### 2. 本パッケージを追加する
 
-npm レジストリが利用できない環境向けの予備手段として Git URL 方式も使えます。
+`Window > Package Manager > +` の **Install package from git URL...** に次を入力します。
 
 ```
-https://github.com/hidano/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector
+https://github.com/Hidano-Dev/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector
 ```
 
 特定タグ / コミットへ pin する場合は URL 末尾に `#0.1.0` のように付与してください。
 
+`Packages/manifest.json` に直接書く場合:
+
+```json
+{
+  "dependencies": {
+    "com.hidano.runtime-display-selector": "https://github.com/Hidano-Dev/RuntimeDisplaySelector.git?path=RuntimeDisplaySelector/Packages/com.hidano.runtime-display-selector#0.1.0"
+  }
+}
+```
+
 ## 依存関係
 
-| パッケージ | バージョン | 取得元 |
+| パッケージ | バージョン | 備考 |
 |---|---|---|
-| `com.unity.render-pipelines.universal` | 17.3.0 以上 | Unity Registry |
-| `jp.keijiro.klak.spout` | 2.0.6 以上 | Keijiro scoped registry |
-| `com.unity.nuget.newtonsoft-json` | 3.2.1 以上 | Unity Registry |
+| `com.unity.render-pipelines.universal` | 17.3.0 以上 | Unity Registry (自動解決) |
+| `com.unity.nuget.newtonsoft-json` | 3.2.1 以上 | Unity Registry (自動解決) |
+| `jp.keijiro.klak.spout` | 2.0.6 以上 | **手動導入 (上記 1 を参照)** |
 
 ## クイックスタート
 

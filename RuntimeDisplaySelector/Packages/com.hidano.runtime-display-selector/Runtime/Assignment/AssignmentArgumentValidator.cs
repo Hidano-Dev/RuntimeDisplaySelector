@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using UnityEngine;
 
@@ -6,15 +6,15 @@ namespace Hidano.RuntimeDisplaySelector
 {
     /// <summary>
     /// <see cref="DisplayAssigner"/> の公開アサイン API における引数検証共通パイプラインを担う
-    /// 内部ヘルパー (タスク 4.3)。
+    /// 内部ヘルパー。
     /// </summary>
     /// <remarks>
     /// <para>
     /// 各検証メソッドは fail-fast で例外を投げ、内部状態を一切変更しない。検証順序は
     /// <see cref="DisplayAssigner"/> の公開メソッド実装側で「<c>null</c> → Destroyed →
     /// 論理ディスプレイ番号 → ViewportRect 範囲」の順に必ず行うことが契約であり、
-    /// 検証段階で例外が投げられた時点で下位層 (<see cref="ISpoutSenderStore"/>) を一切呼ばない
-    /// (Req 1.5 / 1.6 / 2.6 / 2.7 / 3.5 / 3.6 / 4.3 / 5.3 / 10.1 / 10.2 / 10.3 / 10.8)。
+    /// 検証段階で例外が投げられた時点で下位層 (<see cref="ISpoutSenderStore"/>) を一切呼ばない。
+    ///
     /// </para>
     /// <para>
     /// Unity の <c>==</c> 演算子による fake-null 判定は <see cref="UnityEngine.Object"/> 派生型に
@@ -35,8 +35,7 @@ namespace Hidano.RuntimeDisplaySelector
     {
         /// <summary>
         /// 公開アサイン API へ渡された <see cref="UnityEngine.Object"/> 派生引数の <c>null</c> および
-        /// Unity ライフサイクル上の Destroyed 状態 (fake-null) を検証する (Req 2.6 / 2.7 / 3.5 / 3.6 /
-        /// 10.1 / 10.3)。
+        /// Unity ライフサイクル上の Destroyed 状態 (fake-null) を検証する。
         /// </summary>
         /// <param name="value">
         /// 検証対象の Unity オブジェクト参照。<c>null</c> または Destroyed の場合に例外が投げられる。
@@ -49,11 +48,11 @@ namespace Hidano.RuntimeDisplaySelector
         /// (例: <c>"camera"</c>, <c>"texture"</c>)。
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="value"/> が真に <c>null</c> 参照 (managed null) の場合 (Req 10.1)。
+        /// <paramref name="value"/> が真に <c>null</c> 参照 (managed null) の場合。
         /// </exception>
         /// <exception cref="DestroyedUnityObjectException">
         /// <paramref name="value"/> は managed null ではないが、Unity の <c>==</c> 演算子による
-        /// fake-null 判定で Destroyed と判定される場合 (Req 10.3)。
+        /// fake-null 判定で Destroyed と判定される場合。
         /// </exception>
         internal static void RequireAliveUnityObject(
             UnityEngine.Object value,
@@ -74,7 +73,7 @@ namespace Hidano.RuntimeDisplaySelector
 
         /// <summary>
         /// ViewportRect (<see cref="UnityEngine.Camera.rect"/> 相当) の各成分 (x / y / width / height)
-        /// が <c>[0, 1]</c> 範囲内にあることを検証する (Req 4.3)。範囲外成分が 1 つでもあれば
+        /// が <c>[0, 1]</c> 範囲内にあることを検証する。範囲外成分が 1 つでもあれば
         /// <see cref="ArgumentOutOfRangeException"/> を投げ、内部状態を変更しない。
         /// </summary>
         /// <param name="viewportRect">検証対象の <see cref="Rect"/>。</param>
@@ -83,7 +82,7 @@ namespace Hidano.RuntimeDisplaySelector
         /// (例: <c>"viewportRect"</c>)。
         /// </param>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// <paramref name="viewportRect"/> のいずれかの成分が <c>[0, 1]</c> 範囲外の場合 (Req 4.3)。
+        /// <paramref name="viewportRect"/> のいずれかの成分が <c>[0, 1]</c> 範囲外の場合。
         /// </exception>
         internal static void RequireNormalizedViewportRect(Rect viewportRect, string paramName)
         {

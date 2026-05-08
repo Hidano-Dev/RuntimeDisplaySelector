@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Hidano.RuntimeDisplaySelector.Platform.Windows.Interop;
@@ -10,9 +10,9 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
     /// 論理番号付きの <see cref="DisplayInfo"/> リストを構築するステートレスサービス。
     /// </summary>
     /// <remarks>
-    /// 呼び出し間で結果をキャッシュしないため、毎回 Win32 API を再実行する (Req 5.1)。
+    /// 呼び出し間で結果をキャッシュしないため、毎回 Win32 API を再実行する。
     /// 列挙全体が失敗した場合は空リストを返し、<see cref="RateLimitedLogger"/> 経由で
-    /// 1 回だけエラーログを出力する (Req 7.1, 7.2)。
+    /// 1 回だけエラーログを出力する。
     /// </remarks>
     internal static class DisplayEnumerator
     {
@@ -28,9 +28,9 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// </summary>
         /// <remarks>
         /// 呼び出し毎に Win32 API (<c>EnumDisplayMonitors</c> ほか) を再実行し、結果をプロセスや
-        /// クラス内にキャッシュしない (Req 5.1, 5.2)。ホットプラグや解像度変更は、次回の呼び出しで
-        /// 自動的に反映される (Req 5.3, 5.4)。戻り値は読み取り専用ビュー (<see cref="IReadOnlyList{T}"/>)
-        /// として返却され、呼び出し側からの書き換えは契約違反 (Req 1.4)。
+        /// クラス内にキャッシュしない。ホットプラグや解像度変更は、次回の呼び出しで
+        /// 自動的に反映される。戻り値は読み取り専用ビュー (<see cref="IReadOnlyList{T}"/>)
+        /// として返却され、呼び出し側からの書き換えは契約違反。
         /// </remarks>
         internal static IReadOnlyList<DisplayInfo> Enumerate(RateLimitedLogger logger)
         {
@@ -41,9 +41,9 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         /// 指定したブリッジでディスプレイを列挙する (テスト注入用)。
         /// </summary>
         /// <remarks>
-        /// 呼び出し毎に <paramref name="user32"/> の API を再実行する (Req 5.1, 5.2)。
-        /// 戻り値は読み取り専用ビューであり、呼び出し側からの書き換えを許さない (Req 1.4)。
-        /// 本メソッドはステートレスで、呼び出し間に共有状態を保持しない (Req 5.2)。
+        /// 呼び出し毎に <paramref name="user32"/> の API を再実行する。
+        /// 戻り値は読み取り専用ビューであり、呼び出し側からの書き換えを許さない。
+        /// 本メソッドはステートレスで、呼び出し間に共有状態を保持しない。
         /// </remarks>
         internal static IReadOnlyList<DisplayInfo> Enumerate(RateLimitedLogger logger, IUser32Bridge user32)
         {
@@ -63,7 +63,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
 
         // 4.3: GetMonitorInfoW で MONITORINFOEXW を取得し、szDevice を後続の Name 解決に
         // 引き継ぐ。失敗時は fallback DisplayInfo (Name="Display {index}", Width=Height=0)
-        // を構築して列挙を継続する (Req 7.3)。後続タスクで EnumDisplayDevicesW /
+        // を構築して列挙を継続する。後続タスクで EnumDisplayDevicesW /
         // EnumDisplaySettingsW による Name / 解像度の精緻化を統合する。
         private static DisplayInfo BuildDisplayInfo(
             int logicalIndex,
@@ -85,10 +85,10 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
 
         // 4.5: 解像度を EnumDisplaySettingsW (DEVMODEW) → MONITORINFOEXW.rcMonitor の順で解決する純関数。
         // 一次経路 (EnumDisplaySettingsW) 成功時は dmPelsWidth/dmPelsHeight を採用する。
-        // 失敗時は rcMonitor.Right - Left / Bottom - Top を補助的に採用する (Req 4.3)。
+        // 失敗時は rcMonitor.Right - Left / Bottom - Top を補助的に採用する。
         // 補助も無効 (delta <= 0) な場合は Width = Height = 0 とし、
-        // EnumDisplaySettingsW のエラーログを 1 回出力する (Req 4.7, 7.7)。
-        // 戻り値の Width / Height は常に非負整数となるよう uint→int キャスト時にクランプする (Req 4.8)。
+        // EnumDisplaySettingsW のエラーログを 1 回出力する。
+        // 戻り値の Width / Height は常に非負整数となるよう uint→int キャスト時にクランプする。
         private static (int width, int height) ResolveResolution(
             string szDevice,
             MonitorInfoExW mi,
@@ -120,7 +120,7 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
         // 4.4: Friendly Name (EnumDisplayDevicesW.DeviceString) → Device Name (szDevice)
         // → 代替文字列 ("Display {index}") のフォールバック順で Name を解決する純関数。
         // EnumDisplayDevicesW 失敗かつ szDevice も空の場合のみ "Display {index}" 経路を採用し、
-        // EnumDisplayDevicesW のエラーログを 1 回出力する (Req 3.5 / 3.6 / 7.3)。
+        // EnumDisplayDevicesW のエラーログを 1 回出力する。
         private static string ResolveDisplayName(
             string szDevice,
             int logicalIndex,
@@ -167,8 +167,8 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
 
             if (!ok)
             {
-                logger.LogErrorOnce(EnumDisplayMonitorsFunctionName, user32.GetLastWin32Error());
-                hMonitors.Clear();
+                logger.LogErrorOnce(EnumDisplayMonitorsFunctionName, user32.GetLastWin32Error);
+                hMonitors.Clear;
             }
 
             return hMonitors;
