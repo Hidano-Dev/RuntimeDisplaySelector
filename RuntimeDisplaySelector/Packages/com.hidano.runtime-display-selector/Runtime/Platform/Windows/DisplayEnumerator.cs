@@ -167,8 +167,8 @@ namespace Hidano.RuntimeDisplaySelector.Platform.Windows
 
             if (!ok)
             {
-                logger.LogErrorOnce(EnumDisplayMonitorsFunctionName, user32.GetLastWin32Error);
-                hMonitors.Clear;
+                logger.LogErrorOnce(EnumDisplayMonitorsFunctionName, user32.GetLastWin32Error());
+                hMonitors.Clear();
             }
 
             return hMonitors;

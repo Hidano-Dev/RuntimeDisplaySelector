@@ -58,7 +58,7 @@ namespace Hidano.RuntimeDisplaySelector
             }
 
             // GetDisplays が例外を投げた場合は呼び出し元へそのまま再伝播する。
-            var displays = displayInfoProvider.GetDisplays ?? Array.Empty<DisplayInfo>;
+            var displays = displayInfoProvider.GetDisplays() ?? (IReadOnlyList<DisplayInfo>)Array.Empty<DisplayInfo>();
 
             for (var i = 0; i < displays.Count; i++)
             {

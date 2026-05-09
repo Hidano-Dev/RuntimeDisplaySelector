@@ -68,8 +68,8 @@ namespace Hidano.RuntimeDisplaySelector.Editor
 
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector;
-            DrawDisplayListSection;
+            DrawDefaultInspector();
+            DrawDisplayListSection();
         }
 
         /// <summary>

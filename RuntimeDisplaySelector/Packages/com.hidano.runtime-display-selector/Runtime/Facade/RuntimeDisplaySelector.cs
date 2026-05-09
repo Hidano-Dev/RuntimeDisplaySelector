@@ -348,7 +348,7 @@ namespace Hidano.RuntimeDisplaySelector
             // : ファクトリが例外を伝播させた場合は本 Facade で catch せず、Awake から
             // そのまま伝播させる (try/catch を介在させない)。 /
             //  /  の fail-fast 方針と整合。
-            _displayInfoProvider = CreateDisplayInfoProvider;
+            _displayInfoProvider = CreateDisplayInfoProvider();
             if (_displayInfoProvider == null)
             {
                 throw new InvalidOperationException(
@@ -888,7 +888,7 @@ namespace Hidano.RuntimeDisplaySelector
             var path = string.IsNullOrEmpty(filePath) ? null : filePath;
 
             // : 現在のアサインスナップショット取得は下位層 IDisplayAssigner.GetCurrentAssignments の責務
-            var records = _assigner.GetCurrentAssignments;
+            var records = _assigner.GetCurrentAssignments();
 
             // : 具象が bool Save(...) を公開している場合はそちら経由で bool を返す。
             // 解決失敗時 (Mock などが bool 版を持たない場合) は interface 経由 void Save にフォールバックし、
