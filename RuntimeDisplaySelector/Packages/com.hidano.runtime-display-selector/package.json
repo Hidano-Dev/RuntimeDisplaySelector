@@ -1,6 +1,6 @@
 ﻿{
   "name": "com.hidano.runtime-display-selector",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Runtime Display Selector",
   "description": "Unity URP 向け、実行時に Camera / RenderTexture を論理ディスプレイへアサインして Spout センダーで送出するパッケージ。",
   "unity": "6000.3",
